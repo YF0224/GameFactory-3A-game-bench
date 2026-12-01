@@ -1,11 +1,15 @@
 # GameFactory-3A Game Benchmark
 
+<p align="center">
+  <img src="https://img.shields.io/badge/arXiv-Coming%20soon-b31b1b?style=flat-square&logo=arxiv" alt="arXiv: Coming soon" />
+  <a href="https://huggingface.co/datasets/YY222/bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Benchmark-3AGameFactory--GameBench-ffd21e?style=flat-square" alt="3AGameFactory-GameBench on Hugging Face" /></a>
+</p>
+
 Built on **[GameFactory-3A](https://github.com/OpenDCAI/GameFactory-3A)**, our
 agentic game development framework for game generation, asset creation, and
 engine integration. Visit the framework repository for its tools and agent skills.
 
-**[GameFactory-3A Framework](https://github.com/OpenDCAI/GameFactory-3A)** ·
-**[Benchmark Dataset](https://huggingface.co/datasets/YY222/bench)**
+**[GameFactory-3A Framework](https://github.com/OpenDCAI/GameFactory-3A)**
 
 Generate whitebox games, evaluate generated assets, and refine existing games with a unified evaluation entry point. Run commands from the repository root.
 
