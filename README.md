@@ -17,6 +17,10 @@ Generate whitebox games, evaluate generated assets, and refine existing games wi
 
 Generation for Stages 1 and 3 uses scripts/eval/generate.py. Evaluation for all three stages uses scripts/eval/evaluate.py. To generate with another agent or model, use the public prompts linked below.
 
+To try evaluation on an existing game, follow [Download and evaluate a Stage 1
+example](#download-and-evaluate-a-stage-1-example). Four engine examples are
+available; no game generation is needed for this workflow.
+
 ## 1. Development machine and engines
 
 | Component | Configuration |
@@ -172,15 +176,21 @@ python scripts/eval/evaluate.py --stage 1 \
   --judge gpt-6.1-sol --planner gpt-6.1-sol
 ~~~
 
-| Download `--engine` | Game | Project version |
+| Download `--engine` | Evaluation `--run-dir` | Project version |
 | --- | --- | --- |
-| `three_js` | `G011_cloud_mail_runner` | Three.js 0.185.0, Vite 5.4 |
-| `godot` | `G056_garden_minigolf` | Godot 4.4.1 |
-| `unity3d` | `G004_desert_observatory` | Unity 2022.3.62f3 |
-| `ue5` | `G035_rift_expedition` | Unreal Engine 5.4.4 (C++ project) |
+| `three_js` | `test_data/example/three_js/G011_cloud_mail_runner/example_v1` | Three.js 0.185.0, Vite 5.4 |
+| `godot` | `test_data/example/godot/G056_garden_minigolf/example_v1` | Godot 4.4.1 |
+| `unity3d` | `test_data/example/unity3d/G004_desert_observatory/example_v1` | Unity 2022.3.62f3 |
+| `ue5` | `test_data/example/ue5/G035_rift_expedition/example_v1` | Unreal Engine 5.4.4 (C++ project) |
 
-Substitute the engine and GameID in both commands to try another example. Omit
-`--engine` to download all four, or use `--games G004,G056`. Archives and extracted
+Choose an engine in the download command and copy its `--run-dir` from the table
+into the evaluation command. To download all four examples:
+
+~~~bash
+python scripts/eval/download/download_bench_data.py --stage 1
+~~~
+
+Use `--games G004,G056` to select individual games. Archives and extracted
 files are verified against the dataset manifest; existing edited examples are
 never overwritten. Projects download to `test_data/example/` and are ignored by
 Git. Requirements and rubrics are read from this repository.
@@ -310,6 +320,41 @@ python scripts/eval/evaluate.py --stage 1 \
 ~~~
 
 Use --list to inspect selected deliveries before evaluation.
+
+### Anonymous model labels for Stage 1 and Stage 3
+
+Evaluation accepts `modelA`, `modelB`, `modelC`, `modelD`, and `modelE` as anonymous
+generation labels. The downloadable examples already use anonymous labels. For
+your own delivery, set the relevant fields in its complete `delivery.json`:
+
+~~~json
+{
+  "model": "modelA",
+  "generator": {
+    "kind": "external_agent",
+    "agent": "anonymous",
+    "framework_used": true
+  }
+}
+~~~
+
+Keep the actual GameID, engine, entry, and project paths correct. `--run-dir`
+reads the model label from `delivery.json`; no model name is needed in the input
+directory path. Scores and reports preserve the anonymous label. The configured
+`--judge` and `--planner` select the evaluation models independently.
+
+For batch discovery, place your deliveries under
+`test_data/outputs/initial_game_gen/modelA/<GameID>/<RunID>/` for Stage 1 or
+`test_data/outputs/game_refine/modelA/<GameID>/<RunID>/` for Stage 3, then use:
+
+~~~bash
+python scripts/eval/evaluate.py --stage 1 --models modelA,modelB --games G004,G056 --list
+~~~
+
+Downloaded examples remain in `test_data/example/`; evaluate these with
+`--run-dir`, which also accepts multiple delivery paths. Anonymous labels are for
+evaluation of existing deliveries; scripted generation uses its configured provider
+aliases or the public prompts for your chosen agent.
 
 ## 9. Evaluate Stage 2
 
