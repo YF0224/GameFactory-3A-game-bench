@@ -1,0 +1,129 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G020_tidal_glyphs.WB.C2.17.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G020_tidal_glyphs",
+    "repair_goal": "Trigger the Echo Warden when the preconditions are met.",
+    "test_action": "Proof at least 3 symbols normally and enter the sealed chamber for the first time; if there is a video, let it finish normally or skip it.",
+    "pass_condition": "The event starts after the conditions are first met simultaneously, and the corresponding event screen is visible at the end point.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 17
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G020.GF.0048.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G020_tidal_glyphs",
+    "category": "ui_guidance",
+    "repair_goal": "Show the name of the object currently faced before interaction.",
+    "test_action": "Without pressing E, move the gaze from object A to object B.",
+    "pass_condition": "The action prompt name updates to B with the actual faced target.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 28
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G020.GF.0046.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G020_tidal_glyphs",
+    "category": "ui_state",
+    "repair_goal": "The HUD provides a clickable clue-notes entry.",
+    "test_action": "Click the clue-notes entry on the HUD.",
+    "pass_condition": "Enter the existing clue-notes page.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 29
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G020.GF.0051.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G020_tidal_glyphs",
+    "category": "ui_guidance",
+    "repair_goal": "Show the recipe product before combining.",
+    "test_action": "View an established combination on the interpretation board but do not combine it yet.",
+    "pass_condition": "Before executing, one can read that recipe's actual product.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 30
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G020.GF.0054.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G020_tidal_glyphs",
+    "category": "event_feedback",
+    "repair_goal": "A wrong-meaning prompt identifies the corresponding symbol.",
+    "test_action": "Perform one wrong assignment on a known symbol.",
+    "pass_condition": "This error prompt clearly marks the symbol being operated on.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 31
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G020.GF.0042.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G020_tidal_glyphs",
+    "category": "ui_state",
+    "repair_goal": "The mechanism gap shows the corresponding icon.",
+    "test_action": "Inspect a mechanism while the precursor conditions are insufficient.",
+    "pass_condition": "The mechanism prompt shows the icon corresponding to the real missing precursor.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 32
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G020.GF.0026.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G020_tidal_glyphs",
+    "category": "event_feedback",
+    "repair_goal": "There is a tick feedback when the mistranslation count changes.",
+    "test_action": "Trigger one mistranslation normally and record the HUD.",
+    "pass_condition": "The mistranslation count ticks and converges within the 0.5-second window.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 33
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G020.GF.0028.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G020_tidal_glyphs",
+    "category": "input_feedback",
+    "repair_goal": "The product pops out on successful combination.",
+    "test_action": "Complete one legal recipe.",
+    "pass_condition": "The real product shows a pop-out animation once.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 34
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

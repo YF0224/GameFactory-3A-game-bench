@@ -1,0 +1,2091 @@
+{
+  "game_id": "G007_crystal_probe_run",
+  "assets": {
+    "G007_cg_001": {
+      "assertions": []
+    },
+    "G007_cg_002": {
+      "assertions": []
+    },
+    "G007_cg_003": {
+      "assertions": []
+    },
+    "G007_scene_001": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G007_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_001",
+          "asset_name": "graze_tick",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Short glassy energy scan tick, bright and clean crystal shaver sound, suitable for rapid repeated playback without smearing",
+          "duration_sec": 0.15,
+          "sample_rate": 48000,
+          "seed": 5071,
+          "trigger": "Play continuously when graze event increases graze by +10, forming strings when dense (F05 graze row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Short glassy energy scan tick, bright and clean crystal shaver sound, suitable for rapid repeated playback without smearing",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_002",
+          "asset_name": "focus_mode_on",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Soft descending electronic confirmation blip with engine throttle-down feel, single clean tone",
+          "duration_sec": 0.3,
+          "sample_rate": 48000,
+          "seed": 5072,
+          "trigger": "Moment of entering low-speed precision mode by holding Shift (F05 low-speed row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Soft descending electronic confirmation blip with engine throttle-down feel, single clean tone",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_003",
+          "asset_name": "hit_shatter",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Crystal shattering impact: glassy crack burst with low sub thump, brief and harsh",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5073,
+          "trigger": "Moment of losing -1 life upon hitbox hit, same frame as full-screen white flash (F05 hit row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Crystal shattering impact: glassy crack burst with low sub thump, brief and harsh",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_004",
+          "asset_name": "respawn_shield",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Energy shield recharge hum, rising barrier tone with subtle shimmer tail",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5074,
+          "trigger": "Start of 2-second invincibility upon respawn (F05 respawn row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Energy shield recharge hum, rising barrier tone with subtle shimmer tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_005",
+          "asset_name": "clear_pulse_blast",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Resonance pulse blast: deep low-frequency shockwave boom with glassy harmonic overtone, wide stereo surge",
+          "duration_sec": 1.2,
+          "sample_rate": 48000,
+          "seed": 5075,
+          "trigger": "When consuming B key screen clear, same frame as screen clear shockwave (F05 screen clear row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Resonance pulse blast: deep low-frequency shockwave boom with glassy harmonic overtone, wide stereo surge",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_006",
+          "asset_name": "clear_denied",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Short dry negative buzz, low double click, clearly distinct from all success sounds",
+          "duration_sec": 0.2,
+          "sample_rate": 48000,
+          "seed": 5076,
+          "trigger": "Pressing B when screen clear resource is 0 (F05 screen clear invalid row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Short dry negative buzz, low double click, clearly distinct from all success sounds",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_007",
+          "asset_name": "charge_gain_chime",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Rising two-note confirmation chime with glassy bell tone, rewarding and short",
+          "duration_sec": 0.4,
+          "sample_rate": 48000,
+          "seed": 5077,
+          "trigger": "When graze accumulation reaches every 500, converting to +1 screen clear count (F05 supply row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Rising two-note confirmation chime with glassy bell tone, rewarding and short",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_008",
+          "asset_name": "victory_chime",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Bright victory fanfare of three ascending glass bell notes with soft synth pad tail",
+          "duration_sec": 1.5,
+          "sample_rate": 48000,
+          "seed": 5078,
+          "trigger": "Upon entering 90-second survival victory settlement (F05 victory row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Bright victory fanfare of three ascending glass bell notes with soft synth pad tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_009",
+          "asset_name": "defeat_low",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Low descending defeat tone with muffled crystal debris fading out, somber and short",
+          "duration_sec": 1.2,
+          "sample_rate": 48000,
+          "seed": 5079,
+          "trigger": "Upon entering defeat settlement when 3 lives are exhausted (F05 defeat row)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Low descending defeat tone with muffled crystal debris fading out, somber and short",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G007_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G007_crystal_probe_run",
+          "task_id": "G007_sfx_010",
+          "asset_name": "crystal_ambience",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Deep crystal cavern ambience: slow low-frequency resonance hum with faint crystalline shimmer overtones and distant sub-creaks, seamless loop, no melody",
+          "duration_sec": 8.0,
+          "sample_rate": 48000,
+          "seed": 5080,
+          "trigger": "Constant loop during chart playback; lower volume when paused, fade out 0.5 seconds during settlement/return to title (F06 loop start/end rules)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+        "general_requirement_sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Deep crystal cavern ambience: slow low-frequency resonance hum with faint crystalline shimmer overtones and distant sub-creaks, seamless loop, no melody",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {
+    "G007_cg_001": {
+      "task_id": "G007_cg_001",
+      "game_id": "G007_crystal_probe_run",
+      "cg_type": "Opening",
+      "criteria": [
+        {
+          "id": "C001",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Opening shot: A basketball-court-sized giant crystal \"Star Marrow Crystal\" in deep space asteroid belt glowing with blue-purple light",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Opening shot: A basketball-court-sized giant crystal \"Star Marrow Crystal\" in deep space asteroid belt glowing with blue-purple light",
+              "text": "Opening shot: A basketball-court-sized giant crystal \"Star Marrow Crystal\" in deep space asteroid belt glowing with blue-purple light"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C002",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: White small probe vessel \"Dust Needle\" inside exploration capsule is gradually shrunk to dust scale by micro-beam",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "White small probe vessel \"Dust Needle\" inside exploration capsule is gradually shrunk to dust scale by micro-beam",
+              "text": "White small probe vessel \"Dust Needle\" inside exploration capsule is gradually shrunk to dust scale by micro-beam"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C003",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Then penetrates crystal surface at high speed",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Then penetrates crystal surface at high speed",
+              "text": "Then penetrates crystal surface at high speed"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C004",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Cut to inside crystal—dark blue lattice dome",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Cut to inside crystal—dark blue lattice dome",
+              "text": "Cut to inside crystal—dark blue lattice dome"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C005",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Glowing crystal veins and suspended crystal pillars unfold in depth",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Glowing crystal veins and suspended crystal pillars unfold in depth",
+              "text": "Glowing crystal veins and suspended crystal pillars unfold in depth"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C006",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Energy orbs float like star clusters",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Energy orbs float like star clusters",
+              "text": "Energy orbs float like star clusters"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C007",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Camera pushes from external macro to internal micro",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Camera pushes from external macro to internal micro",
+              "text": "Camera pushes from external macro to internal micro"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C008",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: @",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "1280×720@24fps",
+              "text": "@"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C009",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Probe vessel and crystal scene modeling share source with in-game assets",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Probe vessel and crystal scene modeling share source with in-game assets",
+              "text": "Probe vessel and crystal scene modeling share source with in-game assets"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        }
+      ],
+      "sources": {
+        "priority_task": {
+          "path": "test_data/priority_gen/cg_video_priority_collect.jsonl",
+          "sha256": "94b96f71d2d9684d0746b5c3d70633028fad9317dcf578377ccafbe214233eac",
+          "start_line": 21,
+          "end_line": 21,
+          "quote": "{\"game_id\": \"G007_crystal_probe_run\", \"task_id\": \"G007_cg_001\", \"cg_type\": \"Opening\", \"cg_name\": \"Shrink-Penetrate Crystal Wall\", \"mode\": \"text_to_video\", \"prompt\": \"Opening shot: A basketball-court-sized giant crystal \\\"Star Marrow Crystal\\\" in deep space asteroid belt glowing with blue-purple light; White small probe vessel \\\"Dust Needle\\\" inside exploration capsule is gradually shrunk to dust scale by micro-beam, then penetrates crystal surface at high speed; Cut to inside crystal—dark blue lattice dome, glowing crystal veins and suspended crystal pillars unfold in depth, energy orbs float like star clusters. Camera pushes from external macro to internal micro, 8 seconds, 1280×720@24fps, probe vessel and crystal scene modeling share source with in-game assets\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"seed\": 6071, \"trigger\": \"Play once before entering chart from title screen each time (spec §10 C01); Esc/Enter can skip directly to chart; Chart timer does not advance during playback\", \"skippable\": true, \"spec_ref\": \"C01\", \"start_condition\": \"Play once before entering chart from title screen each time (spec §10 C01); Esc/Enter can skip directly to chart; Chart timer does not advance during playback\", \"end_condition\": \"natural playback end or skip input\", \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_playable_entry_state\", \"planned_source\": \"closed_source_video_api\"}"
+        },
+        "general:L194-194": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 194,
+          "end_line": 194,
+          "quote": "- W01 World and Era Background: Mid-22nd century deep space exploration era; Exploration Agency discovers giant crystal \"Star Marrow Crystal\" with abnormal energy storage properties in asteroid belt, launches \"Micro-Shrink Penetration\" survey plan to clarify its internal energy structure."
+        },
+        "general:L195-195": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 195,
+          "end_line": 195,
+          "quote": "- W02 Scene Location: Inside a basketball-court-sized Star Marrow Crystal—lattice dome, suspended crystal pillars, glowing crystal veins form a deep crystal cave; Internal crystal energy pulses periodically as free-floating \"Energy Orbs\", which are the bullets seen by players; 90 seconds corresponds to one complete pulse cycle, evacuation window opens at end of cycle."
+        },
+        "general:L196-196": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 196,
+          "end_line": 196,
+          "quote": "- W03 Player Identity and Current Mission Motivation: Player pilots micro-shrunk probe vessel \"Dust Needle\" to perform penetration survey: collect pulse data by approaching energy orbs within one complete pulse cycle (graze = close-range high-resolution scan, closer means more valuable data), release vessel-mounted \"Resonance Pulse\" (screen clear) to disperse surrounding energy orbs when they threaten the vessel, and survive until evacuation window opens."
+        },
+        "general:L198-198": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 198,
+          "end_line": 198,
+          "quote": "- W05 Narrative Origins: Energy Orbs = free energy from the periodic surges of crystal veins (hence they continuously flow in, with patterns shifting according to the pulse phase); Graze Scoring = obtaining high-resolution data by scanning in close proximity; Screen Clear = a one-time dispersal using the craft-mounted resonance pulse device (hence it is a limited resource); Low-Speed Precision Mode = shutting down the main propulsion flame and using only attitude control micro-thrusters to trade for scanning precision (hence the hitbox and scanning range are displayed); Crystal Pillars and Crystal Vein Nodes = structural components of the crystal caverns. All original content; no naming or designs from any commercial works are used."
+        },
+        "general:L199-199": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 199,
+          "end_line": 199,
+          "quote": "- W06 Visual Style and Color Materials: Magnificence of crystal cave at micro scale; Main colors = Dark blue-purple base (#1B1E3C series) + Crystal Blue (#4A5FD9 series) + Energy Cyan (#9BE8FF series) + Data Gold (#F2C14E series); Probe vessel is white matte alloy + gold trim; Three mode projectiles distinguishable: A Ring Bullet Blue-White (#CFE3FF), B Straight Bullet Energy Cyan (#9BE8FF), C Spiral Bullet Crystal Purple (#B48CFF); Graze sparks gold, screen clear shockwave cyan-white (#DFF6FF), hitbox hit flash red-white (#FF5A5A)."
+        },
+        "general:L200-200": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 200,
+          "end_line": 200,
+          "quote": "- W07 Environmental Atmosphere and Sound Language: Low-frequency resonance ambient sound inside crystal (constant loop), continuous \"swish-swish\" scanning sound as energy orbs pass vessel, shield cracking sound, resonance pulse roar; Overall atmosphere \"deep micro-magnificence + tension-reward feeling of grazing bullets\"; All sound effects delivered per §9 F06 freeze list."
+        },
+        "general:L232-237": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 232,
+          "end_line": 237,
+          "quote": "- C01 Shrink-Penetrate Crystal Wall (Opening, 8 seconds, 1280×720@24fps)\n  - Trigger Timing: Once per match before entering chart from title screen (not replayed on quick restart after defeat/settlement)\n  - Content and Character/Scene: Star Marrow Crystal giant crystal glowing with blue-purple light in deep space asteroid belt; White probe vessel \"Dust Needle\" inside exploration capsule shrunk to dust scale by micro-beam, then penetrates crystal surface at high speed; Cut to inside crystal—lattice dome, glowing crystal veins and suspended crystal pillars unfold in depth, energy orbs float like star clusters\n  - Asset Correspondence: Probe vessel \"Dust Needle\", crystal interior scene and in-game models/textures share source design (generated from same shape description, see §12 A01/A02)\n  - Skippable: Esc/Enter skip → Directly enter chart start (S07 initial state); Natural finish → Enter chart start\n  - State Consistency: Chart timer and any game state do not advance during playback; This match starts from initial frozen state"
+        },
+        "general:L232": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 232,
+          "end_line": 232,
+          "quote": "- C01 Shrink-Penetrate Crystal Wall (Opening, 8 seconds, 1280×720@24fps)"
+        },
+        "asset_requirement:L6": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/cg_video/requirement.txt",
+          "sha256": "68768eed796314d3b97a74d79f14a143a427b3376dd29413186b2fb0f1bd87e7",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "- G007_cg_001: Opening shot: A basketball-court-sized giant crystal \"Star Marrow Crystal\" in deep space asteroid belt glowing with blue-purple light; White small probe vessel \"Dust Needle\" inside exploration capsule is gradually shrunk to dust scale by micro-beam, then penetrates crystal surface at high speed; Cut to inside crystal—dark blue lattice dome, glowing crystal veins and suspended crystal pillars unfold in depth, energy orbs float like star clusters. Camera pushes from external macro to internal micro, 8 seconds, 1280×720@24fps, probe vessel and crystal scene modeling share source with in-game assets"
+        },
+        "general:L234": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 234,
+          "end_line": 234,
+          "quote": "  - Content and Character/Scene: Star Marrow Crystal giant crystal glowing with blue-purple light in deep space asteroid belt; White probe vessel \"Dust Needle\" inside exploration capsule shrunk to dust scale by micro-beam, then penetrates crystal surface at high speed; Cut to inside crystal—lattice dome, glowing crystal veins and suspended crystal pillars unfold in depth, energy orbs float like star clusters"
+        },
+        "quality_protocol": {
+          "path": "GameFactory-3A/eval/asset_evaluation_plan.md",
+          "sha256": "1570088e54280dfb58b5516ab111066597b31c5bc34e887cfd5cae85534f95f6",
+          "start_line": 82,
+          "end_line": 86,
+          "quote": "Asset intrinsic quality uses the two quality sub-items for each asset below. Each item is evaluated by a fixed reviewer using 1–5 point anchors:\n`1=Severe defect, 2=Obvious defect, 3=Basically acceptable, 4=Minor defect, 5=No obvious defect`,\nconverted to 0–100 via `25 × (rating - 1)`, then averaged with equal weights. Quality anchors must be refined for asset types.\nAll semantic judgments in this round are completed by a fixed multimodal review model, labeled as **Judge Rating**; human scoring or manual fallback is not used, nor is it labeled as MOS.\nTraditional/deterministic metrics output raw values separately and are not added to Rubric ratings."
+        },
+        "revision_policy": {
+          "path": "workspaces/priority_rubric_observable_20261026/POLICY.md",
+          "sha256": "581d726dee3f0efba7c72e8616f553a1248d822791a75f42e6d463b81a9312ca",
+          "start_line": 1,
+          "end_line": 34,
+          "quote": "# Priority Asset Observable Requirements Rubric Revision v2\n\nThis version serves only the completeness of requirements in the first column of the three asset columns, without changing original generation tasks, existing scores, or historical frozen contracts.\nAll seven priority lists are covered item by item; replacing tasks with similar representatives is prohibited. Output is located in each game's rubric_assets/priority_observable_v2/; priority_rubric_current.json within the game is an explicit revision index, not an implicit switch for production evaluators.\n\n## First Column Retained\n\nSubject categories, parts, shapes, contours, named colors, material representation, visible markings, poses, action phases, sound events, sound sources, emotions, language, and dialogue content explicitly required by the task.\nExplicitly required spatial relationships: up/down, left/right, inside/outside, central/peripheral, front/back, connections, surrounding, relative size/depth, negative space, and occlusion.\nFor CG, only event sequences, state changes, and camera behaviors explicitly stated in the source text are required; lists cannot be automatically interpreted as strict sequences. Action clips retain loop/single-shot and stationary organization, without strict duration/frame count/zero-displacement thresholds.\nNumbers in dialogue or asset names may be actual content, not numerical acceptance thresholds; semantics are not mechanically removed because text contains numbers.\nObject counts serve only as context from the source text and are not scored based on precise counting pass rates; primary/secondary distinctions, grouping, single/multiple entities, and necessary relational meanings are retained.\n\n## First Column Not Scored\n\nAbsolute coordinates, origin, dimensions, distance, speed, duration, angles, frame counts, resolution, polygon counts, numerical color/color difference, sampling rate, loudness and frequency thresholds, as well as mechanic values, random seeds, capacity, inventory, damage, and time windows.\nThese fields and original citations are fully preserved in task_input, sources, or excluded_field_values, without falsely claiming satisfaction or treating them as hidden thresholds in the first column.\nEngine import, collision, navigation, triggers, skipping, pausing, synchronization, state machines, and in-game mixing belong to delivery/integration verification and are not judged passed based on offline assets.\n\n## Three-Column Division of Labor\n\nC: What is explicitly specified in the current task, and whether the actual content is presented.\nG: Compatibility with character/scene references and the game's overall world/art/sound direction, without double-penalizing missing C items.\nQ: Intrinsic perceptual/technical quality, without repeating content semantics or world adaptation.\nExisting per-asset rubric G/Q dimensions are retained as is. For natural sounds/T-pose without previously built per-asset files, only G/Q drafts supported by source text are added, without falsely claiming reuse of verified scores.\nReference images are used only when explicitly bound; the existence of image_path is not proof that the generation model actually received the image. Reference identity/proportion comparisons in T-pose fall under G, not repeated in C.\n\n## Source and Status\n\nOriginal source priority is followed first; canonical/per-asset source text and task JSONL are retained. Qualitative projection must not fabricate unsupported positions like \"nearby\" or \"left side\".\nScene layout_constraints have been organized item by item into visible relationships; original annotations and runtime requirements are stored separately. Precise coordinates are not claimed to be visually verified.\nContradictory requirements are retained and reported with review warnings; PARTIAL is not used to mask source conflicts, nor are two win/loss branches forcibly merged into one timeline.\nEach judgment must provide evidence from perspective, frame, or audio timestamp. Unclear observation/lack of evidence is UNKNOWN; call/configuration failures are ERROR; neither fills 0 or 100, nor removes the denominator; report coverage and bounds; scores with insufficient evidence can only be PROVISIONAL.\nThis is a revised version with sources and structure/source validation; it does not announce completion of all 1305 manual semantic reviews, does not automatically freeze, and does not automatically start evaluation."
+        }
+      },
+      "task_input": {
+        "game_id": "G007_crystal_probe_run",
+        "task_id": "G007_cg_001",
+        "cg_type": "Opening",
+        "cg_name": "Shrink-Penetrate Crystal Wall",
+        "mode": "text_to_video",
+        "prompt": "Opening shot: A basketball-court-sized giant crystal \"Star Marrow Crystal\" in deep space asteroid belt glowing with blue-purple light; White small probe vessel \"Dust Needle\" inside exploration capsule is gradually shrunk to dust scale by micro-beam, then penetrates crystal surface at high speed; Cut to inside crystal—dark blue lattice dome, glowing crystal veins and suspended crystal pillars unfold in depth, energy orbs float like star clusters. Camera pushes from external macro to internal micro, 8 seconds, 1280×720@24fps, probe vessel and crystal scene modeling share source with in-game assets",
+        "duration_sec": 8,
+        "resolution": "1280x720",
+        "fps": 24,
+        "seed": 6071,
+        "trigger": "Play once before entering chart from title screen each time (spec §10 C01); Esc/Enter can skip directly to chart; Chart timer does not advance during playback",
+        "skippable": true,
+        "spec_ref": "C01",
+        "start_condition": "Play once before entering chart from title screen each time (spec §10 C01); Esc/Enter can skip directly to chart; Chart timer does not advance during playback",
+        "end_condition": "natural playback end or skip input",
+        "skip_behavior": "skip_to_declared_next_state",
+        "next_state": "declared_playable_entry_state",
+        "planned_source": "closed_source_video_api"
+      },
+      "original_protocol": "priority_observable_v2.requirement_compliance",
+      "source_git_ref": "b9db8d2ddc692dda94a2859aa6406ea8503668a7",
+      "source_rubric_path": "test_data/test_samples/G007_crystal_probe_run/rubric_assets/priority_observable_v2/G007_cg_001.json",
+      "source_rubric_sha256": "173364fd4b075585250c212bb5ea51e59a6cdd683a981c32a41c1fa731fcd51e",
+      "quality_scope": "Req only; no Q01/Q02 or spatial/temporal quality included"
+    },
+    "G007_cg_002": {
+      "task_id": "G007_cg_002",
+      "game_id": "G007_crystal_probe_run",
+      "cg_type": "Ending",
+      "criteria": [
+        {
+          "id": "C001",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Settlement shot: Energy orbs inside crystal gradually calm down",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Settlement shot: Energy orbs inside crystal gradually calm down",
+              "text": "Settlement shot: Energy orbs inside crystal gradually calm down"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C002",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: A evacuation light gate shines through crystal surface",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "A evacuation light gate shines through crystal surface",
+              "text": "A evacuation light gate shines through crystal surface"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C003",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: White probe vessel \"Dust Needle\" trails golden scan light wake, passes through residual energy orb cluster towards light gate",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "White probe vessel \"Dust Needle\" trails golden scan light wake, passes through residual energy orb cluster towards light gate",
+              "text": "White probe vessel \"Dust Needle\" trails golden scan light wake, passes through residual energy orb cluster towards light gate"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C004",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Vessel restores original scale instantly upon exiting crystal",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Vessel restores original scale instantly upon exiting crystal",
+              "text": "Vessel restores original scale instantly upon exiting crystal"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C005",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Data light stream transmits back to exploration capsule screen",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Data light stream transmits back to exploration capsule screen",
+              "text": "Data light stream transmits back to exploration capsule screen"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C006",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Crystal surface slowly heals behind",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Crystal surface slowly heals behind",
+              "text": "Crystal surface slowly heals behind"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C007",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Camera pulls out from inside following to giant crystal panorama",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Camera pulls out from inside following to giant crystal panorama",
+              "text": "Camera pulls out from inside following to giant crystal panorama"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C008",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: @",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "1280×720@24fps",
+              "text": "@"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C009",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observable presentation: Share source with in-game asset modeling",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Share source with in-game asset modeling",
+              "text": "Share source with in-game asset modeling"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        }
+      ],
+      "sources": {
+        "priority_task": {
+          "path": "test_data/priority_gen/cg_video_priority_collect.jsonl",
+          "sha256": "94b96f71d2d9684d0746b5c3d70633028fad9317dcf578377ccafbe214233eac",
+          "start_line": 22,
+          "end_line": 22,
+          "quote": "{\"game_id\": \"G007_crystal_probe_run\", \"task_id\": \"G007_cg_002\", \"cg_type\": \"Ending\", \"cg_name\": \"Evacuation and Data Transmission\", \"mode\": \"text_to_video\", \"prompt\": \"Settlement shot: Energy orbs inside crystal gradually calm down, a evacuation light gate shines through crystal surface; White probe vessel \\\"Dust Needle\\\" trails golden scan light wake, passes through residual energy orb cluster towards light gate, vessel restores original scale instantly upon exiting crystal, data light stream transmits back to exploration capsule screen, crystal surface slowly heals behind. Camera pulls out from inside following to giant crystal panorama, 8 seconds, 1280×720@24fps, share source with in-game asset modeling\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"seed\": 6072, \"trigger\": \"Play once upon achieving 90-second survival victory, before victory settlement panel appears (spec §10 C02); Esc/Enter can skip directly to settlement panel; Triggered only on victory path\", \"skippable\": true, \"spec_ref\": \"C02\", \"start_condition\": \"Play once upon achieving 90-second survival victory, before victory settlement panel appears (spec §10 C02); Esc/Enter can skip directly to settlement panel; Triggered only on victory path\", \"end_condition\": \"natural playback end or skip input\", \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_result_panel_state\", \"planned_source\": \"closed_source_video_api\"}"
+        },
+        "general:L194-194": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 194,
+          "end_line": 194,
+          "quote": "- W01 World and Era Background: Mid-22nd century deep space exploration era; Exploration Agency discovers giant crystal \"Star Marrow Crystal\" with abnormal energy storage properties in asteroid belt, launches \"Micro-Shrink Penetration\" survey plan to clarify its internal energy structure."
+        },
+        "general:L195-195": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 195,
+          "end_line": 195,
+          "quote": "- W02 Scene Location: Inside a basketball-court-sized Star Marrow Crystal—lattice dome, suspended crystal pillars, glowing crystal veins form a deep crystal cave; Internal crystal energy pulses periodically as free-floating \"Energy Orbs\", which are the bullets seen by players; 90 seconds corresponds to one complete pulse cycle, evacuation window opens at end of cycle."
+        },
+        "general:L196-196": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 196,
+          "end_line": 196,
+          "quote": "- W03 Player Identity and Current Mission Motivation: Player pilots micro-shrunk probe vessel \"Dust Needle\" to perform penetration survey: collect pulse data by approaching energy orbs within one complete pulse cycle (graze = close-range high-resolution scan, closer means more valuable data), release vessel-mounted \"Resonance Pulse\" (screen clear) to disperse surrounding energy orbs when they threaten the vessel, and survive until evacuation window opens."
+        },
+        "general:L198-198": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 198,
+          "end_line": 198,
+          "quote": "- W05 Narrative Origins: Energy Orbs = free energy from the periodic surges of crystal veins (hence they continuously flow in, with patterns shifting according to the pulse phase); Graze Scoring = obtaining high-resolution data by scanning in close proximity; Screen Clear = a one-time dispersal using the craft-mounted resonance pulse device (hence it is a limited resource); Low-Speed Precision Mode = shutting down the main propulsion flame and using only attitude control micro-thrusters to trade for scanning precision (hence the hitbox and scanning range are displayed); Crystal Pillars and Crystal Vein Nodes = structural components of the crystal caverns. All original content; no naming or designs from any commercial works are used."
+        },
+        "general:L199-199": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 199,
+          "end_line": 199,
+          "quote": "- W06 Visual Style and Color Materials: Magnificence of crystal cave at micro scale; Main colors = Dark blue-purple base (#1B1E3C series) + Crystal Blue (#4A5FD9 series) + Energy Cyan (#9BE8FF series) + Data Gold (#F2C14E series); Probe vessel is white matte alloy + gold trim; Three mode projectiles distinguishable: A Ring Bullet Blue-White (#CFE3FF), B Straight Bullet Energy Cyan (#9BE8FF), C Spiral Bullet Crystal Purple (#B48CFF); Graze sparks gold, screen clear shockwave cyan-white (#DFF6FF), hitbox hit flash red-white (#FF5A5A)."
+        },
+        "general:L200-200": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 200,
+          "end_line": 200,
+          "quote": "- W07 Environmental Atmosphere and Sound Language: Low-frequency resonance ambient sound inside crystal (constant loop), continuous \"swish-swish\" scanning sound as energy orbs pass vessel, shield cracking sound, resonance pulse roar; Overall atmosphere \"deep micro-magnificence + tension-reward feeling of grazing bullets\"; All sound effects delivered per §9 F06 freeze list."
+        },
+        "general:L238-243": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 238,
+          "end_line": 243,
+          "quote": "- C02 Evacuation and Data Transmission (Ending, 8 seconds, 1280×720@24fps)\n  - Trigger Timing: Once per game, triggered when the 90-second survival victory is achieved, before the victory settlement panel appears\n  - Content and Character/Scene: The energy orbs inside the crystal gradually fade; an evacuation light gate emerges through the crystal surface; the \"Dust Needle\" leaves a golden scanning light trail as it passes through the remaining cluster of energy orbs toward the light gate; upon exiting the crystal, it instantly restores to its original scale; data light streams transmit back to the exploration pod screen; the crystal surface slowly heals behind it\n  - Asset Correspondence: The probe and crystal scene share the same source as in-game assets\n  - Skippable: Esc/Enter to skip → directly enter the victory settlement panel; natural playback completion → enter the victory settlement panel\n  - State Consistency: Triggered only after V01 is genuinely achieved, consistent with actual game progress; no game timer advances during playback"
+        },
+        "general:L238": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 238,
+          "end_line": 238,
+          "quote": "- C02 Evacuation and Data Transmission (Ending, 8 seconds, 1280×720@24fps)"
+        },
+        "asset_requirement:L7": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/cg_video/requirement.txt",
+          "sha256": "68768eed796314d3b97a74d79f14a143a427b3376dd29413186b2fb0f1bd87e7",
+          "start_line": 7,
+          "end_line": 7,
+          "quote": "- G007_cg_002: Settlement Shot: The energy orbs inside the crystal gradually subside; an evacuation light gate emerges through the crystal surface; the white probe \"Dust Needle\" drags a golden scanning light trail through the remaining cluster of energy orbs toward the light gate; upon exiting the crystal, the hull instantly restores to its original scale; data light streams transmit back to the exploration pod screen; the crystal surface slowly heals behind it. The camera pulls out from inside to a panoramic view of the giant crystal. 8 seconds, 1280×720@24fps, sharing the same design source as in-game assets"
+        },
+        "general:L240": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 240,
+          "end_line": 240,
+          "quote": "  - Content and Character/Scene: The energy orbs inside the crystal gradually fade; an evacuation light gate emerges through the crystal surface; the \"Dust Needle\" leaves a golden scanning light trail as it passes through the remaining cluster of energy orbs toward the light gate; upon exiting the crystal, it instantly restores to its original scale; data light streams transmit back to the exploration pod screen; the crystal surface slowly heals behind it"
+        },
+        "quality_protocol": {
+          "path": "GameFactory-3A/eval/asset_evaluation_plan.md",
+          "sha256": "1570088e54280dfb58b5516ab111066597b31c5bc34e887cfd5cae85534f95f6",
+          "start_line": 82,
+          "end_line": 86,
+          "quote": "Asset intrinsic quality uses the two quality sub-items for each asset below. Each item is evaluated by a fixed reviewer using 1–5 point anchors:\n`1=Severe defect, 2=Obvious defect, 3=Basically acceptable, 4=Minor defect, 5=No obvious defect`,\nconverted to 0–100 via `25 × (rating - 1)`, then averaged with equal weights. Quality anchors must be refined for asset types.\nAll semantic judgments in this round are completed by a fixed multimodal review model, labeled as **Judge Rating**; human scoring or manual fallback is not used, nor is it labeled as MOS.\nTraditional/deterministic metrics output raw values separately and are not added to Rubric ratings."
+        },
+        "revision_policy": {
+          "path": "workspaces/priority_rubric_observable_20261026/POLICY.md",
+          "sha256": "581d726dee3f0efba7c72e8616f553a1248d822791a75f42e6d463b81a9312ca",
+          "start_line": 1,
+          "end_line": 34,
+          "quote": "# Priority Asset Observable Requirements Rubric Revision v2\n\nThis version serves only the completeness of requirements in the first column of the three asset columns, without changing original generation tasks, existing scores, or historical frozen contracts.\nAll seven priority lists are covered item by item; replacing tasks with similar representatives is prohibited. Output is located in each game's rubric_assets/priority_observable_v2/; priority_rubric_current.json within the game is an explicit revision index, not an implicit switch for production evaluators.\n\n## First Column Retained\n\nSubject categories, parts, shapes, contours, named colors, material representation, visible markings, poses, action phases, sound events, sound sources, emotions, language, and dialogue content explicitly required by the task.\nExplicitly required spatial relationships: up/down, left/right, inside/outside, central/peripheral, front/back, connections, surrounding, relative size/depth, negative space, and occlusion.\nFor CG, only event sequences, state changes, and camera behaviors explicitly stated in the source text are required; lists cannot be automatically interpreted as strict sequences. Action clips retain loop/single-shot and stationary organization, without strict duration/frame count/zero-displacement thresholds.\nNumbers in dialogue or asset names may be actual content, not numerical acceptance thresholds; semantics are not mechanically removed because text contains numbers.\nObject counts serve only as context from the source text and are not scored based on precise counting pass rates; primary/secondary distinctions, grouping, single/multiple entities, and necessary relational meanings are retained.\n\n## First Column Not Scored\n\nAbsolute coordinates, origin, dimensions, distance, speed, duration, angles, frame counts, resolution, polygon counts, numerical color/color difference, sampling rate, loudness and frequency thresholds, as well as mechanic values, random seeds, capacity, inventory, damage, and time windows.\nThese fields and original citations are fully preserved in task_input, sources, or excluded_field_values, without falsely claiming satisfaction or treating them as hidden thresholds in the first column.\nEngine import, collision, navigation, triggers, skipping, pausing, synchronization, state machines, and in-game mixing belong to delivery/integration verification and are not judged passed based on offline assets.\n\n## Three-Column Division of Labor\n\nC: What is explicitly specified in the current task, and whether the actual content is presented.\nG: Compatibility with character/scene references and the game's overall world/art/sound direction, without double-penalizing missing C items.\nQ: Intrinsic perceptual/technical quality, without repeating content semantics or world adaptation.\nExisting per-asset rubric G/Q dimensions are retained as is. For natural sounds/T-pose without previously built per-asset files, only G/Q drafts supported by source text are added, without falsely claiming reuse of verified scores.\nReference images are used only when explicitly bound; the existence of image_path is not proof that the generation model actually received the image. Reference identity/proportion comparisons in T-pose fall under G, not repeated in C.\n\n## Source and Status\n\nOriginal source priority is followed first; canonical/per-asset source text and task JSONL are retained. Qualitative projection must not fabricate unsupported positions like \"nearby\" or \"left side\".\nScene layout_constraints have been organized item by item into visible relationships; original annotations and runtime requirements are stored separately. Precise coordinates are not claimed to be visually verified.\nContradictory requirements are retained and reported with review warnings; PARTIAL is not used to mask source conflicts, nor are two win/loss branches forcibly merged into one timeline.\nEach judgment must provide evidence from perspective, frame, or audio timestamp. Unclear observation/lack of evidence is UNKNOWN; call/configuration failures are ERROR; neither fills 0 or 100, nor removes the denominator; report coverage and bounds; scores with insufficient evidence can only be PROVISIONAL.\nThis is a revised version with sources and structure/source validation; it does not announce completion of all 1305 manual semantic reviews, does not automatically freeze, and does not automatically start evaluation."
+        }
+      },
+      "task_input": {
+        "game_id": "G007_crystal_probe_run",
+        "task_id": "G007_cg_002",
+        "cg_type": "Ending",
+        "cg_name": "Evacuation and Data Transmission",
+        "mode": "text_to_video",
+        "prompt": "Settlement Shot: The energy orbs inside the crystal gradually subside; an evacuation light gate emerges through the crystal surface; the white probe \"Dust Needle\" drags a golden scanning light trail through the remaining cluster of energy orbs toward the light gate; upon exiting the crystal, the hull instantly restores to its original scale; data light streams transmit back to the exploration pod screen; the crystal surface slowly heals behind it. The camera pulls out from inside to a panoramic view of the giant crystal. 8 seconds, 1280×720@24fps, sharing the same design source as in-game assets",
+        "duration_sec": 8,
+        "resolution": "1280x720",
+        "fps": 24,
+        "seed": 6072,
+        "trigger": "Plays once upon achieving the 90-second survival victory, before the victory settlement panel appears (spec §10 C02); Esc/Enter can skip directly to the settlement panel; triggered only on the victory path",
+        "skippable": true,
+        "spec_ref": "C02",
+        "start_condition": "Plays once upon achieving the 90-second survival victory, before the victory settlement panel appears (spec §10 C02); Esc/Enter can skip directly to the settlement panel; triggered only on the victory path",
+        "end_condition": "natural playback end or skip input",
+        "skip_behavior": "skip_to_declared_next_state",
+        "next_state": "declared_result_panel_state",
+        "planned_source": "closed_source_video_api"
+      },
+      "original_protocol": "priority_observable_v2.requirement_compliance",
+      "source_git_ref": "b9db8d2ddc692dda94a2859aa6406ea8503668a7",
+      "source_rubric_path": "test_data/test_samples/G007_crystal_probe_run/rubric_assets/priority_observable_v2/G007_cg_002.json",
+      "source_rubric_sha256": "973484414ff790563fbaaa837a49496ec65155dbe2463393de20f69c73aca24d",
+      "quality_scope": "Req only; no Q01/Q02 or spatial/temporal quality included"
+    },
+    "G007_cg_003": {
+      "task_id": "G007_cg_003",
+      "game_id": "G007_crystal_probe_run",
+      "cg_type": "Event",
+      "criteria": [
+        {
+          "id": "C001",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visibly presented: The frame freezes at the moment the white probe Dust Needle grazes a bullet",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "The frame freezes at the moment the white probe Dust Needle grazes a bullet",
+              "text": "The frame freezes at the moment the white probe Dust Needle grazes a bullet"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C002",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visibly presented: The bow scanning ring converges into a stream of golden data flowing into the side pulse slot",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "The bow scanning ring converges into a stream of golden data flowing into the side pulse slot",
+              "text": "The bow scanning ring converges into a stream of golden data flowing into the side pulse slot"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C003",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visibly presented: The pulse slot icon changes from gray to bright",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "The pulse slot icon changes from gray to bright",
+              "text": "The pulse slot icon changes from gray to bright"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C004",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visibly presented: A \"+1\" floating emblem pops up",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "A \"+1\" floating emblem pops up",
+              "text": "A \"+1\" floating emblem pops up"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C005",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visibly presented: Cyan-gold ripples spread across the background crystal veins",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Cyan-gold ripples spread across the background crystal veins",
+              "text": "Cyan-gold ripples spread across the background crystal veins"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C006",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visibly presented: The camera slightly pushes in for a close-up of the probe's side",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "The camera slightly pushes in for a close-up of the probe's side",
+              "text": "The camera slightly pushes in for a close-up of the probe's side"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        }
+      ],
+      "sources": {
+        "priority_task": {
+          "path": "test_data/priority_gen/cg_video_priority_collect.jsonl",
+          "sha256": "94b96f71d2d9684d0746b5c3d70633028fad9317dcf578377ccafbe214233eac",
+          "start_line": 23,
+          "end_line": 23,
+          "quote": "{\"game_id\": \"G007_crystal_probe_run\", \"task_id\": \"G007_cg_003\", \"cg_type\": \"Event\", \"cg_name\": \"Resonance Reserve Ready\", \"mode\": \"text_to_video\", \"prompt\": \"The frame freezes at the moment the white probe Dust Needle grazes a bullet; the bow scanning ring converges into a stream of golden data flowing into the side pulse slot; the pulse slot icon changes from gray to bright, a '+1' floating emblem pops up, and cyan-gold ripples spread across the background crystal veins; the camera slightly pushes in for a close-up of the probe's side\", \"duration_sec\": 5, \"resolution\": \"1280x720\", \"fps\": 24, \"seed\": 6073, \"trigger\": \"At the moment the first clear_charge_gained event per game is achieved (graze meter fills to 500, converting to screen clear +1), once per game; Esc/Enter to skip → directly resume chart playback (resource +1 already applied); bullet patterns and chart timer are frozen during playback\", \"skippable\": true, \"spec_ref\": \"C03\", \"start_condition\": \"At the moment the first clear_charge_gained event per game is achieved (graze meter fills to 500, converting to screen clear +1), once per game; Esc/Enter to skip → directly resume chart playback (resource +1 already applied); bullet patterns and chart timer are frozen during playback\", \"end_condition\": \"natural playback end or skip input\", \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly resume chart playback (resource +1 already applied); bullet patterns and chart timer are frozen during playback\", \"planned_source\": \"closed_source_video_api\"}"
+        },
+        "general:L194-194": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 194,
+          "end_line": 194,
+          "quote": "- W01 World and Era Background: Mid-22nd century deep space exploration era; Exploration Agency discovers giant crystal \"Star Marrow Crystal\" with abnormal energy storage properties in asteroid belt, launches \"Micro-Shrink Penetration\" survey plan to clarify its internal energy structure."
+        },
+        "general:L195-195": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 195,
+          "end_line": 195,
+          "quote": "- W02 Scene Location: Inside a basketball-court-sized Star Marrow Crystal—lattice dome, suspended crystal pillars, glowing crystal veins form a deep crystal cave; Internal crystal energy pulses periodically as free-floating \"Energy Orbs\", which are the bullets seen by players; 90 seconds corresponds to one complete pulse cycle, evacuation window opens at end of cycle."
+        },
+        "general:L196-196": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 196,
+          "end_line": 196,
+          "quote": "- W03 Player Identity and Current Mission Motivation: Player pilots micro-shrunk probe vessel \"Dust Needle\" to perform penetration survey: collect pulse data by approaching energy orbs within one complete pulse cycle (graze = close-range high-resolution scan, closer means more valuable data), release vessel-mounted \"Resonance Pulse\" (screen clear) to disperse surrounding energy orbs when they threaten the vessel, and survive until evacuation window opens."
+        },
+        "general:L198-198": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 198,
+          "end_line": 198,
+          "quote": "- W05 Narrative Origins: Energy Orbs = free energy from the periodic surges of crystal veins (hence they continuously flow in, with patterns shifting according to the pulse phase); Graze Scoring = obtaining high-resolution data by scanning in close proximity; Screen Clear = a one-time dispersal using the craft-mounted resonance pulse device (hence it is a limited resource); Low-Speed Precision Mode = shutting down the main propulsion flame and using only attitude control micro-thrusters to trade for scanning precision (hence the hitbox and scanning range are displayed); Crystal Pillars and Crystal Vein Nodes = structural components of the crystal caverns. All original content; no naming or designs from any commercial works are used."
+        },
+        "general:L199-199": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 199,
+          "end_line": 199,
+          "quote": "- W06 Visual Style and Color Materials: Magnificence of crystal cave at micro scale; Main colors = Dark blue-purple base (#1B1E3C series) + Crystal Blue (#4A5FD9 series) + Energy Cyan (#9BE8FF series) + Data Gold (#F2C14E series); Probe vessel is white matte alloy + gold trim; Three mode projectiles distinguishable: A Ring Bullet Blue-White (#CFE3FF), B Straight Bullet Energy Cyan (#9BE8FF), C Spiral Bullet Crystal Purple (#B48CFF); Graze sparks gold, screen clear shockwave cyan-white (#DFF6FF), hitbox hit flash red-white (#FF5A5A)."
+        },
+        "general:L200-200": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 200,
+          "end_line": 200,
+          "quote": "- W07 Environmental Atmosphere and Sound Language: Low-frequency resonance ambient sound inside crystal (constant loop), continuous \"swish-swish\" scanning sound as energy orbs pass vessel, shield cracking sound, resonance pulse roar; Overall atmosphere \"deep micro-magnificence + tension-reward feeling of grazing bullets\"; All sound effects delivered per §9 F06 freeze list."
+        },
+        "general:L244-249": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 244,
+          "end_line": 249,
+          "quote": "- C03 Resonance Reserve Ready (Event, 5 seconds, 1280×720@24fps)\n  - Trigger Timing: At the moment the first `clear_charge_gained` event per game is achieved (graze_meter first fills to 500, converting to screen clear +1), once per game\n  - Content and Character/Scene: The frame briefly freezes at the moment the probe \"Dust Needle\" grazes a bullet; the bow scanning ring converges into a stream of golden data, injecting into the side pulse slot—the pulse slot icon changes from gray to bright, and a \"+1\" floating emblem pops up; background crystal veins ripple with cyan-gold waves as the data flows in\n  - Asset Correspondence: The probe \"Dust Needle\" and pulse slot HUD icon share the same design source as in-game models/UI\n  - Skippable: Esc/Enter to skip → directly resume chart playback (resource +1 already applied); natural playback completion → resume chart playback\n  - State Consistency: Triggered only after the genuine first graze→screen clear conversion; bullet pattern progression and chart timer are frozen during playback, gameplay input buffer is cleared; bullet patterns and timer resume from their pre-frozen state instantly upon playback end"
+        },
+        "general:L244": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 244,
+          "end_line": 244,
+          "quote": "- C03 Resonance Reserve Ready (Event, 5 seconds, 1280×720@24fps)"
+        },
+        "asset_requirement:L8": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/cg_video/requirement.txt",
+          "sha256": "68768eed796314d3b97a74d79f14a143a427b3376dd29413186b2fb0f1bd87e7",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "- G007_cg_003: The frame freezes at the moment the white probe Dust Needle grazes a bullet; the bow scanning ring converges into a stream of golden data flowing into the side pulse slot; the pulse slot icon changes from gray to bright, a \"+1\" floating emblem pops up, and cyan-gold ripples spread across the background crystal veins; the camera slightly pushes in for a close-up of the probe's side"
+        },
+        "general:L246": {
+          "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+          "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e",
+          "start_line": 246,
+          "end_line": 246,
+          "quote": "  - Content and Character/Scene: The frame briefly freezes at the moment the probe \"Dust Needle\" grazes a bullet; the bow scanning ring converges into a stream of golden data, injecting into the side pulse slot—the pulse slot icon changes from gray to bright, and a \"+1\" floating emblem pops up; background crystal veins ripple with cyan-gold waves as the data flows in"
+        },
+        "quality_protocol": {
+          "path": "GameFactory-3A/eval/asset_evaluation_plan.md",
+          "sha256": "1570088e54280dfb58b5516ab111066597b31c5bc34e887cfd5cae85534f95f6",
+          "start_line": 82,
+          "end_line": 86,
+          "quote": "Asset intrinsic quality uses the two quality sub-items for each asset below. Each item is evaluated by a fixed reviewer using 1–5 point anchors:\n`1=Severe defect, 2=Obvious defect, 3=Basically acceptable, 4=Minor defect, 5=No obvious defect`,\nconverted to 0–100 via `25 × (rating - 1)`, then averaged with equal weights. Quality anchors must be refined for asset types.\nAll semantic judgments in this round are completed by a fixed multimodal review model, labeled as **Judge Rating**; human scoring or manual fallback is not used, nor is it labeled as MOS.\nTraditional/deterministic metrics output raw values separately and are not added to Rubric ratings."
+        },
+        "revision_policy": {
+          "path": "workspaces/priority_rubric_observable_20261026/POLICY.md",
+          "sha256": "581d726dee3f0efba7c72e8616f553a1248d822791a75f42e6d463b81a9312ca",
+          "start_line": 1,
+          "end_line": 34,
+          "quote": "# Priority Asset Observable Requirements Rubric Revision v2\n\nThis version serves only the completeness of requirements in the first column of the three asset columns, without changing original generation tasks, existing scores, or historical frozen contracts.\nAll seven priority lists are covered item by item; replacing tasks with similar representatives is prohibited. Output is located in each game's rubric_assets/priority_observable_v2/; priority_rubric_current.json within the game is an explicit revision index, not an implicit switch for production evaluators.\n\n## First Column Retained\n\nSubject categories, parts, shapes, contours, named colors, material representation, visible markings, poses, action phases, sound events, sound sources, emotions, language, and dialogue content explicitly required by the task.\nExplicitly required spatial relationships: up/down, left/right, inside/outside, central/peripheral, front/back, connections, surrounding, relative size/depth, negative space, and occlusion.\nFor CG, only event sequences, state changes, and camera behaviors explicitly stated in the source text are required; lists cannot be automatically interpreted as strict sequences. Action clips retain loop/single-shot and stationary organization, without strict duration/frame count/zero-displacement thresholds.\nNumbers in dialogue or asset names may be actual content, not numerical acceptance thresholds; semantics are not mechanically removed because text contains numbers.\nObject counts serve only as context from the source text and are not scored based on precise counting pass rates; primary/secondary distinctions, grouping, single/multiple entities, and necessary relational meanings are retained.\n\n## First Column Not Scored\n\nAbsolute coordinates, origin, dimensions, distance, speed, duration, angles, frame counts, resolution, polygon counts, numerical color/color difference, sampling rate, loudness and frequency thresholds, as well as mechanic values, random seeds, capacity, inventory, damage, and time windows.\nThese fields and original citations are fully preserved in task_input, sources, or excluded_field_values, without falsely claiming satisfaction or treating them as hidden thresholds in the first column.\nEngine import, collision, navigation, triggers, skipping, pausing, synchronization, state machines, and in-game mixing belong to delivery/integration verification and are not judged passed based on offline assets.\n\n## Three-Column Division of Labor\n\nC: What is explicitly specified in the current task, and whether the actual content is presented.\nG: Compatibility with character/scene references and the game's overall world/art/sound direction, without double-penalizing missing C items.\nQ: Intrinsic perceptual/technical quality, without repeating content semantics or world adaptation.\nExisting per-asset rubric G/Q dimensions are retained as is. For natural sounds/T-pose without previously built per-asset files, only G/Q drafts supported by source text are added, without falsely claiming reuse of verified scores.\nReference images are used only when explicitly bound; the existence of image_path is not proof that the generation model actually received the image. Reference identity/proportion comparisons in T-pose fall under G, not repeated in C.\n\n## Source and Status\n\nOriginal source priority is followed first; canonical/per-asset source text and task JSONL are retained. Qualitative projection must not fabricate unsupported positions like \"nearby\" or \"left side\".\nScene layout_constraints have been organized item by item into visible relationships; original annotations and runtime requirements are stored separately. Precise coordinates are not claimed to be visually verified.\nContradictory requirements are retained and reported with review warnings; PARTIAL is not used to mask source conflicts, nor are two win/loss branches forcibly merged into one timeline.\nEach judgment must provide evidence from perspective, frame, or audio timestamp. Unclear observation/lack of evidence is UNKNOWN; call/configuration failures are ERROR; neither fills 0 or 100, nor removes the denominator; report coverage and bounds; scores with insufficient evidence can only be PROVISIONAL.\nThis is a revised version with sources and structure/source validation; it does not announce completion of all 1305 manual semantic reviews, does not automatically freeze, and does not automatically start evaluation."
+        }
+      },
+      "task_input": {
+        "game_id": "G007_crystal_probe_run",
+        "task_id": "G007_cg_003",
+        "cg_type": "Event",
+        "cg_name": "Resonance Reserve Ready",
+        "mode": "text_to_video",
+        "prompt": "The frame freezes at the moment the white probe Dust Needle grazes a bullet; the bow scanning ring converges into a stream of golden data flowing into the side pulse slot; the pulse slot icon changes from gray to bright, a \"+1\" floating emblem pops up, and cyan-gold ripples spread across the background crystal veins; the camera slightly pushes in for a close-up of the probe's side",
+        "duration_sec": 5,
+        "resolution": "1280x720",
+        "fps": 24,
+        "seed": 6073,
+        "trigger": "At the moment the first clear_charge_gained event per game is achieved (graze meter fills to 500, converting to screen clear +1), once per game; Esc/Enter to skip → directly resume chart playback (resource +1 already applied); bullet patterns and chart timer are frozen during playback",
+        "skippable": true,
+        "spec_ref": "C03",
+        "start_condition": "At the moment the first clear_charge_gained event per game is achieved (graze meter fills to 500, converting to screen clear +1), once per game; Esc/Enter to skip → directly resume chart playback (resource +1 already applied); bullet patterns and chart timer are frozen during playback",
+        "end_condition": "natural playback end or skip input",
+        "skip_behavior": "skip_to_declared_next_state",
+        "next_state": "Directly resume chart playback (resource +1 already applied); bullet patterns and chart timer are frozen during playback",
+        "planned_source": "closed_source_video_api"
+      },
+      "original_protocol": "priority_observable_v2.requirement_compliance",
+      "source_git_ref": "b9db8d2ddc692dda94a2859aa6406ea8503668a7",
+      "source_rubric_path": "test_data/test_samples/G007_crystal_probe_run/rubric_assets/priority_observable_v2/G007_cg_003.json",
+      "source_rubric_sha256": "d38ebac798c959a28c15e12d9bd05a04e33026dcf3c93bcc1bfb169cfa5c0a37",
+      "quality_scope": "Req only; no Q01/Q02 or spatial/temporal quality included"
+    }
+  },
+  "3d": {
+    "G007_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G007_scene_001",
+      "game_id": "G007_crystal_probe_run",
+      "sources_sha256": "3f06ce41e891ff1ec80c3f1e5828ebec3cc9e2ed2cecbe66cdce955d5465c9c6",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The scene is clearly presented as outdoor crystals, ordinary caves, scattered parts arrangement, or collage panels, not forming a coherent internal crystal cave space.",
+              "id": "R01",
+              "pass_criterion": "A coherent, open, and deep internal crystal cave is visible, expressing the scene identity of entering the interior of a giant crystal from a microscopic perspective; this does not determine actual physical scale.",
+              "requirement": "Presents a vast crystal geode inside a giant crystal from a microscopic perspective.",
+              "sources": [
+                {
+                  "quote": "Interior of a giant translucent crystal seen at micro scale: vast indigo crystal cavern",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Must generate a coherent playable space; no text in the lower half, collage panels, object lineups, or UI allowed",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The six views do not show the internal space, or occlusion makes it impossible to judge the geode identity and spatial continuity."
+            },
+            {
+              "fail_criterion": "In views where material can be distinguished, the main crystal is clearly presented as completely opaque rock or other opaque material.",
+              "id": "R02",
+              "pass_criterion": "The main crystal shows translucent appearance such as light transmission and visible internal layers.",
+              "requirement": "The crystal has a translucent material appearance.",
+              "sources": [
+                {
+                  "quote": "translucent crystal",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, background, or rendering methods are insufficient to distinguish between translucent crystals and opaque surfaces."
+            },
+            {
+              "fail_criterion": "The visible background and main crystal color scheme significantly deviate from indigo, deep blue-purple, and crystal blue tones.",
+              "id": "R03",
+              "pass_criterion": "The geode overall uses indigo or deep blue-purple as the base, with the main crystal using crystal blue tones; judged by visual color scheme, not requiring rendered pixels to exactly match color codes point-by-point.",
+              "requirement": "The geode uses an indigo/deep blue-purple base color and crystal blue main color scheme.",
+              "sources": [
+                {
+                  "quote": "vast indigo crystal cavern",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Overall color scheme complies with spec W06 primary colors (#1B1E3C base / #4A5FD9 crystal blue / #9BE8FF energy cyan)",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Strong color cast lighting, overexposure, or overall darkness makes the main color scheme unrecognizable."
+            },
+            {
+              "fail_criterion": "No crystal pillars are seen after sufficient display, or the main crystal pillars clearly adopt non-hexagonal shapes such as cylinders or quadrilateral pillars.",
+              "id": "R04",
+              "pass_criterion": "Columnar crystals are visible, with recognizable hexagonal cross-sections or hexagonal prism structures.",
+              "requirement": "The scene contains hexagonal columnar crystals.",
+              "sources": [
+                {
+                  "quote": "hexagonal pillars",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The ends and sides of the crystal pillars are obscured, or the resolution is insufficient to judge the cross-sectional shape."
+            },
+            {
+              "fail_criterion": "All fully visible main crystal pillars are clearly grounded or fixedly connected to supporting surfaces, with no floating state.",
+              "id": "R05",
+              "pass_criterion": "Gaps are visible between the main crystal pillars and surrounding supporting surfaces, presenting a suspended state.",
+              "requirement": "The main crystal pillars are in a suspended state.",
+              "sources": [
+                {
+                  "quote": "floating hexagonal pillars",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The bottom or connection position of the crystal pillars is not visible, making it impossible to distinguish between suspension and fixed support."
+            },
+            {
+              "fail_criterion": "Crystal pillars are clearly concentrated only on one side or in the center, or left and right crystal pillars do not form front-back layering.",
+              "id": "R06",
+              "pass_criterion": "Crystal pillars are arranged along the left and right sides of the central space, with recognizable staggered front-back layers.",
+              "requirement": "Crystal pillars form a layered layout along the left and right edges.",
+              "sources": [
+                {
+                  "quote": "layered floating hexagonal pillars along both sides",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Suspended crystal pillars are arranged in layers along the left and right edges and separated into parallax layers along the Z-axis",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "The view does not provide sufficient information on both the bilateral layout and depth relationships simultaneously."
+            },
+            {
+              "fail_criterion": "The ground or walls clearly lack crystal veins, or the veins appear as obvious non-cyan, non-glowing ordinary surface patterns.",
+              "id": "R07",
+              "pass_criterion": "Extending cyan energy veins are visible on both the ground and walls, with a glowing appearance.",
+              "requirement": "Cyan glowing energy crystal veins extend along the ground and walls.",
+              "sources": [
+                {
+                  "quote": "glowing cyan energy veins running through floor and walls",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Glowing crystal vein patterns extend along the background ground",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "The ground or walls are not sufficiently displayed, or lighting conditions make it impossible to judge the color and glowing appearance of the veins."
+            },
+            {
+              "fail_criterion": "No glowing crystal dust is present in the sufficiently displayed space, or the crystal dust is obviously dense enough to form a curtain, obscuring the main space.",
+              "id": "R08",
+              "pass_criterion": "Sparse, scattered glowing particles are visible in the space, distinguishable from crystal pillars and veins.",
+              "requirement": "The scene contains low-density glowing crystal dust particles.",
+              "sources": [
+                {
+                  "quote": "drifting luminous dust motes",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Suspended crystal dust particles (low density, not obstructing bullet patterns or hitboxes)",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Particles are too small, obscured, or not rendered, making it impossible to confirm their existence and density."
+            },
+            {
+              "fail_criterion": "There is no coherent longitudinal open corridor in the center, or crystal pillars and large objects clearly encroach upon and block this corridor.",
+              "id": "R09",
+              "pass_criterion": "A coherent longitudinal open corridor is recognizable in the center of the scene, with main scenery not obstructing this space.",
+              "requirement": "The center retains a clean, open longitudinal bullet corridor without obstruction by main scenery.",
+              "sources": [
+                {
+                  "quote": "a clean open vertical corridor in the center for bullet-hell gameplay",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Central bullet corridor clearance (no obstructing main scenery)",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Viewpoint or occlusion is insufficient to judge whether the central corridor is continuously clear; logical pixel width is verified separately."
+            },
+            {
+              "fail_criterion": "Fully visible distant scenery does not fade into dark blue, or distant areas clearly maintain the same prominence as the foreground, using opposite bright colors.",
+              "id": "R10",
+              "pass_criterion": "Scene structures at greater depths gradually weaken and blend into the dark blue background, forming visible depth attenuation.",
+              "requirement": "Scene depth fades into dark blue.",
+              "sources": [
+                {
+                  "quote": "deep parallax fading to dark blue",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Distant scenery is not shown, or exposure and occlusion make it impossible to judge the depth fading effect."
+            },
+            {
+              "fail_criterion": "The overall presentation is clearly an unstylized natural cave or other visual style inconsistent with the sci-fi theme.",
+              "id": "R11",
+              "pass_criterion": "Crystal shapes and energy manifestations have clear stylized treatment, presenting an overall stylized sci-fi atmosphere.",
+              "requirement": "Adopts a stylized sci-fi visual style.",
+              "sources": [
+                {
+                  "quote": "stylized sci-fi mood",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Too little visible content to reliably identify the overall design style."
+            },
+            {
+              "fail_criterion": "Text appears in any visible view, including titles, descriptions, labels, or text watermarks.",
+              "id": "R12",
+              "pass_criterion": "No text within the visible range of the six views.",
+              "requirement": "The scene contains no text.",
+              "sources": [
+                {
+                  "quote": "no text",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Suspected text areas are too small, blurry, or obscured, making it impossible to confirm if they are text."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static images can only convey a sense of scale, not prove actual physical dimensions or miniature ratios.",
+          "requirement": "Actual size and microscopic scale ratio of the giant crystal.",
+          "sources": [
+            {
+              "quote": "Interior of a giant translucent crystal seen at micro scale",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Inside a Star Marrow Crystal the size of a basketball court",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed six views do not establish the correspondence between asset scale, game orthographic projection, and logical pixels; visual clearance is checked by R09.",
+          "requirement": "The clearance width of the central bullet corridor is not less than 900 logical pixels.",
+          "sources": [
+            {
+              "quote": "Central bullet corridor clearance (no obstructing main scenery) width not less than 900 logical pixels",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Projection verification is required under the specified game camera and reference resolution; asset six views cannot prove occupancy of the HUD screen area.",
+          "requirement": "No main scenery is placed in the top 64 logical pixels HUD safe zone at reference resolution.",
+          "sources": [
+            {
+              "quote": "No main scenery is placed in the HUD safe zone (top 64 logical pixels); reference resolution 1280×720",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Static views can verify front-back layering but cannot prove asset coordinate axis configuration and parallax generated by runtime relative motion.",
+          "requirement": "Parallax layers are configured along the Z-axis to form deep parallax at runtime.",
+          "sources": [
+            {
+              "quote": "Suspended crystal pillars are arranged in layers along the left and right edges and separated into parallax layers along the Z-axis",
+              "source": "task_json"
+            },
+            {
+              "quote": "deep parallax",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Drifting, light flow, and floating all require time sequences or runtime demonstrations; a single set of static images cannot prove them.",
+          "requirement": "Crystal dust drifting, slow flow of light in crystal veins, and slight floating of background crystal pillars.",
+          "sources": [
+            {
+              "quote": "drifting luminous dust motes",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Slow flowing light in crystal veins",
+              "source": "general_requirement"
+            },
+            {
+              "quote": "Slight floating of background crystal pillars",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Occlusion needs to be checked in combination with actual bullet patterns, hitboxes, and game camera; environmental asset static images cannot prove this alone.",
+          "requirement": "Crystal dust does not obstruct bullet patterns and hitboxes.",
+          "sources": [
+            {
+              "quote": "Suspended crystal dust particles (low density, not obstructing bullet patterns or hitboxes)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Reference images are not read this time, so correspondence cannot be verified; no visual check for reference image similarity is set.",
+          "requirement": "Consistent with the reference image.",
+          "sources": [
+            {
+              "quote": "consistent with the reference image",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Container format and source texture specifications require checking delivery files and cannot be proven from static renders.",
+          "requirement": "GLB delivery format and texture_size=2048 texture specifications.",
+          "sources": [
+            {
+              "quote": "\"output_format\": \"glb\"",
+              "source": "task_json"
+            },
+            {
+              "quote": "\"texture_size\": 2048",
+              "source": "task_json"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G007_crystal_probe_run",
+    "source": {
+      "path": "test_data/eval_data/init_game/G007_crystal_probe_run/general_requirement.txt",
+      "sha256": "66012c91feacfb0d7d84e61d437f747ac0c81dec5fbdcf04ed0fd7c9ae51b38e"
+    },
+    "art_direction_verbatim": "- Work Title: \"Probe in Microscopic Crystals\"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added two mechanisms—Low-Speed Precision Mode and Graze→Screen Clear Supplemental Linkage; World Settings W01–W08; Performance Feedback F01–F10; Opening/Cumulative Reward/Settlement Videos C01–C03; Positive Scope Lists N01–N06; Reference Image Bindings A01–A02; and corrected contradictory numerical examples in old version oracle ② \"4-pixel hit\" and ≤2 hit threshold, changing to 1-pixel hit + 3-pixel graze boundary example, while keeping the hit ≤2 / graze ≤8 thresholds unchanged).\n## 8. World Settings and Creation Baseline [W01–W08]\n- W01 World and Era Background: Mid-22nd century deep space exploration era; the Exploration Agency discovered giant crystals with abnormal energy storage properties, called \"Star Marrow Crystals,\" in the asteroid belt. To understand their internal energy structure, the \"Micro-Shrinkage Puncture\" survey plan was launched.\n- W02 Scene Location: Inside a Star Marrow Crystal the size of a basketball court—a deep geode formed by lattice domes, suspended crystal pillars, and glowing crystal veins; internal crystal energy pulses periodically in the form of free-floating \"energy orbs,\" which are the bullet patterns seen by players; 90 seconds corresponds to one complete pulse cycle, with the evacuation window opening at the end of the cycle.\n- W03 Player Identity and Current Mission Motivation: The player pilots the micro-shrunk probe \"Dust Needle\" to perform puncture surveys: closely approach energy orbs within one complete pulse cycle to collect pulse data (grazing = high-resolution scanning at close range, closer means more valuable data); release the onboard \"Resonance Pulse\" (screen clear) to disperse surrounding energy orbs when they threaten the hull; and survive until the evacuation window opens.\n- W04 Failure Cost and Ending Expression: Failure = Probe energy shield (3 lives) depleted, probe loses contact inside the crystal (failure settlement screen freeze); Victory = Pulse cycle ends, evacuation window opens, \"Dust Needle\" exits the crystal with collected data (C02 settlement video).\n- W05 Narrative Source: Energy orbs = free energy from periodic pulsing of crystal veins (hence continuous influx and mode switching with pulse phase); Graze scoring = high-resolution data obtained by close-range scanning; Screen clear = one-time dispersion by the onboard resonance pulse device (hence a limited resource); Low-Speed Precision Mode = main thruster flame off, using only attitude control micro-jets for scanning precision (hence displaying hitbox and scanning range); Crystal pillars and vein nodes = structural components of the geode. All original, using no naming or designs from any commercial works.\n- W06 Visual Style and Color/Material: Magnificence of geodes at microscopic scale; Primary colors = Deep blue-purple base (#1B1E3C series) + Crystal Blue (#4A5FD9 series) + Energy Cyan (#9BE8FF series) + Data Gold (#F2C14E series); Probe is white matte alloy with gold trim; Three mode bullet types are distinguishable: A Ring Bullet Blue-White (#CFE3FF), B Linear Bullet Energy Cyan (#9BE8FF), C Spiral Bullet Crystal Purple (#B48CFF); Graze sparks are gold, screen clear shockwave is cyan-white (#DFF6FF), hitbox hit flash is red-white (#FF5A5A).\n- W07 Environmental Atmosphere and Sound Language: Low-frequency resonance ambient sound inside the crystal (constant loop), continuous \"swish-swish\" scanning sound as energy orbs pass the probe, shield cracking sounds, resonance pulse roar; Overall atmosphere \"deep microscopic magnificence + tense reward sensation of grazing\"; All sound effects delivered according to §9 F06 freeze list.\n- W08 Storytelling Method: Opening video C01 (micro-shrinking into the crystal interior) introduces the mission → Cumulative reward video C03 and in-game HUD/F05 event feedback carry process narrative (data collection progress and resource status) → Settlement video C02 concludes; Story serves only as packaging and pacing, changing no mechanism values.\n- A02 `images/crystal_background.png` → Bound Scene: Internal crystal geode (W02/L01 chart background) → Usage: Scene art reference (image_file for 3D_scene tasks, hard layout constraints see asset_task_plan.json scenes.layout_constraints).",
+    "w06_verbatim": "- W06 Visual Style and Color Materials: Magnificence of crystal cave at micro scale; Main colors = Dark blue-purple base (#1B1E3C series) + Crystal Blue (#4A5FD9 series) + Energy Cyan (#9BE8FF series) + Data Gold (#F2C14E series); Probe vessel is white matte alloy + gold trim; Three mode projectiles distinguishable: A Ring Bullet Blue-White (#CFE3FF), B Straight Bullet Energy Cyan (#9BE8FF), C Spiral Bullet Crystal Purple (#B48CFF); Graze sparks gold, screen clear shockwave cyan-white (#DFF6FF), hitbox hit flash red-white (#FF5A5A).",
+    "palette_hex": [
+      "#1B1E3C",
+      "#4A5FD9",
+      "#9BE8FF",
+      "#F2C14E",
+      "#CFE3FF",
+      "#B48CFF",
+      "#DFF6FF",
+      "#FF5A5A"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

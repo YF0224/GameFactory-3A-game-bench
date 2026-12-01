@@ -1,0 +1,2829 @@
+{
+  "game_id": "G006_polar_radar_defense",
+  "assets": {
+    "G006_cg_001": {
+      "assertions": []
+    },
+    "G006_cg_002": {
+      "assertions": []
+    },
+    "G006_cg_003": {
+      "assertions": []
+    },
+    "G006_polar_radar_defense_obj_005": {
+      "assertions": []
+    },
+    "G006_polar_radar_defense_obj_007": {
+      "assertions": []
+    },
+    "G006_polar_radar_defense_obj_008": {
+      "assertions": []
+    },
+    "G006_polar_radar_defense_obj_009": {
+      "assertions": []
+    },
+    "G006_scene_001": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G006_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_001",
+          "asset_name": "rifle_shot",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Cold sharp rifle shot with short mechanical action, arctic outdoor crack",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5061,
+          "trigger": "Each shot fired (same frame as muzzle flash).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Cold sharp rifle shot with short mechanical action, arctic outdoor crack",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_002",
+          "asset_name": "shell_drop",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Brass shell casing tinkling onto packed snow",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5062,
+          "trigger": "Shell casing lands after firing.",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Brass shell casing tinkling onto packed snow",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_003",
+          "asset_name": "hit_confirm",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Dry click of confirmation for a body or limb hit, short tick",
+          "duration_sec": 0.2,
+          "sample_rate": 48000,
+          "seed": 5063,
+          "trigger": "Hit enemy (body/limb hit marker).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Dry click of confirmation for a body or limb hit, short tick",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_004",
+          "asset_name": "headshot_ping",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Bright distinct headshot ping, clearly different from body hit tick",
+          "duration_sec": 0.3,
+          "sample_rate": 48000,
+          "seed": 5064,
+          "trigger": "Headshot hit (red hit marker).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Bright distinct headshot ping, clearly different from body hit tick",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_005",
+          "asset_name": "kill_confirm",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Low satisfying kill thump with a faint crystalline shatter tail",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5065,
+          "trigger": "Kill enemy (fall/shatter effect).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Low satisfying kill thump with a faint crystalline shatter tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_006",
+          "asset_name": "reload_sequence",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Three-stage reload: magazine release clack, rounds seating rattle, charging handle slam",
+          "duration_sec": 2.0,
+          "sample_rate": 48000,
+          "seed": 5066,
+          "trigger": "Full three-stage reload (2.0 seconds).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Three-stage reload: magazine release clack, rounds seating rattle, charging handle slam",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_007",
+          "asset_name": "dry_fire_click",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Empty-chamber dry fire click",
+          "duration_sec": 0.3,
+          "sample_rate": 48000,
+          "seed": 5067,
+          "trigger": "Fire when magazine is 0.",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Empty-chamber dry fire click",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_008",
+          "asset_name": "radar_sweep_ping",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Sonar-like radar sweep ping with faint static tail, station scanner",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5068,
+          "trigger": "Radar pulse scan instant (same frame as pulse ring).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Sonar-like radar sweep ping with faint static tail, station scanner",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_009",
+          "asset_name": "alarm_warning",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Two-tone urgent station alarm, core under attack or wave incoming",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5069,
+          "trigger": "Enemy guard break triggers core / Wave start banner.",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Two-tone urgent station alarm, core under attack or wave incoming",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_010",
+          "asset_name": "player_hurt_thud",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Muffled bite of corrosion contact with a pained grunt underneath",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5070,
+          "trigger": "Player hit (direction indicator same frame).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Muffled bite of corrosion contact with a pained grunt underneath",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_011": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_011",
+          "asset_name": "victory_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Slow warm victory sting with faint aurora shimmer tone, dawn after the siege",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5071,
+          "trigger": "Victory settlement (aurora imagery).",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Slow warm victory sting with faint aurora shimmer tone, dawn after the siege",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_012": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_012",
+          "asset_name": "defeat_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Low collapsing defeat tone with dying station drone",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5072,
+          "trigger": "Defeat settlement",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Low collapsing defeat tone with dying station drone",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G006_sfx_013": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G006_polar_radar_defense",
+          "task_id": "G006_sfx_013",
+          "asset_name": "polar_windsnow_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Polar night windswept snowfield ambience, wind howl gusts with grain rattle and distant metal creak, seamless loop, no music",
+          "duration_sec": 30.0,
+          "sample_rate": 48000,
+          "seed": 5073,
+          "trigger": "Persistent ambient sound (mute on pause, fade out on settlement; always lower than alarm and radar sounds).",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+        "general_requirement_sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Polar night windswept snowfield ambience, wind howl gusts with grain rattle and distant metal creak, seamless loop, no music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {
+    "G006_cg_001": {
+      "task_id": "G006_cg_001",
+      "game_id": "G006_polar_radar_defense",
+      "cg_type": "Opening",
+      "criteria": [
+        {
+          "id": "C001",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observably presented: Panoramic view of Frost Anchor Station in polar night blizzard.",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Panoramic view of Frost Anchor Station in polar night blizzard.",
+              "text": "Panoramic view of Frost Anchor Station in polar night blizzard."
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C002",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observably presented: Radar antenna rotating in the snow curtain.",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Radar antenna rotating in the snow curtain.",
+              "text": "Radar antenna rotating in the snow curtain."
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C003",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observably presented: Shadows of Corrosives swarm towards the station from the horizon.",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Shadows of Corrosives swarm towards the station from the horizon.",
+              "text": "Shadows of Corrosives swarm towards the station from the horizon."
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C004",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observably presented: Station defender loads the last magazine into the rifle on their back.",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Station defender loads the last magazine into the rifle on their back.",
+              "text": "Station defender loads the last magazine into the rifle on their back."
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C005",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observably presented: The core's cyan light ignites in the blizzard.",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "The core's cyan light ignites in the blizzard.",
+              "text": "The core's cyan light ignites in the blizzard."
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C006",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Observably presented: Camera pushes in from the snowy horizon to the core.",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Camera pushes in from the snowy horizon to the core.",
+              "text": "Camera pushes in from the snowy horizon to the core."
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        }
+      ],
+      "sources": {
+        "priority_task": {
+          "path": "test_data/priority_gen/cg_video_priority_collect.jsonl",
+          "sha256": "94b96f71d2d9684d0746b5c3d70633028fad9317dcf578377ccafbe214233eac",
+          "start_line": 18,
+          "end_line": 18,
+          "quote": "{\"game_id\": \"G006_polar_radar_defense\", \"task_id\": \"G006_cg_001\", \"cg_type\": \"Opening\", \"cg_name\": \"Siege of Polar Night\", \"mode\": \"text_to_video\", \"prompt\": \"Panoramic view of Frost Anchor Station in polar night blizzard, radar antenna rotating in the snow curtain; shadows of Corrosives swarm towards the station from the horizon, station defender loads the last magazine into the rifle on their back, the core's cyan light ignites in the blizzard; camera pushes in from the snowy horizon to the core\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"seed\": 6061, \"trigger\": \"Once per session before entering Defense Battle from title screen for the first time; Esc/Enter to skip → directly enter Wave 1 Defense Battle\", \"skippable\": true, \"spec_ref\": \"C01\", \"start_condition\": \"Once per session before entering Defense Battle from title screen for the first time; Esc/Enter to skip → directly enter Wave 1 Defense Battle\", \"end_condition\": \"natural playback end or skip input\", \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter Wave 1 Defense Battle\", \"planned_source\": \"closed_source_video_api\"}"
+        },
+        "general:L187-187": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 187,
+          "end_line": 187,
+          "quote": "- W01 World and Era Background: Northern Outpost \"Frost Anchor Station\" in the Polar Night Era—a radar station watching over ice fissures; groups of Corrosives awakening from the deep freeze slowly surge towards all heat sources in the polar night."
+        },
+        "general:L188-188": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 188,
+          "end_line": 188,
+          "quote": "- W02 Scene Location: 60×60 meter snowfield defense arena, radar station core in the center, surrounded by low-light blizzard boundaries and enemy spawn points; radar antenna arrays outside the site creak in the blizzard."
+        },
+        "general:L189-189": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 189,
+          "end_line": 189,
+          "quote": "- W03 Player Identity and Current Mission Motivation: The player is a station defender at Frost Anchor Station (radar operator and rifleman); backup power will only last until dawn—hold the core and position, waiting for the first aurora."
+        },
+        "general:L191-191": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 191,
+          "end_line": 191,
+          "quote": "- W05 Narrative Source: Polar Corrosives = corrosive biomass awakening from deep ice layers; Charger Type = vanguard most sensitive to core heat (slender body, urgent movements); Radar Pulse = periodic scanning by station-mounted radar (information source in low-light snowfields); Magazine Drop = remaining capacity of the station's supply system. All original, using no commercial work names or designs."
+        },
+        "general:L192-192": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 192,
+          "end_line": 192,
+          "quote": "- W06 Visual Style and Color Materials: Realistic blizzard scene with polar night blue-black base; Main Colors = Polar Night Blue #1A2B3C, Blizzard White #DCE6EA, Alert Red #C43B2F, Radar Cyan #3FD2C7, Rusted Iron #6E5A4A; Materials include snow-covered metal, ice crust, and worn radar alloy."
+        },
+        "general:L193-193": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 193,
+          "end_line": 193,
+          "quote": "- W07 Environmental Atmosphere and Sound Language: Blizzards howling and radar hum as base—sound language is \"firearm mechanics + corrosive creaks/hisses + blizzard backdrop\"; all sound effects delivered per §9 F06 frozen list."
+        },
+        "general:L227-232": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 227,
+          "end_line": 232,
+          "quote": "- C01 Siege of Polar Night (Opening, 8 seconds, 1280×720@24fps)\n  - Trigger Timing: Once per session before entering Defense Battle from title screen for the first time\n  - Content, Characters, and Scene: Panoramic view of Frost Anchor Station in polar night blizzard, radar antenna rotating in the snow curtain; shadows of Corrosives swarm towards the station from the horizon, station defender loads the last magazine into the rifle on their back, the core's cyan light ignites in the blizzard\n  - Asset Correspondence: Station defender hands/rifle, radar core, snowfield terrain, and in-game models/textures share source design\n  - Skippable: Esc/Enter to skip → directly enter Wave 1 Defense Battle; natural finish → enter Wave 1 Defense Battle\n  - State Consistency: No game timer advances during playback; this session starts from the initial state of Wave 1"
+        },
+        "general:L194": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 194,
+          "end_line": 194,
+          "quote": "- W08 Storytelling Approach: Opening video (C01) establishes the Polar Night Siege → Wave alert videos (C02) convey the pacing of increasing pressure wave by wave → Settlement video (C03) concludes; story serves only as packaging and pacing, without altering any mechanics or numerical values."
+        },
+        "general:L227": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 227,
+          "end_line": 227,
+          "quote": "- C01 Polar Night Siege (Opening, 8 seconds, 1280×720@24fps)"
+        },
+        "asset_requirement:L6": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/cg_video/requirement.txt",
+          "sha256": "ef1c2791d57bdb6d69ad2c9ffec59a95fd4a1d73f25944644d20e05ccaf4ca27",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "- G006_cg_001: Panoramic view of Frost Anchor Station in polar night blizzard, radar antenna rotating within the snow curtain; shadows of Corroded Entities swarm toward the station from the horizon, a station defender loads the last magazine into their rifle slung on their back, the core's cyan glow illuminates amidst the blizzard; camera pushes in from the snowy horizon to the core"
+        },
+        "general:L229": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 229,
+          "end_line": 229,
+          "quote": "  - Content and Character Scene: Panoramic view of Frost Anchor Station in polar night blizzard, radar antenna rotating within the snow curtain; shadows of Corroded Entities swarm toward the station from the horizon, a station defender loads the last magazine into their rifle slung on their back, the core's cyan glow illuminates amidst the blizzard"
+        },
+        "quality_protocol": {
+          "path": "GameFactory-3A/eval/asset_evaluation_plan.md",
+          "sha256": "1570088e54280dfb58b5516ab111066597b31c5bc34e887cfd5cae85534f95f6",
+          "start_line": 82,
+          "end_line": 86,
+          "quote": "Asset intrinsic quality uses the two quality sub-items for each asset below. Each item is evaluated by a fixed reviewer using 1–5 point anchors:\n`1=Severe defect, 2=Obvious defect, 3=Basically acceptable, 4=Minor defect, 5=No obvious defect`,\nconverted to 0–100 via `25 × (rating - 1)`, then averaged with equal weights. Quality anchors must be refined for asset types.\nAll semantic judgments in this round are completed by a fixed multimodal review model, labeled as **Judge Rating**; human scoring or manual fallback is not used, nor is it labeled as MOS.\nTraditional/deterministic metrics output raw values separately and are not added to Rubric ratings."
+        },
+        "revision_policy": {
+          "path": "workspaces/priority_rubric_observable_20261026/POLICY.md",
+          "sha256": "581d726dee3f0efba7c72e8616f553a1248d822791a75f42e6d463b81a9312ca",
+          "start_line": 1,
+          "end_line": 34,
+          "quote": "# Priority Asset Observable Requirements Rubric Revision v2\n\nThis version serves only the completeness of requirements in the first column of the three asset columns, without changing original generation tasks, existing scores, or historical frozen contracts.\nAll seven priority lists are covered item by item; replacing tasks with similar representatives is prohibited. Output is located in each game's rubric_assets/priority_observable_v2/; priority_rubric_current.json within the game is an explicit revision index, not an implicit switch for production evaluators.\n\n## First Column Retained\n\nSubject categories, parts, shapes, contours, named colors, material representation, visible markings, poses, action phases, sound events, sound sources, emotions, language, and dialogue content explicitly required by the task.\nExplicitly required spatial relationships: up/down, left/right, inside/outside, central/peripheral, front/back, connections, surrounding, relative size/depth, negative space, and occlusion.\nFor CG, only event sequences, state changes, and camera behaviors explicitly stated in the source text are required; lists cannot be automatically interpreted as strict sequences. Action clips retain loop/single-shot and stationary organization, without strict duration/frame count/zero-displacement thresholds.\nNumbers in dialogue or asset names may be actual content, not numerical acceptance thresholds; semantics are not mechanically removed because text contains numbers.\nObject counts serve only as context from the source text and are not scored based on precise counting pass rates; primary/secondary distinctions, grouping, single/multiple entities, and necessary relational meanings are retained.\n\n## First Column Not Scored\n\nAbsolute coordinates, origin, dimensions, distance, speed, duration, angles, frame counts, resolution, polygon counts, numerical color/color difference, sampling rate, loudness and frequency thresholds, as well as mechanic values, random seeds, capacity, inventory, damage, and time windows.\nThese fields and original citations are fully preserved in task_input, sources, or excluded_field_values, without falsely claiming satisfaction or treating them as hidden thresholds in the first column.\nEngine import, collision, navigation, triggers, skipping, pausing, synchronization, state machines, and in-game mixing belong to delivery/integration verification and are not judged passed based on offline assets.\n\n## Three-Column Division of Labor\n\nC: What is explicitly specified in the current task, and whether the actual content is presented.\nG: Compatibility with character/scene references and the game's overall world/art/sound direction, without double-penalizing missing C items.\nQ: Intrinsic perceptual/technical quality, without repeating content semantics or world adaptation.\nExisting per-asset rubric G/Q dimensions are retained as is. For natural sounds/T-pose without previously built per-asset files, only G/Q drafts supported by source text are added, without falsely claiming reuse of verified scores.\nReference images are used only when explicitly bound; the existence of image_path is not proof that the generation model actually received the image. Reference identity/proportion comparisons in T-pose fall under G, not repeated in C.\n\n## Source and Status\n\nOriginal source priority is followed first; canonical/per-asset source text and task JSONL are retained. Qualitative projection must not fabricate unsupported positions like \"nearby\" or \"left side\".\nScene layout_constraints have been organized item by item into visible relationships; original annotations and runtime requirements are stored separately. Precise coordinates are not claimed to be visually verified.\nContradictory requirements are retained and reported with review warnings; PARTIAL is not used to mask source conflicts, nor are two win/loss branches forcibly merged into one timeline.\nEach judgment must provide evidence from perspective, frame, or audio timestamp. Unclear observation/lack of evidence is UNKNOWN; call/configuration failures are ERROR; neither fills 0 or 100, nor removes the denominator; report coverage and bounds; scores with insufficient evidence can only be PROVISIONAL.\nThis is a revised version with sources and structure/source validation; it does not announce completion of all 1305 manual semantic reviews, does not automatically freeze, and does not automatically start evaluation."
+        }
+      },
+      "task_input": {
+        "game_id": "G006_polar_radar_defense",
+        "task_id": "G006_cg_001",
+        "cg_type": "Opening",
+        "cg_name": "Polar Night Siege",
+        "mode": "text_to_video",
+        "prompt": "Panoramic view of Frost Anchor Station in polar night blizzard, radar antenna rotating within the snow curtain; shadows of Corroded Entities swarm toward the station from the horizon, a station defender loads the last magazine into their rifle slung on their back, the core's cyan glow illuminates amidst the blizzard; camera pushes in from the snowy horizon to the core",
+        "duration_sec": 8,
+        "resolution": "1280x720",
+        "fps": 24,
+        "seed": 6061,
+        "trigger": "Once per match, before entering Defense Battle from the title screen for the first time; Esc/Enter to skip → directly enter Wave 1 Defense Battle",
+        "skippable": true,
+        "spec_ref": "C01",
+        "start_condition": "Once per match, before entering Defense Battle from the title screen for the first time; Esc/Enter to skip → directly enter Wave 1 Defense Battle",
+        "end_condition": "natural playback end or skip input",
+        "skip_behavior": "skip_to_declared_next_state",
+        "next_state": "Directly enter Wave 1 Defense Battle",
+        "planned_source": "closed_source_video_api"
+      },
+      "original_protocol": "priority_observable_v2.requirement_compliance",
+      "source_git_ref": "b9db8d2ddc692dda94a2859aa6406ea8503668a7",
+      "source_rubric_path": "test_data/test_samples/G006_polar_radar_defense/rubric_assets/priority_observable_v2/G006_cg_001.json",
+      "source_rubric_sha256": "c923060464749ecf30440f3d875f42a05758578d9ce36bbc56e2528f4a23b597",
+      "quality_scope": "Req only; no Q01/Q02 or spatial/temporal quality included"
+    },
+    "G006_cg_002": {
+      "task_id": "G006_cg_002",
+      "game_id": "G006_polar_radar_defense",
+      "cg_type": "Event",
+      "criteria": [
+        {
+          "id": "C001",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Green scan line sweeps across radar screen",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Green scan line sweeps one full circle on radar screen",
+              "text": "Green scan line sweeps across radar screen"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C002",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Enemy cluster signal points light up batch by batch at the edges",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Enemy cluster signal points light up batch by batch at the edges",
+              "text": "Enemy cluster signal points light up batch by batch at the edges"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C003",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Red alarm lights rotate inside the cabin",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Red alarm lights rotate inside the cabin",
+              "text": "Red alarm lights rotate inside the cabin"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C004",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Station defender pulls bolt action",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Station defender pulls bolt action",
+              "text": "Station defender pulls bolt action"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C005",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Quick cut to silhouettes of a new batch of Corroded Entities on the blizzard boundary line",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Quick cut to silhouettes of a new batch of Corroded Entities on the blizzard boundary line",
+              "text": "Quick cut to silhouettes of a new batch of Corroded Entities on the blizzard boundary line"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        }
+      ],
+      "sources": {
+        "priority_task": {
+          "path": "test_data/priority_gen/cg_video_priority_collect.jsonl",
+          "sha256": "94b96f71d2d9684d0746b5c3d70633028fad9317dcf578377ccafbe214233eac",
+          "start_line": 19,
+          "end_line": 19,
+          "quote": "{\"game_id\": \"G006_polar_radar_defense\", \"task_id\": \"G006_cg_002\", \"cg_type\": \"Event\", \"cg_name\": \"Wave Alert\", \"mode\": \"text_to_video\", \"prompt\": \"Green scan line sweeps one full circle on radar screen, enemy cluster signal points light up batch by batch at the edges; red alarm lights rotate inside the cabin, station defender pulls bolt action; quick cut to silhouettes of a new batch of Corroded Entities on the blizzard boundary line\", \"duration_sec\": 4, \"resolution\": \"1280x720\", \"fps\": 24, \"seed\": 6062, \"trigger\": \"Every wave_start event starting from Wave 2 (same asset reused per wave); Esc/Enter to skip → directly start that wave, wave timer and enemy spawning delayed during playback\", \"skippable\": true, \"spec_ref\": \"C02\", \"start_condition\": \"Every wave_start event starting from Wave 2 (same asset reused per wave); Esc/Enter to skip → directly start that wave, wave timer and enemy spawning delayed during playback\", \"end_condition\": \"natural playback end or skip input\", \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly start that wave, wave timer and enemy spawning delayed during playback\", \"planned_source\": \"closed_source_video_api\"}"
+        },
+        "general:L187-187": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 187,
+          "end_line": 187,
+          "quote": "- W01 World and Era Background: Northern Outpost \"Frost Anchor Station\" in the Polar Night Era—a radar station watching over ice fissures; groups of Corrosives awakening from the deep freeze slowly surge towards all heat sources in the polar night."
+        },
+        "general:L188-188": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 188,
+          "end_line": 188,
+          "quote": "- W02 Scene Location: 60×60 meter snowfield defense arena, radar station core in the center, surrounded by low-light blizzard boundaries and enemy spawn points; radar antenna arrays outside the site creak in the blizzard."
+        },
+        "general:L189-189": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 189,
+          "end_line": 189,
+          "quote": "- W03 Player Identity and Current Mission Motivation: The player is a station defender at Frost Anchor Station (radar operator and rifleman); backup power will only last until dawn—hold the core and position, waiting for the first aurora."
+        },
+        "general:L191-191": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 191,
+          "end_line": 191,
+          "quote": "- W05 Narrative Source: Polar Corrosives = corrosive biomass awakening from deep ice layers; Charger Type = vanguard most sensitive to core heat (slender body, urgent movements); Radar Pulse = periodic scanning by station-mounted radar (information source in low-light snowfields); Magazine Drop = remaining capacity of the station's supply system. All original, using no commercial work names or designs."
+        },
+        "general:L192-192": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 192,
+          "end_line": 192,
+          "quote": "- W06 Visual Style and Color Materials: Realistic blizzard scene with polar night blue-black base; Main Colors = Polar Night Blue #1A2B3C, Blizzard White #DCE6EA, Alert Red #C43B2F, Radar Cyan #3FD2C7, Rusted Iron #6E5A4A; Materials include snow-covered metal, ice crust, and worn radar alloy."
+        },
+        "general:L193-193": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 193,
+          "end_line": 193,
+          "quote": "- W07 Environmental Atmosphere and Sound Language: Blizzards howling and radar hum as base—sound language is \"firearm mechanics + corrosive creaks/hisses + blizzard backdrop\"; all sound effects delivered per §9 F06 frozen list."
+        },
+        "general:L233-238": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 233,
+          "end_line": 238,
+          "quote": "- C02 Wave Alert (Event, 4 seconds, 1280×720@24fps)\n  - Trigger Timing: Every wave_start event starting from Wave 2 (same video asset reused per wave, skippable)\n  - Content and Character Scene: Green scan line sweeps one full circle on radar screen, enemy cluster signal points light up batch by batch at the edges; red alarm lights rotate inside the cabin, station defender pulls bolt action; camera quickly cuts to silhouettes of a new batch of Corroded Entities on the blizzard boundary line\n  - Asset Correspondence: Radar core, Corroded Entities, snowfield boundary share sources with in-game models\n  - Skippable: Esc/Enter to skip → directly start that wave (enemy spawning proceeds normally); natural completion → start that wave\n  - State Consistency: Wave timer and radar cycle freeze during playback, enemy spawning is delayed until playback ends or is skipped"
+        },
+        "general:L33": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 33,
+          "end_line": 33,
+          "quote": "- S01 Type: 3D first-person fixed-arena wave-based survival shooter, single-player per session. Capabilities included in this test case: Rifle shooting and hit-location damage differences, ammo economy and reload interruption, five-wave intensity curve, charging-type Corroded Entities (from Wave 3), radar pulse periodic scanning, core defense and win/loss settlement, opening/wave alert/settlement videos, shooting feel presentation layer."
+        },
+        "general:L35": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 35,
+          "end_line": 35,
+          "quote": "- S03 Flow: Title Screen → Enter Defense Battle (play C01 before first entry) → Waves 1–5 (play C02 Wave Alert at the start of each wave from Wave 2 onwards) → Clear Wave 5 → Victory Settlement (play C03 before panel); Player or Core HP reaches zero at any time → Defeat Settlement (play C03 defeat imagery before panel) → Restart."
+        },
+        "general:L58": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 58,
+          "end_line": 58,
+          "quote": "  - state_change: +60 reserve ammo credited; next wave generated according to G05 table (from Wave 2 onwards, play §10 C02 wave alert video before generation, same asset reused per wave)"
+        },
+        "general:L194": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 194,
+          "end_line": 194,
+          "quote": "- W08 Storytelling Approach: Opening video (C01) establishes the Polar Night Siege → Wave alert videos (C02) convey the pacing of increasing pressure wave by wave → Settlement video (C03) concludes; story serves only as packaging and pacing, without altering any mechanics or numerical values."
+        },
+        "general:L233": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 233,
+          "end_line": 233,
+          "quote": "- C02 Wave Alert (Event, 4 seconds, 1280×720@24fps)"
+        },
+        "asset_requirement:L7": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/cg_video/requirement.txt",
+          "sha256": "ef1c2791d57bdb6d69ad2c9ffec59a95fd4a1d73f25944644d20e05ccaf4ca27",
+          "start_line": 7,
+          "end_line": 7,
+          "quote": "- G006_cg_002: Green scan line sweeps one full circle on radar screen, enemy cluster signal points light up batch by batch at the edges; red alarm lights rotate inside the cabin, station defender pulls bolt action; quick cut to silhouettes of a new batch of Corroded Entities on the blizzard boundary line"
+        },
+        "general:L235": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 235,
+          "end_line": 235,
+          "quote": "  - Content and Character Scene: Green scan line sweeps one full circle on radar screen, enemy cluster signal points light up batch by batch at the edges; red alarm lights rotate inside the cabin, station defender pulls bolt action; camera quickly cuts to silhouettes of a new batch of Corroded Entities on the blizzard boundary line"
+        },
+        "quality_protocol": {
+          "path": "GameFactory-3A/eval/asset_evaluation_plan.md",
+          "sha256": "1570088e54280dfb58b5516ab111066597b31c5bc34e887cfd5cae85534f95f6",
+          "start_line": 82,
+          "end_line": 86,
+          "quote": "Asset intrinsic quality uses the two quality sub-items for each asset below. Each item is evaluated by a fixed reviewer using 1–5 point anchors:\n`1=Severe defect, 2=Obvious defect, 3=Basically acceptable, 4=Minor defect, 5=No obvious defect`,\nconverted to 0–100 via `25 × (rating - 1)`, then averaged with equal weights. Quality anchors must be refined for asset types.\nAll semantic judgments in this round are completed by a fixed multimodal review model, labeled as **Judge Rating**; human scoring or manual fallback is not used, nor is it labeled as MOS.\nTraditional/deterministic metrics output raw values separately and are not added to Rubric ratings."
+        },
+        "revision_policy": {
+          "path": "workspaces/priority_rubric_observable_20261026/POLICY.md",
+          "sha256": "581d726dee3f0efba7c72e8616f553a1248d822791a75f42e6d463b81a9312ca",
+          "start_line": 1,
+          "end_line": 34,
+          "quote": "# Priority Asset Observable Requirements Rubric Revision v2\n\nThis version serves only the completeness of requirements in the first column of the three asset columns, without changing original generation tasks, existing scores, or historical frozen contracts.\nAll seven priority lists are covered item by item; replacing tasks with similar representatives is prohibited. Output is located in each game's rubric_assets/priority_observable_v2/; priority_rubric_current.json within the game is an explicit revision index, not an implicit switch for production evaluators.\n\n## First Column Retained\n\nSubject categories, parts, shapes, contours, named colors, material representation, visible markings, poses, action phases, sound events, sound sources, emotions, language, and dialogue content explicitly required by the task.\nExplicitly required spatial relationships: up/down, left/right, inside/outside, central/peripheral, front/back, connections, surrounding, relative size/depth, negative space, and occlusion.\nFor CG, only event sequences, state changes, and camera behaviors explicitly stated in the source text are required; lists cannot be automatically interpreted as strict sequences. Action clips retain loop/single-shot and stationary organization, without strict duration/frame count/zero-displacement thresholds.\nNumbers in dialogue or asset names may be actual content, not numerical acceptance thresholds; semantics are not mechanically removed because text contains numbers.\nObject counts serve only as context from the source text and are not scored based on precise counting pass rates; primary/secondary distinctions, grouping, single/multiple entities, and necessary relational meanings are retained.\n\n## First Column Not Scored\n\nAbsolute coordinates, origin, dimensions, distance, speed, duration, angles, frame counts, resolution, polygon counts, numerical color/color difference, sampling rate, loudness and frequency thresholds, as well as mechanic values, random seeds, capacity, inventory, damage, and time windows.\nThese fields and original citations are fully preserved in task_input, sources, or excluded_field_values, without falsely claiming satisfaction or treating them as hidden thresholds in the first column.\nEngine import, collision, navigation, triggers, skipping, pausing, synchronization, state machines, and in-game mixing belong to delivery/integration verification and are not judged passed based on offline assets.\n\n## Three-Column Division of Labor\n\nC: What is explicitly specified in the current task, and whether the actual content is presented.\nG: Compatibility with character/scene references and the game's overall world/art/sound direction, without double-penalizing missing C items.\nQ: Intrinsic perceptual/technical quality, without repeating content semantics or world adaptation.\nExisting per-asset rubric G/Q dimensions are retained as is. For natural sounds/T-pose without previously built per-asset files, only G/Q drafts supported by source text are added, without falsely claiming reuse of verified scores.\nReference images are used only when explicitly bound; the existence of image_path is not proof that the generation model actually received the image. Reference identity/proportion comparisons in T-pose fall under G, not repeated in C.\n\n## Source and Status\n\nOriginal source priority is followed first; canonical/per-asset source text and task JSONL are retained. Qualitative projection must not fabricate unsupported positions like \"nearby\" or \"left side\".\nScene layout_constraints have been organized item by item into visible relationships; original annotations and runtime requirements are stored separately. Precise coordinates are not claimed to be visually verified.\nContradictory requirements are retained and reported with review warnings; PARTIAL is not used to mask source conflicts, nor are two win/loss branches forcibly merged into one timeline.\nEach judgment must provide evidence from perspective, frame, or audio timestamp. Unclear observation/lack of evidence is UNKNOWN; call/configuration failures are ERROR; neither fills 0 or 100, nor removes the denominator; report coverage and bounds; scores with insufficient evidence can only be PROVISIONAL.\nThis is a revised version with sources and structure/source validation; it does not announce completion of all 1305 manual semantic reviews, does not automatically freeze, and does not automatically start evaluation."
+        }
+      },
+      "task_input": {
+        "game_id": "G006_polar_radar_defense",
+        "task_id": "G006_cg_002",
+        "cg_type": "Event",
+        "cg_name": "Wave Alert",
+        "mode": "text_to_video",
+        "prompt": "Green scan line sweeps one full circle on radar screen, enemy cluster signal points light up batch by batch at the edges; red alarm lights rotate inside the cabin, station defender pulls bolt action; quick cut to silhouettes of a new batch of Corroded Entities on the blizzard boundary line",
+        "duration_sec": 4,
+        "resolution": "1280x720",
+        "fps": 24,
+        "seed": 6062,
+        "trigger": "Every wave_start event starting from Wave 2 (same asset reused per wave); Esc/Enter to skip → directly start that wave, wave timer and enemy spawning delayed during playback",
+        "skippable": true,
+        "spec_ref": "C02",
+        "start_condition": "Every wave_start event starting from Wave 2 (same asset reused per wave); Esc/Enter to skip → directly start that wave, wave timer and enemy spawning delayed during playback",
+        "end_condition": "natural playback end or skip input",
+        "skip_behavior": "skip_to_declared_next_state",
+        "next_state": "Directly start that wave, wave timer and enemy spawning delayed during playback",
+        "planned_source": "closed_source_video_api"
+      },
+      "original_protocol": "priority_observable_v2.requirement_compliance",
+      "source_git_ref": "b9db8d2ddc692dda94a2859aa6406ea8503668a7",
+      "source_rubric_path": "test_data/test_samples/G006_polar_radar_defense/rubric_assets/priority_observable_v2/G006_cg_002.json",
+      "source_rubric_sha256": "c05e8210fe6c98100d9e32a0c38803b1dbd3373c773b7ede814ea42b20a402b7",
+      "quality_scope": "Req only; no Q01/Q02 or spatial/temporal quality included"
+    },
+    "G006_cg_003": {
+      "task_id": "G006_cg_003",
+      "game_id": "G006_polar_radar_defense",
+      "cg_type": "Ending",
+      "criteria": [
+        {
+          "id": "C001",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Distinct win/loss imagery: Victory imagery = blizzard subsiding",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Dual win/loss imagery: Victory imagery = blizzard subsiding",
+              "text": "Distinct win/loss imagery: Victory imagery = blizzard subsiding"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C002",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: First aurora light breaks through the horizon and spreads over the radar station",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "First aurora light breaks through the horizon and spreads over the radar station",
+              "text": "First aurora light breaks through the horizon and spreads over the radar station"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C003",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Core's cyan glow breathes calmly",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Core's cyan glow breathes calmly",
+              "text": "Core's cyan glow breathes calmly"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C004",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Defeat imagery = core bursts into dark red disintegration",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Defeat imagery = core bursts into dark red disintegration",
+              "text": "Defeat imagery = core bursts into dark red disintegration"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C005",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Alarm lights extinguish one by one",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Alarm lights extinguish one by one",
+              "text": "Alarm lights extinguish one by one"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        },
+        {
+          "id": "C006",
+          "title": "Task-specified content, appearance, or actions",
+          "assertion": "Visually presented: Snowfield returns to silence, only wind remains",
+          "targets": [
+            {
+              "source_id": "priority_task",
+              "field": "prompt",
+              "source_quote": "Snowfield returns to silence, only wind remains",
+              "text": "Snowfield returns to silence, only wind remains"
+            }
+          ],
+          "modality": "video_sequence",
+          "scope_exclusions": "The first column evaluates only observable task content; scoring is not based on exact coordinates, distances, absolute dimensions, angles, durations, speeds, frequencies, loudness, RGB/color difference, resolution, frame count, polygon count, or counting thresholds. Raw numerical values are retained as sources/diagnostics, not as implicit acceptance criteria. Relative positions, shapes, parts, named colors, material representation, actions, events, and explicit sequences are retained. The first column does not evaluate game triggers/skips/synchronization, collision/navigation, imports, or state machines; it does not redundantly evaluate overall world adaptation or intrinsic quality.",
+          "pass_rule": "Evidence is sufficient; listed content and attributes have clear support; performance differences that do not change the meaning of requirements are allowed.",
+          "partial_allowed": true,
+          "partial_rule": "Evidence is sufficient and main content is achieved, but some explicit attributes or action stages do not match; specific satisfied and unsatisfied points must be identified. Unknown cannot be treated as partially satisfied.",
+          "fail_rule": "Evidence is sufficient, but main required content is missing or clearly opposite; missing status cannot be judged solely based on occlusion, unclear audio, or evidence collection failure.",
+          "unknown_rule": "UNKNOWN when evidence or sources are insufficient or conditions conflict and cannot be resolved; do not assign zero score, do not silently remove denominator.",
+          "evidence_requirements": [
+            "Provide verifiable view/frame ID/complete audio time range/action stage and specific reasons."
+          ],
+          "scoring": {
+            "PASS": 1,
+            "PARTIAL": 0.5,
+            "FAIL": 0
+          },
+          "dimension": "task_compliance",
+          "weight": 1
+        }
+      ],
+      "sources": {
+        "priority_task": {
+          "path": "test_data/priority_gen/cg_video_priority_collect.jsonl",
+          "sha256": "94b96f71d2d9684d0746b5c3d70633028fad9317dcf578377ccafbe214233eac",
+          "start_line": 20,
+          "end_line": 20,
+          "quote": "{\"game_id\": \"G006_polar_radar_defense\", \"task_id\": \"G006_cg_003\", \"cg_type\": \"Ending\", \"cg_name\": \"Dawn Aurora\", \"mode\": \"text_to_video\", \"prompt\": \"Dual win/loss imagery: Victory imagery = blizzard subsiding, first aurora light breaks through the horizon and spreads over the radar station, core's cyan glow breathes calmly; Defeat imagery = core bursts into dark red disintegration, alarm lights extinguish one by one, snowfield returns to silence, only wind remains\", \"duration_sec\": 9, \"resolution\": \"1280x720\", \"fps\": 24, \"seed\": 6063, \"trigger\": \"Once per match when V01 or V02 is met, before the corresponding settlement panel appears (shared dual imagery for win/loss); Esc/Enter to skip → directly enter corresponding settlement panel\", \"skippable\": true, \"spec_ref\": \"C03\", \"start_condition\": \"V01 or V02 is met, before the corresponding settlement panel appears, once per match (shared dual imagery for win/loss); Esc/Enter to skip → directly enter corresponding settlement panel\", \"end_condition\": \"natural playback end or skip input\", \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter corresponding settlement panel\", \"planned_source\": \"closed_source_video_api\"}"
+        },
+        "general:L187-187": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 187,
+          "end_line": 187,
+          "quote": "- W01 World and Era Background: Northern Outpost \"Frost Anchor Station\" in the Polar Night Era—a radar station watching over ice fissures; groups of Corrosives awakening from the deep freeze slowly surge towards all heat sources in the polar night."
+        },
+        "general:L188-188": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 188,
+          "end_line": 188,
+          "quote": "- W02 Scene Location: 60×60 meter snowfield defense arena, radar station core in the center, surrounded by low-light blizzard boundaries and enemy spawn points; radar antenna arrays outside the site creak in the blizzard."
+        },
+        "general:L189-189": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 189,
+          "end_line": 189,
+          "quote": "- W03 Player Identity and Current Mission Motivation: The player is a station defender at Frost Anchor Station (radar operator and rifleman); backup power will only last until dawn—hold the core and position, waiting for the first aurora."
+        },
+        "general:L191-191": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 191,
+          "end_line": 191,
+          "quote": "- W05 Narrative Source: Polar Corrosives = corrosive biomass awakening from deep ice layers; Charger Type = vanguard most sensitive to core heat (slender body, urgent movements); Radar Pulse = periodic scanning by station-mounted radar (information source in low-light snowfields); Magazine Drop = remaining capacity of the station's supply system. All original, using no commercial work names or designs."
+        },
+        "general:L192-192": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 192,
+          "end_line": 192,
+          "quote": "- W06 Visual Style and Color Materials: Realistic blizzard scene with polar night blue-black base; Main Colors = Polar Night Blue #1A2B3C, Blizzard White #DCE6EA, Alert Red #C43B2F, Radar Cyan #3FD2C7, Rusted Iron #6E5A4A; Materials include snow-covered metal, ice crust, and worn radar alloy."
+        },
+        "general:L193-193": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 193,
+          "end_line": 193,
+          "quote": "- W07 Environmental Atmosphere and Sound Language: Blizzards howling and radar hum as base—sound language is \"firearm mechanics + corrosive creaks/hisses + blizzard backdrop\"; all sound effects delivered per §9 F06 frozen list."
+        },
+        "general:L239-244": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 239,
+          "end_line": 244,
+          "quote": "- C03 Dawn Aurora (Ending, 9 seconds, 1280×720@24fps, shared dual imagery for win/loss)\n  - Trigger Timing: Once per match when V01 or V02 is met, before the corresponding settlement panel appears\n  - Content and Character Scene: Victory imagery = after clearing Wave 5, blizzard subsides, first aurora light breaks through the horizon and spreads over the radar station, core's cyan glow breathes calmly; Defeat imagery = core bursts into dark red disintegration, alarm lights extinguish one by one, snowfield returns to silence, only wind remains\n  - Asset Correspondence: Radar station core, snowfield arena share sources with in-game models\n  - Skippable: Esc/Enter to skip → directly enter corresponding settlement panel; natural completion → enter corresponding settlement panel\n  - State Consistency: Triggers only after actual V01/V02, consistent with actual game progress"
+        },
+        "general:L239": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 239,
+          "end_line": 239,
+          "quote": "- C03 Dawn Aurora (Ending, 9 seconds, 1280×720@24fps, shared dual imagery for win/loss)"
+        },
+        "asset_requirement:L8": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/cg_video/requirement.txt",
+          "sha256": "ef1c2791d57bdb6d69ad2c9ffec59a95fd4a1d73f25944644d20e05ccaf4ca27",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "- G006_cg_003: Dual win/loss imagery: Victory imagery = blizzard subsiding, first aurora light breaks through the horizon and spreads over the radar station, core's cyan glow breathes calmly; Defeat imagery = core bursts into dark red disintegration, alarm lights extinguish one by one, snowfield returns to silence, only wind remains"
+        },
+        "general:L241": {
+          "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+          "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730",
+          "start_line": 241,
+          "end_line": 241,
+          "quote": "  - Content and Character Scene: Victory imagery = after clearing Wave 5, blizzard subsides, first aurora light breaks through the horizon and spreads over the radar station, core's cyan glow breathes calmly; Defeat imagery = core bursts into dark red disintegration, alarm lights extinguish one by one, snowfield returns to silence, only wind remains"
+        },
+        "quality_protocol": {
+          "path": "GameFactory-3A/eval/asset_evaluation_plan.md",
+          "sha256": "1570088e54280dfb58b5516ab111066597b31c5bc34e887cfd5cae85534f95f6",
+          "start_line": 82,
+          "end_line": 86,
+          "quote": "Asset intrinsic quality uses the two quality sub-items for each asset below. Each item is evaluated by a fixed reviewer using 1–5 point anchors:\n`1=Severe defect, 2=Obvious defect, 3=Basically acceptable, 4=Minor defect, 5=No obvious defect`,\nconverted to 0–100 via `25 × (rating - 1)`, then averaged with equal weights. Quality anchors must be refined for asset types.\nAll semantic judgments in this round are completed by a fixed multimodal review model, labeled as **Judge Rating**; human scoring or manual fallback is not used, nor is it labeled as MOS.\nTraditional/deterministic metrics output raw values separately and are not added to Rubric ratings."
+        },
+        "revision_policy": {
+          "path": "workspaces/priority_rubric_observable_20261026/POLICY.md",
+          "sha256": "581d726dee3f0efba7c72e8616f553a1248d822791a75f42e6d463b81a9312ca",
+          "start_line": 1,
+          "end_line": 34,
+          "quote": "# Priority Asset Observable Requirements Rubric Revision v2\n\nThis version serves only the completeness of requirements in the first column of the three asset columns, without changing original generation tasks, existing scores, or historical frozen contracts.\nAll seven priority lists are covered item by item; replacing tasks with similar representatives is prohibited. Output is located in each game's rubric_assets/priority_observable_v2/; priority_rubric_current.json within the game is an explicit revision index, not an implicit switch for production evaluators.\n\n## First Column Retained\n\nSubject categories, parts, shapes, contours, named colors, material representation, visible markings, poses, action phases, sound events, sound sources, emotions, language, and dialogue content explicitly required by the task.\nExplicitly required spatial relationships: up/down, left/right, inside/outside, central/peripheral, front/back, connections, surrounding, relative size/depth, negative space, and occlusion.\nFor CG, only event sequences, state changes, and camera behaviors explicitly stated in the source text are required; lists cannot be automatically interpreted as strict sequences. Action clips retain loop/single-shot and stationary organization, without strict duration/frame count/zero-displacement thresholds.\nNumbers in dialogue or asset names may be actual content, not numerical acceptance thresholds; semantics are not mechanically removed because text contains numbers.\nObject counts serve only as context from the source text and are not scored based on precise counting pass rates; primary/secondary distinctions, grouping, single/multiple entities, and necessary relational meanings are retained.\n\n## First Column Not Scored\n\nAbsolute coordinates, origin, dimensions, distance, speed, duration, angles, frame counts, resolution, polygon counts, numerical color/color difference, sampling rate, loudness and frequency thresholds, as well as mechanic values, random seeds, capacity, inventory, damage, and time windows.\nThese fields and original citations are fully preserved in task_input, sources, or excluded_field_values, without falsely claiming satisfaction or treating them as hidden thresholds in the first column.\nEngine import, collision, navigation, triggers, skipping, pausing, synchronization, state machines, and in-game mixing belong to delivery/integration verification and are not judged passed based on offline assets.\n\n## Three-Column Division of Labor\n\nC: What is explicitly specified in the current task, and whether the actual content is presented.\nG: Compatibility with character/scene references and the game's overall world/art/sound direction, without double-penalizing missing C items.\nQ: Intrinsic perceptual/technical quality, without repeating content semantics or world adaptation.\nExisting per-asset rubric G/Q dimensions are retained as is. For natural sounds/T-pose without previously built per-asset files, only G/Q drafts supported by source text are added, without falsely claiming reuse of verified scores.\nReference images are used only when explicitly bound; the existence of image_path is not proof that the generation model actually received the image. Reference identity/proportion comparisons in T-pose fall under G, not repeated in C.\n\n## Source and Status\n\nOriginal source priority is followed first; canonical/per-asset source text and task JSONL are retained. Qualitative projection must not fabricate unsupported positions like \"nearby\" or \"left side\".\nScene layout_constraints have been organized item by item into visible relationships; original annotations and runtime requirements are stored separately. Precise coordinates are not claimed to be visually verified.\nContradictory requirements are retained and reported with review warnings; PARTIAL is not used to mask source conflicts, nor are two win/loss branches forcibly merged into one timeline.\nEach judgment must provide evidence from perspective, frame, or audio timestamp. Unclear observation/lack of evidence is UNKNOWN; call/configuration failures are ERROR; neither fills 0 or 100, nor removes the denominator; report coverage and bounds; scores with insufficient evidence can only be PROVISIONAL.\nThis is a revised version with sources and structure/source validation; it does not announce completion of all 1305 manual semantic reviews, does not automatically freeze, and does not automatically start evaluation."
+        }
+      },
+      "task_input": {
+        "game_id": "G006_polar_radar_defense",
+        "task_id": "G006_cg_003",
+        "cg_type": "Ending",
+        "cg_name": "Dawn Aurora",
+        "mode": "text_to_video",
+        "prompt": "Dual win/loss imagery: Victory imagery = blizzard subsiding, first aurora light breaks through the horizon and spreads over the radar station, core's cyan glow breathes calmly; Defeat imagery = core bursts into dark red disintegration, alarm lights extinguish one by one, snowfield returns to silence, only wind remains",
+        "duration_sec": 9,
+        "resolution": "1280x720",
+        "fps": 24,
+        "seed": 6063,
+        "trigger": "V01 or V02 established, before corresponding settlement panel appears, once per match (shared dual imagery for win/loss); Esc/Enter to skip → directly enter corresponding settlement panel",
+        "skippable": true,
+        "spec_ref": "C03",
+        "start_condition": "V01 or V02 established, before corresponding settlement panel appears, once per match (shared dual imagery for win/loss); Esc/Enter to skip → directly enter corresponding settlement panel",
+        "end_condition": "natural playback end or skip input",
+        "skip_behavior": "skip_to_declared_next_state",
+        "next_state": "Directly enter corresponding settlement panel",
+        "planned_source": "closed_source_video_api"
+      },
+      "original_protocol": "priority_observable_v2.requirement_compliance",
+      "source_git_ref": "b9db8d2ddc692dda94a2859aa6406ea8503668a7",
+      "source_rubric_path": "test_data/test_samples/G006_polar_radar_defense/rubric_assets/priority_observable_v2/G006_cg_003.json",
+      "source_rubric_sha256": "f80822dfca9c05ef805db84e0534ac0fb471635b9b3d9410513e1ada133f989b",
+      "quality_scope": "Req only; no Q01/Q02 or spatial/temporal quality included"
+    }
+  },
+  "3d": {
+    "G006_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G006_scene_001",
+      "game_id": "G006_polar_radar_defense",
+      "sources_sha256": "6624c77980f611cc8136dfb38eeadd9e60e75e84d05afa785441490b2c639636",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "Ground surface is clearly visible, but the main body consists of bare soil, ordinary grassland, or other non-snowfield terrains, lacking snow cover.",
+              "id": "R01",
+              "pass_criterion": "The main ground surface of the defense arena presents recognizable snow cover, overall identifiable as a snowfield.",
+              "requirement": "The main body of the arena is a snow-covered snowfield.",
+              "sources": [
+                {
+                  "quote": "60x60 meter snowfield",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Ground surface is obscured, cropped, or affected by exposure, making it impossible to determine if it is snow-covered."
+            },
+            {
+              "fail_criterion": "Complete arena boundaries are visible, with a planar outline clearly defined as rectangular, circular, or other non-square shapes.",
+              "id": "R02",
+              "pass_criterion": "Top-down or other views with discernible boundaries show the arena's planar outline as square; this does not confirm actual metric dimensions.",
+              "requirement": "The planar outline of the snowfield defense arena is square.",
+              "sources": [
+                {
+                  "quote": "60x60 meter snowfield",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Arena outer edges are incomplete, or perspective and occlusion make it impossible to judge side length relationships."
+            },
+            {
+              "fail_criterion": "The central area of the arena is clearly visible but lacks a core device, or the core is clearly positioned off-center near the edge.",
+              "id": "R03",
+              "pass_criterion": "A recognizable radar core device is located at the geometric center of the defense arena.",
+              "requirement": "Radar core device is located at the center of the arena.",
+              "sources": [
+                {
+                  "quote": "snowfield centered on a glowing cyan radar core device",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Core or arena boundaries are indiscernible, making it impossible to determine the device's identity and its position relative to the center."
+            },
+            {
+              "fail_criterion": "Core is clearly discernible, but the glowing part is explicitly another color, or there is clearly no glowing effect.",
+              "id": "R04",
+              "pass_criterion": "The core has visible cyan glowing areas, allowing its luminous effect to be recognized; specific halo shape is not required.",
+              "requirement": "Radar core exhibits a cyan glowing effect.",
+              "sources": [
+                {
+                  "quote": "glowing cyan radar core device",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or occlusion makes the cyan color and glowing effect unrecognizable."
+            },
+            {
+              "fail_criterion": "All four side boundaries are inspectable, but there are not four spawn entrances, one side lacks an entrance, or entrances are explicitly located inside the arena.",
+              "id": "R05",
+              "pass_criterion": "Combining six views allows identification of four door-like spawn entrances, located respectively on the four side boundaries of the arena.",
+              "requirement": "Enemy spawn gates are set on the four side boundaries of the arena, totaling four.",
+              "sources": [
+                {
+                  "quote": "four enemy spawn gates on the boundary edges",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Four boundary spawn points at (0,0,±30)/(±30,0,0)",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Some boundaries are cropped or occluded, making it impossible to verify the total number of entrances and their distribution across the four sides."
+            },
+            {
+              "fail_criterion": "Space above the arena is fully visible, but there are no airborne snow particles, only ground snow.",
+              "id": "R06",
+              "pass_criterion": "Scene shows airborne snow particles distinguishable from ground snow.",
+              "requirement": "Scene contains visible airborne snow particles.",
+              "sources": [
+                {
+                  "quote": "drifting snow particles",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering does not present a particle layer, or snow particles are unrecognizable due to background, exposure, and resolution; static images do not evaluate drifting motion."
+            },
+            {
+              "fail_criterion": "Station light forms and arrangements are clearly visible, but only tall lighthouse-style arrangements are presented, with no low-positioned station lights.",
+              "id": "R07",
+              "pass_criterion": "Visible station lights exhibit low, ground-level arrangement characteristics; specific height is not prescribed based on this.",
+              "requirement": "Station lights use low-positioned arrangement.",
+              "sources": [
+                {
+                  "quote": "low amber station lamps",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lights are occluded, or lack ground and spatial references, making it impossible to judge their high/low arrangement."
+            },
+            {
+              "fail_criterion": "Station light illumination is clearly discernible, but explicitly uses other hues, or station lights have no visible illumination.",
+              "id": "R08",
+              "pass_criterion": "Visible illumination from station lights appears amber or corresponding warm yellow-orange.",
+              "requirement": "Station lights emit amber light.",
+              "sources": [
+                {
+                  "quote": "amber station lamps",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Station lights are invisible, or exposure and tone processing make light color indeterminable."
+            },
+            {
+              "fail_criterion": "Relevant scene space is fully visible, but there are no radar antenna structures, or no discernible antenna silhouette is formed.",
+              "id": "R09",
+              "pass_criterion": "Radar antenna structures are recognizable in the scene, with contours distinguished from the background as dark silhouettes.",
+              "requirement": "Scene contains radar antenna silhouettes.",
+              "sources": [
+                {
+                  "quote": "radar antenna silhouettes",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Antenna may be occluded or out of view, or background contrast is insufficient to discern the contour."
+            },
+            {
+              "fail_criterion": "Asset-included sky and environmental lighting explicitly present daytime or bright daylight conditions.",
+              "id": "R10",
+              "pass_criterion": "Scene sky and overall environment present a dark night state, allowing the polar night defense arena atmosphere to be recognized.",
+              "requirement": "Scene presents a polar night dark sky environment.",
+              "sources": [
+                {
+                  "quote": "Polar night defense field",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "dark aurora sky",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Six views use only external display backgrounds or uniform lighting, making it impossible to judge the asset's own sky and day/night settings."
+            },
+            {
+              "fail_criterion": "Asset-included sky is fully visible, but there is no aurora presentation.",
+              "id": "R11",
+              "pass_criterion": "Recognizable aurora bands or curtains are visible in the sky; unspecified colors and quantities are not restricted.",
+              "requirement": "Sky contains aurora.",
+              "sources": [
+                {
+                  "quote": "under a dark aurora sky",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Sky is cropped, occluded, or rendering does not display the asset's own sky."
+            },
+            {
+              "fail_criterion": "Scene explicitly adopts cartoon, toy-like, or other overall design styles inconsistent with realistic blizzard settings.",
+              "id": "R12",
+              "pass_criterion": "Scene overall adopts realistic blizzard design language, with terrain, facilities, and surface presentations having visual characteristics of real-world environments.",
+              "requirement": "Scene adopts realistic blizzard visual style.",
+              "sources": [
+                {
+                  "quote": "Realistic Blizzard Scene",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Display lighting, view range, or missing materials make overall design style indeterminable."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static renders can only verify relative layout and contours, cannot prove metric scale, coordinate origin, or precise world coordinates.",
+          "requirement": "Actual arena dimensions are 60×60 meters, core and four boundary spawn points conform to specified coordinates.",
+          "sources": [
+            {
+              "quote": "60x60 meter snowfield",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "60×60m snowfield defense arena, origin = arena center; radar core located at origin; four boundary spawn points at (0,0,±30)/(±30,0,0)",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Spawn position, enemy generation logic, and random seed constraints require checking scene configuration or runtime behavior, cannot be proven by entrance appearance, and do not require additional visible markers.",
+          "requirement": "Player spawn position and charging-type diagonal spawn points follow task layout configuration.",
+          "sources": [
+            {
+              "quote": "Player spawn at (0,0,6); charging-type spawns from diagonal point furthest from core (seed frozen)",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed static images can only prove whether snow particles are visible, cannot prove drifting motion or density changes per wave.",
+          "requirement": "Snow particles have drifting motion, blizzard particle density slightly increases per wave.",
+          "sources": [
+            {
+              "quote": "drifting snow particles",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Blizzard particles (density slightly increases per wave)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Whether the antenna rotates is a time-varying property, requiring animation or runtime verification.",
+          "requirement": "The radar antenna silhouette exhibits rotation.",
+          "sources": [
+            {
+              "quote": "Radar antenna rotating silhouette",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "A single set of static images cannot prove that brightness breathes over time; the core static cyan glow has been listed separately for visual inspection.",
+          "requirement": "The core light exhibits breathing changes.",
+          "sources": [
+            {
+              "quote": "Core breathing light",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Collision, hit configuration, and boundary blocking require reading configuration files or runtime verification; they cannot be proven by visible geometry.",
+          "requirement": "The collision configuration involved in this scene complies with specifications, and the surrounding boundaries must not be crossed.",
+          "sources": [
+            {
+              "quote": "Collision and hit boxes are based on the frozen values in spec L02/G03",
+              "source": "task_json"
+            },
+            {
+              "quote": "Surrounding boundaries must not be crossed",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Spatial coherence can be inspected visually, but actual playability and traversability require entering the scene for runtime verification.",
+          "requirement": "The scene space is actually playable.",
+          "sources": [
+            {
+              "quote": "Must generate a coherent playable space",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Rendered images cannot prove the actual format of delivered files; file inspection is required.",
+          "requirement": "The asset delivery format is GLB.",
+          "sources": [
+            {
+              "quote": "\"output_format\": \"glb\"",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Image clarity cannot prove texture pixel dimensions; texture resources must be inspected.",
+          "requirement": "Texture dimensions comply with the task-specified 2048.",
+          "sources": [
+            {
+              "quote": "\"texture_size\": 2048",
+              "source": "task_json"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G006_polar_radar_defense_obj_005": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G006_polar_radar_defense_obj_005",
+      "game_id": "G006_polar_radar_defense",
+      "sources_sha256": "c64dbd7fd25e38e6e74cad8d594f35c627d8f36b3c6eaadc51781a21fc66a6de",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The main subject is clearly not a rifle magazine, or appears as a complete firearm, ammunition box, or other item.",
+              "id": "R01",
+              "pass_criterion": "The visible main subject can be clearly identified as a standard rifle magazine.",
+              "requirement": "The asset identity is a standard rifle magazine pickup item.",
+              "sources": [
+                {
+                  "quote": "Standard rifle magazine pickup",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main subject is unrecognizable due to occlusion, cropping, or being too small in the frame."
+            },
+            {
+              "fail_criterion": "The base of the magazine is clearly visible but lacks a ring-shaped light band, or the halo is clearly located elsewhere.",
+              "id": "R02",
+              "pass_criterion": "A ring-shaped light band is identifiable at the base of the magazine.",
+              "requirement": "The halo is located at the base of the magazine.",
+              "sources": [
+                {
+                  "quote": "ring at its base",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The base is completely hidden by snow, occlusion, or cropping, making it impossible to judge the position and shape of the halo."
+            },
+            {
+              "fail_criterion": "The halo is clearly visible but appears in cold colors, lacks a glowing appearance, or manifests as obviously intense glare.",
+              "id": "R03",
+              "pass_criterion": "The halo appears in warm colors, with a faint but discernible glowing appearance.",
+              "requirement": "The halo has a faint warm-colored glowing appearance.",
+              "sources": [
+                {
+                  "quote": "faint warm glow",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Exposure, lighting, or occlusion makes it impossible to distinguish the hue and intensity of the halo's glow."
+            },
+            {
+              "fail_criterion": "There is no snow, or the magazine is clearly placed entirely above the snow surface or completely covered by snow, not in a half-buried state.",
+              "id": "R04",
+              "pass_criterion": "The magazine and snow form a clear burial relationship, appearing approximately half-buried, with part of the main subject exposed above the snow surface.",
+              "requirement": "The magazine is in a state of being half-buried in snow.",
+              "sources": [
+                {
+                  "quote": "half-buried in snow",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The snow surface interface or exposed parts are not effectively displayed, making it impossible to judge the half-buried appearance."
+            },
+            {
+              "fail_criterion": "Multiple magazine pickup items are visible, or accompanied by other independent props forming an object collection.",
+              "id": "R05",
+              "pass_criterion": "Only one magazine pickup item is presented; the required snow and halo are subordinate features of this pickup item.",
+              "requirement": "The asset contains only one pickup item main subject.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Only one object is allowed per item; combinations must be split into separate tasks.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Occlusion or cropping makes it impossible to confirm whether there are other independent objects."
+            },
+            {
+              "fail_criterion": "The main subject's volume and outline feature dense, continuous curved surfaces, lacking recognizable low-polygon geometric simplification.",
+              "id": "R06",
+              "pass_criterion": "The main subject's volume and shape undergo obvious geometric simplification, overall presenting a low-polygon style.",
+              "requirement": "Overall adopts a low-polygon modeling style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Framing scale or occlusion makes the main subject's geometric style unrecognizable."
+            },
+            {
+              "fail_criterion": "Visible surfaces mainly present continuous smooth transitions, lacking the required planar faceted appearance.",
+              "id": "R07",
+              "pass_criterion": "Visible surfaces present flat facets, with recognizable changes in orientation between planes.",
+              "requirement": "Surfaces present a flat faceted appearance.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or display scale is insufficient to distinguish between planar and curved surface features."
+            },
+            {
+              "fail_criterion": "The main body's outer contour is broken by cluttered attached forms or intersecting boundaries, making the magazine shape hard to identify clearly.",
+              "id": "R08",
+              "pass_criterion": "The visible magazine outer contour is simple and clear, and the main subject shape is easy to recognize.",
+              "requirement": "Has a simple and clear contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Cropping, occlusion, or inability to distinguish the main subject from the background prevents effective observation of the contour."
+            },
+            {
+              "fail_criterion": "Fine engraved patterns, tiny text, intricate decorations, or high-frequency surface textures are clearly visible.",
+              "id": "R09",
+              "pass_criterion": "Visible surfaces remain simplified, without fine surface details.",
+              "requirement": "Does not contain fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main subject is displayed too small, blurry, or with abnormal exposure, making it impossible to confirm the presence of fine surface details."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view static renders cannot prove actual triangle count or geometric optimization level; the low-polygon visual style has been listed separately as a check item.",
+          "requirement": "Use as few triangles as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Evidence of runtime pickup operations and ammunition status changes is required; static asset images cannot verify this.",
+          "requirement": "Reserve ammunition increases by 30 after picking up the magazine.",
+          "sources": [
+            {
+              "quote": "Magazine Pickup (Reserve Ammo +30)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Static six-view images cannot prove creative origin, nor can they completely exclude associations with commercial work designs; source and design review is required.",
+          "requirement": "Asset art is original, not using commercial work names or designs.",
+          "sources": [
+            {
+              "quote": "Fully original, not using commercial work names or designs.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G006_polar_radar_defense_obj_007": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G006_polar_radar_defense_obj_007",
+      "game_id": "G006_polar_radar_defense",
+      "sources_sha256": "b0be20ff048279ec4f993fff60568b6e208ce462c73ef2e8c0a632a27bc725e5",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The main subject appears as another category of object, unrecognizable as a barrier wall segment.",
+              "id": "R01",
+              "pass_criterion": "The main subject can be clearly recognized as a section of wall used for snow barrier.",
+              "requirement": "Asset identity is a snow barrier wall segment.",
+              "sources": [
+                {
+                  "quote": "snow barrier wall segment",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main subject is occluded or cropped, making it impossible to recognize the object category."
+            },
+            {
+              "fail_criterion": "The wall segment appearance is obviously tall, lacking the contour characteristics of a low barrier.",
+              "id": "R02",
+              "pass_criterion": "The wall segment overall presents a low profile.",
+              "requirement": "The barrier wall segment has a low profile, with no size or proportion thresholds specified beyond the original text.",
+              "sources": [
+                {
+                  "quote": "Low corrugated steel snow barrier wall segment",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Viewpoint or cropping makes it impossible to judge the overall proportions of the wall segment."
+            },
+            {
+              "fail_criterion": "The barrier wall surface is flat, or lacks recognizable corrugated undulations.",
+              "id": "R03",
+              "pass_criterion": "The steel plate wall surface presents clearly recognizable corrugated undulation structures.",
+              "requirement": "The wall surface has a corrugated steel plate structure.",
+              "sources": [
+                {
+                  "quote": "corrugated steel",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The wall surface is obscured by snow, occlusion, or lighting, making it impossible to judge whether a corrugated structure exists."
+            },
+            {
+              "fail_criterion": "The main subject clearly presents a material appearance inconsistent with steel plates, such as wood or stone.",
+              "id": "R04",
+              "pass_criterion": "The barrier main subject has a recognizable steel plate material appearance.",
+              "requirement": "The barrier main subject manifests as steel material.",
+              "sources": [
+                {
+                  "quote": "steel snow barrier wall segment",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Material display or lighting is insufficient to distinguish steel plates from other materials."
+            },
+            {
+              "fail_criterion": "There is no piled snow, or snow is only located elsewhere, not adjacent to the wall base, or appears as loose particles rather than compact snow piles.",
+              "id": "R05",
+              "pass_criterion": "There is compact piled snow adjacent to the base at the foot of the wall.",
+              "requirement": "The barrier base is adjacent to compact piled snow.",
+              "sources": [
+                {
+                  "quote": "with packed drifts against its base",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The foot of the wall is not visible in any of the six views, or it is impossible to identify whether the base material is piled snow."
+            },
+            {
+              "fail_criterion": "Multiple independent barrier wall segments are presented, or extra independent props or complete scene displays are included.",
+              "id": "R06",
+              "pass_criterion": "Only one barrier wall segment main subject and its adjacent base snow are presented.",
+              "requirement": "Visually delivers a single barrier object.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Only one object is allowed per item; combinations must be split into separate tasks.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Composition cropping or occlusion makes it impossible to confirm the quantity and attribution of visible subjects."
+            },
+            {
+              "fail_criterion": "Overall adopts fine, continuous, smooth high-precision modeling, lacking low-polygon style.",
+              "id": "R07",
+              "pass_criterion": "Overall modeling undergoes obvious simplification, with recognizable low-polygon visual style.",
+              "requirement": "Adopts low-poly design style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Render size, occlusion, or display method makes the overall modeling style unrecognizable."
+            },
+            {
+              "fail_criterion": "Surfaces mainly manifest as continuous smooth curved surfaces, lacking the visual characteristics of planar facets.",
+              "id": "R08",
+              "pass_criterion": "Visible surfaces organize forms with flat facets, with clear faceting sense at transitions.",
+              "requirement": "The surface presents a flat, faceted effect.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or resolution makes it impossible to distinguish between planar facets and smooth curved surfaces."
+            },
+            {
+              "fail_criterion": "The outer contour is interfered with by cluttered, fragmented protrusions or debris, making the main subject boundary difficult to read.",
+              "id": "R09",
+              "pass_criterion": "The outer contours of the wall segment and base piled snow are simple and clear, and main forms are easy to read.",
+              "requirement": "Maintains clean and clear contours.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main subject cannot be separated from the background, or the outer contour is cropped or occluded."
+            },
+            {
+              "fail_criterion": "Surfaces obviously include fine scratches, tiny particles, miniature decorations, and other fine details.",
+              "id": "R10",
+              "pass_criterion": "Surfaces remain simple, not relying on fine textures or tiny decorations for expression; wall corrugations are required structural elements.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Render distance or resolution is insufficient to judge whether fine details exist on the surface."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view images can only judge low-polygon appearance, cannot prove whether actual triangle count has been minimized; mesh data verification is required.",
+          "requirement": "Minimize actual triangle count as much as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static renders of isolated assets cannot prove their actual use at level boundaries, nor whether they participate in combat judgment; scene configuration and runtime logic verification is required.",
+          "requirement": "Serves only as boundary decoration, does not participate in combat judgment.",
+          "sources": [
+            {
+              "quote": "boundary decoration only",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Snow barriers and several radar antenna decorations (do not participate in combat judgment)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view static images cannot independently prove creative origin or exclude borrowing of commercial designs; evidence such as creative source is required.",
+          "requirement": "Asset design is original, not using commercial work names or designs.",
+          "sources": [
+            {
+              "quote": "Fully original, not using commercial work names or designs.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G006_polar_radar_defense_obj_008": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G006_polar_radar_defense_obj_008",
+      "game_id": "G006_polar_radar_defense",
+      "sources_sha256": "bab9e7e216ff9ae499f6151f30ba4f9140ffbe2f57099039314ecd6894f65064",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The main subject clearly belongs to another object, or lacks recognizable lamp parts or pillars.",
+              "id": "R01",
+              "pass_criterion": "Recognizable as a warning light pole composed of lamp parts and a pillar.",
+              "requirement": "Asset identity is a warning light pole.",
+              "sources": [
+                {
+                  "quote": "warning lamp post",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Key parts are occluded or not clearly presented, making it impossible to judge the object identity."
+            },
+            {
+              "fail_criterion": "The lamp part is clearly visible but lacks a lens, or the lens is clearly non-amber.",
+              "id": "R02",
+              "pass_criterion": "The lamp part has a recognizable amber lens.",
+              "requirement": "The lamp part is equipped with an amber lens.",
+              "sources": [
+                {
+                  "quote": "amber lens",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The lens area is not visible, or lighting/exposure makes its color and material unrecognizable."
+            },
+            {
+              "fail_criterion": "The main subject clearly presents non-metallic material, or lacks a cold/frozen feel when material expression is clear.",
+              "id": "R03",
+              "pass_criterion": "The main subject is recognizable as metal and has a visible cold or frozen feel.",
+              "requirement": "The main body of the lamp post presents a cold metallic appearance.",
+              "sources": [
+                {
+                  "quote": "Freezing-metal",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The rendering does not adequately present the material, making it impossible to determine metallic properties or a sense of coldness."
+            },
+            {
+              "fail_criterion": "The asset contains multiple independent lamp posts, or includes other independent scene objects.",
+              "id": "R04",
+              "pass_criterion": "The asset presents only one complete lamp post, with the lamp head, lens, and pole being components of the same object.",
+              "requirement": "The delivered content is a single lamp post object.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Only one object is allowed per item; combinations must be split into separate tasks.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "View cropping or occlusion prevents confirmation of the total number of complete objects."
+            },
+            {
+              "fail_criterion": "The overall form is presented with complex, continuous, and smooth detailed modeling, lacking the simplified blocky characteristics of low-polygon styles.",
+              "id": "R05",
+              "pass_criterion": "The lamp post is shaped with simplified polygonal blocks, clearly exhibiting a low-polygon style.",
+              "requirement": "The overall design adopts a low-polygon style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Insufficient view scale or clarity prevents identification of the overall modeling style."
+            },
+            {
+              "fail_criterion": "The main visible surfaces appear as continuous smooth curves, lacking flat faceting.",
+              "id": "R06",
+              "pass_criterion": "The main visible surfaces feature flat polygonal faces and discernible transitions between faces.",
+              "requirement": "Surface uses flat faceting presentation.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, materials, or resolution make surface faceting unidentifiable."
+            },
+            {
+              "fail_criterion": "The outer contour has obvious messy protrusions or fragments, making the overall shape of the lamp post difficult to recognize.",
+              "id": "R07",
+              "pass_criterion": "The main outer contour in all views is simple and clear, making the overall shape easy to recognize.",
+              "requirement": "Maintain a simple and clear outer contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The object cannot be distinguished from the background, or cropping/occlusion results in an incomplete outer contour."
+            },
+            {
+              "fail_criterion": "The surface shows clearly discernible fine decorations, dense engravings, or tiny texture details.",
+              "id": "R08",
+              "pass_criterion": "The visible surface treatment is simple, without fine surface details.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering resolution or viewing distance is insufficient to confirm the presence of fine surface details."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "The fixed six-view static render lacks reliable human or size references, failing to prove that the actual height reaches knee level; verification requires combining size data or deployment references.",
+          "requirement": "The lamp post adopts a knee-height specification.",
+          "sources": [
+            {
+              "quote": "knee-height",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The layout relationship around the station area belongs to scene deployment requirements and cannot be proven by the six views of an independent lamp post; this cannot be used to require a single asset to contain a circle of lamp posts.",
+          "requirement": "The lamp post is used as a marker post around the station area.",
+          "sources": [
+            {
+              "quote": "marker posts around the station",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The image can only verify the low-polygon visual style, but cannot prove the actual triangle count or whether it has been minimized; the original text also does not provide a quantity threshold for acceptance.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G006_polar_radar_defense_obj_009": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G006_polar_radar_defense_obj_009",
+      "game_id": "G006_polar_radar_defense",
+      "sources_sha256": "343fb71ab01ddda2a9156c244323074da22b13483747d878a63270937529b58a",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "Clearly visible is only one hand, extra hands are present, or the subject cannot be identified as a pair of hands.",
+              "id": "R01",
+              "pass_criterion": "The subject is identifiable as a pair of left and right hands.",
+              "requirement": "The main subject of the asset is a pair of hands.",
+              "sources": [
+                {
+                  "quote": "First-person gloved hands pair",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Occlusion, overlap, or cropping prevents confirmation of the number of hands and their left/right relationship."
+            },
+            {
+              "fail_criterion": "The hands are not wearing gloves, or the gloves clearly adopt a standard fingered structure rather than a mitten structure.",
+              "id": "R02",
+              "pass_criterion": "The hands are wearing mittens with a polar cold-weather appearance, where the main finger area is covered together in a unified structure.",
+              "requirement": "The gloves adopt a polar mitten style.",
+              "sources": [
+                {
+                  "quote": "arctic mittens",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main body of the glove is occluded, or the view is insufficient to distinguish between mitten and fingered structures."
+            },
+            {
+              "fail_criterion": "The relevant parts are clearly visible, but the trigger finger is completely covered by the glove, with no exposed finger part.",
+              "id": "R03",
+              "pass_criterion": "An exposed finger used for pulling the trigger is identifiable, with a clear distinction between the exposed finger part and the glove-covered area.",
+              "requirement": "Retain the exposed trigger finger.",
+              "sources": [
+                {
+                  "quote": "with exposed trigger finger",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The finger area is occluded, or the image cannot distinguish between bare fingers and the glove surface."
+            },
+            {
+              "fail_criterion": "The wrist is clearly visible, but lacks the cuff structure of a coat.",
+              "id": "R04",
+              "pass_criterion": "The wrist of the glove shows the form of a parka cuff, distinguishable from the glove body.",
+              "requirement": "The wrist features a parka cuff.",
+              "sources": [
+                {
+                  "quote": "parka cuffs",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The wrist is occluded or cropped, making it impossible to confirm the presence of a cuff."
+            },
+            {
+              "fail_criterion": "The cuff surface is clearly visible but shows no frost stains, or frost stains appear only on other parts.",
+              "id": "R05",
+              "pass_criterion": "The cuff has discernible frost stains or a frosted appearance, allowed to be represented by simplified color blocks or facets.",
+              "requirement": "The parka cuff has frost stains.",
+              "sources": [
+                {
+                  "quote": "frost-stained parka cuffs",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The cuff is not visible, or lighting and coloring make frost stains indistinguishable from the base surface."
+            },
+            {
+              "fail_criterion": "The overall form is dominated by complex, dense realistic modeling, lacking the blocky generalization of low-polygon styles.",
+              "id": "R06",
+              "pass_criterion": "The main blocks of the hands, gloves, and cuffs are simplified, clearly presenting an overall low-polygon style.",
+              "requirement": "The overall design adopts a low-polygon style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering resolution, occlusion, or lighting is insufficient to identify the overall modeling style."
+            },
+            {
+              "fail_criterion": "The main surfaces appear as continuous smooth curves, lacking discernible flat facet representations.",
+              "id": "R07",
+              "pass_criterion": "The main surfaces appear as flat polygonal facets, allowing identification of orientation or shading changes between facets.",
+              "requirement": "The surface uses flat multi-faceted representation.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, materials, or image clarity mask surface facet features."
+            },
+            {
+              "fail_criterion": "Messy fragments or irrelevant protrusions exist on the visible outer edges, significantly destroying the readability of the main contour.",
+              "id": "R08",
+              "pass_criterion": "The observable outer contours of the hands, gloves, and cuffs are clear and simple, making the main form easy to recognize.",
+              "requirement": "Maintain a clear and simple outer contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The subject cannot be separated from the background, or key outer edges are occluded or cropped."
+            },
+            {
+              "fail_criterion": "Clearly presents fine surface depictions such as dense weave patterns, tiny stitches, or skin pores.",
+              "id": "R09",
+              "pass_criterion": "The surface maintains a generalized expression without discernible fine surface depictions; simplified frost stain color blocks meet this requirement.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image clarity or viewing distance is insufficient to judge the presence of fine surface details."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Six-view static renders can only confirm the appearance of the hands, not proving their usage method in an actual first-person camera.",
+          "requirement": "Used as first-person hands.",
+          "sources": [
+            {
+              "quote": "First-person gloved hands pair",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static poses cannot prove the usability of bones, skinning, or weapon-holding poses; binding data needs to be checked and pose tests conducted; this check does not require accompanying rifle assets.",
+          "requirement": "Complete binding supporting weapon-holding poses.",
+          "sources": [
+            {
+              "quote": "rigged for weapon grip poses",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view images lacking axis labels and export information cannot prove which up-axis the model uses.",
+          "requirement": "Adopts the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Rendered appearance cannot prove the actual triangle count or whether it has been minimized; the original text also does not provide a quantity threshold for this item.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed six views cannot prove the design source, nor can they exhaustively exclude appropriation of shapes or logos from commercial works; creation sources need to be verified separately.",
+          "requirement": "This asset's art is original and does not use shapes or logos from commercial works.",
+          "sources": [
+            {
+              "quote": "All names, enemies, scenes, copy, and art in this work are original and do not use any names, mode packaging, characters, logos, shapes, or lines from commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G006_polar_radar_defense",
+    "source": {
+      "path": "test_data/eval_data/init_game/G006_polar_radar_defense/general_requirement.txt",
+      "sha256": "d8f9d3ae2dffc59a4e4ab9221dd5835eb83f8fa1c3591e6ceb3bfab820473730"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creative Baseline [W01–W08]\n- W01 World and Era Background: The northern outpost \"Frost Anchor Station\" in the Polar Night Era—a radar station watching over ice field crevices; clusters of corrosive entities awakening from the deep freeze slowly surge toward all heat sources in the polar night.\n- W02 Scene Location: A 60×60 meter snowfield defense area, with the radar station core in the center, surrounded by low-light snowstorm boundaries and enemy spawn points; the radar antenna array outside the site creaks in the wind and snow.\n- W03 Player Identity and Current Mission Motivation: The player is a station defender at Frost Anchor Station (radar operator and rifleman); backup power is only enough to last until dawn—hold the core and position, waiting for the first light of the aurora.\n- W04 Cost of Failure and Ending Expression: Failure = Core pierced by corrosive entities, station sinks into the ice field (C03 Failure Imagery); Victory = Snowstorm subsides, aurora spreads across the sky (C03 Victory Imagery).\n- W05 Narrative Source: Polar Corrosive Entities = Corrosive biomass awakening from deep within the ice layer; Charger Type = The vanguard most sensitive to core heat (slender body, rapid movements); Radar Pulse = Periodic scanning by the station-mounted radar (information source under low-light snowfield conditions); Magazine Drop = Remaining supply from the station's logistics system. All original, not using naming or shapes from commercial works.\n- W06 Visual Style and Color/Material: Realistic snowstorm scene with a polar night blue-black base; Main Colors = Polar Night Blue #1A2B3C, Snow White #DCE6EA, Alert Red #C43B2F, Radar Cyan #3FD2C7, Rusted Iron #6E5A4A; Materials include snow-covered metal, ice crust, and worn radar alloy.\n- W07 Environmental Atmosphere and Sound Language: Howling wind/snow and low radar hum as the base—sound effect language is \"firearm mechanics + corrosive hissing + wind/snow backdrop\"; all sound effects delivered according to the §9 F06 freeze list.\n- W08 Storytelling Method: Opening video (C01) explains the polar night siege → Wave alert video (C02) carries the pacing of increasing pressure wave by wave → Settlement video (C03) concludes; the story serves only as packaging and pacing, changing no mechanic values.",
+    "w06_verbatim": "- W06 Visual Style and Color Materials: Realistic blizzard scene with polar night blue-black base; Main Colors = Polar Night Blue #1A2B3C, Blizzard White #DCE6EA, Alert Red #C43B2F, Radar Cyan #3FD2C7, Rusted Iron #6E5A4A; Materials include snow-covered metal, ice crust, and worn radar alloy.",
+    "palette_hex": [
+      "#1A2B3C",
+      "#DCE6EA",
+      "#C43B2F",
+      "#3FD2C7",
+      "#6E5A4A"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

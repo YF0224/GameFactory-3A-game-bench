@@ -1,0 +1,302 @@
+# "Revival of Paths in the Underground Botanical Garden" | Long-process Mechanism Input Specification for Ability Unlock Replay
+
+```yaml
+case_id: G015
+base_case_id: G015
+title: Revival of Paths in the Underground Botanical Garden
+category: Platformer / Runner
+tier: L-Regular
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1015
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Revival of Paths in the Underground Botanical Garden"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed zkx review ruling—unified 2.5D side-view camera and basic movement/jump frozen values (AUD10), double jump relative height and alternating kick-jump boundaries (AUD11), in-session save and pause Load/read-only settlement snapshot (AUD12), normal fall tolerance and 4th interval reset semantics (AUD13); Added world settings, camera input, performance feedback, cutscene videos, and positive scope list); Running Engine: **Unity 2022.3 (URP Rendering Pipeline)**—Reason for selection: Mature implementation of in-session saves, checkpoint resets, and 2.5D platform physics for horizontal exploration long processes under Unity/URP, targeting Windows desktop builds; Camera: Fixed-orientation 2.5D side-view follow (character ahead ≥ 35% of screen width, no switch to third-person, AUD10/FEEL01); Input: Keyboard; Build Launch: Open project in Unity 2022.3 LTS and Build And Run, or directly run the delivered build package.
+- Originality Boundary: Public domain mechanisms for ability unlock replay are reusable; All names, parks, mechanisms, copy, and art in this work are original, using no names, characters, maps, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Park Instances > Generator Free Supplements; Unspecified values may serve as explicitly marked configuration defaults, and must not be disguised as established requirements of this document.
+- This document is for the game generation model, with the goal of outputting a playable side-scrolling ability-unlock exploration game; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability. fixed_seed=1015 freezes collectible and checkpoint placement.
+
+## 1. Positioning and Complete Flow [S01–S07]
+
+- S01 Type: Side-scrolling platform exploration long-form (ability-unlock driven), single-player single-session, bounded interconnected map with three zones progressing unidirectionally inward + reverse connectivity via shortcuts. Abilities included in this test case: Basic jump and three abilities (Dash/Double Jump/Wall Grab), three types of ability gates, revisiting old areas to open shortcuts, zone tolerance and 4th-fall zone reset, in-session saving and pause Load, read-only settlement snapshots, opening/ability/shortcut/settlement videos, revival feel presentation layer.
+- S02 Core Loop in One Sentence: Explore → Encounter Gate → Acquire New Ability → Unlock Path → Revisit Old Area to Open Shortcut → Proceed to Next Zone.
+- S03 Flow: Title → Enter Park (play C01 before first entry) → Zone 1 (Ground Layer) → Ability Node 1 (Dash) → Zone 2 (Vine Layer) → Ability Node 2 (Double Jump) → Ability Node 3 (Wall Grab) → Zone 3 (Root Depths) → Deepest Endpoint → Revival Settlement (play C04 before panel) → Restart or Return.
+- S04 Minimum Complete Flow: Exploration movement, ability node interaction, gate passing, shortcut opening, save point save/load, endpoint settlement, pause Load/restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Three-tier recovery—① Return to checkpoint within interval (3 tolerance attempts); ② Pause menu Load most recent save snapshot; ③ Settlement screen Enter to restart (full clear); Pause Load/Restart available in any playable phase (AUD13); Esc to pause.
+- S06 Current Run Coupling Edge Overview: Ability System → Gate System (holding abilities changes gate passability); Ability System → Shortcut System (new abilities open shortcuts in old areas); see §6 M01–M03.
+- S07 Cross-Stage Structure and State Persistence: Three zones progress sequentially; abilities, gate states, collectibles, map markers, and shortcut states persist across zones; save points save all aforementioned states, loading fully restores them; checkpoint interval fall tolerance count is valid within the interval (cross-zone state does not revert, AUD13).
+
+## 2. Complete Core Loop and Stages [S08–S15]
+
+- S08 Launch and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; play opening video per §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Zone One"
+  - outcome: No cross-match state written
+- S09 Zone One (Ground Layer)
+  - input: W/A/S/D = Move, Space = Jump, E = Interact, Esc = Pause (trigger: Player); gates determined by ability state (trigger: System)
+  - precondition: In playing state and not paused/settling/in video
+  - state_change: Resolve each input per §6 M01–M04; ability set, collectibles, checkpoints, and tolerance count update in real time
+  - feedback: Per §9 F05 (gate symbol hints, collectible light dust, checkpoint illumination)
+  - next_actions: Interact with Ability Node One → "Zone Two"; Fall → M04 Interval Recovery
+  - outcome: Three-tier recovery semantics per §7 V03
+- S10 Ability Node One (Dash)
+  - input: E to interact with ability node (trigger: Player)
+  - precondition: Reach ability node interaction range
+  - state_change: Gain Dash → command set expands (Shift dash available); ability acquisition is saved to session save state (AUD12)
+  - feedback: Ability bloom VFX (F05) + C02 video trigger point (first time per run)
+  - next_actions: Dash rift gate in Zone One becomes passable → proceed to Zone Two
+  - outcome: Ability persists across zones
+- S11 Zone Two (Vine Layer)
+  - input: Same as S09 + Shift = Dash (after acquisition) (trigger: Player)
+  - precondition: Zone One progression completed
+  - state_change: Dash rift/double-jump high platform gates judged by held abilities; revisiting Zone One allows opening shortcut gates with double jump
+  - feedback: Same as S09; trigger shortcut video per §10 C03 when shortcut opens (first time per run)
+  - next_actions: Ability Node Two/Three → "Zone Three"
+  - outcome: Collectible and checkpoint progress preserved across zones
+- S12 Zone Three (Deep Roots)
+  - input: Same as S11 + Space×2 = Double Jump, auto wall-grab when touching wall (after acquisition) (trigger: Player)
+  - precondition: Zone Two progression completed
+  - state_change: Three types of ability gate combinations become passable; Deep Roots checkpoint activated
+  - feedback: Same as S09
+  - next_actions: Deepest point endpoint → "Revival Settlement"
+  - outcome: Determined according to §7 V01
+- S13 Revival Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 holds (collect all three abilities and reach the deepest point endpoint)
+  - state_change: Enter "Revival Settlement"; settlement retains **read-only snapshots** only (display abilities/collectibles/shortcuts/time taken, AUD12); play settlement video per §10 C04 before panel appears (once per run)
+  - feedback: Settlement panel displays total collectibles, route time taken, and number of shortcuts opened
+  - next_actions: Enter to restart (full clear) or return to title
+  - outcome: Pre-restart snapshot is read-only and not written back
+- S14 Falling and Interval Recovery
+  - input: Fall out of safe zone (triggered by: System)
+  - precondition: In gameplay state
+  - state_change: Normal falls also return to current checkpoint, interval tolerance count +1 (AUD13); count reaches 4 → additionally reset temporary mechanisms/enemies in that interval and clear tolerance count, cross-zone abilities and collectibles **do not revert**
+  - feedback: Checkpoint illumination + fade-in reset (F05)
+  - next_actions: Continue exploration after reset
+  - outcome: No automatic global game over (AUD13)
+- S15 Pause and Load
+  - input: Esc (Trigger: Player); Window loss of focus auto-triggers (Trigger: System)
+  - precondition: Any playable phase
+  - state_change: Pause overlay opens, simulation time freezes; pause menu provides "Continue / Load Most Recent Save / Restart / Settings" (AUD13)
+  - feedback: Pause panel displays summary of most recent save snapshot
+  - next_actions: Load → restore most recent save snapshot (full abilities/collectibles/gates/shortcuts/checkpoints, AUD12); Continue → return to gameplay
+  - outcome: State diff=0 compared to save time after Load
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Distance in meters, time in game simulation seconds (paused time freezes); collectibles by piece; ratings as integers.
+- G02 Basic Movement (zkx ruling frozen, AUD10): **Unified 2.5D side-view**; base move speed 4 m/s; base jump peak height 1.5 m, total duration 0.8 s; max horizontal distance for flat jump 3.2 m; standing collision height 1.8 m. Three abilities (frozen values in this package): Dash (displacement 4 m, cooldown 0.8 s), Double Jump (second jump relative height 2.5 m), Wall Grab (slow descent when touching wall and can wall-jump 3 m); corresponding commands are invalid before acquisition.
+- G03 Gate Dependencies (frozen values in this package + AUD10/11): Dash Rift (measured from safe take-off mark at edge to landing judgment point on opposite side counts as **4 m**, providing 0.1 m landing tolerance, requires dash to cross—base jump max 3.2 m cannot cross, normal jump cannot bypass); Double Jump High Platform (height 4 m in two stages—first jump peak 1.5 m + triggering double jump at first jump apex adds 2.5 m to reach 4 m high platform, landing tolerance 0.1 m); Wall Grab Light Wall (6 m high smooth wall surface—requires **two alternating wall jumps**, each ≤3 m; scene must provide accessible opposite wall, infinite mid-air jumps after leaving wall are not allowed). Contacting gate without corresponding ability → cannot pass and prompt for required ability.
+- G04 Collectibles and Shortcuts (frozen values in this package): Photosynthetic Crystals 12 pieces (4 per zone, unique ID); 3 reverse shortcut gates in old zones (1 in Zone One requiring double jump, 2 in Zone Two requiring wall grab), which significantly shorten cross-zone paths when opened by revisiting with later-zone abilities; shortcut open state persists permanently (within session, AUD12).
+- G05 Falling, Checkpoints, and Interval Reset (frozen values in this package + AUD13): Tolerance for falls/traps per checkpoint interval is **3 times**; normal fall returns to current checkpoint and tolerance count +1; **4th fall additionally resets temporary mechanisms/enemies in that interval and clears tolerance count** (cross-zone abilities and collectibles do not revert); 8 checkpoints in total map (at least 2 per zone); no automatic global game over.
+- G06 Save Semantics (zkx ruling frozen, AUD12): Abilities/collectibles/opened gates/shortcuts/checkpoints and interval tolerance counts are **saved only in the current running session**; save point interaction (6 points) saves all aforementioned states; pause menu Load restores most recent save snapshot; settlement interface retains read-only snapshot, cleared only by Enter restart; exiting process does not guarantee save. Save/Load oracle—loading after saving results in state snapshot **diff＝0**.
+- G07 Judgment and Independent Oracle (frozen values in this package + AUD10/11): Gate oracle—contacting 4 m rift without dash must result in falling back to checkpoint and cannot pass; with dash, same gate must trigger crossing event (displacement 4 m ±0.1 m tolerance); Double Jump oracle—triggering double jump at first jump apex can reach 4 m high platform (1.5＋2.5); Wall Jump oracle—6 m light wall can be topped with two alternating wall jumps (each ≤3 m), third consecutive jump cannot reach top. fixed_seed=1015 freezes collectible and checkpoint placement; physics uses deterministic formulas, no probabilistic judgment. Esc pause freezes all simulation timing (including ability cooldowns and interval tolerance); window loss of focus automatically pauses.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: W/A/S/D = Move; Space = Jump; Shift = Dash (after acquisition); Space×2 = Double Jump (after acquisition); Auto wall-grab when touching wall (after acquisition); E = Interact with ability nodes/save points/shortcut gates; Esc = Pause (includes Load/Restart menu); Settlement screen Enter = Restart.
+- I02 Input Semantic Boundaries: Commands corresponding to unacquired abilities are invalid and have no side effects; unsatisfied gates prompt for required ability but do not teleport; inputs during pause/settlement are invalid; rejected inputs produce no state changes.
+- I03 Keyboard is the complete input method; map markers, ability bar, collectible count, and current checkpoint hint must be permanently displayed.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; mutually exclusive actions in the same frame take the first listed in I01 order; jumping and crouching are mutually exclusive.
+- I05 Focus and Loss of Focus: Click canvas to capture input focus; panel layers block click-through; window loss of focus automatically pauses (desktop window loss of focus standard).
+- I06 UI Mandatory Display States: Current ability bar (3 slots), collection count (0–12), map markers (area/shortcut/save point/checkpoint), current checkpoint, zone fault tolerance remaining (3–0), recent save existence marker.
+- I07 Input Latency Target: Key press to visual feedback ≤150 ms (desktop build standard, P95, ≥30 samples/category).
+
+## 5. Park and Content List [L01–L04]
+
+- L01 Generated Objects: Researcher character 1 (per A02 reference image); 3 ability nodes (Dash/Double Jump/Wall Grab, per A01 reference image); Several sealed door frames (three types of ability gates); 12 Photosynthetic Crystals (unique IDs); 6 save terminals; 8 garden checkpoints; 3 shortcut gates; 1 Deep Roots endpoint; Three zone scenes (Ground Layer/Vine Layer/Deep Roots); HUD (map markers/ability bar/collectibles/checkpoints/tolerance).
+- L02 Level (code block freeze standard):
+
+```text
+Bounded interconnected map: Three zones one-way deepening + shortcut reverse connectivity (3 reverse shortcut gates)
+Collectible and checkpoint placement frozen by seed=1015; 8 checkpoints in total map (at least 2 per zone), 6 save points
+Gate geometry: Dash gap 4m (0.1m landing tolerance); Double-jump platform 4m (1.5m first jump + 2.5m double jump, 0.1m tolerance)
+Wall-grab light wall 6m: Requires two alternating wall jumps (each ≤3m); the scene provides accessible opposite walls; infinite mid-air jumps after leaving the wall are not allowed (AUD11)
+Interval temporary mechanisms/enemies: Objects reset on 4th fall (at least 1 group per interval)
+Mechanism paths must be reachable within G02 basic movement and three ability action boundaries (AUD10/11)
+```
+
+- L03 Target/Interactive/Scene/UI Objects: Interface elements referenced in §3–§9 (title/HUD/settlement/pause panels, video playback layer) and interactive objects (ability nodes, gates, photosynthetic crystals, save points, checkpoints, shortcut gates, endpoint) exist by category and are accessible at runtime; quantities and attributes adhere to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles, color schemes, particle parameters, and sound tones without specified values are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Deliver layout_manifest.json per zkx ruling (instance IDs, coordinates, colliders, passability relations, script event tables, seed and hash; diff=0 for restarts with same version and seed; decorative scene.glb does not replace numerical levels, navigation maps, or colliders).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Ability Unlock (Core Mechanic)
+  - input: Reach ability node and press E (trigger: Player)
+  - precondition: Within ability node interaction range and node not yet acquired
+  - state_change: Acquire one of Dash/Double Jump/Wall Grab → actionable command set expands (command set diff before/after acquisition is saved)
+  - observable: Ability acquisition event (ability_id) and movement command set diff stream
+  - invalid_case: Re-interacting with acquired node has no side effects; commands corresponding to unacquired abilities are invalid
+  - recovery: No failure state; ability acquisition is saved, interval reset does not clear it (AUD13)
+- M02 Gate Dependency (Core Mechanic)
+  - input: Contact gate (trigger: System)
+  - precondition: In gameplay state
+  - state_change: Without ability → cannot pass and prompt for required ability (no teleport); with ability → pass according to corresponding action parameters (G03 geometry and tolerance)
+  - observable: Gate state and pass/reject events (including required ability identifier gate_lock_symbol); crossing/summiting events include displacement and tolerance fields
+  - invalid_case: Normal jump over 4m rift is unreachable (base flat jump 3.2m limit); infinite consecutive jumps after leaving wall are unreachable
+  - recovery: If not passed, proceed to M04 interval recovery
+- M03 Old Zone Revisit and Shortcuts (Core Mechanic)
+  - input: Interact with shortcut gate in old zone using new ability (trigger: Player)
+  - precondition: Hold corresponding later-zone ability and within shortcut gate interaction range
+  - state_change: Shortcut opens → cross-zone path shortened, map markers updated; open state persists permanently within session (AUD12)
+  - observable: Shortcut open event (shortcut_id) and path time taken diff
+  - invalid_case: Interacting with shortcut gate without corresponding ability is invalid
+  - recovery: No failure state
+- M04 Falling, Interval Tolerance, and Save/Load (Core Mechanic)
+  - input: Fall out of safe zone / save point interaction / pause menu Load / settlement Enter (trigger: System/Player)
+  - precondition: In playing state (save/load can be initiated via pause menu in any playable phase)
+  - state_change: Fall → return to current checkpoint, tolerance +1; 4th fall → reset temporary mechanisms/enemies in that interval and clear tolerance, cross-zone abilities/collectibles/shortcuts do not revert; Save → snapshot all persistent fields (abilities/collectibles/gates/shortcuts/checkpoints/tolerance); Load → restore most recent snapshot (diff=0)
+  - observable: fall_reset event (checkpoint_id and tolerance count), zone_reset event, save/load events and before/after snapshots
+  - invalid_case: Settlement read-only snapshot cannot be written back; exiting process does not guarantee save
+  - recovery: Three-tier recovery (interval checkpoint → save Load → full restart, S05)
+
+Cross-stage consequence table (at least 1 explicit A→B→C chain, early state observable in later stages):
+
+- K01 Stage A (Acquire Dash at end of Zone One, ability event saved) → Stage B (Dash rift at Zone Two entrance changes from impassable to passable, gate pass event) → Stage C (Dash + Double Jump combination gate at Zone Three entrance passable, deepest point endpoint route reachable); Verification method = Cross-stage backtracking probe: Record ability set snapshot at end of Stage A → check corresponding gate pass event in Stage B → check combination gate state and endpoint reachability in Stage C.
+- K02 Stage A (Collect Photosynthetic Crystals in Zone One and save for first time) → Stage B (Continue collecting in Zones Two and Three, count accumulates across zones) → Stage C (Deepest point endpoint settlement displays total collectibles and completion route time, revisiting shortcuts makes time diff for same segment measurable); Verification method = Endpoint settlement reconciliation + time comparison before/after shortcut opening; K01/K02 states still hold after Load (G06 oracle).
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: Collect all three abilities and reach the deepest endpoint → Revival Settlement (display total collectibles count, route time taken, number of shortcuts opened; settlement retains only read-only snapshots, AUD12).
+- V02 Failure Condition: This title has no automatic global death endgame—falling only returns to checkpoint (tolerance +1), 4th fall resets the zone (AUD13); full clearing occurs only when the player actively presses Enter to restart at the settlement screen.
+- V03 Recovery Semantics: Three-tier recovery—① Return to checkpoint within zone (3 tolerances, 4th fall resets zone and clears count); ② Pause menu Load last save snapshot (full state restoration, available at any playable stage); ③ One-click restart (full clear, seed reproduction).
+- V04 persistent_state: Cross-zone persistence within session (abilities, gate states, collectibles, map markers, shortcuts); save point save/load; cross-process persistence not guaranteed (AUD12); full clear on restart.
+- V05 persistent_state Lifecycle: Action-level instant resolution; run-level state (abilities/collectibles/shortcuts/checkpoints) preserved across zones within session; read-only snapshot in settlement interface; cleared by Enter restart.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—three types of gate geometry are reachable within ability parameter boundaries (AUD10/11); 4th interval reset clears temporary mechanism stuck points; pause Load and restart serve as fallback recovery outlets; missing recovery entry must not be interpreted as normal failure.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Underground Botanical Garden Revival Record—The sealed underground botanical garden's root pathways are gradually dying due to power supply decay, leaving only one last maintenance window for the revival plan.
+- W02 Scene Location: Three-layer underground botanical garden park (Ground Layer Flowerbed Platform, Vine Layer Suspended Walkway, Root Depth Dark Dissolution Cavity), connected between layers by ability access controls and shortcut secret passages.
+- W03 Player Identity and Current Task Motivation: Player is a botanical garden maintenance researcher, diving with a revival toolkit; motivation is to retrieve three maintenance abilities (Dash Boots/Double Jump Spring/Wall Grab Claw), restart the growth core at the deepest point endpoint, and let the garden revive.
+- W04 Failure Cost and Ending Expression: No global death—falls only interrupt rhythm; giving up or restarting = revival record aborted (C04 failure imagery); success = growth core restarted, revival wave spreads through the park (C04 victory imagery).
+- W05 Narrative Source: Ability nodes = sealed maintenance equipment pods; three types of gates = rift seals/high platform seals/light wall seals (corresponding to ability symbols); Photosynthetic Crystals = plant energy storage crystals; Save Terminals = park recorders; Checkpoints = growth beacons; Shortcuts = maintenance secret passages opened by later-zone abilities. All original.
+- W06 Visual Style and Color/Material: Underground ecological warm-light style; Main colors = Growth Green #7FBF6A, Crystal Blue #7FD8E8, Rock Brown #8A7A66, Beacon Orange #E4762C, Deep Cavity Purple #4A4E6F; Materials include vines, wet rock, glowing moss, and glass lattice.
+- W07 Environmental Atmosphere and Sound Language: Plant breathing and water drops as base; sound effect language is "ability bloom + seal hint + dash wind shear + wall kick grab + shortcut open + revival wave", all sound effects delivered per §9 F06 frozen list; mixing priority: interval reset and revival wave > ability/gate feedback > collectibles > environmental background noise.
+- W08 Story Expression Method: Opening video (C01) explains withered park and revival goal → Ability acquisition video (C02) carries equipment restart beat → Shortcut video (C03) carries revisit narrative → Settlement video (C04) concludes; narrative hints do not block control or change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Fixed-orientation 2.5D side-view follow (FEEL01/AUD10), with at least 35% of screen width ahead of the character; no switching to third-person; camera smooth damping 0.08 seconds; boundary = park bounding box; "Reduce Motion Effects" disables camera shake and violent rotation.
+- F02 Key Action Camera Changes: Slight zoom-in for 0.05s upon ability acquisition; brief dip during zone reset; slow zoom-out throughout the revival wave; provide "Camera Shake On/Off" and "Reduce Motion Effects" settings (disabling does not affect hit detection or values).
+- F03 Input and Latency: See I07 (≤150ms desktop build P95); hit-stop does not change timing metrics.
+- F04 Persistent Environmental Effects: Breathing glow of luminous moss, swaying vines, falling water droplets, breathing light of checkpoint beacons. Purely visual layer, not involved in hit detection.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Ability Acquisition (ability_unlock_bloom) | Equipment pod opens + ability bloom halo | Ability bloom sound | Ends after 1 second |
+| Gate Lock Rejection Hint (gate_lock_symbol) | Required ability symbol appears on door frame | Seal hint sound | Disappears upon leaving gate area |
+| Dash (dash_trail) | Afterimage trail + dust | Dash wind-cut sound | Ends after 4m displacement |
+| Double Jump | Second arc glow + airborne dust particles | Double jump spring sound | Upon landing |
+| Wall Grab Kick (wall_grab_spark) | Wall grab sparks + slow-fall dust | Wall kick/grab sound | Upon leaving wall |
+| Collect Photosynthesis Crystal | Crystal dust flows into counter + HUD pulse | Collection chime | Dissipates in 0.2s |
+| Shortcut Open (shortcut_open) | Secret door slides open + light band connects | Shortcut open sound | Permanently open |
+| Archive Confirmation (save_confirm) | Terminal green ring one cycle | Archive confirmation sound | Ends at 0.5s |
+| Checkpoint Reset | Beacon lights up + character fades in | Checkpoint sound | Stops when player regains control |
+| Zone Reset | Mechanisms/enemies in zone flash and rebuild + slight screen dip | Zone reset sound | Upon rebuild completion |
+| Reach End Revival (garden_revival_wave) | Revival wave spreads across park, plants turn green again | Revival wave sound | Enter settlement |
+| Give Up/Restart | Screen contracts after read-only snapshot display | Low contraction sound | Enter clear state |
+
+- F06 Key Sound Effect List (10 one_shot + 2 ambient loops, all frozen requirements): Ability bloom sound, seal hint sound, dash wind-cut sound, double jump spring sound, wall kick/grab sound, shortcut open sound, save confirmation sound, collection chime, zone reset sound, revival wave sound; Ambient loops: Plant breathing background noise, water drop echo. No voiceover requirements. Vibration events to scheduler log ≤50ms, log contains source_event_id/monotonic time/amplitude/duration_ms/channel/device_available; verify scheduling and disable behavior when no vibration hardware is present, do not claim physical motor has vibrated.
+- F07 VFX Informational and Occlusion Constraints: Gate required ability symbols, checkpoint beacons, save green rings, shortcut light bands are informational VFX, must be clearly distinguishable; particles must not occlude HUD and gate hit detection outlines; zone reset flashes must not obscure mechanism states after rebuild; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Ability bloom sound and halo on same frame; dash sound and afterimage on same frame; wall kick sound and grab sparks on same frame; revival wave sound and wave front on same frame.
+- F09 Screen Shake: Slight jitter for ability acquisition/zone reset (≤1.5% of screen height); pause/settlement/restart cancels unfinished shake and effects; setting can be disabled (FEEL04).
+- F10 Front-end Interface: Title (Start/Continue Session/Settings/Exit) → Exploration HUD (I06 full items) → Pause Panel (Continue/Load Last Save/Restart/Settings + Recent Snapshot Summary) → Settlement Panel (Read-only snapshot: Collection/Time/Shortcuts/Restarts/Return); Key status icons combined with text; Window loses focus auto-pauses; Narrative beat hints do not block control.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Withered Garden Dive (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, before first entering the park from the title screen
+  - Content and Character Scene: Camera follows maintenance researcher diving down inspection shaft, passing withered flowerbed platforms and extinguished growth beacons, finally stopping at the growth core in the deep faint light
+  - Asset Correspondence: Researcher, park and in-game models/textures share source design
+  - Skippable: Enter/Space or Skip Button → Directly enter Area One; Natural completion → Enter Area One
+  - State Consistency: Hash of initial state is identical after skip or natural completion; no game timing advances during playback
+- C02 Equipment Restart (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, upon first acquiring any ability (completion of first ability node interaction)
+  - Content and Character Scene: Sealed equipment pod opens, ability equipment merges and lights up on researcher (Dash Boots/Double Jump Spring/Wall Grab Claw, one of them), corresponding gate symbol flashes in distance
+  - Asset Correspondence: Researcher, ability nodes, gate symbols share source with in-game models
+  - Skippable: Esc/Enter Skip → Directly continue exploration (ability acquired state maintained); Natural completion → Continue exploration
+  - State Consistency: Simulation time freezes during playback, restores to pre-freeze state instantly upon completion
+- C03 Secret Passage Echo (Event, 5 seconds×3, 1280×720@24fps, shared entry for three shortcuts)
+  - Trigger Timing: Plays once upon first opening each shortcut (max 3 times per session)
+  - Content and Character Scene: Old area wall slides open to reveal inspection secret passage, light band connects through passage to rear area, researcher looks back at fork between old and new paths
+  - Asset Correspondence: Shortcut doors, park and in-game models share source
+  - Skippable: Esc/Enter Skip → Directly continue (shortcut open state maintained); Natural completion → Continue exploration
+  - State Consistency: Simulation time freezes during playback; does not leak unopened shortcuts prematurely
+- C04 Revival Wave (Ending, 6 seconds, 1280×720@24fps, dual imagery for success/failure)
+  - Trigger Timing: Once per session, when V01 holds, before settlement panel appears; Give Up/Restart uses failure imagery
+  - Content and Character Scene: Victory Imagery = Growth core restarts, revival wave spreads across three-layer park, plants turn green layer by layer, researcher recorder writes completion; Failure Imagery = Park light points contract after read-only snapshot display, recorder closes
+  - Asset Correspondence: Researcher, growth core, park and in-game models share source
+  - Skippable: Esc/Enter Skip → Directly enter settlement panel; Natural completion → Enter settlement panel
+  - State Consistency: Triggers only upon true V01 or active restart; does not advance any game timer during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can explore three-layer park (G02/G03) using basic jump and three abilities, understand pass conditions via gate symbols (M02), use rear-area abilities to revisit old areas and open shortcuts (M03), fall tolerance and continue progression after zone reset (M04), save and Load to restore at any operable stage (G06), and reach the deepest end point to complete revival settlement (V01).
+- N02 Flow and Interface Abilities: Title, Exploration HUD, Pause Panel (Continue/Load/Restart), Read-only Settlement Snapshot, Settings (Vibration/Reduce Motion Effects), One-click Restart.
+- N03 Presentation Abilities: C01–C04 videos, F04–F09 all event feedback and sound effects (Ability Bloom/Gate Symbol/Dash Afterimage/Wall Kick Sparks/Shortcut Light Band/Revival Wave), Underground Garden Atmosphere Layer.
+- N04 Input Scope: Keyboard is the complete input method (WASD/Space/Shift/E/Esc/Enter); Controller/Touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 Frozen Sound Effect List (10 one_shot + 2 ambient loops); No voiceover requirements.
+- N06 Presentation Layer Freedom: Unfrozen decorative styles, color schemes, particle parameters and timbres are generation freedoms, borne by L04, not evaluated as missing; Combat, enemies, growth values, random map overflow, cross-process saves and multiplayer are not in this round's acceptance denominator (original convergence list scope positively carries this).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → Ability Node (Equipment Pod) image-to-3D input and mechanism appearance reference.
+- A02 `images/generated_ref_02.png` → Maintenance Researcher character image-to-3D input and T-pose reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P3, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [persistence, coupling]
+  rationale: "Cross-stage long dependency: Ability Acquisition → Gate Passable → Final Route Reachable (K01) and Cross-zone Collection Accumulation → End Point Reconciliation (K02) two A→B→C chains; Ability/Gate/Collection/Shortcut cross-zone persistence + session memory load save (P3, AUD12 session boundary); Ability→Gate, Ability→Shortcut system coupling (C2); Real-time platform control (B2); Checkpoint + Load + Restart three-level recovery (R2); AUD10–13 side-view unity/wall-jump boundary/save semantics/zone reset are reachability and state boundary fixes, do not change L-Regular tier"
+  downgrade_boundary: "Downgrade to M if removing cross-zone ability retention and old area revisits (each zone resets independently, no shortcuts)"
+  upgrade_boundary: "Upgrade to L-Stress if adding multiplayer synchronization or combined state stress axis with ≥3 systems mutually influencing"
+  stress_axes: []
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 7 items (text-to-3D 5, image-to-3D 2); object task assets are: garden_researcher, ability_node_pod, sealed_gate_frame, photo_crystal, save_terminal, garden_checkpoint_lamp, shortcut_door. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 7 items; covering actions: run, jump, double_jump, dash, wall_climb, interact, fall_reset.
+- video/audio/mechanic/UI: 4/13/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

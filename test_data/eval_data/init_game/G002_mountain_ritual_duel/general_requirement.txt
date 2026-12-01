@@ -1,0 +1,285 @@
+# "Ritual Duel at the High Mountain Outpost" | Parry Counter Mechanism Input Specification
+
+```yaml
+case_id: G002
+base_case_id: G002
+title: Ritual Duel at the High Mountain Outpost
+category: Action / Competitive Combat
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1002
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Ritual Duel at the High Mountain Outpost"; Version: mechanics-v3 (2026-10-11 Completeness Revision: added world setting, camera input, performance feedback, video and positive range list; added Perfect Parry and Back-to-Back Turn-and-Shoot Ritual Attack; added ritual attack process video C03); Runtime Engine: **Godot 4.x (Windows Desktop Build)**—Reason for selection: The high-frequency attack/defense frame detection for 1v1 draw duels, post-processing slow motion, and ritual attack feedback are cost-controllable to implement via a single-scene state machine in Godot; WebGL export facilitates instant-play evaluation; target platform is desktop browser (Windows Desktop Build); Camera: Third-person fixed rear-side view; Input: Keyboard and Mouse; Build Launch: Open project in Godot 4.x and build Windows desktop package, run on Windows desktop or start headless locally.
+- Originality Boundary: Public domain mechanisms for parry/break guard/counter can be reused; all names, characters, scenes, copy, and art are original.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements.
+- This document is for game generation models; existence of documentation does not equal gameplay completion. fixed_seed=1002 freezes the Sentinel Swordsman's attack sequence.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D third-person 1v1 ritual duel, single-player single-match. Abilities: Directional block/Perfect block/Guard break/Counter, Back-to-back turn-and-shoot ritual attack, Stamina economy, 180s time limit, Opening/Ritual Attack/Settlement videos, Impact feel presentation layer.
+- S02 Core Loop One-Liner: Observe slash wind-up → Directional block → Seize counter window → Loop until swordsman falls.
+- S03 Flow: Title → Duel Ritual (play C01 before first start) → Combat → Win/Loss Settlement (winner plants sword/loser exits, play C02) → Restart or Return.
+- S04 Minimum Complete Flow: Title, Duel, Victory Settlement, Defeat Settlement, and Restart all exist with real entry points.
+- S05 Failure Recovery Entry: Failure resolution provides "Restart Match" (full reset); Esc pause allows continue/restart/return.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+- S06 Startup and Title
+  - input: System load complete (triggered by: System); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title"; play opening ritual video per §10 C01 before first start
+  - feedback: Title screen follows §9 F10
+  - next_actions: Enter "Duel"
+  - outcome: No cross-match state
+- S07 Duel
+  - input: WASD movement, LMB attack, RMB+Direction parry, Back+Space step back, T ritual attack, Esc (triggered by: Player); Swordsman attacks driven by seed sequence (triggered by: System)
+  - precondition: In duel state
+  - state_change: Resolve each input per §6 M01–M05; HP/Stamina/Counter Window updated in real time
+  - feedback: Hit and parry feedback per §9 F05 (sparks/clanging/frame freeze/slow motion)
+  - next_actions: Either party HP0 → "Victory/Defeat Resolution"; 180s timeout → "Failure Resolution"
+  - outcome: Determined per V01/V02
+- S08 Victory Resolution
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 holds (Swordsman HP0)
+  - state_change: Play resolution video per §10 C02 before panel appears (once per match)
+  - feedback: Resolution panel displays time elapsed, remaining HP, perfect parry count
+  - next_actions: Restart or Return
+  - outcome: No cross-match state
+- S09 Failure Resolution
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V02 holds (Player HP0 or timeout, reason noted)
+  - state_change: Enter failure resolution; play C02 failure variant entry before panel appears (this test case uses one shared resolution video for win/loss in C02, containing imagery of winner inserting sword and loser retreating)
+  - feedback: Failure panel notes reason
+  - next_actions: Restart this match
+  - outcome: Full reset
+- S10 Pause
+  - input: Esc (trigger: player)
+  - precondition: In duel state
+  - state_change: Pause overlay opens, swordsman attack sequence, timer, and stamina all frozen
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Resume returns to Duel
+  - outcome: After resuming, identical field-by-field to pre-pause; auto-pause on window focus loss
+- S11 Settings
+  - input: Mouse click (trigger: player)
+  - precondition: Title or pause interface
+  - state_change: Open settings panel
+  - feedback: Provides "Camera Shake On/Off", "Slow Motion On/Off" (disabling does not affect hit detection)
+  - next_actions: Return to previous level
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Arena is a circular stone platform with diameter 16m (XZ metric, origin=platform center); State variables = Player HP/Stamina/Counter Window Timer, Swordsman HP/Attack Sequence Phase, Ritual Attack State, 180s Countdown.
+- G02 Party Values: Player HP100, Stamina Max 100; Opponent "Sentinel Swordsman" HP150, Slash Damage 30, Wind-up Warning 0.7s, Attack Interval 2.5s (seed=1002 freezes sequence, including attacks and brief pacing).
+- G03 Parry and Guard Break: Directional Parry (RMB+Direction Keys)—Direction matches attack source = Successful Parry (0 damage, Stamina −10); Mismatch = Hit (HP −30). When hit, if Stamina <20 → Guard Break: Cannot parry for 3s and damage taken ×1.5 (=45).
+- G04 Stamina Economy: Stamina regenerates at 15/s (starts 1s after stopping parry/attack, max 100); Step Back (Back+Space) costs 10 Stamina.
+- G05 Counter Window: Within 0.8s after successful parry, LMB = Counter for 45 damage; LMB outside window = Normal Attack for 20. Oracle: Successful Parry → 0 damage, Stamina 100→90; Counter 0.5s after parry → Swordsman 150→105; Hit while Stamina 15 → Guard Break −45.
+- G06 Pause and Simulated Time: Esc pause freezes swordsman sequence/countdown/stamina; auto-pause on focus loss; resolution and videos do not advance timer.
+- G07 Priority and Same-Frame Adjudication: Same-frame "attack hit within 0.15s of parry command press" resolved as Perfect Parry per M04; Last frame of counter window and next swordsman attack on same frame → Player action resolves first; At the instant 180s reaches zero, if a judgment frame is in flight → Resolve that frame before judging timeout.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: WASD=Movement; LMB=Attack/Counter; RMB (Hold)+Direction Keys=Parry; Back+Space=Step Back; T=Ritual Special Attack; Esc=Pause; Enter=Confirm/Restart.
+- I02 Input Semantic Boundary: Parry rejected with no side effects during Guard Break period; T invalid when ritual attack conditions are not met; LMB outside counter window executes normal attack; Gameplay keys rejected during panel phases.
+- I03 Keyboard + Mouse as complete input method.
+- I04 Input Priority: Pause/Resolution blocks gameplay input; Same-frame order = Pause > Parry > Step Back > Attack > Ritual.
+- I05 Focus and Focus Loss: Click capture; auto-pause on focus loss.
+- I06 UI mandatory states: player HP, stamina bar, swordsman HP, counter window prompt (available/remaining), 180s countdown, ritual attack available (1 time per match).
+- I07 Input Latency Target: ≤50 milliseconds (fighting game standard; slow motion does not change I07 timing).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: Duelist (Player, Humanoid) 1, Sentry Swordsman (Humanoid) 1, Circular Stone Platform 1, Altar Bronze Bell 1, Duel Flags 6, Spare Long Blade 1, Ritual Flintlock Pistol 1 (Player and Swordsman share model semantics, bound to character).
+- L02 Layout Freeze (Code Block):
+
+```text
+Circular stone platform with diameter 16m, origin=platform center, stone railing boundary (hit radius 8m)
+Altar Bronze Bell located at the northern outer edge of the platform (0, 0, -8.6)
+6 Duel Flags evenly distributed along the platform edge (angles 0/60/120/180/240/300°, radius 8.4m)
+Player spawn at (0, 0, 5) facing north; Swordsman spawn at (0, 0, -5) facing south
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements and interactables referenced in §3–§9 exist by category; quantities adhere to G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values in this document are frozen requirements; unrequested decorations, color schemes, and particles are generation freedom and not evaluated as missing.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Directional Parry
+  - input: Hold RMB + Direction Key (triggered by: Player)
+  - precondition: Not in Guard Break period; In duel state
+  - state_change: Parry direction matches attack source → 0 damage, Stamina −10, open 0.8s Counter Window; Mismatch → Take damage per attack
+  - observable: `block(dir)` / `block_fail` events and Stamina snapshot
+  - invalid_case: Parry rejected during Guard Break; Parry still executable with insufficient stamina (may trigger Guard Break condition after consumption)
+  - recovery: Release RMB to end parry stance
+- M02 Guard Break
+  - input: Judgment upon being hit (triggered by: System)
+  - precondition: Stamina <20 at the instant of being hit
+  - state_change: Guard Break for 3s (cannot parry, damage taken ×1.5); Swordsman gains "Seize Opening" pursuit behavior
+  - observable: `guard_break` event
+  - invalid_case: Not triggered if Stamina ≥20 when hit
+  - Recovery: Automatically removed after 3s
+- M03 Counter Window
+  - input: LMB (Triggered by: Player)
+  - precondition: Within 0.8s after successful parry
+  - state_change: Counter hit → Swordsman −45; LMB outside window → Normal Attack −20
+  - observable: `counter(t)` / `attack(t)` events and Swordsman HP log
+  - invalid_case: Button press after window ends executes normal attack
+  - recovery: Each successful parry refreshes the window once
+- M04 Perfect Parry (New)
+  - input: Attack hit within 0.15s of parry command press (judged by: System)
+  - precondition: Parry stance established
+  - state_change: Perfect Parry = 0 Stamina cost, 0.35s frame freeze, 0.25s slow motion, Swordsman short stun 0.5s (can follow up with counter)
+  - observable: `perfect_parry` event
+  - invalid_case: Hits exceeding 0.15s resolved as normal parry
+  - recovery: No extra recovery—window and counter rules same as M03
+- M05 Back-to-Back Turn-and-Shoot Ritual Attack (New)
+  - input: T (triggered by: player initiates, subsequently driven by system)
+  - precondition: 1 time per match; stamina ≥30; distance to swordsman ≤3m
+  - state_change: Both parties lock back-to-back (play ritual attack video per §10 C03 at the moment of trigger, once per match, countdown freezes during playback) → 3-step pacing (1s per step, total 3s) → Landing on the 3rd step opens a 0.5s turn-and-shoot window → LMB within window: Hit = instant win; Miss = Swordsman counterattacks for 45 damage; Player is immune to normal attacks during the ritual
+  - observable: `ritual_start` / `ritual_step(1..3)` / `ritual_window` / `ritual_hit` / `ritual_miss` events; C03 playback start/end events
+  - invalid_case: Esc during pacing = cancel ritual (consumes 10 Stamina); No LMB press within window = miss
+  - recovery: Only once per match; Cannot be initiated again in the same match after cancellation
+- M06 Swordsman Attack (System)
+  - input: Driven by seed sequence (triggered by: System)
+  - precondition: In duel state, not staggered, not in ritual
+  - state_change: Windup per G02 for 0.7s (discernible telegraph action) → Hit frame (30 damage, subject to G03 block adjudication) → Interval 2.5s
+  - observable: `windup` / `strike` events
+  - invalid_case: Perfect block causes 0.5s stagger / Sequence pauses during guard break pursuit
+  - recovery: Resume sequence after stagger ends
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Swordsman HP 0 (including direct win via ritual shot hit) → Victory settlement, displaying time elapsed / remaining HP / number of perfect blocks.
+- V02 Failure Condition: Player HP 0 or 180s timeout → Failure settlement noting the reason.
+- V03 Recovery Semantics: Restart = Full reset (HP/Stamina/Sequence Phase/Ritual Count/Timer); Esc pause can be resumed.
+- V04 persistent_state: No cross-match state.
+- V05 persistent_state lifecycle: Action-level immediate; retained within match; cleared on restart.
+- V06 Soft-lock and unreachable handling: No soft-locks—guard break automatically resolves in 3s; Canceling ritual still leaves a normal path to victory.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Era of high mountain sentry posts above the sea of clouds—each generation of sentries inherits the post through duels.
+- W02 Scene Location: Yunling Sentry Post, a circular stone platform 16m in diameter with an altar bronze bell, with a churning sea of clouds below the platform.
+- W03 Player Identity and Current Task Motivation: The player is a challenger, challenging the current sentry swordsman in the name of the Old Sentry Pact; the winner guards the post, the loser descends the mountain.
+- W04 Failure cost and ending expression: Failure = relinquish sentinel inheritance; Ending expression see §10 C02—winner plants sword on platform, bell tolls send loser off stage.
+- W05 Narrative Source: Ritual attack (back-to-back turn and shoot) = the last "Fire and Sword" pact of the Old Sentry Pact; Bronze Bell = witness to the start and end of the ritual. All original.
+- W06 Visual Style and Color/Materials: Realistic high-mountain stone style; Primary colors = Granite Gray #8E8A82, Ritual Red #9E3B32, Cold Gold #C9A876, Cloud White #E8E6E0; Materials = weathered granite, coarse hemp flag cloth, brass.
+- W07 Environmental Atmosphere and Sound Language: High-mountain wind ambient sound as base; Sound effect language = sword blade trails + metallic clanging + bell sounds; Key sound priority: Swordsman wind-up > Bell sound > Wind.
+- W08 Storytelling method: Opening video (C01) explains ritual → Ritual attack video (C03) and combat events carry the process → Settlement video (C02) concludes; Story serves only as packaging and does not alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and camera: Third-person fixed rear-side angle; FOV 60 (adjustable 50–70); Camera boundary = arena circumcircle +10%.
+- F02 Key operation camera changes: Successful block = spark splash + 0.1s freeze frame; Perfect block/guard break = enhanced freeze frame + 0.2–0.3s slow motion; Moment of guard break = swordsman loses balance leaning forward + camera slight push-in 5%; Ritual shooting: Heartbeat intensifies + wind sound lowers during pacing phase → Muzzle flash + camera recoil 2° upon firing → Short slow-mo 0.3s on hit.
+- F03 Input and Latency: See I07 (≤50ms).
+- F04 Persistent environmental effects: Flowing sea of clouds, fluttering flags, swinging bell rope. Purely presentation layer.
+- F05 Event Feedback Table (frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Successful Block | Weapon collision sparks + 0.1s freeze frame | Metallic clang | End of freeze frame |
+| Perfect Block | White flash + 0.35s freeze frame + 0.25s slow motion | Clear ring of perfect block | End of slow motion |
+| Player Hit | Hit freeze frame + red edge | Dull thud of impact | 0.3s |
+| Guard Break | Swordsman loses balance leaning forward + camera push-in 5% | Heavy guard break sound | Resolves in 3s |
+| Counter Hit | Blade trail + swordsman steps back | Heavy blade strike | 0.3s |
+| Ritual Pacing | Heartbeat pulsing UI | Heartbeat intensifies (3 steps) | Landing on 3rd step |
+| Ritual Shooting | Muzzle flash + camera recoil 2° | Flintlock gunshot | End of 0.5s window |
+| Swordsman Falls | Sheathing/falling animation + cloud sea light change | Victory bell toll | Enter settlement |
+| Failure | Screen desaturation | Low wind sound | Enter panel |
+
+- F06 Key sound effect list (one_shot): Blade swing, metallic clang, clear ring of perfect block, dull thud of impact, heavy guard break sound, heartbeat, flintlock gunshot, stumble, victory bell toll, failure wind sound; Ambient loop: High mountain wind (persistent, muted on pause); No voiceover required.
+- F07 VFX informativeness and occlusion constraints: Swordsman's 0.7s windup telegraph action must be discernible (not relying solely on effects); Sparks and white flash must not occlude positions or hit lines of either party.
+- F08 Audio-visual sync: Clang syncs with block frame; Gunshot syncs with muzzle flash; Heartbeat syncs with pacing beat.
+- F09 Screen shake: Only 0.1s recoil after ritual shooting and 0.2s when swordsman falls; Setting can be disabled.
+- F10 Front-end interface: Title → HUD (all I06 items) → Victory/Defeat panel → Pause panel; Key status icons combined with text; Auto-pause on loss of focus.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Ritual Opening (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, before first entry into duel from title
+  - Content and Character/Scene: Morning light at the Yunling Sentry Post; the bronze bell on the altar is struck three times; the duelist ascends the steps to the platform, exchanges bows with the Sentry Swordsman, and draws their blade, reflecting the sea of clouds
+  - Asset correspondence: Duelist, Swordsman, Stone Platform, Bronze Bell share source with in-game models
+  - Skippable: Esc/Enter to skip → enter duel directly; Natural completion → enter duel
+  - State consistency: Timer does not advance during playback
+- C02 Sentry Post Changes Hands (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, before victory/defeat settlement panel appears (shared for win/loss, content includes dual imagery)
+  - Content and Character/Scene: Winner plants long sword at the center of the platform, bell rings out; loser sheathes sword and stumbles down the stone steps, mist flows over the platform edge
+  - Asset correspondence: Duelist, Swordsman, Stone Platform share source with in-game assets
+  - Skippable: Esc/Enter to skip → enter settlement panel directly; Completion → enter settlement panel
+  - State consistency: Triggers only after actual V01/V02
+- C03 Pact of Fire and Sword (Event, 7 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, at the moment player presses T to initiate ritual and `ritual_start` event triggers
+  - Content and Character/Scene: Duelist and Sentry Swordsman sheathe swords and stand back-to-back at the center of the platform, low-angle camera orbits the two; wind sound fades, heartbeat intensifies, both walk out three steps along straight lines, hemlines and flag cloth flutter; dust rises upon landing the 3rd step, both grip flintlock pistol handles, poised to turn
+  - Asset correspondence: Duelist, Swordsman, Flintlock, Stone Platform share source with in-game models
+  - Skippable: Esc/Enter to skip → enter pacing step 1 directly (ritual continues, state consistent); Natural completion → enter pacing step 1
+  - State consistency: triggered only after the M05 preconditions are genuinely met (1 time per match, stamina ≥30, distance ≤3m); during playback the 180s countdown freezes and both parties are immune to attacks, and the pacing sequence begins the instant playback ends
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities: Directional block/perfect block/guard break/counter, ritual turn-and-shoot, stamina economy, 180s time-limit victory/defeat.
+- N02 Flow and interface capabilities: Title, Duel, Victory/Defeat settlement, Pause (including auto-pause on loss of focus), Settings (vibration/slow-mo toggle), Restart.
+- N03 Presentation capabilities: Opening, ritual attack and settlement videos (C01–C03), all F04–F09 event feedback and sound effects, high mountain sentinel platform atmosphere layer.
+- N04 Input scope: Keyboard and mouse as complete input methods (WASD/LMB/RMB/Space/T/Esc/Enter); Controller/touch as presentation layer extensions, not included in acceptance denominator.
+- N05 Audio scope: F06 frozen list + high mountain wind ambient sound; No voiceover required.
+- N06 Presentation layer freedom: Unfrozen decorations, color schemes, particles handled by L04, not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A03]
+
+- A01 `images/duelist.jpg` → Duelist image-to-3D input and T-pose reference.
+- A02 `images/sentinel_swordsman.jpg` → Sentinel Swordsman image-to-3D input and T-pose reference.
+- A03 `images/dueling_ground.jpg` → Cloud Ridge Sentinel Platform scene art and layout reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B0, hidden_state: H1}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (observe windup → block → counter); added perfect block and ritual shooting are in-match rule/presentation enhancements, do not create cross-system causal chains, maintaining S"
+  downgrade_boundary: "Removing perfect block and ritual attack remains S (simpler); S is already the lower bound of this plan"
+  upgrade_boundary: "If Swordsman learns countermeasures against ritual shooting and remembers player habits across matches, upgrade to M (explicitly not done)"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); Object task assets are: duelist, sentinel_swordsman, ritual_flintlock, altar_bell, duel_banner, spare_longblade. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 9 items; Covered actions: draw_sword, slash_combo, block_stance, counter_thrust, ritual_pace_turn, victory_sheathe, windup_slash, stagger_break, swordfall.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,230 @@
+# “Pitch Dreams: Football Club” | Key Attack-Defense Football and Club Management Mechanic Input Specification
+
+```yaml
+case_id: G058
+base_case_id: G058
+title: Pitch Dreams: Football Club
+category: Sports / Rhythm / Physics
+tier: L-Regular
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1058
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: “Pitch Dreams: Football Club”; version: v3 (2026-10-11 completeness revision: runtime engine frozen to Godot 4.x while retaining self-contained Web delivery; 2026-10-13 engine allocation freeze migrated to Unity 2022.3 (URP), with the delivery target changed to a Windows desktop build; added match phases/possession display/camera/interrupt-restart rules, world setting, performance feedback, video and positive-scope list; difficulty M→L-Regular re-review upgrade, rationale in §13; team-sourced values and the 17-action framing retained as-is); runtime engine: **Unity 2022.3 (URP render pipeline)** (spec, rubric, and asset task JSONL engine fields kept consistent, engine frozen uniquely); input methods: keyboard-mouse and touch.
+- Compilation statement: this file was compiled by the team package `pitch_dreams_v2/Football_game_spec.txt` + `requirements_traceability.txt` into the game_spec.md for G058; the 17 football actions are numbered M01–M17 (original order unchanged), with values and formulas retained as-is. The three team-sourced items verified and added on 2026-10-08 (top-down viewpoint, 900 points for a 10-pull, action category composition 9+4+1+3) are retained; the v3 revision changes no frozen value.
+- Originality boundary: no use of the original naming, avoiding infringement as far as possible (user's original requirement U01); the 16 fictional players (Lin Yuan, Lu Che, Gu Yan, Shi Jun, Ji Feng, Su Chi, He Feng, Shen Ce, Xu Shou, Chen Kai, Zhou Yi, Ye Xun, Tang Yue, Luo Ang, Han Wen, Qin Yue) and the six fictional opponents (Riverside Athletic, North Harbour United, Mountain City FC, Dawn Youth, Coast Star, Metro Champions) are all original display names; players, pitch, and football animation are procedural, and no existing likeness from any reference package is imported. Originalization does not constitute a comprehensive intellectual-property legal guarantee.
+- Rule precedence: the mechanics and values frozen in this file > free supplementation of presentation detail; unspecified values must not be disguised as established requirements of this document.
+- This file is for the game generation model; the existence of the document does not equal completed gameplay. This test case has no bound reference images, and the visual requirements are frozen solely by the original descriptions in this file (historical gameplay screenshots and platform screenshots are not used as generation input reference images).
+
+## 1. Positioning, Requirement Sources, and Implementation Choice Statement [S01–S05]
+
+- S01 Genre: single-player 5v5 key attack-defense choice + club management (gacha/transfer/training) football game; the pitch and players are presented in a top-down (overhead) view, with actions and football trajectories fed back in the top-down scene (team implementation was a Canvas top-down scene; v3 froze it as Godot 4.x HTML5 top-down, and the 2026-10-13 engine allocation freeze changed it to a Unity 2022.3 (URP) desktop-build top-down view, without binding to specific rendering technical details). Capabilities included in this test case: 17 attack-defense actions, six-round seasons with cross-season development, a gacha/transfer/training economy loop, possession and phase state display, save import/export, and opening/goal/season/ending videos.
+- S02 Requirement Sources and Scope (user's original wording): U01 do not use the original naming, avoid infringement; U02 a game containing various football actions — this work implements 17 actions across the main categories of attack, defense, goalkeeping, and set pieces (M01–M17), not an exhaustive list of all football techniques; U03 gacha and transfer operations (§6). U04/U05 are process requirements and do not enter the mechanic denominator.
+- S03 Implementation Choice Statement: 5v5, 16 players, six-round seasons, top-down view, and all assets/values are implementation choices; the user did not explicitly require 11v11, free stick movement, full realistic physics, online versus, or a second game.
+- S04 Minimum Complete Flow: title and main menu → match entry (season/training ground) → key attack-defense combo selection → match settlement and rewards → gacha/transfer/training/lineup → next match and new season; save import/export; pause and restart must all exist with real entry points.
+- S05 Entry Requirements: self-contained and runnable (launching the delivered build exe is the complete game); no runtime dependency on external game files or platforms.
+
+## 2. Value Conventions and Global Rules [G01–G10]
+
+- G01 Unified Scale: score, funds, recruitment points, training coins, and shards are integers; stamina is a percentage; the match clock advances automatically (simulated time).
+- G02 Match Rewards (frozen values for this package): win/draw/loss respectively grant recruitment points 240/140/100, training coins 300/200/150, transfer funds 900/600/450; settlement happens only once at the final whistle, and refreshing the final whistle does not repeat rewards.
+- G03 Transfer Price Formula (frozen values for this package): price = rarity base price (R 700, SR 1600, SSR 3600) + base ability average×10 + (level−1)×80 + star rating×180, then rounded to the nearest 10. Independent oracle example (substituted into the formula): R rarity, base ability average 50, level 3, star rating 2 → 700+500+160+360 = 1720; selling yields 55% of the valuation = 946; buying back costs the full valuation 1720 (a price gap of 774 prevents cost-free loop profit). Any deviation is FAIL.
+- G04 Gacha and Shards (frozen values for this package): a single pull costs 100 recruitment points, a 10-pull costs 900 recruitment points (team delivery convention: a 10-pull deducts only 900 points), rarity pity, SSR guaranteed on the 30th pull; duplicate cards produce shards; every 5 shards can be exchanged for 60 transfer funds; starting transfer funds 5000; recruitment and transfers are locked while a match is in progress; quote version, gacha lock, and action token prevent duplicate confirmation.
+- G05 Sale Constraints (frozen values for this package): selling yields 55% of the valuation; starting players, cases with fewer than five players, and the last remaining goalkeeper cannot be sold; selling preserves the development archive, and re-signing or drawing that player again restores level, star rating, and shards.
+- G06 Match Tempo (frozen values for this package): the clock advances automatically, and key attack-defense moments pause awaiting combo selection; pause and 1×/2× speed are supported; each attack has at most six steps, and the whole key opportunity has a total step cap, so it cannot be stalled by unlimited repetition.
+- G07 Randomness and Reproduction: fixed_seed=1058 is used for evaluation injection (action probability sampling, gacha sequences); probability items must display their probabilities and be verified with a fixed seed or injected random values, not judged correct or incorrect from a single outcome.
+- G08 Match Phases and Camera (frozen values for this package): single-match structure = opening (kickoff animation) → first half (key opportunities 1–3) → halftime (substitution/tactics window) → second half (key opportunities 4–6+) → final-whistle settlement; the phase switch event `phase_change` is observable; the top-down camera is fixed and global (following S01), and 2 seconds after a goal it freezes and pushes in (scaling +8% toward the goal) while showing a football trajectory afterimage (0.6 s fade-out), then returns to the wide shot.
+- G09 Possession and State Display (frozen values for this package): the possessing side is shown persistently via a halo under the ball carrier's feet + a HUD possession icon — three states = own side (green halo + “Our Possession”), opponent (red halo + “Opponent Possession”), contested (yellow halo + “Contested”); the possession change event `possession_change` is observable and strictly consistent with action settlement (tackle/interception/clearance/blocked failed advance must all trigger it).
+- G10 Interruption, Pause, and Restart (frozen values for this package): Esc pauses during a match (pause freezes the simulation; 1×/2× speed only takes effect while the match is in progress); a match interruption (closing the page/refresh) restores per the K03 refresh semantics (score/possession/stamina retained and paused awaiting resume); single-match restart = “Replay Match” on the settlement screen (replays that round, with the seed reproducing that match's probability sequence); “Restart Season” requires a second confirmation and clears the season progress in the save (K05 semantics).
+
+## 3. Operation and Input [I01–I03]
+
+- I01 Keyboard-Mouse/Touch: click action buttons to select attack/defense/goalkeeping/set-piece actions and the receiving target; menu navigation (match/gacha/transfer/training/lineup/save); pause and speed control.
+- I02 Input Semantic Boundaries: actions that lack resources or do not meet state conditions are disabled and cost nothing; recruitment and transfer input is locked while a match is in progress; double-click does not confirm twice (duplicate-prevention token); input is invalid during pause/settlement.
+- I03 Both desktop and narrow in-game screens (390×844, 320×740) must be operable without horizontal overflow; action buttons ≥ 68px high (team-checked convention, used as the minimum acceptance requirement).
+
+## 4. Mechanic System: 17 Football Actions [M01–M17]
+
+All actions have scene restrictions, stamina costs, probability displays, state outcomes, and action/football trajectory feedback. Category composition: attack 9 (M01–M09), defense 4 (M10–M13), goalkeeping 1 (M14), set pieces 3 (M15–M17), 17 major-category actions in total.
+
+- M01 Short Pass: choose the receiving target; on success the ball carrier switches, advance 8%, and coordination increases; consumes the executor's stamina.
+- M02 Through Ball: choose the receiving target; on success advance 22%, and it is easier to intercept; a failure switches to defense.
+- M03 Dribble: the ball carrier breaks through and advances 15%; may earn a free kick or penalty from an opponent foul.
+- M04 Sprint: advance 24%, consuming more stamina; failures and drawn fouls follow the corresponding state rules.
+- M05 Shot: a goal changes the score; a failure ends the attack or produces a corner kick. Distance, coordination, ability, tactics, and fatigue affect the probability.
+- M06 Cross: Select a receiving target; on success, enter high-ball contention, followed by header, volley, or ball control.
+- M07 Header: Direct shot in high-ball scenarios; success changes the score.
+- M08 Volley: Direct shot from high balls, with higher risk and stamina cost.
+- M09 Ball Control: brings a high ball down into ground possession; a failure lets the opponent launch an attack.
+- M10 Tackle: successfully wins back possession and switches to attack; a failure lets the opponent advance.
+- M11 Slide Tackle: contests for possession, with a separate 22% foul risk; when the opponent gets a free kick or penalty, it proceeds to a goalkeeper save.
+- M12 Intercept: Successfully regain possession and create a better counter-attack position.
+- M13 Clearance: Consumes stamina and safely ends the opponent's offensive for this round.
+- M14 Save: executed by the goalkeeper; success preserves the score, failure increases the opponent's score. Opponent penalties are harder to save than normal shots.
+- M15 Free Kick: Can shoot directly; success/failure affects the score and subsequent possession.
+- M16 Penalty: Can take the actual penalty kick; success/failure changes the score or ends the offensive.
+- M17 Corner Kick: Send into the penalty area, then choose header, volley, or ball control.
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=cross/set-piece system (M06/M17) → to_system=high-ball scene system (M07/M08/M09); changed_state=cross or corner succeeds → enters high-ball contest → the header/volley/ball-control three actions become unlocked and usable; verification=state_before (the three actions are disabled when the high ball has not been established) / state_after (usable once the high ball is established) comparison.
+- E02 from_system=match result system (G02) → to_system=economy system (G03/G04); changed_state=win/draw/loss at the final whistle directly determines recruitment point/training coin/fund income → changes gacha and transfer availability (buying is disabled when funds are insufficient); verification=state_before/after resource ledger and transfer availability comparison across the win/draw/loss three tiers.
+- E03 from_system=development persistence system (L01 development retained into the new season/K01 save) → to_system=match ability system (M01–M17 probability inputs); changed_state=training star-ups/levels persist across matches and seasons → changes action probabilities and transfer prices in later matches (substituted into the G03 formula), and early development investment is still observable in the endgame lineup and economy; verification=same-action probability diff before and after development reconciled against the price formula (the L-tier cross-stage chain).
+
+## 5. Match, Growth, and the Loop [L01–L05]
+
+- L01 Lineup and Season: 8 players initially, 5 starters, with formation, tactics, and core adjustable; a season has six rounds, and after it ends a new season can be entered with development retained.
+- L02 Substitution and Recovery: two substitutions and tactic adjustments at halftime; players recover stamina.
+- L03 Core Skill: Limited to once per match; after use, increases the probability of the next shot.
+- L04 Economy Loop: matches/missions grant resources → gacha or transfer → training, star-ups, lineup entry → next match and new season; gacha and transfer can be used independently and are linked through players and shards.
+- L05 Training Ground: Action training ground does not consume formal club resources; allows independent practice of all 17 actions.
+
+## 6. Gacha and Transfer [V01–V03]
+
+- V01 Gacha: single pull (costs 100 recruitment points), 10-pull (costs 900 recruitment points, frozen value per G04), rarity pity, SSR guaranteed on the 30th pull; duplicate cards produce shards; training and star-ups retain the original flow.
+- V02 Transfer: buy players not yet owned, who can be arranged as starters after joining the bench; price per the G03 formula; selling per G05 constraints and the 55% valuation; buyback at the full valuation, with no cost-free loop profit; every 5 shards exchange for 60 transfer funds.
+- V03 Resource Boundaries: All are in-game resources; no top-ups, no real-money transactions, no paid operations.
+
+## 7. Save and Recovery [K01–K05]
+
+- K01 Reuses the old save key, upgraded to schema2; the original v1 copy is retained before upgrading; old display names are replaced during migration (old internal player IDs, localStorage keys, and the migration table are retained for compatibility with existing saves).
+- K02 Autosave with import/export support; cross-device requires export and import.
+- K03 Refreshing the match retains the score, possession, and stamina, and pauses waiting to continue.
+- K04 Corrupted saves keep the original content and refuse further overwriting; write failures roll back; cross-page save conflicts are synchronized and then stale submissions are rejected.
+- K05 Only after confirming restart is the in-save progress cleared; cancelling leaves the state unchanged.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: A fictional modern community football era; the community team 'Green Club' from the small town of 'Qingteng Town' is striving for the City Champions League, with a six-round season determining success or failure.
+- W02 Scene Location: Qingteng Town Community Stadium—a top-down view of a 5v5 pitch, stands, and club bench; club interfaces (Gacha Room/Transfer Office/Training Ground) unfold around it.
+- W03 Player Identity and Current Task: The player is the interim head coach and manager of Green Club; current task: win the six-round season with 17 offensive and defensive actions, managing the lineup to reach the Champions League.
+- W04 Failure Cost and Ending Expression: a single loss only costs the reward difference (no hard failure state); at season end a settlement is produced from the record — winning the title promotes the club (C04 final frame “Promotion Secured”) or staying in the division to fight again (“We'll Fight Again Next Year”).
+- W05 Narrative Source: 16 fictional players each have positions and growth lines; six opponents named after city districts form the season narrative; Gacha Room = Club Youth Selection; Transfer Office = Market Window. All original.
+- W06 Visual Style and Color Materials: Bright procedural top-down art style; Main colors = Pitch Green (#5FA753 series) + Line White (#EAEFEA series) + Club Cyan (#2E8C86 series); Materials focus on flat turf and clear jersey color blocks to ensure readability on narrow screens.
+- W07 Environmental Atmosphere and Sound Language: Afternoon atmosphere of a small-town stadium—persistent stand ambient noise and whistle background noise; Sound effect language is 'whistle + dull kick sound + goal cheer + interface confirmation', all sound effects delivered according to the §9 F06 frozen list.
+- W08 Storytelling Method: Intro video (C01) introduces the club and season → Goal video (C02) as match highlights → Season Decisive Stage video (C03) bridges the narrative → Outro video (C04) concludes based on results; story serves only as packaging and does not change mechanism values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and Camera: top-down (overhead) fixed global camera (following S01/G08), no follow-scrolling; camera bounds = the pitch outer frame; on a goal it freezes and pushes in +8%, returning to the wide shot after 2 seconds; the camera is still during pause and settlement.
+- F02 Key-Action Camera Changes: goal freeze and push-in (G08); a brief 0.15-second screen shake at the instant of a successful save; no slow motion.
+- F03 Input and Latency Targets: from action button click to state feedback ≤ 100 milliseconds; speed switching ≤ 150 milliseconds.
+- F04 Persistent ambient effects: stand audience silhouette waves, corner-flag swaying, subtle turf light and shadow movement; must not obstruct action buttons or the center-circle info on the pitch.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Kickoff | Center-circle ball stationary ＋ referee whistle animation ＋ players in position | Opening whistle | Kickoff complete |
+| Possession change | Ball-carrier aura changes color (green/red/yellow) ＋ HUD possession icon switches | Short switch sound | State persists |
+| Action selection | Button highlight ＋ availability outline (probability bar shown) | UI confirm sound | Submit |
+| Action success | Ball trajectory line (0.4 s fade-out) ＋ advance/position-swap animation | Muffled kick impact (tiered by action) | Resolution complete |
+| Action failure | Ball trajectory breaks ＋ red flash cue | Low-pitched miss sound | Resolution complete |
+| Goal | Ball-in-net freeze push-in ＋ trajectory afterimage ＋ score ticker | Goal cheer ＋ whistle | Return to wide shot after 2 s |
+| Save success | Goalkeeper save animation ＋ "Save" label pop-up | Save applause | Resolution complete |
+| Foul/set piece | Foul icon ＋ set-piece spot highlight | Referee whistle (two short, one long) | Set piece taken |
+| Halftime window | Halftime banner ＋ substitution/tactics panel | Halftime whistle | Advance to second half |
+| Insufficient stamina | Stamina ring above the player turns red and flashes ＋ actions disabled | Low warning tone | Recover or substitute |
+| Resource credit | Recruit points/training coins/funds icons fly to the resource bar | Credit ding | Stops on arrival |
+| Gacha/transfer complete | Card face flip/contract stamp animation | Card flip/stamp sound | Complete |
+| Season settlement | Record board expands ＋ end frame per championship variant | Season final whistle ＋ cheer/low bass | Enter settlement panel |
+
+- F06 Key sound effect list: opening/halftime/final whistle, tiered muffled kick impacts, miss sound, cheers, save applause, switch sound, confirm sound, credit ding, card flip, stamp, low warning tone; ambient sound: stand ambience (persistent loop, during the match); loop start/end: ambience starts with match load, fades out over 0.5 s at settlement, low volume when paused; no voice-over required.
+- F07 VFX informativeness and occlusion constraints: the three-state possession aura, probability bar, and stamina ring carry gameplay information (the aura also carries an icon ＋ text, not color alone); ball trajectory lines and cheer particles ≤ 30 per single frame and must not obstruct action buttons, the score bar, or the pitch center circle.
+- F08 Audio-visual sync: kick sound syncs with the action resolution frame; whistles sync with phase event frames (`phase_change`/foul/goal); cheers sync with the goal frame.
+- F09 Screen shake: small amplitude for 0.15 s on save success; the settings screen provides "Screen Shake On/Off" (disabling does not affect judging).
+- F10 Front-end UI: title and main menu (Season/Training Ground/Gacha/Transfer/Training/Lineup/Save) → match HUD (score, possession icon, stamina ring, current phase, step hint, probability bar) → halftime panel (two substitutions/tactics) → settlement panel (rewards/rematch/advance) → pause panel (resume/speed/rematch/settings); key states carry an icon ＋ text (three-state possession, foul, stamina), not distinguished by color alone; no horizontal overflow on narrow screens (I03); auto-pause when the window loses focus.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Season Opening (Opening, 10 s, 1280×720@24fps)
+  - Trigger Timing: On first entry into the season from the main menu, 1 time per match
+  - Content and Character/Scene: Overhead view of the Ivy Town community pitch; Greenfield club players enter in formation; the flags of 6 opponent teams rise in sequence; the season's first-round kickoff whistle sounds
+  - Asset Correspondence: Pitch, player color-block kits, and team flags match the in-game versions (procedural style)
+  - Skippable: Esc/Enter to skip → go directly to the first-round match; natural completion → same
+  - State Consistency: The match clock does not advance during playback; entering state ＝ season round 1
+- C02 Key Attack/Defense · Goal (Event, 6 s, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted on the next frame after our team's first goal event of the season (1 time per match)
+  - Content and Character/Scene: Slow-motion freeze overhead replay of the shot entering the net; the trajectory afterimage draws out an arc; the stand wave surges
+  - Asset Correspondence: Pitch, ball, and players match the in-game versions
+  - Skippable: Esc to skip → return to the match and continue; natural completion → same
+  - State Consistency: Triggers only after a real goal; score and possession unchanged
+- C03 Season Decisive Stage (Transition, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted at the start of round 6, 1 time per match
+  - Content and Character Scene: The standings freeze on the final round, the promotion rival's flag and Green Club's flag hang side by side, stadium lights turn on for a night match atmosphere
+  - Asset Correspondence: Record board, pitch, and team flags match the in-game versions
+  - Skippable: Esc to skip → go directly to the round 6 match; natural completion → same
+  - State Consistency: Triggers only after genuinely advancing to round 6
+- C04 Season End (Ending, 12 s, 1280×720@24fps, end frame per championship variant)
+  - Trigger Timing: After the round 6 final-whistle settlement and before the season settlement panel, 1 time per match
+  - Content and Character/Scene: The season record board expands; the end frame follows the branch — championship (the Greenfield team flag rises onto the champion league board, with the text "Promotion to the Top Flight Succeeded") / staying in the division (players form a circle saluting the stands, with the text "We Fight Again Next Year")
+  - Asset Correspondence: Record board, team flags, and players match the in-game versions
+  - Skippable: Esc/Enter to skip → go directly to the settlement panel; natural completion → same
+  - State Consistency: The end frame matches the real season record
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: 17 attack/defense actions, key attack/defense round selection, three-state possession and phase structure (first half/halftime/second half), 6-round season and cross-season development, gacha/transfer/training/star-up economic loop, independent training-ground practice, save import/export and recovery.
+- N02 Flows and screens included in this test case: full main-menu entries, match and halftime panels, settlement and season settlement, pause (including auto-pause on focus loss), rematch and restart season.
+- N03 Presentation capabilities included in this test case: opening/goal/decisive-match/ending videos (C01–C04), all event feedback and sound effects in §9 F04–F09, and pitch atmosphere.
+- N04 Input scope: keyboard and mouse ＋ touchscreen (tap actions/pause/speed); no mandatory gamepad requirement, no online multiplayer requirement.
+- N05 Audio scope: §9 F06 frozen sound effect list ＋ stand ambience; no voice-over or background music track required.
+- N06 Presentation-layer freedom: procedural details not frozen in §9 (turf texture, audience silhouette style) and particle parameters are generation freedom and must not be evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case has no bound reference images; the planned reference images (team crests, overhead pitch layout, action button UI style, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (containing the full generation prompts) and are managed as pending prerequisite dependencies; the formal task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P3, recovery: R2, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [persistence]
+  rationale: "Upgrade rationale (M→L-Regular, 2026-10-11 review): per the prompt's requirement to inspect cross-round/season/lineup persistent state — L01 freezes 'entering a new season after the season ends while retaining development', and L08/K01-K05 freeze 'development/star level/level persist via save import/export across sessions'; the development state directly changes subsequent match action probabilities (M05 and other probability inputs) and transfer prices (G03 formula), meeting the difficulty_design §5.2 threshold 'early-game resources/equipment/growth state is retained across scenes and changes subsequent objectives, rules, available actions, or strategy' (E03 cross-stage chain); additional complexity sources: C2 economy↔match coupling, P3 cross-season persistence, R2 multi-level recovery. If judged by the single-match scope alone (no cross-match development), it would be M — but persistent development is a frozen requirement of the team package and cannot be removed, so it is upgraded to L-Regular"
+  downgrade_boundary: "If cross-season development retention and save import/export are removed (single-match, single-season independent settlement), downgrade back to M"
+  upgrade_boundary: "If multiple heterogeneous league rule sets run concurrently or a multiplayer synchronization stress axis is added, evaluate L-Stress"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 0 items (text-to-3D 0, image-to-3D 0); object task assets are: (this test case is scene-only; do not force-add object). Only 1 object allowed per item; composite objects must be split into independent tasks.
+- motion: 1 items; covered actions: pass_and_shoot.
+- video/audio/mechanic/UI: 4/10/1/1 tasks respectively; if any item is 0, it can only be an explicit N/A for this case and must not be silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,305 @@
+# "Probe Ship in Microscopic Crystals" | Vertical Bullet Hell Graze Dodge Mechanism Input Specification
+
+```yaml
+case_id: G007
+base_case_id: G007
+title: Probe Ship in Microscopic Crystals
+category: Shooter / Tactical
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1007
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Probe Ship in Microscopic Crystals"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added low-speed precision mode and graze→screen-clear supplement linkage mechanisms, world settings W01–W08, presentation feedback F01–F10, opening/cumulative reward/settlement videos C01–C03, positive scope lists N01–N06, reference image bindings A01–A02; and corrected old version oracle ② contradictory numerical examples of "4 pixel hit" and ≤2 hit threshold, changed to 1 pixel hit + 3 pixel graze boundary example, hit ≤2 / graze ≤8 thresholds themselves remain unchanged).
+- Running Engine: **Godot 4.x (Windows Desktop Build)** (Engine field in this spec, rubric, and asset task JSONL for mechanic/ui/pipeline tasks remains consistent, engine uniquely frozen). Reason for choice: GPUParticles and custom rendering suit high-density bullet hell, graze sparks, screen-clear shockwave and other VFX needs; vertical scrolling mixing 3D models (probe ship, crystal pillars, crystal vein nodes) with 2D logic judgment is maturely implemented with orthographic camera, GLB import pipeline is stable (shooting and action logic remain lightweight, no expansion to online or high-density VFX). Platform: Windows desktop build, 1280×720 canvas (fullscreen capable). Camera: Main camera is orthographic, fixed non-following (see §9 F01), 3D scene elements layered on Z-axis to form parallax. Input: Keyboard (see §4). Build Launch Method: Godot 4.x open project → Build Windows Desktop package → Browser or local headless launch to enter title; Verification requirement: Build product must re-test §4 I07 input latency (≤50ms) and fixed_seed reproduction (G02/G09) on target platform, 3D asset import check executed per rubric §6.
+- Originality Boundary: All names, mecha, bullet patterns, scenes, copy, and art in this work must be original, not using names, mecha, or designs from any commercial works (Probe Ship "Dust Needle", Star Marrow Crystal, Resonance Pulse are all original terms for this test case).
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Scoremap instances > Generator free supplements; Unspecified values can serve as explicitly marked configuration defaults, not disguised as established requirements of this text.
+- This document is for game generation models, aiming to output an operable vertical fixed bullet hell dodge game; existence of document does not equal gameplay completion, static pages, class names, or demo videos cannot alone prove playability. Scoremap is a deterministic timeline (G02), any task-critical goal can be achieved through normal operation, no permanent deletion caused by random failure.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 2D vertical fixed bullet-hell shooter (pure dodge-and-score puzzle), single-player single-screen. Capabilities included in this test case: 90-second single-chart three-mode bullets, graze scoring, slow precision mode (hitbox and graze range display), screen-clear resource management (initial 2 uses + graze cumulative replenishment, stock cap 3 uses), opening/cumulative reward/results videos, micro-crystal internal theme presentation layer.
+- S02 Core Loop in one sentence: Micro-movement control (normal/slow switch) → close-range grazing → scoring and screen-clear resource replenishment → survival progression → results.
+- S03 Flow: Title Screen → Opening Video C01 → Scoremap Start (90 seconds) → Three-mode bullet pattern cycle progression → Survive to end → Victory Settlement (C02) → Restart; Lives exhausted → Failure Settlement → Restart.
+- S04 Minimum Complete Flow: Title, playable dodging, scoring HUD, victory settlement, failure settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: 3 Lives exhausted → Failure Settlement one-click restart (full reset, see V03); Esc pause at any time in scoremap and choose restart.
+
+## 2. Complete Core Loop and Stages [S06–S12]
+
+Full Cycle: Launch and Title → Scoremap Start → Bullet Pattern Cycle Progression → Survive to End and Victory Settlement → Failure Settlement → Pause → Restart. Six elements for each stage are as follows (referencing corresponding rules in spec §3–§7 and §9):
+
+- S06 Startup and Title
+  - input: System startup load complete (triggered by: system); Player presses Enter or clicks "Start"
+  - precondition: Build is launchable and resources loaded (rubric D3 assertion)
+  - state_change: Game enters "Title" state
+  - feedback: Title screen presented per §9 F10 (Start/Settings/Exit, engine version number)
+  - next_actions: Enter "Scoremap Start"
+  - outcome: No cross-game state written (see V04)
+- S07 Scoremap Start
+  - input: Player confirms start (triggered by: player); System triggers opening video C01 (triggered by: system)
+  - precondition: Title screen ready and player has selected start
+  - state_change: First play C01 (once per entry from title to scoremap, see §10); After playback completes or is skipped, enter "Scoremap In Progress" initial state — Probe Ship at (640,648), Lives 3, Screen Clear Resources 2, graze count 0, graze cumulative 0, Score 0, Scoremap Timer 0
+  - feedback: C01 presented per §10; Then HUD ready with seven items per I06 (§9 F10)
+  - next_actions: Enter "Bullet Pattern Cycle Progression"
+  - outcome: Scoremap timer starts advancing from 0; Initial state consistent with G01 frozen values
+- S08 Bullet Pattern Cycle Progression (Core Stage)
+  - input: System generates and advances bullet patterns according to scoremap timeline (seed frozen, G02) (triggered by: system); Player inputs direction/Shift/B per §4 I01 (triggered by: player)
+  - precondition: In scoremap in-progress state and not paused/settling
+  - state_change: Settle per §6 M01–M06 — Bullet pattern generation and movement, graze scoring and accumulation, screen clear consumption and graze supplement conversion, low-speed switch, hit and respawn, scoremap timer advancement
+  - feedback: Present event-by-event per §9 F05/F06 (graze sparks + graze sound, low-speed switch, hit flash white + shatter sound, screen-clear shockwave + rumble + screen shake, etc.)
+  - next_actions: Survive to 90 seconds → "Victory Settlement"; Lives reach zero → "Failure Settlement"; Esc → "Pause"
+  - outcome: In-game state evolution; No cross-game writing (see V04); Win/loss same-frame judgment per G10
+- S09 Survive to the End and Victory Settlement
+  - input: Triggered by the system when the chart timer reaches 90.0 seconds (trigger source: System); player presses Enter to confirm subsequent actions
+  - precondition: V01 holds (survived to 90 seconds and HP is not zero; same-frame adjudication prioritizes defeat according to G10)
+  - state_change: Play C02 first (once per game), then enter the "Victory Settlement" panel; bullet patterns and timer are frozen
+  - feedback: F05 Victory line; settlement panel displays Total Score = 1000 + Σgraze, graze count, and time elapsed
+  - next_actions: Restart (full reset) / Return to Title
+  - outcome: No cross-game writes (see V04)
+- S10 Failure Settlement
+  - input: Triggered by the system when HP reaches zero (trigger source: System); player presses Enter to restart
+  - precondition: V02 holds (HP 3 depleted)
+  - state_change: Enter "Defeat Settlement" state; screen freezes, bullet patterns freeze
+  - feedback: F05 Defeat line; defeat panel states reason "Energy Shield Depleted" and provides a one-click restart entry
+  - next_actions: One-click restart (V03 full reset then directly enters chart playback, without replaying C01)
+  - outcome: This match's state cleared, no cross-match side effects
+- S11 Pause
+  - input: Player presses Esc; automatically triggered by the system when the window loses focus (trigger source: Player/System)
+  - precondition: In chart playback state
+  - state_change: Pause overlay opens; gameplay input, bullet pattern progression, and chart timer are all frozen (G08)
+  - feedback: Pause panel (Resume/Restart/Return to Title/Settings, including camera shake toggle)
+  - next_actions: Esc or "Resume" → Return to chart playback
+  - outcome: Frame-by-frame state after resuming is consistent with before pausing (no drift in G08)
+- S12 Restart
+  - input: Player selects Restart in the settlement or pause panel (Enter/Button)
+  - precondition: In Victory Settlement, Defeat Settlement, or Pause state
+  - state_change: Full reset according to V03 (HP 3, Clear Screen charges 2, graze count/cumulative, score, chart timeline, ship position) then directly enter chart playback
+  - feedback: HUD values return to initial state; chart reproduces according to seed (G02/G09)
+  - next_actions: Enter "Bullet Pattern Cycle Progression"
+  - outcome: Old game data is completely cleared and does not carry over to the new game (rubric D3 recovery assertion)
+
+## 3. Numerical Standards and Global Rules [G01–G10]
+
+- G01 Unified Scale and Speed Baseline: Logical resolution 1280×720 (logical pixels), origin (0,0) at top-left, x to the right, y downward. Hitbox = Probe collision core, center coincides with ship model origin, radius 2 logical pixels; Hit determination = distance between bullet center and hitbox center ≤ 2 logical pixels; Graze window = 2 < distance ≤ 8 logical pixels. Probe normal speed 300 logical pixels/second, low-speed precision mode 150 logical pixels/second (halved); movement has no inertia (releasing key stops immediately in the same frame, G07). Ship movable range x∈[16,1264], y∈[64,688] (top 64 logical pixels are HUD safe zone). Initial position and respawn position are both (640,648). Score, HP, Clear Screen resources, and graze count are all integers.
+- G02 Bullet Pattern Three Modes and Chart Timeline (frozen values for this package): Mode A "Crystal Ring Diffusion" — every 1.2 seconds, emit a ring of 12 bullets from three points at the top of the screen (10-second segment); Mode B "Prism Line Direct Fire" — five columns of equal-speed straight-line bullet streams (10-second segment); Mode C "Spiral Crystal Column" — dual-arm rotating bullets (10-second segment); three segments cycle A→B→C for three rounds covering 90 seconds (exact timeline and generation parameters see §5 L02). Bullet sequence is frozen by fixed_seed=1007: chart generation parameters are deterministic formulas; all random perturbations in implementation (micro-jitter, decorative scatter) must be driven by this seed; same seed double-run bullet state frame-by-frame diff=0.
+- G03 Graze Scoring (frozen values for this package): First time each bullet enters the graze window → graze +10 points (same bullet not counted repeatedly); high risk high reward for close calls. HUD Score = cumulative in-game score (initial 0, +10 per graze); Victory Settlement Total Score = Survival Base 1000 + Σgraze.
+- G04 HP and Clear Screen Consumption (frozen values for this package): HP 3; Hitbox hit → −1 HP + Respawn (return to (640,648)) + 2 seconds respawn invincibility; Clear Screen resources initial 2 uses, B key consumes 1 use: clear all existing bullets on screen and grant 2 seconds invincibility; HP depletion results in defeat. During Clear Screen, bullets dissipate into score particles as a presentation layer effect (F05), not changing the G03 settlement formula.
+- G05 graze→Clear Screen Replenishment Linkage (v3 new frozen value): graze cumulative amount (graze_meter) accumulates +10 synchronously with each graze event; Conversion condition = graze_meter ≥ 500 and Clear Screen resource stock < 3, if met execute conversion: graze_meter −500, Clear Screen resource +1, repeat judgment in the same frame until condition is not met; Stock cap 3 — when cap is reached, conversion pauses, graze_meter continues to accumulate without loss, waiting for stock to decrease due to B consumption then immediately perform pending conversion in the same frame according to the same rule. Conversion source is limited to graze events (Survival Base Score 1000 and other bonus points do not accumulate meter).
+- G06 Low-Speed Precision Mode (v3 new frozen value): Hold Shift → Probe speed instantly halves from 300 to 150 logical pixels/second (effective same frame, no transition interpolation delay), and simultaneously display hitbox (2px white dot + outer ring) and graze range (8px cyan ring); Release Shift instantly restores normal speed and hides above displays. Low-speed mode only changes movement speed and display, not hit/graze thresholds or any scoring rules.
+- G07 Control Feel and Input Latency (v3 new frozen value): Movement has no inertia (key press start and key release stop are immediate, no acceleration/sliding curve); Key press to corresponding visual feedback ≤ 50 milliseconds (bullet dodging questions rated as fighting/rhythm game tier); Low-speed switch is immediate (Shift press/release effective same frame); Clear Screen is immediate (B press settled same frame, no wind-up). Continuous "shua shua" scanning sound and score number jumping during graze; Brief full-screen white flash + shattering sound when hit; Screen shake + bullets dissipating into score particles during Clear Screen (presentation details frozen in §9 F05/F06/F09).
+- G08 Pause, Focus Loss, and Simulation Time Standard: Esc pause freezes bullet pattern progression, chart timer, and all gameplay inputs; Window focus loss automatically pauses; No game timer advances during pause, settlement, or video playback; UI transitions do not trigger gameplay logic; Frame-by-frame state after resuming is consistent with before pausing (no drift).
+- G09 State Transfer Oracle (independently verifiable, any deviation is FAIL):
+  - ① Graze Edge: Bullet center passes hitbox center at distance 6 pixels (2 < 6 ≤ 8) → generates graze event (+10 points, graze_meter +10), no HP change, trajectory unchanged.
+  - ② Inner Graze Edge: Passes at distance 3 pixels (2 < 3 ≤ 8) → same graze +10 and no damage.
+  - ③ Hit Edge: Distance 1 pixel (≤2 hit determination) → −1 HP, this bullet does not generate graze, respawn to (640,648) with 2 seconds invincibility. (v3 Correction: Old version "distance 4 pixels hit" contradicted ≤2 threshold, rewritten for threshold consistency.)
+  - ④ Resource Linkage Oracle (hardcoded): graze cumulative 500 → Clear Screen uses +1, cap 3. Start with Clear Screen 2: graze_meter reaches 500 → stock 3, meter resets to 0; Continue accumulating to 500 when stock is already 3 → no conversion, meter retains 500 pending; Press B consumes 3→2 → same frame pending conversion 2→3, meter 500→0.
+  - ⑤ Reproduction: Same seed=1007 double-run to 30 seconds export bullet snapshot → frame-by-frame diff=0.
+- G10 Priority and Same-Frame Adjudication (v3 new frozen value): Same-frame multi-events settled in fixed order — ① Clear Screen consumption (B) first: bullets dissipated on Clear Screen frame no longer participate in hit determination; ② Hit determination (≤2); ③ Graze events and G05 conversion (pending conversions after consumption settled in this step); ④ End point and HP settlement: When chart timer reaches 90.0 seconds and HP reaches zero simultaneously in the same frame, defeat takes priority (hit side priority). Pause and settlement states block all gameplay inputs (I04).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: Arrow keys or WASD = 8-directional movement; Shift (hold) = Low-Speed Precision Mode; B = Clear Screen (consumes 1 resource); Esc = Pause/Close Panel; Enter = Confirm, Restart in settlement interface.
+- I02 Input Semantic Boundary: When Clear Screen resource is 0, pressing B → Invalid (no state change, no Clear Screen effect, only plays short denial sound F05); Hitbox hits are invalid during respawn invincibility (graze window accumulates normally); Gameplay keys are invalid and have no side effects during Pause/Settlement/Video Playback.
+- I03 Keyboard as Complete Input Method: All gameplay and interface operations in this title can be completed using only the keyboard.
+- I04 Input Priority: Pause and Settlement states block all gameplay inputs; Gameplay keys do not bleed through when panels are open; Same-frame multi-inputs settled in fixed order per §3 G10 (Clear Screen → Hit → Graze/Conversion → End Settlement).
+- I05 Focus and Focus Loss Rules: Click canvas to capture input focus; Panel layer blocks click-through; Window focus loss automatically pauses (consistent with §3 G08 standard, does not depend on pause key).
+- I06 UI states that must be displayed (7 HUD items, cross-referenced with rubric): Score (cumulative in-game score), graze count, graze-to-screen-clear cumulative progress (0–500 progress bar), screen-clear resource reserve (icon + number), lives (icon + number), chart progress (remaining seconds or 0–90 progress bar), slow mode indicator (current movement speed status).
+- I07 Input Latency Target: Key press to corresponding visual feedback (movement/low-speed switch/Clear Screen/denial feedback) ≤ 50 milliseconds (G07); Settings interface must display current frame rate for latency verification.
+
+## 5. Chart and Content List [L01–L04]
+
+- L01 Generated Objects: Probe "Dust Needle" 1 (player unit, visible hitbox; 3D model generated per reference image, procedural rigid body animation — tilt and propulsion light points, skeletal animation is not a frozen requirement), several three-mode bullet patterns (A ring 12 bullets blue-white / B straight bullets energy cyan / C spiral bullets crystal purple, visually distinguishable bullet bodies for three modes), several floating crystal pillars and crystal vein pulse nodes (crystal interior background elements, 3D models), HUD (I06 seven items), VFX items (graze sparks, Clear Screen shockwave, hitbox hit flash, full-screen white flash layer, dissipating score particles), Crystal Interior Environment Resonance Scene (3D scene assets, reference image binding see §12 A02).
+- L02 Chart Data (90-second single-scroll chart; time t starts at 0 from chart start, unit seconds; bullet speed unit logical pixels/second; generation parameters are deterministic formulas, random perturbations can only be driven by fixed_seed=1007):
+
+```text
+Segment Cycle (three rounds): A[0,10) → B[10,20) → C[20,30) → A[30,40) → B[40,50) → C[50,60) → A[60,70) → B[70,80) → C[80,90]
+Mode A "Crystal Ring Diffusion": Every 1.2 seconds within segment, simultaneously emit ring of 12 bullets from three points at top of screen (320,-20)/(640,-20)/(960,-20); Bullet speed 120; Bullet visual diameter 10.
+Mode B "Prism Line Direct Fire": Every 0.4 seconds within segment, five columns (128,-20)/(384,-20)/(640,-20)/(896,-20)/(1152,-20) each fire 1 straight bullet; Bullet speed 200; Bullet visual diameter 8.
+Mode C "Spiral Crystal Column": Dual arms emit from (640,-20), every 0.15 seconds each arm fires 1 bullet, two arms phase difference 180°; Launch angle starts at 90° (vertically down) and cumulatively rotates +6° per shot; Bullet speed 160; Bullet visual diameter 8.
+Off-screen Determination: Recycle if bullet center y > 740 or x ∉ [-40,1320].
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements referenced in this spec §3–§9 (Title/HUD/Victory Settlement/Defeat Settlement/Pause Panel, Video Playback Layer) and interactables (Probe, Hitbox/Graze Range Display, Clear Screen Trigger, Bullet Patterns) exist by category and are accessible at runtime; Quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Numerical values and quantities explicitly written in this spec are frozen requirements (Hit/Graze thresholds, speed, three-mode parameters, resource values, video and F05/F06 performance list); Decorative shapes, color details, particle parameters, and timbre choices outside §9 F04 are generation freedom and must not be evaluated as missing; Implementation defaults must be clearly marked and comply with core mechanics.
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Fixed Bullet Pattern Three Modes (Main Mechanic)
+  - input: Chart timeline (trigger source: System, seed frozen)
+  - precondition: In chart playback state (not Pause/Settlement/Video)
+  - state_change: Generate bullet patterns according to G02/L02 three-mode segment cycle and advance bullet positions frame-by-frame
+  - observable: Frame-by-frame bullet state snapshot; same seed double-run diff=0 (G09 ⑤)
+  - invalid_case: Do not generate or advance during Pause/Settlement/Video; Off-screen bullets are recycled, do not generate graze or hit
+  - recovery: Chart timeline and bullet state fully reproduce according to seed after restart (V03)
+- M02 Graze Scoring
+  - input: Bullet center enters graze window 2 < distance ≤ 8 (trigger source: System)
+  - precondition: This bullet has not been counted for graze in this game; In chart playback state
+  - state_change: graze +10 points (HUD score and graze count +1); graze_meter +10 (G05); Does not change trajectory, does not affect HP
+  - observable: Graze event (including bullet ID and distance), score log, graze sparks and "shua shua" sound (F05)
+  - invalid_case: Bullets already counted do not count again upon re-entering window; Hit bullets (≤2) do not generate graze; No judgment during pause
+  - recovery: No failure state; Full reset on restart
+- M03 Clear Screen Consumption and HP
+  - input: B key Clear Screen (trigger source: Player); Hitbox hit (trigger source: System)
+  - precondition: Clear Screen requires resource stock ≥ 1; Hit requires non-invincible state and distance ≤ 2
+  - state_change: Clear Screen → Clear all existing bullets on screen, resource −1, 2 seconds invincibility; Hit → −1 HP, respawn to (640,648), 2 seconds invincibility
+  - observable: clear / life_lost events, resource and HP logs, Clear Screen shockwave or white flash feedback (F05)
+  - invalid_case: B has no side effects when resource is 0 (only denial sound); Hits are invalid during invincibility; B and movement are invalid during Pause/Settlement
+  - recovery: HP depletion leads to V02 Defeat Settlement; Clear Screen has no failure state
+- M04 graze→Clear Screen Replenishment Linkage (v3 new)
+  - input: Graze event cumulatively triggers conversion (trigger source: System)
+  - precondition: graze_meter ≥ 500 and Clear Screen resource stock < 3 (G05)
+  - state_change: graze_meter −500, Clear Screen resource +1, repeat judgment in same frame until condition not met; Conversion pauses when stock reaches 3, meter continues to accumulate; Pending conversion executes immediately in the same frame when B consumption reduces stock; Play cumulative reward video per §10 C03 when first conversion is achieved per game (once per game, bullet patterns and chart timer frozen during playback)
+  - observable: clear_charge_gained event (including stock after conversion), HUD Clear Screen remaining +1 flash, graze progress bar rewind, C03 play start/end events
+  - invalid_case: Non-graze sources (Survival Base 1000) do not accumulate meter; No conversion and no event when meter < 500 or stock is full at 3
+  - recovery: No failure state; meter=0 and resources return to initial 2 after restart
+- M05 Low-Speed Precision Mode (v3 new)
+  - input: Hold / Release Shift (trigger source: Player)
+  - precondition: In chart playback state
+  - state_change: Speed 300→150 same frame as press, display hitbox (2px white dot + outer ring) and graze range (8px cyan ring); Restore normal speed and hide display same frame as release; Thresholds and scoring rules unchanged (G06)
+  - observable: focus_mode event (on/off), HUD low-speed indicator, on-screen hitbox and graze ring display
+  - invalid_case: Shift has no gameplay side effects during Pause/Settlement/Video; No event if released state is released again
+  - recovery: Return to normal speed and hide display after restart
+- M06 Chart Progression and End Point Determination
+  - input: Simulation clock advancement (trigger source: System)
+  - precondition: In chart playback state and not paused
+  - state_change: Chart timer advances according to real simulation time to 90.0 seconds → Trigger end point determination (V01, same-frame adjudication per G10)
+  - observable: Chart progress (HUD), survive event
+  - invalid_case: Timer frozen during Pause/Settlement/Video; No overtime failure state (chart is total duration)
+  - recovery: Timer resets to zero and reproduces according to seed after restart
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: Survive until the 90-second chart endpoint (timer reaches 90.0 seconds and lives are not depleted; if conflicting with life depletion on the same frame, G10 failure takes precedence) → Victory Results, play C02 first, panel displays Total Score = 1000 + Σgraze, graze count, and time elapsed.
+- V02 Failure Condition: Lives 3 depleted → Failure Results; no timeout failure state (chart duration is total duration); adjudicated by G10 if on the same frame as the endpoint.
+- V03 Recovery Semantics: One-click restart from failure results; full reset of lives (3), screen-clear resources (2), graze count and cumulative (0/0), score, chart timeline, and craft position; entire match reproducible with same seed (G09 ⑤). Quick restart enters chart directly, does not replay C01.
+- V04 persistent_state: None (full reset on restart; no cross-match unlocks, no collectibles, no leaderboards).
+- V05 persistent_state lifecycle: Current action-level state is settled immediately; current match-level state (score/graze/resources/lives/timer) is retained within the match and cleared on restart; no cross-match state retention.
+- V06 Soft-lock and unreachable handling: No permanent soft-locks—the chart follows a fixed timeline, allowing continued operation via movement, slow mode, or screen clear at any time, or active pause and restart; when a judgment is deemed unreachable, it is settled according to the V02 failure semantics rather than waiting indefinitely; restarting from the settlement screen is the final recovery path.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Mid-22nd century deep space exploration era; Exploration Agency discovers giant crystal "Star Marrow Crystal" with abnormal energy storage properties in asteroid belt, launches "Micro-Shrink Penetration" survey plan to clarify its internal energy structure.
+- W02 Scene Location: Inside a basketball-court-sized Star Marrow Crystal—lattice dome, suspended crystal pillars, glowing crystal veins form a deep crystal cave; Internal crystal energy pulses periodically as free-floating "Energy Orbs", which are the bullets seen by players; 90 seconds corresponds to one complete pulse cycle, evacuation window opens at end of cycle.
+- W03 Player Identity and Current Mission Motivation: Player pilots micro-shrunk probe vessel "Dust Needle" to perform penetration survey: collect pulse data by approaching energy orbs within one complete pulse cycle (graze = close-range high-resolution scan, closer means more valuable data), release vessel-mounted "Resonance Pulse" (screen clear) to disperse surrounding energy orbs when they threaten the vessel, and survive until evacuation window opens.
+- W04 Failure cost and ending expression: Failure = depletion of the probe's energy shield (3 lives), resulting in loss of contact with the hull inside the crystal (failure settlement screen freeze); Victory = end of the pulsation cycle, opening of the evacuation window, with the "Dust Needle" exiting the crystal with collected data (C02 settlement video).
+- W05 Narrative Origins: Energy Orbs = free energy from the periodic surges of crystal veins (hence they continuously flow in, with patterns shifting according to the pulse phase); Graze Scoring = obtaining high-resolution data by scanning in close proximity; Screen Clear = a one-time dispersal using the craft-mounted resonance pulse device (hence it is a limited resource); Low-Speed Precision Mode = shutting down the main propulsion flame and using only attitude control micro-thrusters to trade for scanning precision (hence the hitbox and scanning range are displayed); Crystal Pillars and Crystal Vein Nodes = structural components of the crystal caverns. All original content; no naming or designs from any commercial works are used.
+- W06 Visual Style and Color Materials: Magnificence of crystal cave at micro scale; Main colors = Dark blue-purple base (#1B1E3C series) + Crystal Blue (#4A5FD9 series) + Energy Cyan (#9BE8FF series) + Data Gold (#F2C14E series); Probe vessel is white matte alloy + gold trim; Three mode projectiles distinguishable: A Ring Bullet Blue-White (#CFE3FF), B Straight Bullet Energy Cyan (#9BE8FF), C Spiral Bullet Crystal Purple (#B48CFF); Graze sparks gold, screen clear shockwave cyan-white (#DFF6FF), hitbox hit flash red-white (#FF5A5A).
+- W07 Environmental Atmosphere and Sound Language: Low-frequency resonance ambient sound inside crystal (constant loop), continuous "swish-swish" scanning sound as energy orbs pass vessel, shield cracking sound, resonance pulse roar; Overall atmosphere "deep micro-magnificence + tension-reward feeling of grazing bullets"; All sound effects delivered per §9 F06 freeze list.
+- W08 Storytelling method: Opening video C01 (miniaturized entry into the crystal interior) introduces the mission → Cumulative reward video C03 and in-match HUD/F05 event feedback carry the process narrative (data collection progress and resource status) → Settlement video C02 concludes; the story serves only as packaging and pacing, without altering any mechanical values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and camera: The main camera is a fixed orthographic camera, with the entire 1280×720 play area visible, no following, no panning; background 3D scene elements (crystal pillars, crystal veins) are arranged in layers along the Z-axis to create parallax, with the camera stationary; camera boundaries = bounding rectangle of the play area; FOV is not applicable (orthographic).
+- F02 Key operation camera changes: Brief camera shake during screen clear (see F09); full-screen white flash upon being hit (F05 hit row); camera remains completely stationary in slow mode (to ensure judgment readability); settings provide "Camera Shake On/Off" (disabling does not affect judgments).
+- F03 Input and latency: See I07 (≤50ms) and G07 input freeze; feedback latency for grazing, slow mode, and screen clear is verified under the same standards.
+- F04 Persistent environmental effects: Slowly flowing light in crystal veins, floating crystal dust particles (low density, not obstructing bullet patterns or judgment points), slight floating of background crystal pillars; purely presentational, not involved in judgments.
+- F05 Event feedback table (Event → Visual effect → Sound effect → End condition, all are frozen requirements; grazing sparks, screen clear shockwave, and judgment point hit flash are mandatory):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Grazing (graze +10) | Golden spark particles at the outer edge of the judgment point + bouncing score number "+10" | Continuous "swish" scanning sound (one per event, forming a string when dense) | Particles dissipate and stop after 0.2 seconds |
+| Slow mode activated | Display white dot at judgment point + 8px cyan ring for grazing range; HUD slow mode indicator lights up | Slow mode switch prompt sound (short) | Hidden on the frame Shift is released |
+| Judgment point hit (being hit) | Brief full-screen white flash for 0.1 seconds + red-white flash at the hit judgment point + hull shattering effect | Shattering sound (crystal breaking feel) | White flash ends after 0.1 seconds, respawn begins |
+| Respawn invincibility | Hull flashes semi-transparently | Invincibility prompt sound | Restores immediately after 2 seconds of invincibility end |
+| Graze meter reaches 500, replenishes screen clear | HUD screen clear reserve icon flashes +1 | Supply confirmation sound (short rising tone) | Icon flashes for 0.3 seconds |
+| Screen clear (B consumption) | Cyan-white expanding ring shockwave + full-screen bullets dissipate into golden score particles flying toward the score area + screen shake | Screen clear roar (low-frequency impact) | Stops when the shockwave expands off-screen |
+| Screen clear invalid (resource 0) | No state change, no screen clear effect | Short negative sound | Immediate |
+| Pause/Resume | Overlay opens, bullet patterns freeze | Pause prompt sound | Stops upon resume |
+| Victory (endpoint reached) | Evacuation light gate opens, HUD fades out | Victory prompt sound | Stops upon entering settlement panel |
+| Failure (lives reach zero) | Screen dims + shattered crystal residues | Low-pitched failure sound | Stops upon entering failure panel |
+
+- F06 Key sound effect list (9 one_shot + 1 ambient loop, all are frozen requirements): Grazing scan sound, slow mode switch sound, hit shattering sound, respawn invincibility prompt sound, screen clear roar, screen clear invalid negative sound, screen clear replenishment confirmation sound, victory settlement sound, failure settlement sound; Ambient loop: Low-frequency resonance inside the crystal (fades in at chart start, lowers volume during pause, fades out over 0.5 seconds during settlement/return to title, no popping at seams); No voiceover requirements (dialogue presented as text).
+- F07 VFX informativeness and occlusion constraints: Judgment point and 8px grazing ring are informational VFX, must be clearly distinguishable in slow mode; Grazing sparks, screen clear shockwave, and score particles must not occlude the judgment point, grazing ring, or HUD; Respawn invincibility is represented by semi-transparent hull flashing, must not be obscured by effects (standard for hidden state not being leaked by effects: remaining invincibility duration is not additionally displayed as numbers, only via flashing); Total particles per frame ≤ 60.
+- F08 Audio-visual synchronization: Grazing sound and sparks start and end on the same frame; Screen clear roar and shockwave start and end on the same frame; Shattering sound and white flash on the same frame; Supply confirmation sound and icon flash on the same frame.
+- F09 Screen shake: Screen shakes only during screen clear (amplitude 4 logical pixels, duration 0.3 seconds, exponential decay); Being hit uses full-screen white flash, no screen shake; Settings provide "Camera Shake On/Off" (default on, disabling does not affect judgments or scoring).
+- F10 Front-end interface: Title (Start/Settings/Exit) → HUD (I06 seven items: Score, graze count, graze progress bar 0–500, screen clear reserve, lives, chart progress, slow mode indicator) → Victory settlement (Total score = 1000 + Σgraze, graze count, time used, Restart/Return to Title) → Failure settlement (Reason "Energy shield depleted", One-click Restart/Return to Title) → Pause panel (Continue/Restart/Return to Title/Settings); Key states use both icons and text (screen clear reserve "Pulse" icon + number, life hull-shaped icon + number, slow mode "Slow" label), not relying solely on color distinction; Window loses focus automatically pauses (consistent with I05).
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Shrink-Penetrate Crystal Wall (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, before entering the chart from the title screen (not replayed on quick restart after failure/settlement)
+  - Content and Character/Scene: Star Marrow Crystal giant crystal glowing with blue-purple light in deep space asteroid belt; White probe vessel "Dust Needle" inside exploration capsule shrunk to dust scale by micro-beam, then penetrates crystal surface at high speed; Cut to inside crystal—lattice dome, glowing crystal veins and suspended crystal pillars unfold in depth, energy orbs float like star clusters
+  - Asset correspondence: Probe "Dust Needle", crystal interior scene, and in-game models/textures share the same source design (generated from the same style description, see §12 A01/A02)
+  - Skippable: Esc/Enter to skip → directly enter chart start (S07 initial state); Natural completion → enter chart start
+  - State consistency: Chart timer and any game state do not advance during playback; this match starts from the initial frozen state
+- C02 Evacuation and Data Transmission (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, upon achieving 90-second survival victory, before the victory settlement panel appears
+  - Content and Character/Scene: The energy orbs inside the crystal gradually fade; an evacuation light gate emerges through the crystal surface; the "Dust Needle" leaves a golden scanning light trail as it passes through the remaining cluster of energy orbs toward the light gate; upon exiting the crystal, it instantly restores to its original scale; data light streams transmit back to the exploration pod screen; the crystal surface slowly heals behind it
+  - Asset correspondence: Probe and crystal scene share the same source as in-game assets
+  - Skippable: Esc/Enter to skip → directly enter victory settlement panel; Natural completion → enter victory settlement panel
+  - State consistency: Triggers only after truly achieving V01, consistent with actual game progress; no game timer advances during playback
+- C03 Resonance Reserve Ready (Event, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, at the instant of the first `clear_charge_gained` event (graze_meter first reaches 500 and converts to screen clear +1)
+  - Content and Character/Scene: The frame briefly freezes at the moment the probe "Dust Needle" grazes a bullet; the bow scanning ring converges into a stream of golden data, injecting into the side pulse slot—the pulse slot icon changes from gray to bright, and a "+1" floating emblem pops up; background crystal veins ripple with cyan-gold waves as the data flows in
+  - Asset correspondence: Probe "Dust Needle", pulse bar HUD icon, and in-game models/UI share the same source design
+  - Skippable: Esc/Enter to skip → directly resume chart progression (resource +1 already applied); Natural completion → resume chart progression
+  - State consistency: Triggers only after the first true graze→screen clear conversion; bullet pattern progression and chart timer freeze during playback, gameplay input buffer is cleared, and bullet patterns and timer restore to their pre-freeze state instantly upon playback end
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: 90-second vertical fixed bullet pattern pure avoidance, grazing scoring (+10 per bullet), slow precision mode (half movement speed + display of judgment point/grazing range), screen clear resource management (initial 2 uses + 1 replenishment per 500 accumulated graze, max stock 3), lives and respawn invincibility, chart endpoint victory settlement; players can achieve all gameplay goals through pure maneuvering (movement/slow mode/screen clear), with victory not dependent on shooting or destruction behaviors.
+- N02 Process and interface capabilities included in this test case: Title, opening video, chart progression, victory settlement, failure settlement, pause (including auto-pause on loss of focus), one-click restart, and return to title.
+- N03 Presentation capabilities included in this test case: C01–C03 videos, three mandatory VFX (grazing sparks/screen clear shockwave/judgment point hit flash), full-screen white flash on hit, screen shake on screen clear and bullet dissipation into score particles, ambient resonance and all F06 sound effects, crystal interior thematic presentation layer.
+- N04 Input scope: Keyboard (Arrow keys/WASD/Shift/B/Esc/Enter) is the complete input method, all gameplay and interfaces can be completed using only the keyboard; Controller/touch are presentational extensions, not included in the acceptance denominator.
+- N05 Audio scope: §9 F06 frozen sound effect list (9 one_shot + 1 ambient loop) + crystal interior ambient sound; No voiceover requirements (dialogue and instructions presented as text).
+- N06 Presentational freedom: Bullet color details, decorative shapes, particle parameters, timbre selection, and UI skins not frozen in §9 are generation freedoms, handled under L04 standards, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/probe_craft.png` → Bound object: Probe "Dust Needle" (L01 player unit) → Usage: image-to-3D input (generation reference for 3D_object task input_mode=image_to_3d, shape based on reference image).
+- A02 `images/crystal_background.png` → Bound scene: Crystal interior geode (W02/L01 chart background) → Usage: Scene art reference (image_file for 3D_scene task, hard layout constraints see asset_task_plan.json scenes.layout_constraints).
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (micro-movement → grazing scoring → screen clear resources → survival progression → settlement); bullet patterns/grazing/screen clear are all within the avoidance system. The new slow precision mode in v3 (input → movement speed/display) and graze→screen clear replenishment linkage (graze accumulation → resource replenishment) are both intra-match rules within the avoidance system, with no cross-system causal chains, no cross-match state, maintaining C1/P0 and S tier; high-density bullet pattern concurrency but fixed mode (within B2 limit, isomorphic rules)"
+  downgrade_boundary: "Remains S (simpler) even after single-mode slow bullet patterns"
+  upgrade_boundary: "If grazing/screen clear results alter subsequent bullet pattern rules or introduce cross-match growth, upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 3 (text-to-3D 2, image-to-3D 1); object task assets are: probe_craft, crystal_pillar, vein_pulse_node. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 1; covers action: probe_scan_pulse.
+- video/audio/mechanic/UI: 3/10/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

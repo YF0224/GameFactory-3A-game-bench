@@ -1,0 +1,322 @@
+# "Silent Infiltration of the Blackout Archive Facility" | Stealth Mechanism Input Specification
+
+```yaml
+case_id: G009
+base_case_id: G009
+title: Silent Infiltration of the Blackout Archive Facility
+category: Shooter / Tactical
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1009
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Silent Infiltration of the Blackout Archive Facility"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added world setting, camera input, performance feedback, video and positive range list; added emergency lighting cycle and takedown exposure mechanism); Running Engine: **Unity 2022.3 (URP Rendering Pipeline)** — Reason for selection: Lighting for dark stealth (emergency light on/off cycles) and line-of-sight occlusion are implemented with a controllable overhead using URP real-time light + baked light combination; target platform is Windows desktop build; Camera: Top-down fixed angle (zoomable); Input: Keyboard; Build Launch: Open project in Unity 2022.3 LTS and select Build And Run, or launch the delivered build package exe directly.
+- Originality Boundary: Public domain mechanisms for non-lethal stealth may be reused; all names, characters, scenes, copy, and art are original.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements.
+- This document is for game generation models; existence of the document does not equate to gameplay completion. fixed_seed=1009 freezes guard patrol starting phase and investigation look-around random stream.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D top-down fixed-angle stealth, single-player single-session. Abilities: Vision/Recognition/Alert state machine, noise radius and decoys, takedowns, emergency lighting cycles, checkpoints, file acquisition and evacuation, opening and ending videos, stealth atmosphere presentation layer.
+- S02 Core Loop One-Sentence Summary: Observe guard vision cones and lighting cycles → Control noise movement → Evade or use decoys → Reach archive room → Evacuate with files.
+- S03 Flow: Title → Front Yard Infiltration → Archive Hall (CP2) → Obtain Confidential Files (CP3) → Evacuation Corridor → Evacuation Hatch Interaction → Settlement (Success/Failure) → Restart or Return.
+- S04 Minimum Complete Flow: Title, Gameplay, Success Settlement, Failure Settlement, Restart all exist and have real entry points.
+- S05 Failure Recovery Entry: Failure settlement provides "Retry from Checkpoint" and "Restart Entire Match"; Esc pause allows Continue/Restart/Return.
+
+## 2. Complete Core Loop and Stages [S06–S12]
+
+- S06 Startup and Title
+  - input: System load complete (triggered by: System); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title"; play opening video according to §10 C01 before first start
+  - feedback: Title screen follows §9 F10
+  - next_actions: Enter "Front Yard Infiltration"
+  - outcome: No cross-match state
+- S07 Front Yard Infiltration
+  - input: WASD/C Crouch/Shift Run/G Decoy/E Interact/Esc (Trigger: Player)
+  - precondition: Located in Front Yard (CP1)
+  - state_change: Calculate recognition, noise, and guard status according to §6 M02–M05
+  - feedback: Recognition bar and heartbeat according to §9 F05; lighting cycle according to M08
+  - next_actions: Enter Archive Hall → "Hall Infiltration"; Detected to L2 → "Alert/Escape"
+  - outcome: Guard phase and alert level updated in real time
+- S08 Hall Infiltration
+  - input: Same as S07 (Trigger: Player)
+  - precondition: Arrived at Archive Hall entrance (CP2 snapshot)
+  - state_change: Interact with archive room for 3s to obtain Confidential Archive Box (CP3)
+  - feedback: Line-of-sight occlusion by high/low cover according to M02; archive room light prompt
+  - next_actions: Obtain archive → "Evacuation Segment"
+  - outcome: Archive held state = true
+- S09 Evacuation Segment
+  - input: Same as S07 (Trigger: Player)
+  - precondition: Holding archive, arrived at evacuation corridor
+  - state_change: Interact with hatch at end of corridor for 2s → V01 Success
+  - feedback: Evacuation point guide light (informational VFX)
+  - next_actions: Evacuation successful → "Victory Settlement"
+  - outcome: Determined by V01
+- S10 Alert/Escape (can occur in any segment)
+  - input: System driven (Trigger: System)
+  - precondition: Recognition full 100 (L1) or L1 full again (L2)
+  - state_change: L1 = Guards go to last seen location to investigate for 20s; L2 = All-out search, movement speed +50%, attack on sight; L2 escape all lines of sight for 45s → L0 recovery
+  - feedback: Indicator bar above guard heads + accelerating heartbeat; L1/L2 background music switch + screen edge color change (yellow/red)
+  - next_actions: L2 persists for 120s without recovery → "Failure Settlement"
+  - outcome: Alert level state machine event log
+- S11 Settlement
+  - input: Enter = Retry/Restart / Esc = Return (Trigger: Player)
+  - precondition: V01 or V02 established
+  - state_change: Success panel (Rating: Not killed / No alerts throughout / Number of takedowns, play evacuation success video according to §10 C04 before panel) or Failure panel (HP0 or lockdown, play failure video according to §10 C03 before panel)
+  - feedback: Settlement panel displays rating/reason
+  - next_actions: Retry from checkpoint or restart entire match
+  - outcome: Checkpoint retry restores from CP snapshot; full match restart clears all data
+- S12 Pause
+  - input: Esc (trigger: player)
+  - precondition: In gameplay state
+  - state_change: Pause overlay opens, guard, recognition, lighting cycle timers all frozen
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Resume returns to gameplay
+  - outcome: State consistent field-by-field after resume; window loss of focus auto-pauses
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: Facility is three-stage continuous space (metric); State variables = Player HP/Posture, Guard position and state machine phase, Recognition (0–100), Alert Level (L0/L1/L2), Decoy inventory, Archive held state, Lighting cycle phase t.
+- G02 Line of Sight and Cover: Guard vision cone half-angle 45°, view distance 12m (18m during emergency lighting on period, see M08); High cover 2.0m blocks all line of sight; Low cover 1.0m only blocks crouching player (height 0.9m), standing player (1.7m) is visible.
+- G03 Recognition: When player is exposed within vision cone without occlusion, Standing +40/s, Crouching +25/s; Occlusion does not accumulate; Leave vision cone −20/s decay to 0. Oracle: Standing 2.5s (40×2.5=100) → L1; Crouching 4.0s; Leave vision cone 5.0s (100/20) to zero. Recognition full 100 → L1 Suspicion; L1 full again 100 → L2 Alert.
+- G04 Noise Radius: Crouching 0m, Walking 4m, Running 12m, Decoy impact point 15m; Guards within radius are attracted → go to sound source to investigate for 20s → return to original route and phase; Decoys 3 per match, cooldown 10s, max throw distance 8m.
+- G05 Player: Crouch 1.5 / Walk 3.0 / Run 5.5 m/s; HP 100; No attack methods other than non-lethal means.
+- G06 Guard: Patrol 2.0 / Investigate 2.5 / L2 Chase 3.5 m/s; Attack = deduct 20 every 1.0s within 2m; Takedown (E) = within 1.5m from behind, action 1.5s (player cannot move), only guards in Patrol/Investigate/Suspicious states can be taken down, unconscious for 90s (cannot take down guards in L2 Search/Chase state).
+- G07 Pause and Simulation Time: Esc pause freezes guard/recognition/lighting cycle/escape timer; Loss of focus auto-pauses; No drift upon resume.
+- G08 State Transition Oracle (independently verifiable): Initial recognition 0, Guard A in Patrol state; Player stands and enters their vision cone and maintains → at 2.5s generates `alert(L1)` and Guard A switches to Investigate state going to last seen location; Any deviation is FAIL.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: WASD = Move relative to camera direction; C = Toggle Crouch (instant, no delay); Shift (Hold) = Run; E = Takedown/Interact (Archive 3s, Evacuation 2s); G = Throw Decoy; Esc = Pause; Enter = Settlement Confirm.
+- I02 Input Semantic Boundary: Target not within 1.5m from behind or in L2 state → E Takedown invalid and no side effects; Decoy inventory 0 or on cooldown → G invalid; Interaction interrupted by movement/hit → no side effects; Gameplay keys rejected when panel is open.
+- I03 Keyboard is the complete input method; Mouse is for UI only.
+- I04 Input Priority: Pause/Settlement blocks gameplay input; Same-frame order = Pause > Interact > Move.
+- I05 Focus and Loss of Focus: Click canvas to capture; Loss of focus auto-pauses.
+- I06 UI Mandatory Display States: Player HP, Recognition Bar, Alert Level (L0/L1/L2), Decoy Inventory, File Possession State, Current Checkpoint.
+- I07 Input Latency Target: ≤100 milliseconds (crouch/stand toggle instant).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: Infiltrator 1, Patrol Guards 3 (Routes A/B/C), High Cover Cabinets 6, Low Cover Boxes 8, Confidential File Box 1 (Hall Archive Room), Evacuation Hatch 1 (End of Corridor), Decoy Projectiles 3.
+- L02 Facility Frozen Layout (code block):
+
+```text
+Front Yard ~30×20m: Entrance, two rows of cover, door to hall
+Archive Hall ~40×30m: Archive room compartments (archive box inside)
+Evacuation Corridor ~20×8m: Hall side door → Evacuation hatch
+Patrol Routes: A = Front Yard Loop; B = Hall Main Passage; C = Archive Room and Corridor Entrance
+Guard initial positions and route phases frozen by seed=1009; Layout statically fixed
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements and interactables referenced in §3–§9 exist by category and are accessible at runtime; Quantities follow G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values in this document are frozen requirements; unrequested decorations, color schemes, and particles are generation freedom and not evaluated as missing.
+
+## 6. Mechanism Systems [M01–M09]
+
+- M01 Guard Perception (Vision Cone)
+  - input: System-driven every frame (Triggered by: System)
+  - precondition: Guard alive and not unconscious
+  - state_change: Vision cone half-angle 45°, view distance 12m (18m during light-on period); High cover fully blocks, low cover only blocks crouching player
+  - observable: `spot_progress(value)` / `alert(level)` events
+  - invalid_case: Recognition frozen and does not accumulate during occlusion
+  - recovery: Decay at −20/s upon leaving vision cone
+- M02 Recognition and Alert State Machine
+  - input: System accumulates according to G03 (Trigger: System)
+  - precondition: Player within vision cone
+  - state_change: Full 100 → L1 (Guards go to last seen location to investigate for 20s); L1 full again → L2 (All-out search, movement speed +50%, attack on sight); L2 escape all lines of sight for 45s → L0; L2 persists for 120s → V02 Failure
+  - observable: `alert(L0/L1/L2)` events and guard state snapshots
+  - invalid_case: No search behavior in L0
+  - recovery: L2 escape timer 45s recovery
+- M03 Noise and Decoys
+  - input: Player movement generates noise; G throws decoy (Trigger: Player)
+  - precondition: Decoy inventory >0 and not on cooldown
+  - state_change: Attract guards to sound source to investigate for 20s according to G04 radius; Decoy −1, cooldown 10s
+  - observable: `noise(radius, pos)` / `decoy_throw` events
+  - invalid_case: Inventory 0 or on cooldown → Reject with no side effects
+  - recovery: Guards return to original route and phase after investigation
+- M04 Takedown
+  - input: E (Trigger: Player)
+  - precondition: Target guard is in Patrol/Investigate/Suspicious state and within 1.5m from behind
+  - state_change: Action 1.5s (player immobile) → Target unconscious for 90s
+  - observable: `takedown(g)` event
+  - invalid_case: Guards in L2 search/pursuit state cannot be taken down → E is invalid with no side effects
+  - recovery: Unconscious guards wake up after 90s and return to patrol
+- M05 Player Movement and Stance
+  - input: WASD/C/Shift (triggered by: player)
+  - precondition: In gameplay state
+  - state_change: Speed switching per G05; crouching reduces detectability (recognition +25/s, low cover occlusion)
+  - observable: Stance events and coordinate stream
+  - invalid_case: Pressing Shift while crouched does not trigger sprinting (sprinting only available while standing)
+  - recovery: C switches instantly (≤I07 latency)
+- M06 Archive Acquisition and Extraction
+  - input: E (Trigger: Player)
+  - precondition: Archive room 3s interaction / Hatch 2s interaction
+  - state_change: Archive held state=true; extraction interaction complete → V01
+  - observable: `archive_taken` / `extracted` events
+  - invalid_case: Interaction interrupted → no side effects
+  - recovery: Dying while holding the archive does not lose it (checkpoint restoration)
+- M07 Checkpoints
+  - input: Cross-segment trigger (triggered by: system)
+  - precondition: First entry into Lobby (CP2) / Acquiring archive (CP3)
+  - state_change: Snapshot = guard positions and state machine phase, alert level reset to L0, decoy inventory, archive held state, player HP
+  - observable: `checkpoint(n)` event and snapshot
+  - invalid_case: Repeated triggers are rejected
+  - recovery: Restore snapshot from checkpoint after failure
+- M08 Emergency Lighting Cycle (New)
+  - input: System timer (triggered by: system)
+  - precondition: Activates at the start of the match
+  - state_change: Backup power flashes every 30s for 5s; during light-on period, guard view distance 12→18m, recognition accumulation ×1.5 (lighting → view cone → recognition A→B edge); oracle: standing during light-on 40×1.5=60/s → 100/60=5/3 seconds ≈1.67s to trigger; crouching 25×1.5=37.5/s → 8/3 seconds ≈2.67s
+  - observable: `light_on/off` events and scene brightness gradient
+  - invalid_case: During dark period, restores to 12m and original rate
+  - recovery: Pause freezes cycle phase t
+- M09 Takedown Exposure (New)
+  - input: System detection (triggered by: system)
+  - precondition: Unconscious guard present on field
+  - state_change: Unconscious guard seen by another guard's view cone (no occlusion, within view distance) → Facility alert directly rises to L1
+  - observable: `body_spotted` + `alert(L1)` events
+  - invalid_case: Does not trigger again if already covered by L2
+  - recovery: Alert state machine manages itself
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Obtain confidential archive and complete extraction interaction → Success settlement (play extraction success video per §10 C04 before success panel), rating displays "Not Killed / No Alarm Raised Throughout / Number of Guards Takedowns".
+- V02 Failure Condition: Player HP 0 (knocked down) or L2 persists for 120s (facility lockdown) → Failure settlement with reason noted.
+- V03 Recovery Semantics: After failure, "Retry from Checkpoint" = Restore CP snapshot (guard positions / Alert L0 / inventory / archive state / HP); "Restart Entire Match" = Full reset.
+- V04 persistent_state: No cross-match persistent state (Rating is only in-match statistics).
+- V05 persistent_state lifecycle: Instant at action level; checkpoints retain in-match snapshots; cleared on restart.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—decoys and crouching are always available; reliable hiding spots allow escape from L2 encirclement; 120s lockdown ends as fallback.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Near future, "Gray Castle" Archive Facility—an underground storage area for sensitive archives owned by a monopoly consortium, where a deliberate sabotage causes a total blackout.
+- W02 Scene Location: Three-part structure of Gray Castle Front Yard, Archive Hall, and Extraction Corridor; backup power emergency lighting struggles to light up for 5 seconds every 30 seconds.
+- W03 Player Identity and Current Mission Motivation: The player is a hired archive retriever, who must take the archive before the backup power restores and security restarts.
+- W04 Failure Cost and Ending Expression: Failure = knocked down by security or facility lockdown; ending expression see §10 C03—locked-down corridor under red alarm lights as failure imagery.
+- W05 Narrative Source: Guards = Facility private security; Classified Archives = Consortium evidence of crimes; Blackout = Cooperation from an internal whistleblower. All original.
+- W06 Visual Style and Color Materials: Cold-tone low-light stealth style; Main colors = Archive Gray #4A4E55, Emergency Light Cold White #C8D4DC, Alert Red #D64541, Archive Gold #C9A876; Materials include metal grate floors, carpet, and steel archive cabinets.
+- W07 Environmental Atmosphere and Sound Language: Low hum of blackout ambient sound; Key sound layers: Footsteps (distinguishable between metal grate/carpet materials), heartbeat, alarms, muffled takedown sounds; Key sounds must not be obscured by ambient noise (F07).
+- W08 Storytelling Method: Opening video (C01) explains blackout and infiltration → Alert events (C02) carry procedural tension → Dual ending videos (C03 failure lockdown / C04 return with archive) conclude; story serves only as packaging without changing values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Fixed top-down angle (two zoom levels); camera bounds = current segment space bounding box +8%.
+- F02 Key Operation Camera Changes: Slight camera dip + red edge glow during L2 alert; 0.1s frame freeze at takedown moment; no continuous vibration.
+- F03 Input and Latency: See I07; crouch switch is instant.
+- F04 Persistent Environmental Effects: Blackout low hum, emergency light breathing, archive room glimmer. Purely presentation layer.
+- F05 Event Feedback Table (frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Recognition Increase | Guard head indicator bar fills gradually | Heartbeat accelerates | Recognition resets to zero or alert triggered |
+| L1 Alert | Yellow edge glow on screen | Alert music fades in | Returns to L0 |
+| L2 Alert | Red edge glow on screen + red guard markers | Alarm music intensifies | Escape timer or failure |
+| Takedown | Guard collapses + 0.1s frame freeze | Short staccato + muffled sound | Action complete |
+| Crouch Switch | Instant stance switch | Light fabric friction sound | Instant |
+| Decoy Landing | Sound wave circle expands | Landing impact sound | Sound wave dissipates |
+| Archive Pickup | Archive case highlights + bagging animation | Paper and latch sounds | Interaction complete |
+| Successful Extraction | Hatch opens with light beam | Extraction completion sound | Enter settlement |
+| Failure | Screen desaturation | Low-pitched failure sound | Enter panel |
+
+- F06 Key Sound Effect List (one_shot): Metal grate footsteps, carpet footsteps, accelerating heartbeat, L1 music switch, L2 music switch, takedown muffled sound, crouch switch, archive pickup, extraction complete, decoy landing, guard waking; Environmental loop: blackout low hum (persistent, muted on pause); no voiceover required.
+- F07 VFX Informational and Occlusion Constraints: Recognition bar, alert edge color, and sound wave circles are informational VFX and must be distinguishable; metal grate and carpet footsteps must be distinguishable (audiovisual feedback of noise radius); environmental sounds must not mask footstep direction, alarms, and heartbeats (key sound priority: Alarm > Heartbeat > Footsteps > Environment).
+- F08 Audio-Visual Sync: Footsteps sync with step frequency per frame; takedown sound and frame freeze start and end on the same frame.
+- F09 Screen Shake: Only small amplitude for 0.15s at L2 trigger moment; setting can be disabled.
+- F10 Front-end Interface: Title → HUD (all items in I06) → Success/Failure Panel → Pause Panel; key status icons combined with text; auto-pause on loss of focus.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Night of Blackout (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, before first entry from Title to Forecourt
+  - Content and Character Scenes: Gray Castle facility lights suddenly go out, backup power indicator light flashes; an intruder climbs over the courtyard fence and disappears into shadows, emergency lights cast brief bands of light on the wall
+  - Asset correspondence: Infiltrator, guard, forecourt and in-game models share source
+  - Skippable: Esc/Enter to skip → enter Forecourt directly; natural completion → enter Forecourt
+  - State consistency: No timers advance during playback
+- C02 Alert Sounded (Event, 6 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, upon first entry into L2 alert
+  - Content and Character Scene: Red alarm lights rotate and sweep across the archive hall, guards converge from various directions holding lights; the intruder presses against the shadows of the archive cabinets, holding their breath
+  - Asset correspondence: Guards, lobby and in-game assets share source
+  - Skippable: Esc/Enter to skip → continue gameplay directly; completion → continue gameplay
+  - State consistency: Alert timer freezes during playback, L2 state maintained
+- C03 Night of Lockdown (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, when V02 is true, before failure panel appears
+  - Content and Character Scene: Under the red glow of the alarm, the hatch at the end of the corridor slowly closes, guards block the passage holding lights; the intruder's view gradually darkens
+  - Asset correspondence: Corridor, hatch, guards and in-game assets share source
+  - Skippable: Esc/Enter to skip → enter failure panel directly; completion → enter failure panel
+  - State consistency: Triggers only after actual V02
+- C04 Return with Archive (Ending, 7 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, when V01 is true (extraction interaction complete), before success panel appears
+  - Content and Character Scene: Infiltrator leaps out of hatch and over courtyard fence, archive case held tight against chest; facility emergency lights still flashing behind, dawn light breaking through distant sky; infiltrator disappears into alley shadows, camera freezes on a faint shoe print left on the fence
+  - Asset correspondence: Infiltrator, archive case, fence and in-game models share source
+  - Skippable: Esc/Enter to skip → enter success panel directly; completion → enter success panel
+  - State consistency: Triggers only after actual achievement of V01, consistent with real game progress; no timers advance during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Line-of-sight/recognition/alert state machine, noise and decoys, takedown (non-lethal), emergency lighting cycle, checkpoint recovery, archive acquisition and extraction.
+- N02 Flow and Interface Capabilities: Title, gameplay, success/failure settlement, pause (including auto-pause on loss of focus), checkpoint retry and full match restart.
+- N03 Presentation Capabilities: Opening/alert/dual-ending videos (C01–C04), F04–F09 event feedback and sound effects, blackout infiltration atmosphere layer.
+- N04 Input Scope: Keyboard is the complete input method (WASD/C/Shift/E/G/Esc/Enter); mouse for UI only; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen list + blackout low hum environmental sound; no voiceover required.
+- N06 Presentation layer freedom: Unfrozen decorations, color schemes, particles handled by L04, not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A03]
+
+- A01 `images/infiltrator.png` → Infiltrator image-to-3D input and T-pose reference.
+- A02 `images/ref_guard_sketch.png` → Patrol guard image-to-3D input and T-pose reference (completed by drawing script, registered in new_images).
+- A03 `images/archive_hall.png` → Archive hall scene art reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H1}
+  dominant_dimensions: [coupling]
+  rationale: "Two real A→B edges: lighting cycle → view cone → recognition, takedown exposure → alert escalation; multi-guard concurrent patrol (B2); emergency lighting is an in-match rule without tier upgrade"
+  downgrade_boundary: "Removing emergency lighting and takedown exposure leaves view cone → alert, noise → investigation two edges, exactly the M lower bound"
+  upgrade_boundary: "If alert level or guard damage persists across matches and changes opening strategy, upgrade to L-Regular (explicitly not done)"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 5 items (text-to-3D 3, image-to-3D 2); object task assets are: infiltrator, patrol_guard, archive_case, decoy_thrower, cover_cabinet_set. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 6 items; covering actions: crouch_walk, walk_stealth, vault_window, takedown_action, interact_archive, hit_react.
+- video/audio/mechanic/UI: 4/13/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

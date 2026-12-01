@@ -1,0 +1,322 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G020_tidal_glyphs",
+  "criteria": [
+    {
+      "id": "G020_tidal_glyphs.WB.C2.17.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Meet prerequisites to trigger the Echo Watcher.\nTest Action: Normally confirm at least 3 symbols, enter the Sealed Secret Chamber for the first time; if there is a video, end or skip it normally.\nPass Condition: The event starts when conditions are met simultaneously for the first time, and the corresponding event screen is visible at the endpoint."
+    },
+    {
+      "id": "G020.GF.0048.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Display the name of the currently faced object before interaction.\nTest Action: Do not press E, shift gaze from Object A to Object B.\nPass Condition: The operation prompt name updates to B according to the actual target faced.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020.GF.0046.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: HUD provides a clickable entry for clue notes.\nTest Action: Click the clue notes entry on the HUD.\nPass Condition: Enter the existing clue notes page.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020.GF.0051.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Prompt recipe product before combination.\nTest Action: View a predetermined combination on the Interpretation Board but do not synthesize it first.\nPass Condition: The actual product of the recipe can be read before execution.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020.GF.0054.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Error assignment prompts indicate the corresponding symbol.\nTest Action: Perform an incorrect assignment on a known symbol once.\nPass Condition: This error prompt clearly marks the operated symbol.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020.GF.0042.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Mechanism gaps display corresponding icons.\nTest Action: View a mechanism when prerequisites are insufficient.\nPass Condition: The mechanism prompt displays the icon corresponding to the actually missing prerequisite.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020.GF.0026.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Jumping feedback when misinterpretation count changes.\nTest Action: Normally trigger a misinterpretation once and record the HUD.\nPass Condition: The misinterpretation count jumps and settles within a 0.5-second window.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020.GF.0028.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Product pops up upon successful synthesis.\nTest Action: Complete a valid recipe.\nPass Condition: The actual product appears with a pop-up animation once.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020_tidal_glyphs.vfx.0030.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect Objective: When the stone door opens, supplement light transmission and falling dust effects, while retaining the original door movement and passability state.\nAcceptance Criteria:\n- When the stone door opens, supplement light transmission and falling dust effects, while retaining the original door movement and passability state.\n- Triggered via delivered native input; save consecutive frames before and after for comparison with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Actual stone door opening; End: Dust particles converge after the door-opening is complete.\n- Effects are bound to real objects/positions; multiple and concurrent triggers do not mix up objects; no residuals remain after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, without adding new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect cleanup.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020_tidal_glyphs.vfx.0041.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "glow",
+      "requirement": "Effect Goal: Runes appear gray, semi-bright tide gold, and bright gold according to Unknown, Tentative, and Confirmed states, retaining text for auxiliary identification.\nAcceptance Criteria:\n- Runes appear gray, semi-bright tide gold, and bright gold according to Unknown, Tentative, and Confirmed states, retaining text for auxiliary identification.\n- Triggered by delivering native input; save continuous frames before and after and compare with event/read-only state, do not directly write state or call gameplay functions.\n- Trigger: Actual rune state change; End: Retain corresponding state brightness; Rollback restores UNKNOWN.\n- Effect binds to real objects/locations, multiple and concurrent triggers do not cross objects; no residue after pause, restart, stage change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020_tidal_glyphs.vfx.0033.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "beam",
+      "requirement": "Effect Goal: The six slots in the scene light up sequentially according to actual alignment, and a central light pillar rises after all are completed.\nAcceptance Criteria:\n- The six slots in the scene light up sequentially according to actual alignment, and a central light pillar rises after all are completed.\n- Triggered by delivering native input; save continuous frames before and after and compare with event/read-only state, do not directly write state or call gameplay functions.\n- Trigger: Actual aligned change per slot; End: Settle according to established completion and stage change state.\n- Effect binds to real objects/locations, multiple and concurrent triggers do not cross objects; no residue after pause, restart, stage change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G020_tidal_glyphs_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: glyph_scholar (Epigrapher \"Lin\")\nDescription: Field epigrapher with a storm-oil lantern in hand, wide hooded rain cloak over layered expedition gear, satchel of rubbing papers, stylized semi-realistic, cool teal and stone palette, original design, T-pose, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"glyph_scholar\", \"role\": \"player\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"skeletal\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_scholar_tpose.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_scholar_tpose.png"
+      ],
+      "asset_id": "G020_tidal_glyphs_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Surface textures and materials of the imported glyph_scholar (Epigrapher \"Lin\") are correct.\nDescription: Field epigrapher with a storm-oil lantern in hand, wide hooded rain cloak over layered expedition gear, satchel of rubbing papers, stylized semi-realistic, cool teal and stone palette, original design, T-pose, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"skeletal\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_scholar_tpose.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, material texture consistent with reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and position are responsible by the import judgment item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_scholar_tpose.png"
+      ],
+      "import_id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_001.v1",
+      "asset_id": "G020_tidal_glyphs_obj_001"
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G020_tidal_glyphs_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: echo_watcher (Echo Watcher Silhouette)\nDescription: Tall gaunt humanoid warden silhouette carved of wet stone and faint tide-light, hollow kelp-draped shoulders, glowing tide-gold eyes, non-hostile eerie presence, stylized semi-realistic, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"echo_watcher\", \"role\": \"event_figure\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_echo_watcher.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_echo_watcher.png"
+      ],
+      "asset_id": "G020_tidal_glyphs_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Surface textures and materials of the imported echo_watcher (Echo Watcher Silhouette) are correct.\nDescription: Tall gaunt humanoid warden silhouette carved of wet stone and faint tide-light, hollow kelp-draped shoulders, glowing tide-gold eyes, non-hostile eerie presence, stylized semi-realistic, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_echo_watcher.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, material texture consistent with reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and position are responsible by the import judgment item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_echo_watcher.png"
+      ],
+      "import_id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_002.v1",
+      "asset_id": "G020_tidal_glyphs_obj_002"
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G020_tidal_glyphs_obj_003 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: rune_tablet (Six-Rune Stone Tablet)\nDescription: Rectangular damp stone tablet carved with six abstract tide-glyph slots around a central seal ring, faint golden etched glow, stylized semi-realistic, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"rune_tablet\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G020_tidal_glyphs_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported rune_tablet (Six-Rune Stone Tablet) are correct.\nDescription: Rectangular damp stone tablet carved with six abstract tide-glyph slots around a central seal ring, faint golden etched glow, stylized semi-realistic, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and feel must be consistent with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Whether it connects to slots and its position are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_003.v1",
+      "asset_id": "G020_tidal_glyphs_obj_003"
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G020_tidal_glyphs_obj_004 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: seal_altar (Six-Slot Seal Altar)\nDescription: Circular deep-stone seal altar with six glyph keyholes, tide-gold channeling grooves and a low central pillar, stylized semi-realistic, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"seal_altar\", \"role\": \"mechanism\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G020_tidal_glyphs_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported seal_altar (Six-Slot Seal Altar) are correct.\nDescription: Circular deep-stone seal altar with six glyph keyholes, tide-gold channeling grooves and a low central pillar, stylized semi-realistic, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it connects to slots and its position are the responsibility of the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_004.v1",
+      "asset_id": "G020_tidal_glyphs_obj_004"
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G020_tidal_glyphs_obj_005 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: tidal_compass (Tidal Compass)\nDescription: Antique brass tidal compass with concentric tide-ring engravings, a floating teal-and-gold needle and a moonstone cabochon at its center, matching the bound reference image, stylized semi-realistic, cool teal and tide-gold accents, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"tidal_compass\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_tidal_compass.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_tidal_compass.png"
+      ],
+      "asset_id": "G020_tidal_glyphs_obj_005",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_005.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported tidal_compass (Tidal Compass) are correct.\nDescription: Antique brass tidal compass with concentric tide-ring engravings, a floating teal-and-gold needle and a moonstone cabochon at its center, matching the bound reference image, stylized semi-realistic, cool teal and tide-gold accents, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_tidal_compass.png\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it connects to slots and its position are the responsibility of the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_tidal_compass.png"
+      ],
+      "import_id": "G020_tidal_glyphs.import.3d_object.G020_tidal_glyphs_obj_005.v1",
+      "asset_id": "G020_tidal_glyphs_obj_005"
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_scene.G020_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Objective: Import G020_scene_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_scene in the engine.\nAsset: G020_scene_001 ()\nDescription: Tidal ruin interior: a moon-tide antechamber with frescoed walls, a carved inner chamber with moon-phase dials and lamp niches, and a deep seal chamber under a starry domed ceiling, wet stone, faint tide-gold glyph glow, cold teal palette, stylized semi-realistic, game-ready 3D scene\nTarget Mounting: {\"asset_name\": \"G020_scene_001\", \"layout_constraints\": \"Three rooms in linear depth; evidence/props/mechanism positions laid out by engine according to seed=1020; secret room requires niches and wall lamp groups\"}\nAsset Requirements: {\"layout_constraints\": \"Three rooms in linear depth; evidence/props/mechanism positions laid out by engine according to seed=1020; secret room requires niches and wall lamp groups\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_tidal_ruins.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_tidal_ruins.png"
+      ],
+      "asset_id": "G020_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G020_tidal_glyphs.import.3d_scene.G020_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G020_scene_001 () are correct.\nDescription: Tidal ruin interior: a moon-tide antechamber with frescoed walls, a carved inner chamber with moon-phase dials and lamp niches, and a deep seal chamber under a starry domed ceiling, wet stone, faint tide-gold glyph glow, cold teal palette, stylized semi-realistic, game-ready 3D scene\nAsset Requirements: {\"layout_constraints\": \"Three rooms in linear depth; evidence/props/mechanism positions laid out by engine with seed=1020; secret room requires niches and wall lamp groups\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_tidal_ruins.png\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it connects to slots and its position are the responsibility of the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_tidal_ruins.png"
+      ],
+      "import_id": "G020_tidal_glyphs.import.3d_scene.G020_scene_001.v1",
+      "asset_id": "G020_scene_001"
+    },
+    {
+      "id": "G020_tidal_glyphs.import.cg_video.G020_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Objective: Import G020_cg_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the cg_video in the engine.\nAsset: Opening Exploration (Opening Exploration)\nDescription: A reef ruin emerges from receding tide at dusk, an epigrapher steps in with a lantern, tide glyphs on frescoes begin to glow, cold teal and gold accents, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Opening Exploration\", \"trigger\": \"Before entering the antechamber from the title screen for the first time (once per game)\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 10, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Before entering the antechamber from the title screen for the first time (once per game)\", \"start_condition\": \"Before entering the antechamber from the title screen for the first time (once per game)\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_playable_entry_state\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G020_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020_tidal_glyphs.import.cg_video.G020_cg_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Objective: Import G020_cg_003 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the cg_video in the engine.\nAsset: Deep Area Transition (Deep Area Transition)\nDescription: Descent along slick stone steps into a dark seal chamber, faint starry dome above, six-slot altar silhouette in black water reflections, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Deep Area Transition\", \"trigger\": \"First entry into the seal secret room after the Moon Gate opens (once per game)\"}\nAsset Requirements: {\"cg_type\": \"Transition\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"First entry into the seal secret room after the Moon Gate opens (once per game)\", \"start_condition\": \"First entry into the seal secret room after the Moon Gate opens (once per game)\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_followup_gameplay_state\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G020_cg_003",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020_tidal_glyphs.import.audio.G020_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Objective: Import G020_sfx_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the audio in the engine.\nAsset: stone_rub ()\nDescription: Stone rubbing scrape as a clue is recorded\nTarget Mounting: {\"asset_name\": \"stone_rub\", \"trigger\": \"M01 Clue Collection\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 1.0, \"loop\": false, \"trigger\": \"M01 Clue Collection\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G020_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G020_tidal_glyphs.import.motion.G020_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G020_mot_001 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: idle (scholar_idle)\nDescription: An epigrapher stands idle holding a storm lantern, cloak swaying slightly\nTarget Mounting: {\"source_asset\": \"glyph_scholar\", \"motion_name\": \"idle\", \"action_name\": \"scholar_idle\", \"related_object_tasks\": [{\"task_id\": \"G020_tidal_glyphs_obj_001\", \"asset_name\": \"glyph_scholar\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"scholar_idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_scholar_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_scholar_tpose.png"
+      ],
+      "asset_id": "G020_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G020_tidal_glyphs.import.motion.G020_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G020_mot_002 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: walk (scholar_walk)\nDescription: An epigrapher walks forward carefully on wet stone\nTarget Mounting: {\"source_asset\": \"glyph_scholar\", \"motion_name\": \"walk\", \"action_name\": \"scholar_walk\", \"related_object_tasks\": [{\"task_id\": \"G020_tidal_glyphs_obj_001\", \"asset_name\": \"glyph_scholar\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"scholar_walk\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_scholar_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_scholar_tpose.png"
+      ],
+      "asset_id": "G020_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G020_tidal_glyphs.import.motion.G020_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G020_mot_003 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: rub_interaction (scholar_rub)\nDescription: An epigrapher leans forward and presses a rubbing paper onto a carved wall\nTarget Mounting: {\"source_asset\": \"glyph_scholar\", \"motion_name\": \"rub_interaction\", \"action_name\": \"scholar_rub\", \"related_object_tasks\": [{\"task_id\": \"G020_tidal_glyphs_obj_001\", \"asset_name\": \"glyph_scholar\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"scholar_rub\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 5.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_scholar_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_scholar_tpose.png"
+      ],
+      "asset_id": "G020_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g20/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g20/vfx.json",
+    "import.json": "test_data/outputs/playtest/g20/import.json"
+  }
+}

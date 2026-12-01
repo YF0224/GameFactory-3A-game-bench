@@ -1,0 +1,261 @@
+# "Broken Boundary Echoes" | Action Exploration and Boss Challenge Mechanism Input Specification
+
+```yaml
+case_id: G005
+base_case_id: G005
+title: Broken Realm Echoes
+category: Action / Competitive Combat
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1005
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Broken Realm Echoes"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Fully migrated from Team Package v2 frozen requirements and upgraded to v3—added world settings W01–W08, performance feedback F01–F10, cutscene videos C01–C03, and positive scope lists N01–N06; target engine migrated to Unreal Engine 5; 2026-10-13 engine assignment frozen migration to Unity 2022.3 (URP); all commercial-related terms replaced with original terms for this test case (Boundary Dissolution/Echo Particles/Broken Realm Save); anchor mechanism given real defensive function (E08); audio upgraded from optional to frozen requirement (F06)); Running Engine: **Unity 2022.3 (URP Render Pipeline)**—Reason for selection: The Broken Realm's echo particle atmosphere, slash VFX, and multi-stage boss performances rely on high-quality particles and post-processing; URP particle systems and post-processing pipelines have controllable overhead; target platform is Windows desktop build; Camera: Third-person follow (Pointer Lock mouse turning); Input: Keyboard and Mouse; Build Launch: Open project in Unity 2022.3 LTS then Build And Run, or launch the exe directly from the delivered build package.
+- Consolidation Statement: This document is a complete migration of the team package v2 frozen requirements (requirement draft date 2026-10-03, Asia/Shanghai) into G005's game_spec.md after item-by-item verification. All rule numbers (S/G/I/M/K/E/L/A/P series) and frozen values are preserved exactly without omission; the 196 local leaf items of the team package rubric serve as the material baseline for G005 rubric and will be re-verified separately. Commercial-related terms are uniformly replaced with original terms, replacement mapping: Boundary Solution (original term 1), Echo Particles (original term 2), Broken Boundary Save (original save key name).
+- Originality Boundary: This test case does not require replication of official works (S04); All names, enemies, scenes, skills, and copy are original settings for this work; Reference assets are seven original PNGs in the package, binding see §12 A01–A07; Historical game library screenshots are for historical reference only and are not required reference assets or Quality evidence (S05).
+- Rule Priority: Formal requirements are based on the v3 rules and parameters in this document; The tested game project and runtime entry serve as independent evaluation inputs. Developer reports, source code comments, and in-game text cannot change the standard. Historical versions are not mixed into current acceptance requirements (S02).
+- This document is used for game generation models; The existence of the document does not equate to gameplay completion, and reference PNGs are not 3D models or runtime screenshots.
+
+## 1. Scope, Baseline, and Judgment Entry [S01–S05]
+
+- S01 This test case is third-person action exploration + boss challenge + AI training + dual-scene round trip (single-player delivery). v3 fixes processes and rules on top of the original game scope, retaining seven reference images, in-game codex, and pause return menu; This work focuses on the Broken Boundary Slash combat loop, online multiplayer is placed outside the frozen scope (borne by N06).
+- S02 Formal requirements are based on the v3 rules and parameters listed in this document; The tested game project and runtime entry are provided as independent evaluation inputs. Developer reports, source code comments, and in-game text cannot change the standard. Historical versions are not mixed into current acceptance requirements.
+- S03 Four dimensions evaluate only B layer. External benchmark contract is not provided, contract_id/contract_entry must not be forged; Local fixed metrics can be used for diagnosis, but formal four-dimensional scores and derived total scores remain null until formal binding and required_members evidence are complete.
+- S04 This test case frozen delivery requirements include: Core slash and breach combat (M01–M12), skills and recovery (K01–K07), dual-scene round trip and persistent progress (L01–L09), audio frozen list (F06) and character animation (tpose+motion humanoid pipeline); Procedural geometry remains a valid form of asset delivery (§12 A series common style clause); Complete commercial-grade story lines and jump gravity gameplay belong to generative free supplements and do not enter the acceptance denominator (borne by N06).
+- S05 Original game library screenshots serve only as historical materials and are not required reference assets or Quality evidence. Seven new design drawings must be bound to A01–A07; Actual evaluation will collect in-game screenshots separately, not conflating them with reference images.
+
+## 2. Startup, Data, and Process [G01–G08]
+
+- G01 The tested game is a Unity 2022.3 (URP) project, packaged as a Windows x64 build and run directly; Evaluation environment must support DirectX 11/12 and keyboard/mouse. Display errors on startup failure or missing key resources, and do not disguise as having entered the game.
+- G02 After starting and reading data.json, enable Explore/Practice buttons; Display error on load failure. CharacterData/SkillData/EnemyData/CombatData/LevelData/PvPBalanceData are actual usage parameters; Support injection via configuration defaults, no platform-specific injection required.
+- G03 Main menu includes Explore, AI Practice, Controls, and Reference Asset Codex. Explore starts from Broken Wall Zone (-18,0,14); Practice uses the same scene generating only one AI opponent with identical appearance, base HP1000/ATK100/DEF20/BRK160, both sides' damage multiplied by 0.85. AI uses independent pursuit/warning/attack logic, sharing appearance and base stats with player, skill set makes no mirroring promise (E08).
+- G04 Core Loop: Exploration and Objective Hint → Read Enemy Warning → Light/Heavy Attack, Defense, Flash Step, and Resource Choice → Accumulate Edge Momentum/AW → Skill Execution, Flaw Pursuit → Boss/Practice Victory or Player Defeat → Menu Re-entry. Exploration can be assisted by chests, supplies, and shortcuts.
+- G05 Commander appears after accumulating 25 seconds of activity time in Broken Wall Zone. Pause, Outer Garden stay, and menu do not count time; Return to Broken Wall Zone to continue remaining time. HP/position/blood armor/phase/breach of appeared bosses and normal enemies, and anchors, are restored during round trips in the same run; Target cannot be cancelled, boss does not refresh to full health.
+- G06 Exploring boss HP reaching zero rewards 250 Crystals, 1.8s settlement (play C03 before settlement) then return to menu; Practice AI reaching zero results in practice victory after 1.2s, no normal kill crystals; Player reaching zero results in failure and return to menu after 1.2s. Endgame delay no longer allows combat or healing, but can advance settlement timing. Normal input path must be able to complete victory/defeat; Debugging HP changes only prove settlement path, not normal victory.
+- G07 A new game clears the previous game's task queue, world snapshot, locks, key inputs, attack sequence/intervals, invincibility, stun, and defense states, and resets the player's combat resources. Crystals, chests, and chain persistent progress are retained (Boundary Break save, L07). Returning to the menu or re-entering after defeat must not execute callbacks from the previous session.
+- G08 All combat delays use game simulation time: Enemy warning, momentum buildup, healing, CD, blood armor, boundary solution, and boss countdown all freeze with pause. Scene switching cancels unprocessed attacks from enemies leaving the scene, retains player's current run momentum/healing tasks; Settles against current player upon resumption. Loss of focus or hidden page automatically pauses and clears input.
+
+## 3. Controls and Interface [I01–I13]
+
+- I01 WASD moves relative to camera direction; Click canvas to request mouse capture, move mouse to rotate camera; Third-person camera follows. Character orientation aligns with movement/attack.
+- I02 Left click for three-hit light combo, right click for heavy attack. When not locked, attack faces camera forward; When locked, attack faces valid target, maintaining consistency with camera forward direction.
+- I03 Shift to sprint; Space to step-dash towards camera forward; Movement, step-dash, and E displacement are limited by boundaries and collisions.
+- I04 Ctrl opens a 0.16s parry window on initial press, holding continues only blocking, does not renew parry every frame; Releasing allows reopening window on next press. No new parries accepted during stun.
+- I05 Q Crescent, E Step Slash, F Momentum Buildup, R Boundary Solution/Convergence Slash; I06 G context-sensitive interaction by scene; I07 T Heal.
+- I08 Tab locks nearest living enemy, press again to unlock; Lock has bottom circle and HUD target HP feedback, camera and attack orientation follow. Unlock on target death, clear lock on scene switch. Cannot form invalid lock when no target exists.
+- I09 Esc to pause/resume; Pause panel contains Continue and Return to Menu. Button focus cannot chain into combat keys, control is normally regained after return. Pause button does not penetrate attacks.
+- I10 Window/resolution switching synchronizes camera aspect ratio; 1280×720, 1920×1080 are fixed UI check resolutions.
+- I11 HUD displays HP/STA/SP/AW, Edge Momentum, Q/E/F/R cooldown or status, scene, target countdown, recovery item count, and crystals; Boss bar displays name/blood armor/phase/HP/BRK. Feedback and state are consistent, text cannot replace mechanism implementation.
+- I12 The Gallery contains seven PNGs, names, and an entry to open original images. Close/Esc returns to the menu. The Gallery explicitly labels them as 'Design Reference Images, not equal to game screenshots' and does not change rule values.
+- I13 P is an auxiliary debug switch (for diagnostic purposes), displaying status, objects, geometric resources, and task count; Not scored as a core game coverage item.
+
+## 4. Values and Combat [M01–M12]
+
+- M01 Player base HP1000, ATK100, DEF20, default speed 6; New run STA100/SP100/AW0/Edge Momentum 0/Items 2. Edge Momentum cap 3. Parameters sourced from CharacterData and CombatData.
+- M02 Damage = max(1,round(ATK×coefficient×100/(100＋max(0,EffectiveDEF))×damageScale×practiceScale)). Default damageScale＝1; Explore practiceScale＝1, Practice＝0.85. Effective DEF = Target current DEF + Anchor defense bonus (E08, effective only for boss E04). Independent oracle: ATK100/coefficient 2/DEF20 is 167, Practice 142; DEF125 (Static Blood Armor, 0 anchors on field) is 89; 1 anchor on field (Effective DEF145) is 82; 2 anchors (165) is 75; 3 anchors (185) is 70. Any deviation is FAIL.
+- M03 Light attack coefficients 0.7/0.85/1.2, intervals 0.38/0.42/0.62 seconds, ranges 2.5/2.5/3, BRK15/15/30. Hit requires range and facing·toward≥-0.35; Third hit call increases Edge Momentum by 1, cap 3, allows empty third hit to accumulate. Light attack restarts from first hit after heavy attack.
+- M04 Heavy attack consumes STA20, coefficient 2, BRK60, range 3.2, interval 0.9; Unusable if cost insufficient or interval/stun not ended.
+- M05 doHit adds SP＋5 per valid target hit, SP＋8 if coefficient ≥1.5; AW＋damage×0.02; SP/AW cap 100. Q, Convergence, and G pursuit do not apply doHit resource gains, avoiding universal resource addition from all damage.
+- M06 Sprint speed ×1.35, STA25/sec; Non-sprint STA22/sec; SP2/sec. Movement during Boundary Solution multiplies by another 1.15, this is a limited gain explicitly added in v2, not changing normal attack coefficients.
+- M07 Step-dash STA18, displacement 4, invincible 0.45 seconds; Cannot re-trigger during invincibility. Direction is camera forward, boundary x/z[-24,24]; Displacement uses small-step collision, does not pass through solid ruins or chains.
+- M08 Block damage round(original damage×0.2), STA deduction max(8,round(blocked damage×0.2)); STA exhaustion causes 1s stun and removes defense. Non-blocked hits clear Edge Momentum, cause 0.45 or 0.2s stun based on breakHit; Invulnerable during invincibility.
+- M09 Melee Parry: If executed within the window, negate the damage from that hit. Enemy BRK +80, Player AW +8 (cap 100). Immediately check for broken status after increasing BRK; shares the threshold conversion with normal hits. Arrows/AOE damage can be handled according to block/invincibility rules.
+- M10 When BRK reaches the cap, it resets to zero and enters a 2-second broken state; an already broken state does not repeatedly refresh its timer; dead targets do not continue to take damage/break/rewards. Broken interrupts pending warning attacks.
+- M11 Player persistent combat resources are retained across scene switches within the same session, without refreshing HP/SP/STA/CD/items upon switching. World enemies continue AI and blood armor timing only while active in that scene.
+- M12 Enemy kills are settled only once; dead enemies shrink and exit, then are removed from the array and resources are released. VFX, projectiles expiring, and scene cleanup release geometry/materials; repeated runs must not cause continuous accumulation.
+
+## 5. Skills and Recovery [K01–K07]
+
+- K01 Q: SP25/CD6, coefficient 2.4 + 0.5 × Edge Momentum against living enemies within 12 grids; casting clears Edge Momentum. The continuous process excludes old unlocked branches without normal unlock entry points.
+- K02 E: SP 15 / CD 8, displaces 4 units along current attack direction (subject to collision/boundary), then doHit with coefficient 1.6 / BRK 30 / range 3.
+- K03 F: SP10/CD10, usable when Edge Momentum is not full; Edge Momentum +1 after 0.7 simulated seconds, clamped at 3; pauses freeze, persists across scene switches in the same session, cancels in new sessions.
+- K04 R: Consumes 100 AW when AW ≥ 100 and not in Realm Unbound state, entering Realm Unbound for 12 seconds, movement speed ×1.15; pressing R again during this state with SP ≥ 20 deducts 20 SP and ends Realm Unbound, dealing coefficient 2.8/BRK60 to living enemies within 5 grids. Invalid inputs must not deduct costs.
+- K05 G Pursuit: Coefficient 3.5 against broken living enemies within 3 grids; interaction priority see L08, does not guarantee overriding other high-priority interactions.
+- K06 T: Usable when HP is not full, items > 0, and not currently healing; consumes 1 item, restores 350 HP after 1.2 simulated seconds, clamped at 1000; repressing during healing does not continuously consume items. Default 2 items, restock sets to 2. Pauses freeze, persists across scene switches in the same session, cancels in new sessions.
+- K07 Meaningful choices include reading telegraphs, consuming stamina/skill resources, cashing in Focus, accelerating Boundary Break vs. Convergence trade-offs, pursuing openings, trade-off between clearing anchors to reduce defense and continuing output (E08), recovery items and supply routes. Does not freeze win rate/difficulty/FPS thresholds; does not add hard metrics based on subjective preference.
+
+## 6. Enemies and Bosses [E01–E08]
+
+| ID | Type | HP | ATK | DEF | BRK Cap | Approach Speed |
+|---|---|---|---|---|---|---|
+| E01 | Melee | 220 | 90 | 0 | 80 | 2.8 |
+| E02 | Archer | 180 | 110 | 0 | 80 | 2.8 |
+| E03 | Shielded | 450 | 120 | 20 | 160 | 2.8 |
+| E04 | Commander | 10000 | 180 | Static 125/Dynamic 0 | 600 | 2.2 |
+| E05 | AI Training Opponent | 1000 | 100 | 20 | 160 | 3.4 |
+
+- E06 Normal/AI melee initiates warning when approaching within 2.4 grids; boss interval 2.2 seconds, others 1.7 seconds; warning duration normal 0.5 seconds, boss 0.65 seconds, during which they cannot simultaneously approach or repeat the move. Melee range 3.2, normal coefficient 1/boss 0.75; boss AOE ~35% move selection, range 5, coefficient 1.2. Archers attempt to shoot after approaching within 10 grids, generating arrows within 15 grids, coefficient 1.1, speed 18, lifespan 2 seconds, collision distance 0.7; arrows judge at approximately 1 meter height aligned with player height.
+- E07 Boss starts with Static Blood Armor DEF125 for 2 seconds, switches to Dynamic Blood Armor DEF0 for 3 seconds, cycling; no armor switching during broken state; Static/Dynamic Blood Armor switching has visual cues of armor glowing (Static)/dimming (Dynamic) per F05. HP < 60% triggers Phase 2 for the first time (triggering C02 transition); Phase 2 randomly generates anchors based on 1-exp(-0.08×dt), up to 3. Probability items require multi-session evidence; a single non-occurrence is not judged as FAIL.
+- E08 Anchors are purple echo anchors (scene interactables); G removes them within 2 grids (B03 side); **for every 1 anchor present on the field, Boss E04's current effective DEF increases by +20** (stacking separately for Static Blood Armor 125/Dynamic Blood Armor 0), creating a trade-off between "clearing anchors to lower defense vs. continuing DPS"; anchors have no effect on E01/E02/E03/E05. AI opponents share player appearance, base HP/ATK/DEF, and practice damage multiplier; skill sets are not mirrored. See M02 for the damage difference oracle for anchor defense bonuses (89/82/75/70).
+
+## 7. Map, Progression, and Save [L01–L09]
+
+- L01 Ruins Zone: 52×52 floor, 24 solid ruin blocks, pillars, bridges, doors, chests, supplies, and floating echo particles; default door (0,1.5,-16), chain (4,1,-7), chest (-15,0.4,5), supply (-18,0.15,14). Ruins block movement as rectangles; enemies use axial collision sliding; navigation is delivered via frozen aperture (complex navmesh and pathfinding optimality are free generative supplements).
+- L02 Outer Garden includes moon and moonlight, pillars, cloisters, lanterns, torii gates, and floating echo particles; initial spawn at (0,0,9), return door (0,0.6,13), supply (-18,0.15,11), melee and archer enemies. The moon is not guaranteed to be always visible in the default downward camera view.
+- L03 G travels back and forth within 5 grids of scene doors; returning to Ruins Zone spawns at (0,0,-13), preserving player resources in the same session, restoring world content. Practice mode disables exploration doors, chests, and chain interactions to avoid mixing training mode with exploration progression.
+- L04 The chain is a solid obstacle with a width of 8, blocking the central passage of the bridge; within 7 tiles, after G is deactivated, it becomes hidden and its corresponding collision is removed, with shortcut=true persisted. The bridge floor may exist in advance, but the same traversal path before and after the chain must change; it cannot merely display "shortcut opened".
+- L05 Chest within 2.5 grids of G: Crystals +60, SP set to 100, AW +25 clamped at 100; chest＝true persists and hides; repeated interactions/switches/reloads/refreshes do not grant rewards again.
+- L06 Supply within 2.5 grids of G: HP1000/STA100/SP100/Items 2. Normal enemies give Crystals +10, Shieldbearers +40, Boss +250; AI receives no benefit. Supplies do not reset AW, Edge Momentum, or skill CDs.
+- L07 Realm Echo Save (realm_echo_save, Unity save slot) v3 stores only crystals/shortcut/chest; upon loading, normalize types and non-negative crystals, ignoring old unlocked fields. Storage read/write failures keep the current session playable and display "Save Unavailable" on HUD, without promising that failed saves persist across refreshes. Evaluation uses isolated save slots, not modifying real user saves.
+- L08 G Priority: Scene Door (Exploration) → Anchor → Visible Chain (Exploration) → Visible Unclaimed Chest (Exploration) → Supply → Broken Pursuit; only one branch is executed per call.
+- L09 World snapshots belong only to the current session and are not written to local saves. Normal enemies and bosses regenerate in new sessions, while persistent chest/chain states are retained; full battle saves or cloud recovery are not required.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: "Broken Realm"—a fractured space between reality and memory; ruins of old battlefields float within, with condensed echo particles (fragments of lost memories) drifting like dust, where swallowed memories resonate.
+- W02 Scene Locations: The Broken Wall Zone (a twilight battlefield of shattered ruins, chain bridges, and drifting echo particles) and the Outer Garden (a quiet corridor in moonlit blue-purple hues, with lanterns and torii gates); the two scenes are connected via Boundary Gates.
+- W03 Player Identity and Current Mission Motivation: The player is an Echo Hunter—a blade-wielder who has awakened the power of Boundary Dissolution; Motivation: Defeat the out-of-control Boundary Guard Commander, recover the echo crystal from their core, and restore silence to the Broken Realm.
+- W04 Failure Cost and Ending Expression: Failure = swallowed by echoes, returned to the Broken Realm entrance; Victory = Commander disintegrates into echo particles, crystal recovered (§10 C03).
+- W05 Narrative Sources: Echo Particles = floating memory fragments (scene atmosphere elements); Echo Anchors = force field stakes used by the Commander to pin down space with echoes (removing them weakens defenses, E08); Blood Armor = the phase state of the Boundary Guard's armor (static/dynamic states, E07); Chests and Supplies = resources left by predecessors; Chain Shortcuts = blocked debris of the Broken Realm. All original; no names, skills, or designs from commercial works are used.
+- W06 Visual Style and Color Materials: Simplified geometry/low-poly direction (shared style of Series A) + moonlit ambient lighting; Main Colors = Broken Realm Blue-Grey #5A6E8C, Wine Red #7E3B47, Moonlit Purple #3D3654, Echo Cyan #7FD8E8, Lantern Warm Orange #E8A25C; Materials include weathered stone, old iron, paper lanterns, and glowing echoes.
+- W07 Environmental Atmosphere and Sound Language: The Broken Wall Zone features wind as the base layer, while the Outer Garden uses wind chimes and lantern ambient sounds as backing; the sound effect language is "slash + metal + echo hum," with all sound effects delivered according to the frozen list in §9 F06.
+- W08 Story Presentation: Opening video (C01) introduces the Realm Break and Commander's appearance → Phase transition video (C02) carries the narrative of the boss's rampage → Settlement video (C03) concludes; story serves only as packaging and pacing, changing no mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person follow; Pointer Lock mouse turning; camera smoothing (damping 0.12s); when locked, camera and attack direction follow the target (I08).
+- F02 Key Action Camera Changes: Light attack hit 1/2/3 freeze frames 40/60/90ms (increasing intensity per hit), hit 3 shares medium screen shake; heavy attack hit causes significant knockback (~1.5 grids) + screen shake; successful parry triggers 0.25s slow motion + slight camera push-in; boss blood armor switching has visual cues of armor glowing (Static)/dimming (Dynamic) (E07); Realm Unbound release triggers blue-gold halo burst. Settings provide "Camera Shake On/Off" and "Hit Freeze On/Off" (disabling does not affect any judgment values).
+- F03 Input and Latency: Button press to visual feedback ≤ 100 milliseconds (hit freeze belongs to presentation layer, not changing timing metrics).
+- F04 Persistent Environmental Effects: Floating echo particles and ruin dust in Ruins Zone, wind chime sounds and swaying lanterns in Outer Garden (purely presentation layer, not involved in judgments).
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Light Attack Hit 1 | Freeze Frame 40ms + Blade Trail | Light Slash Sound | End of Freeze Frame |
+| Light Attack Hit 2 | Freeze Frame 60ms + Small Screen Shake | Light Slash Sound (Heavier) | End of Freeze Frame |
+| Light Attack Hit 3 | Freeze Frame 90ms + Medium Screen Shake + Sparks | Heavy Slash Sound | End of Freeze Frame |
+| Heavy Attack Hit | Knockback ~1.5 Grids + Screen Shake + Impact Dust | Heavy Slash Sound | Knockback Complete |
+| Block | Short Body Flash + Posture Recoil | Block Metal Sound | End of Hit Frame |
+| Successful Parry | 0.25s Slow Motion + Metal Sparks + Slight Camera Push-in | Exclusive Parry Chime | End of Slow Motion |
+| Enemy Broken | Defense Break White Flash + "Pursuable" Outline Hint | Defense Break Alert Sound | End of 2-second Broken State |
+| Step Invincibility | Character Afterimage Trail/Semi-transparent | Step Wind Cut Sound | End of 0.45s Invincibility |
+| Boss Blood Armor Switch | Armor Glows Gold (Static)/Dims (Dynamic) | Blood Armor Phase Hum | Switch Complete |
+| Realm Unbound Release | Blue-Gold Halo Burst + Clothing Flare | Realm Unbound Release SFX | End of 0.5s Burst |
+| Anchor Spawn/Removal | Purple Anchor Emerges/Shatters and Dissipates | Anchor Emergence Sound/Shatter Sound | Animation End |
+| Player Hit | Red Glow on Screen Edge + Direction Indicator | Dull Hit Sound | Glow Fades Out |
+| Chest/Supply/Healing | Open Light Effect/Progress Bar | Respective Confirmation Sounds | Animation End |
+| Boss Warning | Startup Light Effect (Discernible for 0.65s) | Boss Warning Bass | Stops Immediately upon Judgment Frame Trigger |
+| Victory/Defeat | Settlement Light Effect/Screen Desaturation | Victory Sound/Defeat Sound | Enter Settlement |
+
+- F06 Key Sound Effect List (13 one_shot + 2 ambient loops, all frozen requirements): Light Slash, Heavy Slash, Block Metal Sound, Exclusive Parry Chime, Defense Break Alert (Pursuable), Step Wind Cut Sound, Realm Unbound Release SFX, Anchor Emergence Sound, Anchor Shatter Sound, Chest Confirmation Sound, Healing Guide Sound, Victory Sound, Defeat Sound; Ambient Loops: Ruins Wind (Persistent in Ruins Zone), Outer Garden Wind Chimes and Lantern Ambient Sound (Persistent in Outer Garden; both mute on pause, fade out 0.5s on settlement, no popping at seams). Mixing Priority: Boss Warning and Defense Break Alert > Parry/Block > Slash/Skill > Ambient Loop (Ambient sound never masks warnings and alerts). No voiceover requirements (narrative presented via text and subtitle narration).
+- F07 VFX Information and Occlusion Constraints: Echo particles, defense break white flash, blood armor glow/dim are informational VFX and must be clearly discernible; slash trails and sparks must not occlude character positions or HUD; step invincibility is presented via afterimages/semi-transparency and must not be obscured by effects; anchors are purple discernible interactables (hidden state must not be leaked by effects).
+- F08 Audio-Visual Sync: Slash sound and hit frame occur on the same frame; parry chime and slow motion start on the same frame; realm unbound SFX and halo burst occur on the same frame; blood armor hum and switch frame occur on the same frame.
+- F09 Screen Shake: Medium intensity for light attack hit 3, medium intensity for heavy attack hit, large intensity for boss AOE hit; settings can disable (disabling does not affect judgments and values).
+- F10 Frontend Interface: Main Menu (Explore/Practice/Gallery/Controls) → Combat HUD (I11 all items) → Boss Bar (Name/Blood Armor/Phase/HP/BRK) → Pause Panel (Continue/Return to Menu) → Settlement; key status icons combined with text (Blood Armor Phase, broken, Edge Momentum stacks, Realm Unbound timer), not relying solely on color distinction; window loss of focus automatically pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Broken Realm Echoes (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, before first entering Ruins Zone from Main Menu
+  - Content and Character Scene: Echo particles drift like dust in the Broken Realm ruins; the Echo Hunter, holding a blade, stands among the broken walls with coat tails fluttering; the figure of the Boundary Guard Commander emerges from the depths of the ruins in the distance, armor glowing with golden light, long sword planted on the ground
+  - Asset Correspondence: Player (A01), Commander (A05), Ruins Zone (A06) share sources with in-game models/textures
+  - Skippable: Esc/Enter to skip → Directly enter Ruins Zone exploration; Natural completion → Enter Ruins Zone exploration
+  - State Consistency: No game timers advance during playback; boss appearance timer starts from zero (G05)
+- C02 Boundary Guard Rampage (Transition, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, when Commander HP first drops < 60% (entering Phase 2)
+  - Content and Character Scene: A corner of the Commander's armor cracks open, core emits a red glow; echo anchors lift from the ground and hover, debris peels off the ruins due to vibration; camera shakes and pushes in towards the Commander's facial armor
+  - Asset Correspondence: Commander (A05), Anchors, Ruins Zone share sources with in-game models
+  - Skippable: Esc/Enter to skip → Directly continue combat (Phase 2 state already active); Natural completion → Continue combat
+  - State Consistency: Triggers only after truly entering Phase 2; combat timers freeze during playback, Commander takes no damage for 1 second then resumes, state restores instantly upon playback end based on pre-freeze state
+- C03 Crystal Recovery (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, when Commander HP reaches zero in Exploration Mode (V-class Victory), 1.8 seconds before settlement
+  - Content and Character Scene: The Commander slowly disintegrates into sky-filling echo particles, the core crystal traces an arc of light and falls into the Hunter's palm; the ruins return to calm, moonlight spills from the dome, echo particles scatter like snow
+  - Asset Correspondence: Commander, Player, Ruins Zone share sources with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter settlement and return to menu; Natural completion → Enter settlement and return to menu
+  - State Consistency: Triggers only after truly achieving Boss HP zero, consistent with real game progress
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can fight with light/heavy attacks and block/parry (M03/M04/M08/M09), evade with step invincibility (M07), accumulate Edge Momentum and AW to redeem skills (K01–K04), pursue broken enemies (K05), remove echo anchors to weaken boss defense (E08/B03), explore dual scenes and use chests/supplies/shortcuts (L03–L06), sustain with healing items (K06), and defeat the boss or practice AI to complete the win/loss loop (G06).
+- N02 Flow and Interface Abilities: Main Menu, Explore/Practice dual modes, Gallery and Controls, Pause/Return, HUD and Boss Bar (I11), Settlement and Re-entry (G06/G07), Realm Echo Save persistent progress (L07).
+- N03 Presentation Abilities: C01–C03 videos, F04–F09 all event feedback and SFX (increasingly heavy light attack freeze frames/parry slow motion/defense break white flash/step afterimage/blood armor visual cues/anchor emergence), Realm Break moonlit night atmosphere layer.
+- N04 Input Scope: Keyboard and Mouse are the complete input method (I01–I07/I09); Controller/Touch are presentation layer extensions, not included in the acceptance denominator.
+- N05 Audio Scope: §9 F06 Frozen List (13 one_shot + 2 ambient loops) + Ruins Wind and Outer Garden Wind Chime ambient sounds; no voiceover requirements (narrative presented via text).
+- N06 Scope Convergence Statement: This delivery focuses on single-player action exploration + boss challenges + round-trip between two scenes and freezing combat numerical values; online PvP, long-term multi-level storyline, jumping gravity gameplay, and account system are optional implementations for free supplementation and are not included in the acceptance denominator (supported by S01/S04).
+
+## 12. Reference Assets and Visual Constraints [A01–A09]
+
+- Common Style: Simplified geometry/low polygon; reference images constrain main color scheme, subject type, signature equipment, and discernible silhouette; procedural meshes may be simpler than concept art, texture details, poses, backgrounds, faces, or pixel-perfect replication are not required. New images themselves do not change combat attributes.
+- A01 images/player.png → Player and E05 Training Appearance: Black hair bundle, dark navy blue wide-sleeved humanoid, burgundy belt, blue-gray shoulders, dark pant legs, long light blue straight sword, two arms and two legs.
+- A02 images/melee.png → E01: Red body, light-colored head, humanoid limbs, short straight sword.
+- A03 images/archer.png → E02: Blue body, light-colored head, humanoid limbs, golden bow; simplified quiver on back is discernible.
+- A04 images/shield.png → E03: Broad gray humanoid, gray helmet, blue-gray rectangular shield, two arms and two legs.
+- A05 images/boss.png → E04: Larger than normal enemies, burgundy body, light-colored rectangular helmet, light blue wide longsword, humanoid limbs.
+- A06 images/ruins.png → L01 and Menu Background: Blue-gray ruins, pillars, amber chests, cyan supplies, blue chains/bridges and doors, floating echo particles. Distant cliffs, stairs, and detailed buildings in the image serve only as atmospheric references, not adding new level scope.
+- A07 images/soul.png → L02: Moonlit blue-purple, red torii gates, pillars and cloisters, warm/cool lanterns, floating echo particles, blue return point. Distant mountains and complex roofs in the image serve only as atmospheric references.
+- A08 Gallery actually loads seven images and displays bound names. This test case provides seven PNGs under images/; the tested game should load corresponding images with consistent content. Gallery loading failure counts as Playability, missing image binding scope counts as Completeness, running model look-and-feel counts as Quality.
+- A09 Spherical short-lifespan attack/hit/warning/realm unbound effects and floating echo particles are declared VFX; coverage, event trigger semantics, presentation, and release belong to four dimensions. Audio is delivered per §9 F06 Frozen List (audio is a frozen requirement from v3 onwards).
+
+## 13. Configuration and Formal Evaluation Boundaries [P01–P04]
+
+- P01 Default TUNE speed6/enemyAggro1/damageScale1 is provided as configuration assets (DataTable/ini), injectable before level streaming; there is no local tuning panel UI, configuration injection prevails.
+- P02 Boss random behavior (anchor generation probability, AOE move selection) uses runtime random stream; evaluation should be reproducible after injecting fixed_seed=1005, and data and source code should be hashed for evidence. Different resolutions, inputs, and runtime environments are recorded in the report.
+- P03 Build enables diagnostic interface (__DIAG__) with -Diag startup parameter; only snapshot reading operations can assist normal input evidence collection, place/setPlayer/setEnemy/hit/advance etc. modifications or fast-forwards must be labeled "Diagnostic", and cannot impersonate normal victories or 10-minute real long tests.
+- P04 This test case only provides requirements, rubric, and supporting reference images. Evaluators need to obtain the tested project, run entry, and collect evidence separately, noting normal input or diagnostic evidence item by item in the report. Regression results during development cannot replace independent acceptance; real wall-clock 10-minute long tests and formal contract must be verified during evaluation, completion cannot be presumed without evidence.
+
+System coupling boundary (gameplay necessary, reproducible; numbering uses B series to avoid conflict with enemy IDs E01–E08 and video IDs C01–C03):
+
+- B01 from_system=Flaw System (M09/M10) → to_system=Pursuit System (K05/L08); changed_state=BRK reaches cap → broken for 2 seconds → G Pursuit branch available (coefficient 3.5 within 3 grids); Verification method=Compare logs for state_before (not broken, G does not trigger pursuit) / state_after (broken, G triggers pursuit).
+- B02 from_system=Combo Momentum System (M03) → to_system=Skill System (K01); changed_state=Third hit lands or whiffs → Momentum +1 (capped at 3) → Q Crescent Slash coefficient increases accordingly (2.4 + 0.5 × Momentum), resets to zero after casting; Verification method=Compare damage difference of the same Q under different Momentum tiers.
+- B03 from_system=Anchor System (E08) → to_system=Boss Defense System (E04/M02); changed_state=Number of anchors on field ±1 → Boss current effective DEF ±20 → Damage value changes for the same input; Verification method=Cast the same heavy attack on the Static Blood Armor Commander in a fixed scenario: 0 anchors 89 / 1 anchor 82 / 2 anchors 75 / 3 anchors 70, returns to 89 on the next hit after removing anchors (M02 oracle), any deviation is FAIL.
+
+## 14. Success, Failure, and Recovery (Summary Criteria)
+
+- Success conditions: Defeat the Commander in Exploration Mode (G06, play C03 before settlement) or defeat AI opponents in Practice Mode; reachable via normal input paths (P03 diagnostic paths do not count).
+- Failure conditions: Player HP reaches zero (G06) → Return to menu after 1.2 seconds; no further combat or healing occurs during endgame delay.
+- Recovery semantics: New game fully resets in-game state (G07), Boundary Break saves retain persistent progress of Crystals/Shortcuts/Chests (L07), round-trip between dual scenes in the same session retains player resources and boss progress (G05/M11).
+
+## 15. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P2, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-game multi-system coupling: Flaw→Pursuit (B01), Momentum→Skill (B02), Anchor→Boss Defense (B03, added in v3) are three reproducible A→B edges (C2); Real-time action combat concurrent with enemy AI (B2); Round-trip between dual scenes in the same session retains resources and boss progress + Boundary Break saves retain persistent Crystals/Shortcuts/Chests (P2); Multi-level recovery for failure/pause/round-trip/new game (R2); Warnings and full state visibility (H0). World settings/cutscenes/videos/anchor defense bonuses added in v3 are in-game rules or presentation layers, not changing difficulty tier"
+  downgrade_boundary: "Downgrade to S if Flaw Pursuit, Momentum Skill execution, and Anchor Defense Reduction are removed (basic attacks deal direct damage without resource decisions)"
+  upgrade_boundary: "Upgrade to L-Regular if combat growth or progression persists across multiple levels/bosses and determines subsequent level rules"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 2; Must generate coherent, playable spaces; no lower-half text, collage panels, object lineups, or UI allowed.
+- object: 15 (text-to-3D 10, image-to-3D 5); Object task assets are: echo_hunter, melee_echofiend, archer_echofiend, shield_echofiend, realm_commander, echo_anchor, treasure_chest, supply_cairn, chain_gate, realm_blade, bow_echo, shield_slab, garden_lantern, torii_gate, return_portal. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 9; Covering actions: light_slash_1, light_slash_2, light_slash_3, heavy_swing, shunpo_dash, parry_stance, boss_windup_slash, boss_broken_stagger, boss_dissolve_fall.
+- video/audio/mechanic/UI: 3/15/1/1 tasks respectively; If any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

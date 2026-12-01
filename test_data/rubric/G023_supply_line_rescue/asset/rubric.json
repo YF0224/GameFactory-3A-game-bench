@@ -1,0 +1,972 @@
+{
+  "game_id": "G023_supply_line_rescue",
+  "assets": {
+    "G023_cg_001": {
+      "assertions": []
+    },
+    "G023_cg_002": {
+      "assertions": []
+    },
+    "G023_cg_003": {
+      "assertions": []
+    },
+    "G023_scene_001": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G023_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_001",
+          "asset_name": "dispatch_signal",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Dispatch confirmation signal with engine rev and departure chirp",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5231,
+          "trigger": "Dispatch confirmation (route preview lights up in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Dispatch confirmation signal with engine rev and departure chirp",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_002",
+          "asset_name": "route_blocked_alert",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Rockfall route-blocked alert with distant rumble",
+          "duration_sec": 0.9,
+          "sample_rate": 48000,
+          "seed": 5232,
+          "trigger": "Road closure (red X appears in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Rockfall route-blocked alert with distant rumble",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_003",
+          "asset_name": "reroute_hint",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Reroute hint swish as the alternate path unfolds",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5233,
+          "trigger": "Reroute confirmation (reroute_arrow appears in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Reroute hint swish as the alternate path unfolds",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_004",
+          "asset_name": "delivery_beacon",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Warm delivery beacon chime as cargo unloads",
+          "duration_sec": 0.7,
+          "sample_rate": 48000,
+          "seed": 5234,
+          "trigger": "Unloading (delivery_beacon appears in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Warm delivery beacon chime as cargo unloads",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_005",
+          "asset_name": "return_restock",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Light restock tick as surplus cargo returns to base ledger",
+          "duration_sec": 0.4,
+          "sample_rate": 48000,
+          "seed": 5235,
+          "trigger": "Return remaining cargo to warehouse",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Light restock tick as surplus cargo returns to base ledger",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_006",
+          "asset_name": "deadlock_warning",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Pulsing deadlock warning as the system begins reranking",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5236,
+          "trigger": "Deadlock rearrangement (deadlock_warning appears in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Pulsing deadlock warning as the system begins reranking",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_007",
+          "asset_name": "supply_crisis_alarm",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Urgent supply crisis alarm for a starved outpost",
+          "duration_sec": 1.2,
+          "sample_rate": 48000,
+          "seed": 5237,
+          "trigger": "Supply interruption alarm (outpost red light pulses in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Urgent supply crisis alarm for a starved outpost",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_008",
+          "asset_name": "victory_horn",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Victory horn as the rescue window closes with all outposts supplied",
+          "duration_sec": 2.0,
+          "sample_rate": 48000,
+          "seed": 5238,
+          "trigger": "Successful settlement at 600 seconds",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Victory horn as the rescue window closes with all outposts supplied",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_009",
+          "asset_name": "defeat_tone",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Low defeat tone with closing wind for the failed supply line",
+          "duration_sec": 1.5,
+          "sample_rate": 48000,
+          "seed": 5239,
+          "trigger": "Failure settlement due to supply interruption/insufficient inventory",
+          "required_by_spec": true,
+          "spec_ref": "F05",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Low defeat tone with closing wind for the failed supply line",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G023_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G023_supply_line_rescue",
+          "task_id": "G023_sfx_010",
+          "asset_name": "mountain_wind_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "High-mountain wind ambience loop with faint distant avalanche rumbles, no seam artifacts",
+          "duration_sec": 25.0,
+          "sample_rate": 48000,
+          "seed": 5240,
+          "trigger": "Snowline environment ambient (pause mute, settlement fade-out 0.5 seconds; always lower than alarm sound)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+        "general_requirement_sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "High-mountain wind ambience loop with faint distant avalanche rumbles, no seam artifacts",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G023_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G023_scene_001",
+      "game_id": "G023_supply_line_rescue",
+      "sources_sha256": "599d9472ff1699338ed07c009e2ff4bda91659792b2a74d0d9a0ee28d4e903fc",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "When the scene is fully visible, there is no supply base, or there are multiple independent supply bases.",
+              "id": "R01",
+              "pass_criterion": "Exactly one supply base can be identified in the six views.",
+              "requirement": "The scene contains one supply base.",
+              "sources": [
+                {
+                  "quote": "base depot at the foot",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Supply Base 1",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Occlusion, framing, or insufficient recognizability prevents confirmation of base identity or quantity."
+            },
+            {
+              "fail_criterion": "The relative position of the base and the mountain is clear, but the base is located on a ridge, summit, or other positions clearly not belonging to the foot of the mountain.",
+              "id": "R02",
+              "pass_criterion": "The base is located in the foothill area at the lower part of the mountain, and its position can be identified from terrain relationships.",
+              "requirement": "The supply base is located at the foot of the mountain.",
+              "sources": [
+                {
+                  "quote": "base depot at the foot",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The vertical relationship of the mountain or the base's landing point is not sufficiently displayed, making it impossible to judge whether it is at the foot of the mountain."
+            },
+            {
+              "fail_criterion": "When the scene is fully visible, the number of identifiable frontline outposts is fewer or more than three.",
+              "id": "R03",
+              "pass_criterion": "Three independent frontline outposts can be identified.",
+              "requirement": "The scene contains three frontline outposts.",
+              "sources": [
+                {
+                  "quote": "three frontline outposts up the ridge",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Some buildings are occluded or their purpose cannot be identified, making reliable counting of outposts impossible."
+            },
+            {
+              "fail_criterion": "Outpost landing points are fully visible, but some outposts are clearly located in positions inconsistent with upward arrangement along the ridge, such as flat ground at the foot of the mountain.",
+              "id": "R04",
+              "pass_criterion": "The three outposts are distributed along the high points of the ridge, forming a clear terrain elevation relationship with the base at the foot of the mountain.",
+              "requirement": "Frontline outposts are arranged upward along the ridge.",
+              "sources": [
+                {
+                  "quote": "three frontline outposts up the ridge",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The spatial relationship between outposts and the ridge is occluded, or the view does not clarify the terrain elevation relationship."
+            },
+            {
+              "fail_criterion": "When the road network is fully visible, the number of road segments between nodes is not four.",
+              "id": "R05",
+              "pass_criterion": "Counting by continuous road spans between nodes, four road segments can be identified; do not count by paving blocks or model parts.",
+              "requirement": "The supply road network contains four road segments.",
+              "sources": [
+                {
+                  "quote": "four cliffside single-lane segments",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Road endpoints or intermediate connections are occluded, making reliable division and counting of road segments impossible."
+            },
+            {
+              "fail_criterion": "Road segments and surrounding terrain are fully visible, but there are segments clearly detached from cliff walls, laid on open flat ground.",
+              "id": "R06",
+              "pass_criterion": "All four road segments extend along steep cliffs, taking the form of plank roads attached to cliff walls.",
+              "requirement": "The roads take the form of plank roads laid along cliff walls.",
+              "sources": [
+                {
+                  "quote": "four cliffside single-lane segments",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Single-line edge = Cliff-carved plank road",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The relative relationship between the road and the cliff wall is not sufficiently displayed, making it impossible to judge whether it is a cliff-side plank road."
+            },
+            {
+              "fail_criterion": "Parallel lanes, dual carriageways, or other clearly multi-lane structures can be clearly identified.",
+              "id": "R07",
+              "pass_criterion": "All four road segments appear as single-lane passages with a single traffic channel.",
+              "requirement": "The roads have a visible single-lane structure.",
+              "sources": [
+                {
+                  "quote": "four cliffside single-lane segments",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The roads are too distant, occluded, or lack sufficient width and structural clues to distinguish between single-lane and multi-lane."
+            },
+            {
+              "fail_criterion": "When the roads are fully visible, the number of rockfall blockage points is not two, or the so-called blockage points are merely decorative roadside stones that do not intrude into the road.",
+              "id": "R08",
+              "pass_criterion": "Two independent rockfall blockage locations can be identified, with rocks entering the road traffic space; count blockage locations, not individual rock quantities.",
+              "requirement": "The scene contains two rockfall blockage points.",
+              "sources": [
+                {
+                  "quote": "two rockfall blockage spots",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The relationship between rocks and the road surface or the area where blockage points are located is occluded, making it impossible to confirm the nature and quantity of blockages."
+            },
+            {
+              "fail_criterion": "The relevant space is fully displayed and details are discernible, but there are no airborne snow particles or flakes, only ground snow or no snow at all.",
+              "id": "R09",
+              "pass_criterion": "Snow particles or flakes suspended in the air are visible in the static view, forming a visible representation of falling snow.",
+              "requirement": "The scene has a static visible representation of falling snow.",
+              "sources": [
+                {
+                  "quote": "drifting snow",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Snow particle scale, occlusion, or rendering presentation is insufficient to identify airborne falling snow; static images are not used to judge actual motion."
+            },
+            {
+              "fail_criterion": "The mountain area is fully displayed, but no recognizable cloud or mist representation is present.",
+              "id": "R10",
+              "pass_criterion": "Cloud or mist appearance is visible around the mountain body or ridge.",
+              "requirement": "The scene has mountain clouds and mist.",
+              "sources": [
+                {
+                  "quote": "cloud mist",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Clouds and mist swirl above the snowline",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Background, exposure, or occlusion makes clouds and mist indistinguishable from other surfaces."
+            },
+            {
+              "fail_criterion": "When colors are discernible, the scene's color scheme significantly deviates from the specified palette, or lacks colors from the specified palette.",
+              "id": "R11",
+              "pass_criterion": "The overall color scheme reflects the alpine snowline palette of snow white, rock blue-gray, signal orange, pine green, and warning red; no specific area ratios or component color assignments are required unless specified.",
+              "requirement": "The scene adopts the specified alpine snowline color palette.",
+              "sources": [
+                {
+                  "quote": "alpine palette",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Primary colors = Snow White #EAF2F8, Rock Blue-Gray #4A6F8C, Signal Orange #E4762C, Pine Green #6E8F5A, Warning Red #C0392B",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Strong color cast, exposure, or occlusion makes the color scheme unreliable to identify; pixel values after lighting cannot prove exact equality of base color values."
+            },
+            {
+              "fail_criterion": "All road connections are fully visible, but they form a star shape, disconnected branches, or other connection structures that do not match the specified closed loop.",
+              "id": "R12",
+              "pass_criterion": "A closed loop of Base—Outpost A—Outpost B—Outpost C—Base can be continuously traced along the visible road surface; A/B/C can correspond by connection position, without requiring text labels.",
+              "requirement": "The four road segments connect the base and three outposts in visible geometry, forming the specified closed loop.",
+              "sources": [
+                {
+                  "quote": "Four bidirectional single-line edges: Base-A 60m, A-B 60m, B-C 60m, C-Base 90m",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Key connections are occluded by terrain, buildings, or clouds/mist, making it impossible to judge whether the roads are continuously connected."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "The fixed six-view perspective lacks reliable metric scale, unable to prove actual length; requires model scale or level data verification.",
+          "requirement": "The actual lengths of the four road segments are 60, 60, 60, and 90 meters respectively, corresponding to the specified edges.",
+          "sources": [
+            {
+              "quote": "(60/60/60/90m)",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Four bidirectional single-line edges: Base-A 60m, A-B 60m, B-C 60m, C-Base 90m",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Static rendering can only verify the visibility of snow and clouds/mist, not prove drifting or flow; requires sequential frames for verification.",
+          "requirement": "Falling snow actually drifts, and clouds/mist actually flow.",
+          "sources": [
+            {
+              "quote": "drifting snow",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Mountain road falling snow, cloud and mist flow",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Visible road connections do not equal actual bidirectional passability; requires navigation or runtime verification.",
+          "requirement": "The four single-line edges support bidirectional traffic.",
+          "sources": [
+            {
+              "quote": "Four bidirectional single-line edges",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Static empty space size cannot prove multi-vehicle parking capability; requires mechanism and traffic testing; this does not require additional vehicle display in this scene.",
+          "requirement": "Nodes can accommodate multiple vehicles.",
+          "sources": [
+            {
+              "quote": "Nodes can accommodate multiple vehicles",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Mutual exclusion, reservation, and release are runtime scheduling rules; a fixed static view cannot prove them.",
+          "requirement": "Each edge allows only one vehicle to occupy it at a time; reserve only the next edge and release upon departure.",
+          "sources": [
+            {
+              "quote": "Only one vehicle occupies each edge at any given time (reserve only the next edge, release upon departure)",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Event seeds, trigger times, closure durations, and recovery processes require mechanism logs or runtime verification.",
+          "requirement": "Implement specified road interruptions on A-B and B-C at designated times using the frozen seed.",
+          "sources": [
+            {
+              "quote": "Interruptions frozen by seed=1023: close A-B (avalanche) at t=180s and B-C (landslide) at t=360s, each for 30 seconds",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Load capacity, speed, capacity, and inventory are mechanism values; they cannot be proven from scene appearance, nor do they constitute a basis for requiring vehicle or inventory panels to be displayed in this scene.",
+          "requirement": "Vehicle load capacity, travel speed, outpost capacity, and initial inventory match the specified values.",
+          "sources": [
+            {
+              "quote": "Vehicle load capacity 10, speed 2m/s; outpost capacity 40, initial inventory 20",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Colliders and numerical level design cannot be proven by static appearance, and the source text explicitly states they are produced in the mechanic phase, so they should be accepted in that phase.",
+          "requirement": "Colliders and numerical level design are produced according to spec.",
+          "sources": [
+            {
+              "quote": "Collision bodies and numerical levels are produced according to spec during the mechanic phase (L04)",
+              "source": "task_json"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G023_supply_line_rescue",
+    "source": {
+      "path": "test_data/eval_data/init_game/G023_supply_line_rescue/general_requirement.txt",
+      "sha256": "df411ea7bc45897d20d73bda966c2a7ae2b8b14c98511333875ee79f2fd708d0"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creation Baseline [W01–W08]\n- W01 World and Era Background: Snowline supply must not be interrupted—the four single-lane mountain roads of the high-altitude rescue line are the only passage in winter, and every closure during avalanche season may cause outposts to run out of food.\n- W02 Scene Location: Mountain supply network (base at the foot of the mountain, three high-altitude outposts, four single-lane mountain roads, with mist swirling above the snowline).\n- W03 Player Identity and Current Mission Motivation: The player is a supply dispatcher; the motivation is to allocate three transport vehicles within a 600-second rescue window to maintain supplies for three outposts amidst road interruptions and limited inventory.\n- W04 Cost of Failure and Ending Expression: Success = three outposts survive 600 seconds, rescue window closes (C03 Victory Imagery); Failure = supply cut-off/insufficient settlement inventory, snowline blockade (C03 Failure Imagery); Deadlock rearrangement is an implementation red line without narrative packaging.\n- W05 Narrative Source: Transport vehicles = trucks modified from high-altitude mule teams; Outposts = rescue lookout posts; Single-lane edges = cliff-side plank roads; Interruptions = avalanches and landslides; Right-of-way = passing reservation signal lights. All original.\n- W06 Visual Style and Color/Material: High-altitude snowline style; Main colors = Snow White #EAF2F8, Rock Blue-Grey #4A6F8C, Signal Orange #E4762C, Pine Green #6E8F5A, Warning Red #C0392B; Materials include weathered rock, anti-slip chains, and canvas cargo boxes.\n- W07 Environmental Atmosphere and Sound Language: Mountain wind and distant muffled avalanche sounds as the base; sound effect language consists of \"dispatch signal + route closure warning + reroute hint + unloading beacon + deadlock rearrangement alarm\", all sound effects delivered according to the §9 F06 frozen list; mixing priority: supply cut-off/deadlock alarms > interruptions/reroutes > unloading/dispatch > environmental mountain wind.\n- W08 Storytelling Method: Opening video (C01) explains the snowline and rescue objectives → Interruption video (C02) carries the process narrative of road closures → Settlement video (C03) concludes; narrative prompts do not block control or change values; early failure allows direct entry into the failure ending.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: High-altitude snowline style; Main colors = Snow White #EAF2F8, Rock Blue-Grey #4A6F8C, Signal Orange #E4762C, Pine Green #6E8F5A, Warning Red #C0392B; Materials include weathered rock, anti-slip chains, and canvas cargo boxes.",
+    "palette_hex": [
+      "#EAF2F8",
+      "#4A6F8C",
+      "#E4762C",
+      "#6E8F5A",
+      "#C0392B"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

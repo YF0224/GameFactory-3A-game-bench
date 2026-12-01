@@ -1,0 +1,272 @@
+# "Remote Maintenance of Dual-Zone Water Conservancy Facilities" | Input Specification for Dual-Client Asymmetric Information Collaboration Platform Mechanics
+
+```yaml
+case_id: G014
+base_case_id: G014
+title: Remote Maintenance of Dual-Zone Water Conservancy Facilities
+category: Platformer / Runner
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 2
+fixed_seed: 1014
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Remote Maintenance of Dual-Zone Water Conservancy Facilities"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporating zkx review rulings—dual real client sessions and readiness synchronization (AUD10), pressure plate standing hold/lever hold-and-release/gate anti-pinch (AUD11), death releases occupancy and global pause confirmation (AUD12), deadlock timing metrics and same-frame failure priority (AUD13), default values for dual-player basic movement and local safe respawn anchors (AUD14), linkage window 0≤Δt≤200ms; supplemented world setting, camera input, performance feedback, cutscene videos, and positive scope list); Running Engine: **Unity 2022.3 (URP Rendering Pipeline)**—Reason for selection: Overhead for dual-client same-machine/LAN sessions, grid platform judgment, and water flow entities is controllable under URP; Target platform: Windows desktop build (same-machine dual windows or LAN two processes); Camera: Side-view follow for each end independently; Input: Keyboard (isomorphic key bindings for both clients); Build Launch: Open project in Unity 2022.3 LTS and Build And Run, or directly run the delivered build package (1 authoritative host session + 2 independent client processes).
+- Originality Boundary: Public domain mechanisms for collaborative puzzles may be reused; all names, characters, scenes, copy, and art in this work are original, without using any characters, logos, designs, or lines from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults and must not be disguised as established requirements of this document.
+- This document is for game generation models, aiming to output an operable dual-client collaborative platform game; the existence of the document does not equate to completed gameplay, and static pages, class names, or demo videos alone cannot prove playability. fixed_seed=1014 freezes puzzle layout candidates and respawn point fine-tuning.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Dual-client asymmetric information cooperative platformer (Platformer / Runner), 1 authoritative host session + 2 independent client processes each controlling 1 maintenance worker character. Capabilities included in this test case: Asymmetric information exploration per end, pressure plate-door/lever-gate complementary linkage, text ping cooperative communication, single-end independent respawn and shared checkpoints, gate anti-pinch, safe end on disconnection, opening/cooperative event/resolution videos, cooperative feel presentation layer.
+- S02 Core Loop in One Sentence: Explore individually → Complementary mechanism triggers (open path for remote end) → Linked door opening → Advance together → Converge at both ends.
+- S03 Flow: Start Screen (Create/Join Session, Both Ends Ready) → Sync Start (Play C01 before first entry) → Sluice Gate Area (Client A) and Pump Room Area (Client B) parallel progression → Both area mechanism chains completed to unlock joint goal area → Both ends reach GOAL triggering joint_win → Resolution (Play C03 before panel) → Restart or Return.
+- S04 Minimum Complete Process: Session creation and joining, dual-end ready sync start, A stands on PLATE_W1 to open GATE_B1 and B passes, A stands on PLATE_W2 to open GATE_B2 and B passes, B pulls LEVER_P1 to open GATE_A1 and A passes through spillway, both ends enter joint goal area, resolution interface, restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Single-end fall → only that end respawns independently at the nearest lit checkpoint on its own side (within the current match, 2-second respawn animation); 1200-second timeout or puzzle deadlock → failure settlement; Disconnection → safe end as incomplete (neither PASS nor FAIL); Either end presses Esc/loses focus → global pause; One-click restart from the settlement interface.
+- S06 Overview of Coupling Edges in This Match: E01 Pressure Plate System → Access Control System (Remote door status instant linkage, event sequence oracle).
+
+## 2. Complete Core Loop and Phases [S07–S12]
+
+- S07 Startup and Session
+  - input: System startup loading complete (Trigger: System); host creates session, second client joins, both parties press Enter to ready up (Trigger: Player)
+  - precondition: Build is launchable and resources are loaded; simulation does not proceed before both clients are ready (AUD10)
+  - state_change: Same session_id, Role A/B binding complete → enter "Synchronized Start"; Play opening video per §10 C01 for the first start
+  - feedback: Session interface displays ready status for both ends; logs include client_id, input_seq, state_seq
+  - next_actions: After both ends are ready, simultaneously enter "Parallel Progression"
+  - outcome: No cross-match state written; disconnection before ready → safe end
+- S08 Parallel Progression (Sluice Gate Area A / Pump House Area B)
+  - input: Move A/D, Jump W/Space, Crouch S, Interact E, ping Q, Esc Pause (Trigger: Player); Puzzles triggered by positions and interactions of both ends (Trigger: System)
+  - precondition: Both ends have synchronized start and are not paused/settling/in video
+  - state_change: Resolve each input per §6 M01–M03; update pressure plate/lever/gate states, checkpoint lighting, fall count, and positions of both ends in real time
+  - feedback: Per §9 F05 (pressure plate light effects, lever pulsation, water-line door opening, ping markers, respawn dissolution)
+  - next_actions: Three puzzle chains completed → "Convergence Progression"; Either end dies → M03 independent respawn; Puzzle deadlock/timeout → "Failure Settlement"
+  - outcome: Determine per §7 V01/V02; same-frame failure takes priority (G06)
+- S09 Convergence Progression (Convergence Terminal Area)
+  - input: Same as S08 (Trigger: Player/System)
+  - precondition: Puzzle chains in both areas completed (GATE_A1 passed by B, GATE_B1/B2 passed by A)
+  - state_change: Both ends advance along the convergence corridor; if only one end is in the terminal tile, it generates only a waiting event without settlement
+  - feedback: Same as S08; HUD for the arriving end displays "Waiting for Teammate"
+  - next_actions: Both ends in_goal simultaneously true → "Victory Settlement"
+  - outcome: joint_win settlement (rating score per G02)
+- S10 Victory Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 holds (both ends reach GOAL together)
+  - state_change: Enter "Victory Settlement"; before the panel appears, play the victory imagery settlement video per §10 C03 (once per match)
+  - feedback: Settlement panel displays rating score, total falls, and time taken (G02 formula)
+  - next_actions: Restart (full reset) or return to title
+  - outcome: No cross-match state written
+- S11 Failure Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V02 holds (1200-second timeout or puzzle deadlock)
+  - state_change: Enter "Failure Settlement"; before the panel appears, play the failure imagery settlement video per §10 C03 (once per match); disconnection safe end shows incomplete, does not enter this settlement
+  - feedback: Failure panel notes cause as "Timeout" or "Puzzle Deadlock"
+  - next_actions: Restart this match
+  - outcome: Full reset
+- S12 Pause
+  - input: Either end presses Esc or window loses focus (Trigger: Player/System)
+  - precondition: In gameplay state
+  - state_change: **Global Pause** — simulation time freezes for both ends (including door hold window and timeout timer); resumption requires confirmation from both ends (AUD12)
+  - feedback: Pause panels on both ends (Continue/Restart/Return/Settings); the end that lost focus is marked as waiting for confirmation
+  - next_actions: Both ends confirm → return to gameplay
+  - outcome: State is consistent field-by-field after resumption; inputs during pause are not re-sent
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: 1 grid = 1 meter; simulation time in milliseconds; event timestamps always take the authoritative host's monotonic simulation clock, logs from both ends align by event sequence (client_id, input_seq, state_seq).
+- G02 Values and Formulas: Dual-player basic movement (AUD14) — horizontal 4 m/s, jump peak height 1.5 m, total duration 0.8 seconds (no double jump), standing collision height 1.8 m, crouching 1.0 m; jumping and crouching are mutually exclusive. Settlement rating score = 1000−30F−2×floor(M) (F=total falls for both ends, M=time in minutes). Independent oracle example: F=4, time 14 minutes 20 seconds → floor(M)=14 → 1000−120−28=**852**. Linkage delay window: difference between plate_pressed and remote gate_opened **0≤Δt≤200 ms** (zkx ruling metric, including same-frame).
+- G03 Levels and Puzzles: 3 groups of collaborative puzzles (Pressure Plate-Door ×2: PLATE_W1→GATE_B1, PLATE_W2→GATE_B2; Lever-Waterway Gate ×1: LEVER_P1→GATE_A1); 4 shared checkpoints (CP1 Sluice Gate Area Entrance, CP2 After Sluice Gate Area Puzzle, CP3 Pump House Area Entrance, CP4 After Pump House Area Puzzle); 1 Convergence Terminal Area; several fall valleys and rapid current obstacles; 1 set of ping marker icons. Puzzle paths must be reachable within G02 movement boundaries (AUD14).
+- G04 Random Flow: fixed_seed=1014 determines puzzle layout candidates and respawn point fine-tuning; all random consumption points are registered before use, and both ends share the same random stream to ensure consistent reproduction.
+- G05 Pause and Input Clock: Either end presses Esc/loses focus → global pause (both ends freeze); resumption requires confirmation from both ends; network latency uses receive/broadcast records from the same host monotonic clock, not the paused simulation clock; input latency is measured using monotonic real-time clock. Menus and pauses block gameplay input.
+- G06 Failure, Deadlock, and Same-Frame Ruling: Match timeout **1200 seconds** → timeout; Puzzle deadlock = no state change for the same **current puzzle that is unfinished and both ends are in an operable state** within 180 seconds, and no new triggers from either end (any new trigger resets the timer, AUD13) → deadlock; simultaneous death of both ends is not a failure, each respawns independently; 1200 seconds/deadlock and joint_win in the same frame → **failure takes priority**. Check failure before success (AUD01); settlement triggers only once and locks gameplay.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings (Isomorphic for both clients): Move A/D, Jump W or Space, Crouch S, Interact E (hold lever to pull, release to let go; light up checkpoints), Text label ping Q, Pause Esc; Enter on settlement interface = Restart. Character triggers upon entering the pressure plate judgment grid, no key press required.
+- I02 Input Semantic Boundary: During busy state (2-second rewind animation for respawn), inputs are discarded with no displacement side effects; inputs at the moment of death are not queued; out-of-bounds and conflicting combination inputs are directly rejected; rejected inputs produce no state changes.
+- I03 Panel Input Uses Independent Channel: When pause/settlement panels are open, movement and interaction inputs are rejected, panel operations are independent, and resume upon closing; for multiple mutually exclusive actions in the same frame, take the first one according to the order listed in I01, repeated presses do not stack.
+- I04 Input Priority: Pause and settlement states block all gameplay input; multi-inputs in the same frame are resolved in the order declared by each mechanism in §6 (AUD01 event order: Pause/Exit first → Valid Inputs → Simulation and Mechanics → Occupancy Migration → Failure before Success → Story/HUD/Feedback).
+- I05 Focus and Loss of Focus: Click canvas to capture input focus; panel layer blocks click-through; **loss of focus on either end pauses the entire session** (AUD12/G014 metric), resumption requires explicit continuation from both ends, inputs during loss of focus are not re-sent.
+- I06 Mandatory UI States: Local character status, current linked mechanism status (remote door open/close), activated checkpoints (shared progress between both ends), local fall count, remaining time for door hold window, ping markers, session status (Ready/Waiting/Disconnected), match time.
+- I07 Input Latency Target: ≥30 samples per type of valid input, P95 ≤100ms from key press to local state confirmation; cross-end linkage completion (plate_pressed→gate_opened) ≤200ms (FEEL03, recorded separately from local latency, not mixed).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: 2 Maintenance Personnel characters (same uniform style distinguished by two colors, per A02 reference image); 2 Pressure Plates (PLATE_W1/W2, per A01 reference image); 1 Lever (LEVER_P1); 3 Linked Gates (GATE_A1 instant type, GATE_B1/B2 hold type); 4 Shared Checkpoints (CP1–CP4); 1 Convergence Terminal Platform (GOAL); Several Rapid Current Bank Modules (fall valleys/rapid current obstacles); 1 set of ping marker icons (UI).
+- L02 Level (code block freeze standard):
+
+```text
+2 Separated Areas + 1 Convergence Terminal Area: LV1 Sluice Gate Area (Client A: Pressure Plates PLATE_W1/PLATE_W2, Waterway Gate GATE_A1, Spillway)
+LV2 Pump House Area (Client B: Lever LEVER_P1, Doors GATE_B1/GATE_B2)
+LV3 Convergence Terminal Area (Convergence Corridor for both ends + Terminal Tile GOAL)
+Shared Checkpoints CP1–CP4: CP1 Sluice Gate Area Entrance, CP2 After Sluice Gate Area Puzzle, CP3 Pump House Area Entrance, CP4 After Pump House Area Puzzle
+Each end's checkpoints have local safe spawn anchors: Client A can only respawn to Sluice Gate Area anchors (CP1/CP2), B can only respawn to Pump House Area anchors (CP3/CP4)
+(AUD14: Must not allow Client A to respawn into B's closed area)
+Puzzle layout candidates and respawn point fine-tuning are frozen by seed=1014; puzzle paths must be reachable within G02 movement parameter boundaries
+```
+
+- L03 Target/Interactive/Scene/UI Objects: Interface elements referenced in §3–§9 (Session/HUD/Settlement/Pause panels, ping markers, video playback layer) and interactive objects (pressure plates, levers, gates, checkpoints, terminal platform) exist by category and are accessible at runtime; quantities and attributes correspond to respective G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles, color schemes, particle parameters, and sound tones without specified values are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Deliver layout_manifest.json per zkx ruling (instance IDs, coordinates, colliders, passability relations, script event tables, seed and hash; diff=0 for restarts with same version and seed; decorative scene.glb does not replace numerical levels, navigation maps, or colliders).
+
+## 6. Mechanism Systems [M01–M03]
+
+- M01 Information Asymmetry and Ping Collaboration (Core Mechanism)
+  - input: Separated views for both ends (Client A = Sluice Gate Area, Client B = Pump House Area); Q sends text labels (Trigger: Player)
+  - precondition: Both ends are in gameplay state
+  - state_change: Puzzle clues and switches visible to one end are hidden from the other; the visible sets Vis(A)/Vis(B) are disjoint at the puzzle clue layer; collaboration communication replaces voice with ping markers; pings are broadcast to both ends (anchored to world coordinates)
+  - observable: Visible object differential stream diff(Vis(A),Vis(B)), ping broadcast events (including position and owner)
+  - invalid_case: Hidden clues must not be leaked via the other end's UI before revelation; illegal/busy state inputs are rejected with no side effects
+  - recovery: Pings fade out after 10 seconds and can be resent; no failure state
+- M02 Pressure Plate-Door Linkage and Gate Anti-Pinch (Core Mechanism)
+  - input: Character enters pressure plate judgment grid (PLATE_W1/W2) or holds E on lever (LEVER_P1) (Trigger: Player)
+  - precondition: In gameplay state; lever requires holding to remain effective
+  - state_change: Pressure Plate — keeps remote door open while standing (plate.state idle→pressed); upon leaving the plate, starts a **10-second hold window** before closing, stepping on it again during the hold window cancels the closing countdown (AUD11). Lever — pressing E pulls (lever.unpulled→pulled) opens remote GATE_A1, releasing immediately lets go, and the instant door closes upon release. If character overlaps when door closes → character is pushed back to the nearest safe point in front of the door, **does not pinch character into wall** (AUD11 anti-pinch); if triggerer dies while pressure plate/lever is held → physical occupancy is released, door changes according to original release strategy (AUD12)
+  - observable: Linkage causal events for plate_pressed(t0)→gate_opened(t1) with 0≤t1−t0≤200ms; hold window events gate_holding/gate_closed; anti-pinch pushback events (including safe point coordinates); trigger ownership switch_triggered(owner); death releases occupancy events
+  - invalid_case: Timeout/invalid interactions are rejected with no side effects
+  - recovery: Can be re-triggered after door closes; anti-pinch pushback is not counted as death
+- M03 Independent Respawn and Joint Completion (Core Mechanism)
+  - input: Fall valley/rapid current death judgment; both ends individually reach GOAL (Trigger: System/Player)
+  - precondition: In gameplay state
+  - state_change: Single end death → only that end respawns to the nearest lit checkpoint on its own side (2-second respawn animation), puzzle completion progress and the other end do not revert (AUD12); checkpoint lighting progress is a shared global state for both ends (lit by those who pass puzzles, does not revert with single end death); both ends in_goal simultaneously true → joint_win settlement; single end at terminal generates only waiting event
+  - observable: respawn events (owner and checkpoint_id), joint_win events, waiting events
+  - invalid_case: Inputs discarded during respawn animation; judgments triggered after settlement are rejected
+  - recovery: Restart is the final outlet; disconnection → safe end incomplete
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Pressure Plate System → to_system=Access Control System; changed_state=plate.idle→pressed triggers peer gate.closed→open (persistent type: stand-to-hold + 10-second hold window after leaving plate / instant type: release and drop); verification method=probe issues command to Client A character to enter PLATE_W1 when state_before=gate.closed, records dual-event timestamps, and asserts state_after=gate.open with 0≤t(gate_opened)−t(plate_pressed)≤200 ms (linked event timing oracle; lever LEVER_P1 reuses the same access control input interface); death-induced occupancy release backend state changes are evidenced separately.
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: Both ends' characters in_goal simultaneously true → joint_win settlement, rating score calculated per G02 formula.
+- V02 Failure Conditions: Entire session 1200-second timeout → timeout; mechanism deadlock (per G06 definition) → deadlock; both take precedence over joint_win in the same frame. Simultaneous death of both ends is not judged as failure, each respawns independently; disconnection → safe end incomplete, neither PASS nor failure is judged.
+- V03 Recovery Semantics: Checkpoints only for the current session—single-end death causes only that end to respawn after 2 seconds to the nearest lit checkpoint on **their side** (safe spawn anchor, AUD14); checkpoint lighting progress is shared by both ends and does not revert with single-end death; reconnection after disconnection is recorded separately as incomplete.
+- V04 persistent_state: In-session checkpoint lighting progress (shared across both clients), mechanism completion status, and dual-client fall counts; no cross-session saves, full reset on restart.
+- V05 persistent_state lifecycle: Action-level instant settlement; session-level state retained within session, cleared on restart; no cross-session retention.
+- V06 Soft-lock and unreachable handling: No permanent soft-locks—deadlock timer (G06) ensures that 180 seconds of no progress triggers a clear failure rather than infinite waiting; mechanism paths are reachable within G02 action boundaries (AUD14); anti-pinch rollback prevents character sticking; restart from the settlement screen is the final recovery path; missing recovery entry points must not be interpreted as normal failures.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Both ends share the same water line—a high-mountain water conservancy hub neglected for years during the monsoon season, the last job undertaken by a remote maintenance team; the sluice gate area and pump house area are separated by mountain bodies, requiring cooperation from the opposite end to open waterways for each other.
+- W02 Scene Location: Separated dual-zone facilities (Upstream Sluice Gate Area = spillway and pressure plate platform; Downstream Pump House Area = lever machine room and double-door corridor) and the Convergence End Zone (maintenance end platform where flows from both ends merge).
+- W03 Player Identity and Current Mission Motivation: Two hydraulic maintenance workers A/B, each guarding one zone; motivation is to exchange information via ping markers within a 1200-second maintenance window, synchronously open the end waterway, and jointly reach the convergence end point.
+- W04 Failure Cost and Ending Expression: Failure = timeout or mechanism deadlock, maintenance record terminates (C03 Failure Imagery); Success = dual-end flow convergence, end platform lights up (C03 Victory Imagery); Disconnection = current session record marked incomplete.
+- W05 Narrative Sources: Pressure plate = counterweight maintenance platform; Lever = discharge valve rod; Gate = spillway/pump house double doors; Checkpoint = maintenance light station (lights up upon passing mechanism); Rushing water = uncontrolled water flow from opening gates during maintenance. All original.
+- W06 Visual Style and Color Materials: Industrial hydraulic style; Primary colors = Steel Blue #4A6F8C, Safety Orange #E4762C, Waterline Blue-Green #7FD8E8, Concrete Gray #9AA3AB, Warning Yellow #E8C559; Materials are wet concrete, anti-slip steel plates, valve brass, and water flow.
+- W07 Environmental Atmosphere and Sound Language: Water flow and low hum of the machine room form the base; sound effect language consists of "pressure plate sinking + door hinge rising + lever mechanical + ping prompt + respawn dissolve"; all sound effects delivered per §9 F06 frozen list; mixing priority: deadlock/timeout alarm > door and mechanism feedback > ping > environmental water flow.
+- W08 Story Expression Method: Opening video (C01) explains dual-zone separation and convergence goal → Collaborative mechanism event video (C02) carries the narrative of linked cooperation → Settlement video (C03) concludes; narrative prompts do not block control or change values; early failure allows direct entry to the failure ending without forcing playback of success beats that did not occur.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Each end follows its respective character (side-view follow, safe area ahead ≥ 35% of screen width); mechanism triggers only cause slight camera hints on the local end (slight push-in for 0.05s when door opens); views of both ends must not be forcibly pulled away (FEEL01); camera reset occurs only during explicit scene cuts/resets, without passing through occluders or leaking real-time information outside the view.
+- F02 Key Operation Camera Changes: Peer door linked opening causes a 0.05s slight push; local respawn fades in; settings provide "Camera Shake On/Off" and "Reduce Dynamic Effects" (disables jitter and intense rotation, retains status indicators; disabling does not affect judgment or values).
+- F03 Input and Latency: See I07 (Local P95≤100ms; cross-end linkage ≤200ms recorded separately); frame freezes do not change timing metrics.
+- F04 Persistent Environmental Effects: Spillway water flow, pump house steam, checkpoint light station breathing light, ping marker emergence. Purely presentational, not involved in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Pressure plate pressed (plate_glow) | Plate sinks + panel halo | Plate sinking sound | Leave plate |
+| Lever pulled (lever_pulse) | Lever tilts back + valve rod pulses | Lever mechanical sound | Release |
+| Peer door opens (gate_open_waterline) | Door lifts + water line light band flows through | Door hinge rising sound | Hold window ends/instant close |
+| Door hold window countdown | Yellow bar countdown on door frame | None | Window ends, door drops |
+| Door anti-pinch rollback | Character rolls back in front of door + yellow frame hint | Short warning sound | Rollback complete |
+| Ping marker (ping_marker) | World-anchored icon visible to both ends | Ping prompt sound | Fades out in 10 seconds |
+| Single-end death occupancy release | Door drops according to original release policy | Door dropping sound | Door state stabilizes |
+| Respawn (respawn_dissolve) | Local character dissolves and fades in + checkpoint lights up | Respawn sound | Stops when player gains control |
+| Dual-end waiting | "Waiting for teammate" icon on the arriving end | None | Peer arrives or restart |
+| Convergence victory (joint_win_beacon) | Both lights on end platform illuminate + convergence light band | Joint victory sound | Enter settlement |
+| Deadlock/timeout alarm | Warning pulse at screen edges | Alarm sound | Enter settlement |
+
+- F06 Key Sound Effect List (9 one_shot + 2 ambient loops, all frozen requirements): Plate sinking sound, lever mechanical sound, door hinge rising sound, door dropping sound, ping prompt sound, respawn dissolve sound, joint victory sound, deadlock alarm sound, timeout bass tone; Ambient loops: Spillway water flow (persistent, muted on pause, fades out 0.5s at settlement, no popping at seams), Machine room low hum. No voiceover requirements. Vibration events to scheduling log ≤50ms, log contains source_event_id/monotonic time/amplitude/duration_ms/channel/device_available; verify scheduling and disable behavior when no vibration hardware is present, do not claim physical motor has vibrated.
+- F07 VFX Informational and Occlusion Constraints: Pressure plate halo, door hold window yellow bar, checkpoint lighting, ping markers are informational VFX and must be clearly distinguishable; particles must not occlude HUD or mechanism judgment areas; hidden clues (peer mechanism information) must not be leaked by effects; non-settlement full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Plate sound syncs with sinking frame; door hinge sound syncs with lifting frame; ping sound syncs with marker emergence frame; respawn sound syncs with dissolve frame.
+- F09 Screen Shake: Only core hit-level events cause slight jitter (≤ 1.5% of screen height); pause/settlement/restart cancels unfinished shakes and effects without affecting judgment; settings allow disabling (FEEL04).
+- F10 Front-end Interface: Title (Create Session/Join/Exit) → Session Ready (Both ends ready, session_id displayed) → Maintenance HUD (All items in I06) → Settlement Panel (Rating score/Falls/Time/Reason/Restart/Return) → Pause Panel (Continue/Restart/Return/Settings, both ends confirm continue); key status icons used with text; any end losing focus automatically pauses globally; narrative beat prompts do not block control.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Same Water Line (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, after both ends are ready and before synchronized start
+  - Content and Character Scene: Aerial view of the water conservancy hub separated by mountains—two maintenance lights in the upstream sluice gate area and downstream pump house area light up simultaneously, camera pushes along the water line toward the convergence end platform
+  - Asset Correspondence: Maintenance workers, dual-zone facilities, and in-game models/textures share source design
+  - Skippable: Enter/Space or Skip button → Direct synchronized start; Natural completion → Synchronized start
+  - State Consistency: Initial state hash is identical after skipping or natural completion; no game timer advances during playback (AUD03)
+- C02 Peer Path Opening (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, upon the first successful linked door opening (first opening of any pressure plate-door or lever-gate pair)
+  - Content and Character Scene: Split-screen cut—As End A presses the pressure plate, End B's door hinge rises and a water line light band flows through the doorway, maintenance workers on both ends look at each other across the screen; ping markers thread the needle between two frames
+  - Asset Correspondence: Maintenance workers, pressure plates, doors, and in-game models share source
+  - Skippable: Esc/Enter to skip → Continue directly (door hold window state maintained); Natural completion → Continue
+  - State Consistency: Simulation time freezes during playback (including door hold window and timeout timers), resumes instantly to pre-freeze state upon playback end
+- C03 Convergence or Termination (Ending, 6 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, after V01 or V02 is established, before settlement panel appears
+  - Content and Character Scene: Victory Imagery = Maintenance workers from both ends stand side-by-side on the end platform, both lights illuminate, convergence light band spans the entire map; Failure Imagery = Warning lights flash, water line light band extinguishes, maintenance record closes with reason noted
+  - Asset Correspondence: Maintenance workers, end platform, light stations, and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can create/join dual-client sessions and synchronize start (M01/AUD10), use ping to communicate locations amidst asymmetric information (M01), use pressure plate stand-to-hold and 10-second hold window to coordinate peer door crossing (M02), use lever hold/release to control instant gates (M02), respawn independently at local safe anchors after death (M03), and trigger joint_win by reaching the end point with teammates (V01).
+- N02 Process and Interface Abilities: Session interface (session_id, both ends ready), Maintenance HUD, Victory/Failure settlement (distinguishing timeout/deadlock/incomplete), Global pause (both ends confirm), Settings (vibration/reduce dynamic effects), One-click restart.
+- N03 Presentation Abilities: C01–C03 videos, F04–F09 all event feedback and sound effects (pressure plate halo/water line door/anti-pinch hint/ping/respawn dissolve/convergence victory), Water conservancy hub atmosphere layer.
+- N04 Input Scope: Keyboard is the complete input method (isomorphic key bindings for both clients); Controller/Touch are presentational extensions, not included in the acceptance denominator.
+- N05 Audio Scope: §9 F06 frozen sound effect list (9 one_shot + 2 ambient loops); no voiceover requirements.
+- N06 Presentation Layer Freedom: Unfrozen decorative styles, color schemes, particle parameters, and timbres are considered generation freedom, handled by L04, and not evaluated as missing; combat systems, long narrative chains, voice chat, cross-session saves, leaderboards, and cloud services are excluded from the acceptance denominator in this round (the original convergence list scope positively accommodates these).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → Pressure Plate (PLATE_W1/W2) image-to-3D input and mechanism appearance reference.
+- A02 `images/generated_ref_02.png` → Maintenance Worker Character (A/B two-color instances) image-to-3D input and T-pose reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H2}
+  dominant_dimensions: [coupling]
+  rationale: "Dual-end information asymmetry + 3 sets of collaborative mechanisms with complementary triggers + independent respawn and shared checkpoints; 1 gameplay-necessary system coupling edge (Pressure Plate System → Access Control System) and 0≤Δt≤200ms linked event timing oracle (E01); Dual-end respective views/states constitute H2; Dual-client concurrency constitutes B2; Recovery limited to in-session checkpoints (R2), no cross-session long chains; AUD10–14 session/anti-pinch/occupancy release/safe anchor are state boundary repairs, do not change M tier"
+  downgrade_boundary: "Downgrade to S tier if removing information asymmetry (dual-end same view) or reducing mechanisms to 1 set without linkage"
+  upgrade_boundary: "Upgrade to L-Regular if introducing cross-stage consequence long chains (early mechanism states observable in later stages) or save/load semantics"
+  stress_axes: []
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 7 items (text-to-3D 5, image-to-3D 2); object task assets are: maintenance_worker, pressure_plate, valve_lever, linked_gate, shared_checkpoint_lamp, rush_riverbank_module, convergence_goal_platform. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 5 items; covering actions: move, jump, crouch, interact, respawn.
+- video/audio/mechanic/UI: 3/12/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

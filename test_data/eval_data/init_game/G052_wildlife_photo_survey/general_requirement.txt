@@ -1,0 +1,276 @@
+# "Photographic Survey of Wetland Animal Migration" | Evidence Photography Mechanic Input Specification
+
+```yaml
+case_id: G052
+base_case_id: G052
+title: Photographic Survey of Wetland Animal Migration
+category: RPG / Narrative / Social
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1052
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work title: "Photographic Survey of Wetland Animal Migration"; version: mechanics-v3 (2026-10-11 integrity revision: added focal length, photo quality tiers, sample deduplication, behavior timetable, disturbance regression and concealment rules, world setting, presentation feedback, video and positive scope lists); runtime engine: **Godot 4.x (Windows desktop build)** (spec, rubric, and asset task JSONL engine fields kept consistent); input method: keyboard and mouse.
+- Originality boundary: all names, animals, scenes, copy, and art in this work must be original; no species designs, names, or designs from any commercial work may be used.
+- Rule priority: global values and rules in this document ＞ mechanic chapters ＞ area instances ＞ generator free supplements; unspecified values may be used as explicitly labeled configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-area observation shooting + evidence determination survey. Capabilities included in this test case: Three-species behavior cycles, two-level focal length viewfinding, shot validity determination, photo quality grading, sample deduplication, stealth hiding, disturbance return, evidence combination and binary conclusion, opening/settlement videos.
+- S02 Core Loop in One Sentence: observe behavior → compose and shoot → evidence recorded → combine and submit → conclusion branch.
+- S03 Flow: Enter wetland → Stakeout observation → Shoot three survey targets → Evidence entry into log → Submit evidence combination → Conclusion branch settlement.
+- S04 Minimum Complete Flow: Explorable wetland, viewfinder shooting, evidence log interface, submission determination, conclusion settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: if the conclusion is invalid you can keep shooting and submit again (shutter reset); when the shutter is exhausted it restarts automatically; one-click restart on the settlement screen.
+- S06 Differences from the Seed Card: the seed card's persistent_state is "evidence book (persistent within the area)"; this package freezes it to in-run-only retention, fully cleared on restart (P0).
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full loop: startup and title → wetland exploration and waiting in position → framing and shooting → evidence recorded → submit check → conclusion settlement → restart/return. The six elements of each phase are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: the build starts and the wetland is generated per seed=1052
+  - state_change: Enter "Title" state; trigger opening video per §10 C01 on first entry
+  - feedback: the title screen is presented per §9 F10 (mission briefing: determine the resting site or transit corridor)
+  - next_actions: enter "Wetland Exploration"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Wetland Exploration and Waiting in Position
+  - input: WASD to move, Shift to crouch and approach, right click to frame (triggering party: player)
+  - precondition: the title screen has been completed
+  - state_change: enter operable exploration; animals act per the behavior timetable
+  - feedback: reed wind, water ripples, and animal behavior icons presented per §9 F05
+  - next_actions: approach the target and enter "Framing and Shooting"
+  - outcome: disturbance state and position settled
+- S08 Framing and Shooting
+  - input: mouse wheel to switch focal length, left click to shoot, behavior tag selection (triggering party: player)
+  - precondition: in framing mode and shutter >0
+  - state_change: photo validity determined per the G02 check table → valid ones recorded (deduplicated)/invalid ones discarded
+  - feedback: Viewfinder frame, focus markers, and verdict popup per §9 F05
+  - next_actions: Collect the target combination to enter "Submit Verdict"
+  - outcome: Evidence log entry advances
+- S09 Evidence Logging and Organization
+  - input: Tab opens the evidence log (trigger: player)
+  - precondition: At least one valid photo exists
+  - state_change: Evidence log registers deduplicated by "species×behavior" and displays quality tier
+  - feedback: Entry cards and quality badges
+  - next_actions: Check the combination → "Submit Verdict"
+  - outcome: Pending submission combination is set
+- S10 Submit Verdict
+  - input: Check ＋ confirm in the submission UI (trigger: player)
+  - precondition: Evidence combination is checked
+  - state_change: Evaluate the evidence set per the G03 verdict table → valid/not valid
+  - feedback: Verdict result popup; if not valid, prompt to continue shooting
+  - next_actions: Valid → "Conclusion Settlement" (play C02 first); not valid → shutter resets and shooting continues
+  - outcome: Branch per V01
+- S11 Conclusion Settlement
+  - input: Enter = Restart / Esc = Return to Title (Trigger: Player)
+  - precondition: Valid conclusion has been triggered
+  - state_change: Enter "Settlement" state; area frozen
+  - feedback: Conclusion report page (conclusion, valid photo count, quality distribution, remaining shutter)
+  - next_actions: Restart or Return
+  - outcome: No cross-match writes
+
+## 3. Numeric Definitions and Global Rules [G01–G09]
+
+- G01 Unified scale: shutter count, valid photo count, and evidence number are integers; distance is in meters.
+- G02 Shooting and Shutter (values frozen in this package): Shutter cap **24 shots** (reset when shooting continues after a failed submission); three survey subjects — egret (foraging behavior), reed warbler (perching and singing), otter (den resting); photo validity criteria table (values frozen in this package): distance ≤15 meters, target within the viewfinder frame, no occlusion, behavior state consistent with the selected tag → photo valid; any one unmet → invalid (consumes shutter but not logged).
+- G03 Evidence Combination and Conclusion (values frozen in this package): Two conclusion branches — "Migratory Stopover Site" requires ≥2 kinds of behavior evidence (each ≥1 valid photo); "Transit Corridor" requires 1 kind of behavior evidence ＋ 1 habitat photo. At submission, valid/not valid is issued per the verdict table; if not valid, shooting can continue (shutter reset).
+- G04 Result State Oracle: Given input state (distance 12 meters, no occlusion, Egret in foraging behavior, tag selected "Foraging") shoot → Photo necessarily enters log as valid evidence; same situation but distance 20 meters → Necessarily invalid and not entered into log; any deviation is FAIL. Esc pauses and freezes animal behavior and shutter; fixed_seed=1052 freezes animal initial positions, patrol routes, and behavior cycle phases.
+- G05 Focal Length and Framing (values frozen in this package): In framing mode the scroll wheel switches focal length across 2 levels (1×/3×); 1× field of view 40°, 3× field of view 15°; focal length only changes the framed view and target proportion, and the distance limit for validity judgment remains the actual 15 meters; the HUD shows the current focal length next to the viewfinder frame (icon ＋ text "1×/3×") and the actual distance.
+- G06 Photo Quality Tiers (values frozen in this package): Valid photos fall into three tiers — high quality (distance ≤8 meters and target occupies ≥60% of the viewfinder frame), qualified (meets the G02 criteria table), invalid; the quality tier is written into the evidence log entry and shown in the settlement report; quality does not change the G03 conclusion verdict and serves only as tiered display in the report.
+- G07 Sample Deduplication (values frozen in this package): For each "species×behavior" combination only the first valid photo counts toward the evidence log entry; later photos of the same combination are archived but not logged again; evidence log entry count ＝ number of combinations after deduplication (settlement displays by entry count and quality distribution).
+- G08 Animal Behavior Schedule (values frozen in this package): Egret ＝ forage→preen→take off (20-second loop per state); reed warbler ＝ perch→sing→hide (15-second loop per state); otter ＝ patrol→rest→enter water (25-second loop per state); behavior loop phase is frozen by seed=1052; a tag counts as valid only if it matches the animal's actual state at the moment of capture.
+- G09 Disturbance and Return (values frozen in this package): Running into the animal's 8-meter range → the current behavior is interrupted and the animal leaves the current observation point; the disturbed animal does not return to that point for 60 seconds, and the HUD shows "Target startled, recommend relocating observation point" (icon ＋ text); crouching while inside the reed bed → the disturbance check radius shrinks to 4 meters; crouch movement itself does not trigger disturbance.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: WASD ＝ move; Shift ＝ crouch-approach (reduces disturbance); right click ＝ frame; scroll wheel ＝ switch focal length; left click ＝ shoot; Tab ＝ evidence log; E ＝ submission UI; Esc ＝ pause; Enter at settlement ＝ restart.
+- I02 Input Semantic Boundaries: Shooting is invalid when shutter is 0; left click is invalid when not framing; pressing E outside the submission UI is invalid; input is invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; in framing mode movement keys apply at reduced speed, and tag selection takes priority over shooting.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI Must Display: remaining shutter, current focal length and distance, viewfinder frame, behavior tag selection, evidence log entries and quality, disturbance prompt; see the rubric for HUD comparison.
+- I07 Input Latency Targets: move/crouch keypress to on-screen feedback ≤ 80 ms; shutter feedback ≤ 100 ms.
+
+## 5. Area and Content List [L01–L04]
+
+- L01 Generated Objects: 1 surveyor character (humanoid), three survey subjects (egret/reed warbler/otter, original designs), 3 observation points, 3 reed-bed concealment zones, camera UI (viewfinder frame/focal length/distance); wetland decorations are presentation layer.
+- L02 Area: A single wetland area (reed belt, shallows, waterway); animal initial positions, patrol routes, behavior phases, and reed beds are frozen by seed=1052; disturbance radius 8 meters (4 meters when crouching inside the reed bed).
+- L03 Target Objects/Interactables/Scenes/UI Objects: The interface elements referenced in this spec §3–§9 (title/framing UI/evidence log/settlement/pause/video playback layer) and interactables exist per category and are enterable at runtime; counts and attributes follow L01/L02 and the G series.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Shooting Conditions (Core Mechanic)
+  - input: Frame ＋ left click to shoot (including behavior tag selection)
+  - precondition: Shutter >0 and in framing mode
+  - state_change: Generate photo validity per the G02 criteria table → valid is logged (G07 deduplication)/invalid is discarded
+  - observable: Per-photo judgment fields (distance/occlusion/behavior/quality/result) and the shutter consumption log
+  - invalid_case: Any judgment item unmet → invalid; shutter 0 → rejected
+  - recovery: Continued shooting resets the shutter
+- M02 Evidence Combination
+  - input: Check an evidence combination in the submission UI
+  - precondition: At least one pending entry exists
+  - state_change: Evaluate the evidence set per the G03 verdict table → valid/not valid
+  - observable: Submission verdict event (including evidence numbers and conclusion)
+  - invalid_case: Combination not valid → prompt missing items and allow continued shooting
+  - recovery: Shutter reset to 24, evidence log retained
+- M03 Conclusion Branch
+  - input: Submit a valid combination
+  - precondition: Combination is valid per G03
+  - state_change: Trigger the "Migratory Stopover Site" or "Transit Corridor" conclusion based on evidence composition → settlement
+  - observable: Branch trigger event and settlement panel
+  - invalid_case: A submission whose evidence composition does not match the conclusion → judged not valid
+  - recovery: Continue shooting and resubmit
+- M04 Focal Length and Framing
+  - input: Scroll wheel switches focal length
+  - precondition: In framing mode
+  - state_change: Field of view switches 40°↔15°; HUD focal length and distance update
+  - observable: Focal length state event and framed view changes
+  - invalid_case: Scroll wheel is invalid outside framing state
+  - recovery: no side effects
+- M05 Disturbance and Return
+  - input: Running into the disturbance radius (system)
+  - precondition: The animal is active at that observation point
+  - state_change: Behavior interrupted → leaves the observation point → does not return to that point for 60 seconds; crouching inside the reed bed shrinks the radius to 4 meters
+  - observable: `flee` event (including species and point) and return timer
+  - invalid_case: Crouch movement does not trigger
+  - recovery: After 60 seconds or by relocating the observation point
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Stealth System → to_system=Animal Behavior System; changed_state=Crouching inside the reed bed changes the disturbance radius 8→4 meters, allowing approach to within 4–8 meters to shoot (the G06 high-quality distance tier is reachable this way); verification method=Compare the flee event boundaries of running approaches inside/outside the reed bed while crouching (state_before/after).
+- E02 from_system=Animal Behavior Schedule → to_system=Shooting Judgment System; changed_state=Whether the tag matches the animal's instantaneous state directly determines whether the photo is valid/invalid (the fourth judgment item in G02); verification method=Compare the judgments of two shots at the same position in different behavior states.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Submit valid evidence combination → Conclusion branch settlement (display conclusion, number of valid photos, quality distribution, shutter remaining).
+- V02 Failure Condition: Conclusion not established (can resume shooting and resubmit); shutter depleted auto-restart; no character death state.
+- V03 Recovery Semantics: When resuming shooting after invalid conclusion, shutter resets to 24, evidence log retained; shutter depleted/manual restart → Evidence log and shutter fully cleared.
+- V04 persistent_state: None (restart clears everything; the evidence log is kept only within the session, see §1 and the seed card differences).
+- V05 persistent_state Lifecycle: Current action-level state settles immediately; current session-level state (evidence log/shutter) is kept within the session and cleared on restart; no state persists across sessions.
+- V06 Soft-lock and unreachable handling: No permanent soft-locks—shutter can be reset via continue shooting, behavior loops will inevitably recur, and completion or restart is possible at any time.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Setting: The modern ecological conservation era; "Luming Wetland" is in the middle of migratory bird season, and the conservation station must complete a migration survey report within a two-week window.
+- W02 Scene Location: Luming Wetland—the reed belt, shallow foraging area, and otter den in the waterway, three major observation points, are connected by paths.
+- W03 Player Identity and Current Task: The player is wildlife surveyor "Wei"; current task: stealthily photograph behavioral evidence of the egret, reed warbler, and otter to determine whether the wetland is a "Migratory Stopover Site" or a "Transit Corridor".
+- W04 Failure Cost and Ending Expression: Shutter exhausted ＝ insufficient samples this season and the survey must be re-laid out (automatic restart text); on success, C02 presents the report cover page and the conclusion handover scene.
+- W05 Narrative Sources: The three species are the wetland's indicator species; observation points ＝ crouch spots already established by the conservation station; reed beds ＝ natural concealment cover; camera and telephoto ＝ conservation station survey equipment. All original.
+- W06 Visual Style and Color/Material: Stylized realistic wetland; main colors = reed green (#7FA05A series) + shallow beige (#D8CFA8 series) + water cyan-blue (#5C8FA3 series); materials focus on reeds, wet mud, and feather colors, with soft morning light.
+- W07 Environmental Atmosphere and Sound Language: The vitality of the wetland at dawn — persistent insect calls and water sounds, species calls (egret short cry/reed warbler trill/otter low grunt); the sound language is "light shutter click ＋ focus cue ＋ startled wing beats", and all sound effects are delivered per the frozen list in §9 F06.
+- W08 Storytelling Method: The opening video (C01) establishes the survey task → the framing-logging-submission process carries the survey rhythm → the settlement video (C02) closes out the report; the story is packaging only and does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Camera and Viewpoint: Third-person follow (distance 3.5 meters, height 2 meters), smooth interpolation 0.08 seconds; framing mode switches to the camera viewfinder image (retaining the over-the-shoulder viewpoint overlay); camera bounds ＝ outer frame of the wetland boardwalk and wadeable area; on a startle failure the camera briefly follows the flight direction for 0.5 seconds.
+- F02 Key Action Camera Changes: At 3× focal length the framed image slightly zooms in and stabilizes (50% shake reduction); at the instant of disturbance the camera shakes slightly for 0.15 seconds; no slow motion.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: Swaying reeds in the wind, water ripples and morning mist, player footprints in the mudflat (traces linger 45 seconds then fade), distant bird silhouettes; these do not occlude the framing judgment frame.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Enter Framing | Viewfinder frame expands ＋ focal length/distance display | Camera lens-open sound | Exit framing |
+| Switch Focal Length | Field-of-view zoom animation 0.2s ＋ tier label bounce | Light zoom click | Done |
+| Focus Lock | Target outline glows slightly ＋ focus marker | Focus cue sound | Target leaves or a shot is taken |
+| Valid Shot | Flash-disabled snapshot frame ＋ photo flies into evidence log ＋ quality badge pops up | Light shutter click ＋ logging chime | Done |
+| Invalid Shot | Gray snapshot frame ＋ invalidity reason text (distance/occlusion/tag) | Light shutter click ＋ short alert tone | 0.5s |
+| Duplicate Sample | Photo archived but not logged ＋ "Duplicate Sample" prompt | Archive rustle sound | 0.5s |
+| Disturbance Triggered | Animal flees rapidly ＋ feather/water-splash particles ＋ HUD startle prompt | Startled wing-beat sound ＋ animal call | Leaves view |
+| Crouch Concealment | Character lowers posture ＋ reed half-cover outline ＋ "Concealed" icon | Fabric rustle sound | State persists |
+| Evidence Logging and Organization | Entry cards laid out ＋ quality badges highlighted | Page-turning sound | Done |
+| Submission Valid | Report page stamped ＋ conclusion text pops up | Stamp sound ＋ rising tone | Enter settlement |
+| Submission Not Valid | Report page rejected with red mark ＋ missing-item prompt | Page roll-back sound | Shooting resumes |
+| Shutter Exhausted | Camera lowers ＋ "Insufficient Samples" panel | Low alert tone | Automatic restart |
+
+- F06 Key Sound Effects List: lens open, zoom, focus cue, light shutter click, logging chime, invalidity alert, archive rustle, wing beats, animal calls (three kinds), fabric rustle, page turn, stamp, rising tone, roll-back, low alert tone; ambience: insect calls ＋ water sounds (persistent loop) ＋ morning wind through reeds; loop start/end: ambience starts with area load and fades out over 0.5s with settlement; no voice-over required.
+- F07 VFX Informational Role and Occlusion Constraints: The viewfinder frame, focus marker, and disturbance prompt carry survey information; quality badges carry evidence information; reed and morning mist particles ≤ 40 per frame and must not occlude the framing judgment frame or the animals.
+- F08 Audio-Visual Sync: Shutter sound syncs with the shooting frame; stamp sound syncs with the valid-submission frame; wing-beat sound syncs with the flee event frame.
+- F09 Screen Shake: Small amplitude for 0.15 seconds at the instant of disturbance; the settings UI provides "Camera Shake On/Off" (turning it off does not affect judgment).
+- F10 Front-End Interface: Title (mission briefing/start/settings/exit) → HUD (remaining shutter, focal length, distance, disturbance prompt, concealment icon) → Framing UI (viewfinder frame/tag selection/focus marker) → Evidence Log (entries/quality/deduplication prompt) → Submission UI (check/confirm) → Settlement Report (conclusion/photo count/quality distribution/restart/back) → Pause Panel (resume/restart/settings); key states carry icon ＋ text (focal length tier, startled, duplicate sample) and are not distinguished by color alone; window focus loss auto-pauses.
+
+## 10. Cutscene Videos [C01–C02]
+
+- C01 Opening Survey (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Before first entering wetland exploration from the title, once per match
+  - Content and Character Scene: Luming Wetland in the morning mist; surveyor "Wei" walks along the boardwalk with a camera on his back, an egret skims across the water, and lights are on in the distant observation point hut
+  - Asset Correspondence: Wetland, observation point, surveyor, and egret share the same design source as the in-game models
+  - Skippable: Esc/Enter to skip → enter exploration directly; plays to the end naturally → the same
+  - State Consistency: Shutter is not consumed during playback; entry state ＝ shutter 24, evidence log empty
+- C02 Survey Report (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: After a valid conclusion is submitted and before the settlement panel, once per match
+  - Content and Character Scene: Inside the survey station, "Wei" spreads the sample photos across the table, stamps the report cover page, and the conclusion text freezes with the camera; outside the window animals move freely in the wetland morning light
+  - Asset Correspondence: Survey station, report, and sample photos consistent with the in-game versions
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State Consistency: Conclusion text consistent with the actual branch
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: Three-species behavior loop shooting, dual-level focal length framing, validity judgment table, photo quality grading, sample deduplication, stealth concealment (crouch ＋ reed bed), disturbance and return, evidence combination, and a two-choice conclusion.
+- N02 Flows and Interfaces Included in This Test Case: Exploration, framing, evidence log, submit verdict, settlement report, pause (including auto-pause on focus loss), continued shooting, and restart.
+- N03 Presentation Capabilities Included in This Test Case: Opening/settlement videos (C01/C02), all event feedback and sound effects in §9 F04–F08, and the dawn wetland atmosphere.
+- N04 Input Scope: Keyboard ＋ mouse (WASD/Shift/right click/scroll wheel/left click/Tab/E/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: The frozen sound effect list in §9 F06 ＋ insect and water ambience; no voice-over or background music track required.
+- N06 Presentation Layer Freedom: Wetland decorations, color detail, and particle parameters not frozen by §9 are generation freedom, owned by L04 and not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (surveyor "Wei", the three species egret/reed warbler/otter, camera, wetland observation point, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (with complete generation prompts) and are managed as pending prerequisites; the formal task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B0, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (observe→shoot→log→submit→conclusion); the judgment table, focal length, quality tiers, and deduplication are all internal rules of the shooting system, and stealth→disturbance is a guidance layer, with no cross-system causal chain; no failure state, with continued shooting resets and restart as recovery paths; added presentation and video do not change the difficulty tier"
+  downgrade_boundary: "Still S after reducing to a single species with a single tag for shooting (simpler)"
+  upgrade_boundary: "Becomes M if shooting results persist across survey cycles and change subsequent tasks or areas"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 4 (text-to-3D 2, image-to-3D 2); the object task assets are: wildlife_surveyor, egret_heron, reed_warbler, ripple_otter. Only one object is allowed per item; composite objects must be split into separate tasks.
+- motion: 3; covered actions: idle, walk, crouch_sneak.
+- video/audio/mechanic/UI: 2/9/1/1 tasks respectively; if any item is 0, it can only be an explicit N/A for this case and must not be silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

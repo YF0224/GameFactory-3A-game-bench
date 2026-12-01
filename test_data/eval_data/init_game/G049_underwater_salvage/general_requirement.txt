@@ -1,0 +1,273 @@
+# "Safe Dismantling of the Underwater Ruins" | Oxygen Depth-Sequential Dismantling Mechanic Input Spec
+
+```yaml
+case_id: G049
+base_case_id: G049
+title: Safe Dismantling of the Underwater Ruins
+category: Survival / Sandbox
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1049
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Safe Dismantling of the Underwater Ruins"; Version: mechanics-v3 (2026-10-11 completeness revision: added dismantling process rules, air pile resupply, pressure loss warning, load presentation, world setting, presentation feedback, videos, and positive scope list); Runtime engine: **Unity 2022.3 (URP render pipeline)** (spec, rubric, and asset task JSONL engine fields kept consistent); Input method: keyboard and mouse.
+- Originality Boundary: All names, ruins, components, diving equipment, copy, and art in this work must be original, and no names, characters, or designs from any commercial work may be used.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Ruin Instance > Generator Free Supplements; unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-character underwater operation round-trip survival. Capabilities included in this test case: Three-layer frozen ruins, oxygen depth budget, buoyancy and weight management, hold-to-dismantle sequential disassembly, air post refill, decompression warning, unconscious ascent recovery, opening/deep zone/settlement videos.
+- S02 Core Loop One-Liner: Dive → Check Risk → Sequentially Dismantle Parts → Load Management → Surface Retrieve → Round Trip.
+- S03 Flow: Shallow Zone Probe (0–10 m, parts P1/P2) → Deep Zone Main Parts (10–25 m, parts P3/P4) → Extreme Retrieval (25–40 m, parts P5/P6) → All Parts Stored Settlement.
+- S04 Minimum Complete Flow: Dive, Dismantle Command, Oxygen HUD, Surface, Retrieve to Storage, Settlement, Restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Oxygen reaches zero and the diver loses consciousness → automatically returns to the water surface (items carried on this dive are lost, ruin break-progress is retained); loss offers one-key restart; Esc pauses.
+- S06 Coupling Edges in This Run at a Glance: Depth System→Oxygen Consumption System (depth range changes the consumption rate); Load System→Buoyancy Movement System (carried items and weights change ascent/descent speed).
+
+## 2. Complete Core Loop and Phases [S06–S10]
+
+Full Cycle: Startup and Floating Platform → Shallow Zone Probing → Deep Zone Main Components → Limit Retrieval → All Items Stored Settlement → Restart/Return. The six elements of each phase are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Floating Platform
+  - input: System startup loading complete (trigger: system); player presses Enter/clicks "Descend"
+  - precondition: Build is launchable and ruin generation per seed=1049 is complete
+  - state_change: Enter the "Floating Platform" state (surface preparation position); first entry triggers the opening video per §10 C01
+  - feedback: Floating platform interface (target item list/dependency graph/oxygen 100/storage progress)
+  - next_actions: Descend into "Shallow Zone Probing"
+  - outcome: Break-progress and stored count retained in-match (V04)
+- S07 Shallow Zone Probing
+  - input: WASD swim, hold E to dismantle, Q weight, Space ascend sprint, Esc pause (trigger: player)
+  - precondition: Located in the 0–10 m layer
+  - state_change: P1/P2 have no dependencies and can be dismantled; oxygen is consumed at the shallow zone rate
+  - feedback: Dismantling progress ring, bubbles, and oxygen warnings presented per §9 F05
+  - next_actions: Ascend to the surface with items and store them, or continue diving into "Deep Zone Main Components"
+  - outcome: Storage flow advances
+- S08 Deep Zone Main Components
+  - input: Same as S07 (Trigger: Player)
+  - precondition: Cross the 10 m boundary
+  - state_change: P3 (depends on P1)/P4 (depends on P2) can be dismantled; air pile A (15 m platform) is interactable
+  - feedback: Depth-linked consumption and air pile resupply presentation
+  - next_actions: After dismantling, continue diving into "Limit Retrieval"
+  - outcome: Break-progress advances
+- S09 Limit Retrieval
+  - input: Same as S07 (Trigger: Player)
+  - precondition: Cross the 25 m boundary
+  - state_change: Entering the limit zone triggers the "Pressure Loss Warning" (G08); P5 (depends on P3+P4)/P6 (depends on P5) can be dismantled; air pile B (30 m platform) is interactable
+  - feedback: Alarm red light, searchlights, and suspended debris presentation
+  - next_actions: Ascend safely with items → all items stored → "Settlement" (play C03 first)
+  - outcome: Settle per V01
+- S10 Settlement
+  - input: Enter ＝ restart / Esc ＝ return to floating platform (trigger: player)
+  - precondition: V01 achieved (all 6 items stored)
+  - state_change: Enter the "Settlement" state; simulation freezes
+  - feedback: Settlement panel shows trip count, lowest oxygen value, and time used
+  - next_actions: Restart (fully clears) or return to the floating platform
+  - outcome: No cross-match writes
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: Oxygen in points, depth in meters, time in game simulation seconds (pause freezes).
+- G02 Oxygen Budget (values frozen in this package): Oxygen tank 100; consumption rate — surface idle 0.2/s, shallow zone 1/s, deep zone 1.6/s, limit zone 2.5/s; reaching zero → unconsciousness failure (auto-return to surface, oxygen reset to 50, items carried on this trip lost); when oxygen <25 the HUD shows a yellow warning, and <10 an urgent red alarm.
+- G03 Buoyancy and Load (values frozen in this package): Base ascent speed 4 m/s, each 1 recovered item carried −0.5 m/s; each weight belt makes descent +2 m/s and ascent −1 m/s; carry limit per trip 4 items; weights do not count toward the carry limit.
+- G04 Break Dependency Graph and Dismantling Process (values frozen in this package, v3 extension): 6 target components — P1 support beam (no dependency), P2 hull plate (no dependency), P3 drive shaft (depends on P1), P4 sealed hatch (depends on P2), P5 core module (depends on P3 and P4), P6 recorder (depends on P5); dismantling commands for unresolved dependencies are rejected and consume no time; dismantling is a **hold-type process** — holding E advances the progress ring (8 seconds per item in the shallow/deep zones, 12 seconds in the limit zone), and an interruption (release/move/lose consciousness) resets that item's progress to zero and restarts the timer; once complete, the item becomes a pickable recovered item.
+- G05 Judging and Independent Oracles (values frozen in this package): Oxygen oracle — 10 seconds stationary in the deep zone must yield −16, 10 seconds in the limit zone must yield −25, 10 seconds at the surface must yield −2; buoyancy oracle — empty-handed ascent of 10 m takes 2.5 seconds, carrying 4 items takes 5 seconds; out-of-order oracle — dismantling P3 first (P1 not yet dismantled) must be rejected, while in-order P1→P3 must advance; any deviation is FAIL. All 6 items stored counts as a win.
+- G06 Randomness and Pause: fixed_seed=1049 freezes wreck layout, component positions, and air post positions; Esc pauses freezing oxygen consumption and movement; window loss of focus auto-pauses.
+- G07 Air Pile Resupply (values frozen in this package): The ruin's 15 m layer platform (air pile A) and 30 m layer platform (air pile B) each have 1 emergency air pile; interaction restores oxygen +30 (cap 100, does not reduce existing values); each air pile can be **used only 1 time per dive trip** (reset and available again after surfacing back to the floating platform); air pile interaction requires holding for 2 seconds within a 2-meter range.
+- G08 Pressure Loss Warning and Load Presentation (values frozen in this package): First entering the limit zone (25–40 m) triggers the "Pressure Loss Warning" — HUD red warning icon ＋ "Limit Depth" text ＋ a single alarm tone, during which the icon stays lit and turns off when leaving the zone; ascent speed >8 m/s sustained for 2 seconds shows the "Decompression Risk" text prompt (prompt only, no damage mechanic); when carrying ≥3 items, camera low-frequency shake amplitude ×1.5, underwater breathing sound gain ×1.3, wake particles enhanced (presentation layer only, does not change the G03 formulas).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: W/A/S/D ＝ swim; E ＝ hold to dismantle/pick up (release interrupts); Q ＝ place/pick up weight; Space ＝ ascend sprint; Esc ＝ pause; on the settlement screen Enter ＝ restart.
+- I02 Input Semantic Boundaries: Dismantling is rejected when dependencies are unresolved; picking up again is rejected when carrying 4 items; input is invalid while unconscious; interaction with an air pile already used on this trip is rejected and prompts; input is invalid during pause/settlement.
+- I03 No gamepad requirement; oxygen, depth, carried item count, dependency status, air pile availability, and pressure loss warning must be persistently displayed.
+- I04 Input Priority: Pause and settlement states block all gameplay input; multiple inputs in the same frame settle in the order move → dismantle → weight.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI must display: oxygen (tiered color ＋ number), depth, carried item count, currently dismantlable items and dependency prompts, air pile availability status, pressure loss warning; see the rubric for the HUD comparison.
+- I07 Input Latency Targets: swim key to screen feedback ≤ 80 milliseconds; dismantle/pick-up interaction feedback ≤ 100 milliseconds.
+
+## 5. Ruins and Content List [L01–L04]
+
+- L01 Generated Objects: diver 1 (humanoid), target components 6 (P1–P6), weight belts, surface floating platform and storage box, emergency air piles 2 (A/B), oxygen/depth HUD, ruin terrain (including searchlights); decorations are presentation layer.
+- L02 Level: a single three-tier underwater ruin (shallow/deep/limit, 10/25/40 m boundaries); component positions, air pile positions, and ruin layout frozen by seed=1049.
+- L03 Target/Interactive/Scene/UI Objects: the interface elements referenced in §3–§9 of this spec (floating platform interface/HUD/settlement/pause/video playback layer) and the interactive objects exist per category and can be entered at runtime; counts and attributes follow L01/L02 and the G series.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Oxygen Budget (main mechanic)
+  - input: Time and depth (system)
+  - precondition: In the play state (not pause/settlement/unconscious)
+  - state_change: Oxygen is consumed per depth range (G02); <25 yellow warning, <10 urgent red alarm; reaching zero → unconsciousness (return to surface, lose this trip's items, reset to 50)
+  - observable: Oxygen curve and depth-linked events, unconsciousness events
+  - invalid_case: No consumption during pause/on the floating platform interface
+  - recovery: Air pile resupply (M05) or ascend back to the floating platform
+- M02 Buoyancy and Load
+  - input: Pick up recovered items / place weights
+  - precondition: Pickup requires carrying <4 items; weights require holding a weight belt
+  - state_change: The number of carried items changes ascent speed; weights change descent/ascent
+  - observable: Movement parameter differential and load snapshots
+  - invalid_case: Picking up again is rejected when carrying 4 items
+  - recovery: Drop weights or store items to reduce load
+- M03 Pre-split Part Disconnection Order
+  - input: Hold E to dismantle
+  - precondition: All dependencies resolved (G04 dependency graph)
+  - state_change: The progress ring advances while held (8/12 seconds); interruption resets to zero; complete → the item becomes pickable
+  - observable: Break-order events (part number, dependency check result), progress ring state
+  - invalid_case: Out-of-order is rejected and takes no time; interruption resets to zero and keeps no partial progress
+  - recovery: Re-hold to restart the timer
+- M04 Retrieval Return Trip
+  - input: Ascend to reach the water surface (system)
+  - precondition: Located in the water surface check layer
+  - state_change: Carried items are stored and scored; break-progress retained; air pile availability reset; trip count unrestricted
+  - observable: Retrieval settlement flow (item count, trip count, lowest oxygen value)
+  - invalid_case: Storing empty-handed produces no event
+  - recovery: Repeat trips until 6 items
+- M05 Air Pile Resupply
+  - input: Air pile interaction (hold 2 seconds)
+  - precondition: Within 2 meters of the air pile and that air pile has not been used on this trip
+  - state_change: Restores oxygen +30 (cap 100); that air pile is marked used for this trip
+  - observable: `refill` event (air pile ID, oxygen restored, reset state)
+  - invalid_case: Rejected with a prompt if already used on this trip
+  - recovery: Reset after surfacing back to the floating platform
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Depth System → to_system=Oxygen Consumption System; changed_state=Switching depth ranges immediately changes the consumption rate (1/1.6/2.5 per second), and the slope of the oxygen curve changes with depth; verification=oxygen differential at the same time across different depths (state_before/after).
+- E02 from_system=Load System → to_system=Buoyancy Movement System; changed_state=The number of carried items and weights change ascent/descent speed, directly affecting trip time and oxygen budget; verification=ascent time comparison over the same segment (empty-handed 2.5 seconds vs 4 items 5 seconds/10 m).
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All 6 target items stored → Victory settlement (displays round trips, lowest oxygen value, time taken).
+- V02 Failure Condition: Oxygen zero unconsciousness (lose this trip's carry, not counted as failure ending, can continue round trips); no independent failure ending—evaluation based on unconsciousness event count and round trip feasibility.
+- V03 Recovery Semantics: Unconsciousness auto-resurfaces (oxygen reset to 50, lose this trip's carry, disassembly progress and storage retained); no failure judgment; restart one-key full reset (seed reproduction).
+- V04 persistent_state: In-match (oxygen/recovery vault/break-progress retained in-match; restart fully clears).
+- V05 persistent_state lifecycle: Current action-level state settles immediately; current run-level state is retained in-match and cleared on restart; there is no cross-run retained state.
+- V06 Soft-lock and Unreachable Handling: No permanent soft lock is set — unconsciousness auto-returns to the surface, and air pile resupply provides double insurance; any progress can continue through repeat trips.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Setting: A near-future era of marine archaeology; the research submersible "Chenling" wrecked and sank during a deep abyss survey, and a salvage team has been commissioned to safely dismantle and recover its core components during the lull in the currents.
+- W02 Scene Location: Chenling wreck site—Shallow Zone (0–10 m, damaged hull), Deep Zone (10–25 m, main cabin), Extreme Zone (25–40 m, power core chamber), with a salvage floating platform on the surface.
+- W03 Player Identity and Current Mission: The player is salvage diver "Qianling"; current mission: safely dismantle the 6 core components in dependency order and bring them all back to the floating platform for storage.
+- W04 Failure Cost and Ending Expression: Unconsciousness ＝ incapacitation from oxygen depletion (recover by returning to the surface, not final); when all items are stored, C03 presents the components surfacing and the salvage wrap-up scene.
+- W05 Narrative Source: P1–P6 are the structure and core components of the Chenling (support beam→hull plate→drive shaft→sealed hatch→core module→recorder, so dismantling proceeds "from the outside in"); air piles ＝ emergency resupply piles pre-positioned by the salvage team; weight belts ＝ diving weight gear; floating platform ＝ salvage operation mother platform. All original.
+- W06 Visual Style and Color/Material: Stylized realistic deep blue deep sea; main colors = deep sea ink blue (#12384A series) + spotlight warm white (#E8F0F2 series) + alarm red light (#E23A3A series); materials mainly rusted metal, sedimentary rock, and water caustics, with the Extreme Zone overall darker than the Shallow Zone.
+- W07 Environmental Atmosphere and Sound Language: A claustrophobic, quiet deep sea — persistent underwater ambient sound and breathing; the sound language is "bubbles ＋ metal dismantling ＋ oxygen alarms ＋ low-frequency water pressure", and all sound effects are delivered per the §9 F06 frozen list.
+- W08 Story Expression Method: Opening video (C01) establishes the dive and the mission → deep zone video (C02) intensifies the pressure on first entering the limit zone → settlement video (C03) brings it to a close; the story is packaging only and does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Third-person follow from behind at an angle (distance 3.5 meters, height 1.8 meters), smooth interpolation 0.1 seconds, mouse horizontal rotation; camera boundary ＝ the ruin's playable waters; when unconscious and returning to the surface the camera slowly tilts up to the water surface.
+- F02 Key Action Camera Changes: When carrying ≥3 items the camera shakes at low frequency ×1.5 (G08); the moment dismantling completes the camera pushes in slightly 3%; during the pressure loss warning red rim light pulses; no slow motion.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: Bubble streams rising, water light caustics, suspended debris particles, searchlight cone beams, distant fish schools swimming (scattering when disturbed is presentation layer); does not occlude dismantling targets or the HUD.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Dismantling in Progress | Target component outlined and highlighted ＋ progress ring ＋ metal spark particles | Metal dismantling sound (loop while held) | Complete/interrupted |
+| Dismantling Complete | Component loosens and comes free ＋ floating pickup cursor | Muffled metal detaching sound | Pickup complete |
+| Out-of-Order Rejection | Target component flashes red ＋ "Dependencies Unresolved" text | Short negative tone | 0.4s |
+| Pick Up Component | Component attaches to back ＋ carry count +1 | Fabric/metal friction sound | Complete |
+| Air Pile Resupply | Air pile lights up ＋ oxygen hose connection animation ＋ oxygen gauge +30 | Air hiss (2 seconds) | Complete/already used rejected |
+| Oxygen Yellow Warning | Oxygen gauge turns yellow ＋ "Oxygen Low" icon | Low-frequency cue tone | Oxygen recovers |
+| Oxygen Red Alarm | Oxygen gauge turns red and flashes ＋ "Oxygen Critical" icon ＋ breathing becomes rapid | Urgent alarm (<10 loop) | Unconscious or recovery |
+| Pressure Loss Warning | Rim red light pulses ＋ "Limit Depth" icon | Deep alarm tone once | Leave the limit zone |
+| Unconscious Return to Surface | Screen fades → ascent rotation → water surface lights up | Tinnitus fades ＋ surface breaking sound | Control restored |
+| Store | Component dropped into storage box ＋ count bounces | Storage confirmation sound | Complete |
+| All Complete | Floating platform light strip lights up ＋ salvage banner | Work-complete cue tone | Fade out into settlement |
+
+- F06 Key Sound Effects List: Metal dismantling sound, muffled detaching sound, negative tone, friction sound, air hiss, low-frequency cue, urgent alarm, deep alarm, tinnitus, surface breaking sound, storage confirmation, work-complete cue tone; ambient sounds: underwater ambient sound ＋ breathing (persistent loop, gain ×1.3 when load ≥3); loop start/end: breathing/ambient sound starts with the dive, fades out with the floating platform interface, all muted on pause; no voice-over required.
+- F07 VFX Informativeness and Occlusion Constraints: Target component highlights and dependency prompts carry dismantlable information; the tiered oxygen gauge and pressure loss icon carry risk information; bubble and debris particles ≤ 50 per frame and must not occlude the dismantling progress ring or air pile interaction points.
+- F08 Audio-Visual Sync: The dismantling sound starts and stops on the same frame as the hold progress (stops immediately on interruption); alarms synced to threshold event frames; air hiss synced to the refill event frame.
+- F09 Screen Shake: Dismantling complete 0.1 seconds at low amplitude; unconsciousness moment 0.2 seconds at medium amplitude; the settings screen provides "Camera Shake On/Off" (turning it off does not affect judging).
+- F10 Front-End Interfaces: Floating platform interface (task list/dependency graph/oxygen/storage progress/descend) → HUD (tiered oxygen gauge, depth gauge, carried item count, dismantlable item prompts, air pile status, pressure loss warning) → settlement (trip count/lowest oxygen value/time used/restart/return) → pause panel (continue/restart/settings); key states include icon ＋ text (dependencies unresolved, oxygen critical, limit depth), not distinguished by color alone; window losing focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Opening Dive (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Before the first descent from the floating platform interface, 1 time per match
+  - Content and Character/Scene: Morning light on the sea surface; the salvage platform crane lowers diver "Qianling"; the camera follows as the diver descends into a column of deep blue water, and the outline of the Chenling appears in the depths
+  - Asset Correspondence: Floating platform, diver, and Chenling wreck share the same design source as the in-game models
+  - Skippable: Esc/Enter to skip → enter the shallow zone directly; played through naturally → same
+  - State Consistency: No oxygen is consumed during playback; entering state ＝ oxygen 100, 0/6 stored
+- C02 Deep Zone Discovery (Transition, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted when first crossing the 25 m boundary into the limit zone, 1 time per match
+  - Content and Character/Scene: The searchlight sweeps across the Chenling's power core cabin, the sealed hatch is covered in rust, the faint glow of air pile B lights up in the darkness, and the low water-pressure hum grows stronger
+  - Asset Correspondence: Limit zone, core module, and air pile consistent with in-game
+  - Skippable: Esc to skip → enter the limit zone directly; played through naturally → same
+  - State Consistency: After playback completes/skipping, the pressure loss warning triggers per G08; oxygen consumption is not applied retroactively
+- C03 Return with Items (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: After all 6 items are stored, before the settlement panel, 1 time per match
+  - Content and Character/Scene: The last component surfaces and drops into the storage box, the floating platform light strip lights up, the diver removes the mask and looks out at the sea, and the "Salvage Complete" banner rises
+  - Asset Correspondence: Floating platform, storage box, and components consistent with in-game
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: three-tier ruin round trips, oxygen depth budget and tiered alarms, buoyancy and weight management, hold-type sequential dismantling (interruption resets to zero), air pile resupply once per trip, pressure loss warning, unconsciousness return-to-surface recovery, all 6 items stored settlement.
+- N02 Flows and Interfaces Included in This Test Case: floating platform interface, three-tier diving, settlement, pause (including auto-pause on focus loss), one-key restart.
+- N03 Presentation Capabilities Included in This Test Case: opening/deep zone/settlement videos (C01–C03), all event feedback and sound effects from §9 F04–F09, deep blue sea atmosphere.
+- N04 Input Scope: keyboard ＋ mouse (WASD/E/Q/Space/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: §9 F06 frozen sound effect list ＋ underwater ambient sound and breathing; no voice-over or background music track requirements.
+- N06 Presentation Layer Freedom: Ruin decorations, color scheme details, and particle parameters not frozen in §9 are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; planned reference images (diver "Qianling", the six target components, air piles, floating platform and ruin scene, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including complete generation prompts) and are managed as pending prerequisite dependencies, so the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-match multi-system coupling: depth→oxygen, load→buoyancy, two reproducible A→B edges (C2); real-time swimming with continuous oxygen simulation (B2); break-progress/recovery vault retained in-match (P1); unconsciousness return-to-surface retains ruin progress (R2); full state visibility (H0); the added air piles, hold-type dismantling, and pressure loss warning are still in-match rules and do not constitute cross-phase persistent consequences"
+  downgrade_boundary: "Removing the break dependencies and the oxygen-depth linkage (constant consumption, arbitrary dismantling) downgrades it to S"
+  upgrade_boundary: "If the recovery vault or ruin progress is retained across runs and unlocks new ruins, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 5 (text-to-3D 3, image-to-3D 2); the object task assets are: salvage_diver, support_beam, core_module, air_post, voyage_recorder. Only one object is allowed per item; composite objects must be split into separate tasks.
+- motion: 3; covered actions: swim_idle, swim_forward, wrench_work.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

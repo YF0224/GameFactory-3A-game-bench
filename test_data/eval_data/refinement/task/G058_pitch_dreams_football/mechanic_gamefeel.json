@@ -1,0 +1,248 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.08.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "Transfer valuation uses the frozen price formula.",
+    "test_action": "Open the transfer offer of a player that has been obtained normally.",
+    "pass_condition": "Offer=rarity base price (R700/SR1600/SSR3600)+base ability average×10+(level−1)×80+star rating×180, rounded to the nearest 10.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 89
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.09.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "A ten-pull recruitment deducts only 900 points.",
+    "test_action": "Outside the match phase with sufficient recruitment points, confirm one ten-pull.",
+    "pass_condition": "This time only 900 recruitment points are deducted, and 10 recruitment results are actually produced.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 90
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.10.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "Starting players cannot be sold.",
+    "test_action": "Confirm one starting player through the lineup entry and try to sell that player on the transfer page.",
+    "pass_condition": "The sale is rejected, the player is still a starter, and there is no sale income.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 91
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.16.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "Recruitment is rejected during a match.",
+    "test_action": "After entering a match normally, try to trigger the recruitment entry or its real shortcut input.",
+    "pass_condition": "No recruitment transaction occurs, and recruitment points and the player inventory stay unchanged.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 92
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.18.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "A short pass switches the ball carrier and advances.",
+    "test_action": "In a short-passable state select one legal receiver and perform one successful short pass.",
+    "pass_condition": "The ball carrier switches to that target, advancement increases by 8 percentage points, and the cooperation increases accordingly.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 93
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.24.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "A successful tackle wins back possession.",
+    "test_action": "While the opponent has the ball, complete one successful tackle through real defensive input.",
+    "pass_condition": "Possession belongs to your side, and the actual phase switches to attack.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 94
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.25.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "After a foul is called, enter the goalkeeper save.",
+    "test_action": "Perform a sliding tackle normally, encounter an actual foul, and get the branch where a free kick or penalty is awarded to the opponent.",
+    "pass_condition": "Enter the corresponding goalkeeper save phase, and that phase is operable at the end point.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 95
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.33.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "A new game establishes an 8-player squad and 5 starting players.",
+    "test_action": "Open the initial lineup page through the normal new-game entry.",
+    "pass_condition": "There are 8 real player objects, 5 of which are marked as starting players.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 96
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.34.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "At most two substitutions are allowed at halftime.",
+    "test_action": "Enter halftime normally, complete two legal substitutions, then try a third.",
+    "pass_condition": "The first two update the actual lineup, the third is rejected, and the remaining substitution count is 0.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 97
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G058_pitch_dreams_football.WB.C2.44.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G058_pitch_dreams_football",
+    "repair_goal": "Reading a corrupted save preserves the original file.",
+    "test_action": "Prepare a corrupted save with a clear SHA in an isolated copy, read it from the normal entry, then try to save.",
+    "pass_condition": "After the read fails, overwriting is refused and the corrupted save's original text stays unchanged.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 98
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G058.GF.0028.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G058_pitch_dreams_football",
+    "category": "camera_shake_stability",
+    "repair_goal": "The camera shakes for 0.15 seconds on a successful save.",
+    "test_action": "Complete one successful save through normal play.",
+    "pass_condition": "The camera shakes 0.15 seconds with this save and then resets.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 90
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G058.GF.0031.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G058_pitch_dreams_football",
+    "category": "ui_state",
+    "repair_goal": "The TRAIN button is fully operable in a 390-wide window.",
+    "test_action": "Set the game viewport to 390 wide, enter the management page, and click TRAIN.",
+    "pass_condition": "The TRAIN button is fully visible and clickable.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 91
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G058.GF.0024.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G058_pitch_dreams_football",
+    "category": "ui_state",
+    "repair_goal": "Action probability is shown as a probability bar.",
+    "test_action": "Select an action with a probability during a match.",
+    "pass_condition": "The probability bar represents that action's real success probability.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 92
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G058.GF.0037.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G058_pitch_dreams_football",
+    "category": "input_feedback",
+    "repair_goal": "An action the player lacks stamina for is shown as unavailable in advance.",
+    "test_action": "Make the current player's stamina lower than an action's actual cost, without clicking yet.",
+    "pass_condition": "That action button shows an unavailable state before interaction.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 93
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G058.GF.0038.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G058_pitch_dreams_football",
+    "category": "ui_guidance",
+    "repair_goal": "A flashing warning is shown at low stamina.",
+    "test_action": "Lower the current player's stamina into the existing low-stamina range.",
+    "pass_condition": "The corresponding stamina display shows a flashing warning.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 94
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G058.GF.0001.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G058_pitch_dreams_football",
+    "category": "ui_state",
+    "repair_goal": "The possession aura follows the real ball carrier.",
+    "test_action": "Complete one possession transfer normally.",
+    "pass_condition": "The possession aura moves under the currently actual ball carrier's feet.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 95
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

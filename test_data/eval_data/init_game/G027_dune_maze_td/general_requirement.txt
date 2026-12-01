@@ -1,0 +1,293 @@
+# "Labyrinth Defense in Moving Dunes" | Path-Changing Tower Defense Mechanism Input Specification
+
+```yaml
+case_id: G027
+base_case_id: G027
+title: Labyrinth Defense in Moving Dunes
+category: Tower Defense
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1027
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Labyrinth Defense in Moving Dunes"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed ydg feedback—P0 pathfinding oracle re-frozen (spawn point (0,9)/base (19,9), empty ground 19 steps, 21 steps after sand barrier at (10,9), BFS East→North→South→West), arrow tower/sand barrier tile occupation blocking and rejection of occupied tiles, mid-wave rerouting, dune displacement seed binding and 60% refund for burial, anti-farming economy assertion; added world setting, camera input, performance feedback, cutscene videos, and positive scope list); Runtime Engine: **Three.js (WebGL)**—Reason for selection: Top-down single-screen tower defense delivered for instant browser play, grid pathfinding and wave logic implemented with manageable overhead via Three.js scene graph + DOM/HUD; Camera: Oblique top-down approx. 50° (supports pan and zoom); Input: Keyboard and Mouse (click to place/select to remove); Build Launch: Three.js project built as static web page (Vite/ESBuild bundle or single-file HTML), run via local static server or directly opening index.html.
+- Originality Boundary: All names, towers, enemies, scenes, copy, and art in this work must be original, not using names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanics chapters > Level instances > Generator free supplements; Unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: Open Sandy Terrain Path-Building Tower Defense (no fixed route).
+- S02 Core Loop in One Sentence: Place towers to shape paths → Enemies find paths → Adjust layout → Recalculate paths → Defend the base.
+- S03 Flow: Start → Pre-Wave Build/Demolish → Enemy Wave moves along current feasible path → Inter-Wave Adjustment → Defend 5 Waves → Victory Settlement.
+- S04 Minimum Complete Flow: Build/Demolish operations, pathfinding visualization, wave settlement, victory/defeat settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Base HP reaches zero → failure settlement one-click restart; Esc to pause.
+
+## 2. Complete Core Loop and Phases [S06–S13]
+
+Complete Loop: Main Menu → Start Match → Build Phase (pre-wave build/remove) ⇄ Enemy Wave Movement → Wave Settlement (total 5 waves, return to build phase between waves) → Victory Settlement; Esc to pause at any gameplay stage; base HP reaching zero immediately enters failure settlement. The six elements for each stage are as follows (referencing corresponding rules in spec §3–§7):
+
+- S06 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main menu interface
+  - next_actions: Player clicks "Start" → S07
+  - outcome: No state side effects
+- S07 Start Match
+  - input: Player clicks "Start"
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Gold 120, Base HP 3, Wave Number 1, dune initial positions frozen by seed
+  - feedback: HUD displays initial values and current shortest path length (see §4 I06)
+  - next_actions: Enter S08 Build Phase
+  - outcome: Enter first wave build phase; no cross-match state (see §7 V05)
+- S08 Build Phase (before each wave)
+  - input: Player builds towers/sand barriers/removes (per §4 I01/I02 key bindings); Space to start wave early; countdown reaches zero (system)
+  - precondition: Wave number determined; previous wave settled (first wave is match initialization)
+  - state_change: Enter build phase, countdown 20 seconds (see §3 G06); placement/removal takes effect immediately and triggers path recalculation
+  - feedback: HUD displays countdown, next wave enemy count & single HP, current shortest path length and preview (see §4 I06)
+  - next_actions: Space or countdown reaches zero → S09; Esc → S11
+  - outcome: Layout persists until end of match
+- S09 Enemy Wave Advance
+  - input: System wave scheduling (fixed_seed=1027 spawn sequence, one every 1.0 seconds); towers auto-engage; player can still build/remove (build/remove allowed during wave, does not pause enemies)
+  - precondition: Build phase ended (Space or countdown reached zero)
+  - state_change: Enemies move along current shortest path; placement/removal triggers segmented rerouting instantly upon effect (see §3 G04); leaked enemy (reaches base) → Base HP −1
+  - feedback: Hit feedback and path/rerouting effects (see §9 F05/F06)
+  - next_actions: Wave enemies cleared or all reach base → S10; Base HP reaches zero → S13; Esc → S11
+  - outcome: Kill gold credited; leaked enemies deduct base HP
+- S10 Wave Settlement
+  - input: System settlement
+  - precondition: Wave enemies cleared or all reached base
+  - state_change: Wave reward +40 (see §3 G03); Wave Number +1; dune displacement triggered at end of Wave 3 (see §3 G07)
+  - feedback: Gold number bounce (see §9 F05)
+  - next_actions: Wave Number < 5 → return to S08; Wave Number = 5 → S12
+  - outcome: Progress advances; state retained
+- S11 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase of S08/S09
+  - state_change: Freeze enemies, pathfinding, towers, wave scheduling, and all timers (see §3 G05)
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Resume" → return to original phase; "Restart" → S07; "Return to Menu" → S06
+  - outcome: Upon resuming, all timing continues from freeze point, no side effects
+- S12 Victory Settlement
+  - input: System settlement
+  - precondition: Wave 5 ended and Base HP > 0 (see §7 V01)
+  - state_change: Display victory settlement (total path length, leaked enemy count, remaining gold)
+  - feedback: Victory full-screen effects (see §9 F05)
+  - next_actions: Enter to restart → S07; Return to menu → S06
+  - outcome: Judged and settled per §7 V01/V03
+- S13 Defeat Settlement
+  - input: System settlement
+  - precondition: Base HP reaches zero (instant defeat judgment in any wave, see §7 V02)
+  - state_change: Display defeat settlement
+  - feedback: Defeat feedback
+  - next_actions: Enter for one-click restart → S07; Return to menu → S06
+  - outcome: Judged and settled per §7 V02/V03 (full reset)
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Gold/HP are integers; sand ground is 20×20 grid, coordinates (x,y) start from northwest corner (0,0), x eastward, y southward; tower range counted in tiles, range determination based on Euclidean distance between tile centers ≤ range; time uses game simulation seconds (frozen on pause).
+- G02 Tower Table (frozen values in this package): Arrow Tower (cost 50, ATK 10, range 3, interval 1.0 seconds); Sand Barrier (cost 30, no attack, only blocks/shapes path). Both Arrow Towers and Sand Barriers occupy tiles and block. Base HP 3; initial gold 120.
+- G03 Enemy Wave Table (frozen values in this package): 5 waves of Sand-Walking Ants—count 6/8/10/12/14, single HP 40/60/80/100/120, move speed 1 tile/second; enemies in same wave spawn one every 1.0 seconds (spawn point = midpoint of west edge). Kill gold 10/enemy; +40 for clearing each wave.
+- G04 Pathfinding and path modification (frozen value for this package):
+  - Enemy spawn point = midpoint of west edge (0,9), base = midpoint of east edge (19,9); enemies move in four cardinal directions (1 tile per step), path "tile count" calculated by move steps.
+  - Enemies always take the shortest feasible path from "spawn point → base"; equal-length paths are expanded by BFS neighbor order East→North→South→West to take the first one, which serves as both preview path and actual path.
+  - **Blocking Placement Illegal (Red Line)**—Any placement that makes the base unreachable is rejected without deducting cost; placement on tiles occupied by enemies or being entered is illegal and rejected; building/removing allowed during waves.
+  - Placement/removal triggers recalculation instantly upon effect: enemies on field continue moving from their current tile (or next tile if moving) along the new shortest path.
+  - Removal refunds 60% (Sand Barrier 30→18, Arrow Tower 50→30), refund must not exceed cost (anti-farming economy assertion: net profit from build-remove cycle is always ≤0).
+  - Arrow Tower defaults to attacking the enemy within range closest to the base; damage settles instantly (effective on hit frame, projectile trajectory is presentation layer only).
+  - Path length oracle examples: Shortest path from spawn point to base on 20×20 empty ground is 19 steps; shortest path becomes 21 steps after placing 1 Sand Barrier at (10,9).
+- G05 Pause and Randomness: Esc pauses and freezes enemies, pathfinding, towers, wave scheduling, and all timers; fixed_seed=1027 freezes initial dune positions and dune shift target tiles, within-wave spawn sequence; damage is a deterministic formula.
+- G06 Build Phase Rules (frozen values for this package): 20-second countdown before each wave, can press Space to start wave early; Build Phase HUD displays next wave enemy count and individual HP; countdown reaching zero automatically starts wave.
+- G07 Moving Dunes (frozen values in this package): 3 dune tiles pre-marked on field, initially passable but unbuildable, positions frozen by fixed_seed=1027; at end of Wave 3, each dune moves to an adjacent tile frozen by seed—covered tiles become impassable, original dune tiles revert to normal buildable tiles; if a covered tile has a building, the building is buried and refunded at 60% of cost; full map path recalculation occurs once after displacement (dune target tiles guaranteed by seed to keep base reachable); target tiles highlighted on map from Wave 3 build phase onwards.
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard/Mouse: Click empty space + tower type = build tower; click own tower + remove button = remove (refund 60%); 1/2 = quick select tower type; Space = start wave early during build phase; Esc = pause; Enter on settlement screen = restart.
+- I02 Input semantic boundaries: Insufficient coins makes the action invalid; placements that block paths are illegal, rejected without deducting costs (red line); placements on tiles occupied by enemies or being entered by enemies are illegal and rejected; dismantling to 0 does not result in negative values; inputs during pause/settlement periods are invalid.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI Must Display States: Gold, Wave Number, Base HP (per §3 G01 scale); Build Phase Countdown and Next Wave Enemy Count/Single HP (see §3 G06); Current shortest path length displayed in real-time, and current feasible path visually previewed in real-time (frozen requirement, for player path-shaping decisions, preview = actual path); Dune displacement preview highlight (see §3 G07); Hovering over build tile displays range circle and legality (green/red, see §9 F05).
+- I07 Input Latency Target: Click to visual feedback ≤150 milliseconds (WebGL standard, P95, ≥30 samples/category).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: Arrow Tower, Sand Barrier, 1 type of Sand-Walking Ant enemy (5-wave curve), 1 Base, 3 Moving Dune tiles, Path Preview UI; Sand decoration is not a frozen requirement.
+- L02 Level: 20×20 open sand; spawn point = midpoint of west edge (0,9), base = midpoint of east edge (19,9); Dune initial positions and in-wave spawn sequence frozen by fixed_seed=1027; placement outside boundaries prohibited.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements (menu/HUD/settlement panel) and interactables referenced in this spec §3–§7 exist by category and are accessible at runtime; quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; visual layer without given values (decorative shapes, color schemes, particles) is generation freedom, must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing counts as FAIL, adjudicated by T6).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Place Tower to Change Path and Reachability Assertion (Core Mechanism)
+  - input: Build tower/sand barrier placement command (per §4 I01 key bindings)
+  - precondition: Gold ≥ cost; target tile is empty, not occupied or being entered by enemy, not a dune tile; base remains reachable after placement (red line)
+  - state_change: Footprint takes effect (Arrow Tower/Sand Barrier both block) → global shortest path recalculated instantly
+  - output: Settle path and attack per §3 G02/G04 (formulas in corresponding G clauses)
+  - observable: Placement event, path recalculation event (old/new path lengths), illegal placement rejection event (blocking/enemy tile/boundary)
+  - invalid_case: Insufficient gold, blocking, enemy tile, boundary placement rejected per §4 I02 with no side effects; gameplay input invalid during pause/settlement
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Path Recalculation and Segmented Rerouting
+  - input: Instant of placement/removal/dune displacement effect (system)
+  - precondition: Enemies moving on field exist
+  - state_change: Enemies continue moving from their current tile (or next tile if moving) along the new shortest path
+  - output: Settle per §3 G04 (new path length, enemy subsequent trajectory)
+  - observable: Reroute event per enemy (old/new path segments), new path highlight for 0.5 seconds (see §9 F05)
+  - invalid_case: Placements making base unreachable after recalculation are already rejected in M01, rerouting does not handle unreachable scenarios
+  - recovery: Execute per §7 V03/V04
+- M03 Removal Refund
+  - input: Removal command (per §4 I01 key bindings)
+  - precondition: Target tile has own building (removable pre-wave or mid-wave)
+  - state_change: Building removed, refund 60% of cost (Sand Barrier 30→18, Arrow Tower 50→30), path recalculation
+  - output: Settle refund and path per §3 G02/G04
+  - observable: Removal event and gold flow (assertion: net profit from build-remove cycle ≤0)
+  - invalid_case: Removal refund must not be negative; construction rejection due to insufficient gold does not deduct cost (see §4 I02)
+  - recovery: Execute per §7 V03/V04
+- M04 Dune Displacement
+  - input: System (at end of Wave 3)
+  - precondition: End of Wave 3 (enemies in wave cleared or all reached base)
+  - state_change: 3 dune tiles each move to adjacent tiles frozen by seed; covered tiles become impassable, original tiles revert to buildable; buried buildings refunded at 60% of cost; full map path recalculation once
+  - output: Settle per §3 G07 (burial refund, new path)
+  - observable: Dune displacement event, burial refund flow, path length before/after recalculation
+  - invalid_case: Displacement target tiles frozen by seed, independent of player operation, no illegal states; displacement does not occur at other times
+  - recovery: Execute per §7 V03/V04
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: At the end of Wave 5 (all enemies in the wave are killed or have reached the base), if Base HP > 0 → Victory Settlement (display total path length, missed enemies, remaining gold).
+- V02 Failure Condition: Base HP reaches zero (cumulative 3 missed enemies) → Failure Settlement (instant failure judgment in any wave).
+- V03 Recovery Semantics: Failure/Victory Settlement one-key restart (Enter); layout, gold, waves, base HP, dune positions fully reset.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives achievable via normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is final recovery outlet; judge unreachable cases as V02 failure semantics for settlement rather than infinite waiting.
+- V05 persistent_state Lifecycle: Current action-level state settles instantly; current match-level state (gold/layout/base HP/wave) persists within match, cleared on restart; no cross-match persistence (full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Era of Quicksand, the oasis "Spring Eye Fort" deep in the wind-eroded desert relies on underground rivers; every dry season, predatory sand ant swarms migrate in fixed directions following moisture, leaving nothing alive in their wake.
+- W02 Scene Location: 20×20 open sandy terrain; the ant nest on the western edge serves as the enemy spawn point, and the outpost base on the eastern edge is the defense target; three wind-driven sand ridges (moving dunes) lie across the area, shifting slowly with the wind.
+- W03 Player Identity and Current Mission Motivation: The player is the "Fortifier," a defense engineer for Springwell Keep; as the dry season approaches, ant swarms follow the moisture—create a winding long path using arrow towers and sand barriers on the open sand between the ants and the base to exhaust the swarm.
+- W04 Cost of Failure and Ending Expression: Base falls = Springwell Keep's water veins cut off (C02 Failure Imagery: sand ants flood the base); survive 5 waves = ant swarm detours and leaves (C02 Victory Imagery: base flag unfurls, ant swarm recedes).
+- W05 Narrative Sources: Sand-Walking Ants = Desert Predatory Ants (original design); Sand Barriers = Rammed Sand Panel Walls; Arrow Towers = Wooden Ballista Frames; Moving Dunes = Wind-Driven Sand Ridges; Outpost Base = Springwell Keep Outpost. All original, no commercial work naming used.
+- W06 Visual Style and Color/Material: Desert military style; Main Colors = Sand Gold #D8B96A, Ochre #A9744F, Scorching Sun White #F5EFE0, Alarm Red #C0392B; Materials are weathered rock, canvas, and wooden ballista frames.
+- W07 Environmental Atmosphere and Sound Language: Desert wind howl as background; sound effect language = construction placement/demolition collapse/path recalculation prompt/ant screech alarm/hit wood chips/wave banner (F06 Freeze List); mixing priority: Base Alarm > Wave Banner > Hit > Construction/Demolition > Ambient Wind.
+- W08 Storytelling Method: Opening video (C01) explains the ant invasion and path-shaping mission → Process events (F05 effects and dune shift previews) carry the process narrative of "the desert is moving" → Settlement video (C02) concludes with dual imagery; narrative prompts do not block control or change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Oblique top-down approx 50°; WASD, arrow keys, or mouse edge panning; scroll wheel zoom 3 levels; camera does not go out of map bounds; F key returns to base.
+- F02 Key Operational Camera Changes: Medium-amplitude shake for 0.25 seconds when the base is hit; small-amplitude shake for 0.15 seconds when dunes shift; no shake for other events (tower defense has frequent on-screen hits, full shaking would blur); can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤150ms WebGL P95); frame stalls do not change timing metrics.
+- F04 Persistent Environmental Effects: Heat haze distortion, flowing sand ripples, ant nest dust columns, base flag fluttering. Purely visual layer, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Tower/Barrier Placement | Landing dust + landing bounce 0.2 seconds | barrier_place | Placement complete |
+| Demolition Refund | Dust collapse + coins flying to HUD | demolish_refund | Ends at 0.3 seconds |
+| Arrow Tower Fire | Bolt trail + hit wood chips + enemy flash white 0.08 seconds + damage floating text | arrow_shot / ant_hit | Instant per shot |
+| Illegal Placement | Red grid flash + path break point flash | placement_blocked | Prompt for 0.4 seconds |
+| Path Recalculation | Current path flow arrow line; new path highlight 0.5 seconds | path_reroute | Highlight ends |
+| Enemy Death | Shatters into sand and gravel, dissipating | ant_death | Dissipation complete |
+| Dune Shift Preview | Pre-wave target tile sand flow preview highlight | (Persistent visual, no sound) | Shift occurs |
+| Dune Shift | Dust storm rises + camera small-amplitude shake 0.15 seconds | dune_shift | Dust storm dissipates |
+| Leak Reaches Base | Base red flash + screen edge red glow + 0.25 seconds medium amplitude shake | base_alarm | Flash ends |
+| Wave Start | Wave banner | wave_start | Banner retracts |
+| Win/Loss Settlement | Full-screen effects (victory/failure dual imagery) | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (12 one_shot + 1 ambient loop, all frozen requirements): arrow_shot, barrier_place, demolish_refund, placement_blocked, path_reroute, ant_hit, ant_death, base_alarm, wave_start, dune_shift, victory_sting, defeat_sting; Ambient loop: desert_wind (sandstorm ambient noise; mute on pause, fade out 0.5 seconds on settlement; always lower than alarm sounds). No voiceover requirements.
+- F07 VFX Informational and Occlusion Constraints: Current path preview line, range circle, placement legality color blocks, and path break flashes are informational VFX and must be clearly distinguishable; particles must not occlude HUD and key targets like the base/ant nest; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Crossbow sound and trail same frame; refund sound and coin fly-out same frame; alarm sound and base red flash same frame; banner sound and banner unfold same frame.
+- F09 Screen Shake: Base hit 0.25 seconds medium amplitude, dune shift 0.15 seconds small amplitude; pause/settlement cancels unfinished shakes and effects; can be disabled in settings.
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Construction Phase HUD (Gold/Waves/Base HP/Construction Countdown/Next Wave Enemy Count & Single HP/Current Shortest Path Length/Dune Shift Preview Highlight, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Settlement Panel (Victory: Total Path Length/Missed Enemies/Remaining Gold; Failure: One-click Restart); Key status icons combined with text; window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C02]
+
+- C01 Ant Swarm Approaching (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before entering the match from the title screen for the first time (first wave build phase)
+  - Content and Character Scene: Dust column rises from the western edge ant nest, sand ant swarm pours out from the nest entrance; camera sweeps over empty sand and three sand ridges, stopping on the flag of the eastern edge outpost base
+  - Asset Correspondence: Sand-Walking Ants, Outpost Base share source design with in-game models
+  - Skippable: Esc/Enter to skip → directly enter the first wave build phase; natural completion → enter the first wave build phase
+  - State Consistency: Hash of initial state is identical after skip or natural completion; no game timing advances during playback
+- C02 Sand Sea Calms (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory Imagery = Ant swarm detours around the oasis and leaves, base flag unfurls; Failure Imagery = Sand ants flood the base, water veins cut off, dust buries everything
+  - Asset Correspondence: Sand-Walking Ants, Outpost Base share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can place arrow towers and sand barriers to shape paths before and during waves (M01), demolish at any time with 60% refund (M03), observe real-time shortest path and previews (I06), experience dune shifts after Wave 3 and redeploy (M04), until surviving 5 waves (V01).
+- N02 Flow and Interface Abilities: Main Menu, Construction Phase, Enemy Wave Progression, Wave Settlement, Victory/Failure Settlement, Pause (including auto-pause on focus loss), and One-click Restart all have real entry points.
+- N03 Presentation Abilities: C01/C02 videos, F04 persistent environment, all rows of F05 event feedback table, 13 F06 sound effects, F09 shake and settings toggle.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (12 one_shot + 1 ambient loop); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not gameplay layout (sand grid, paths, buildable tiles, etc., are based on this spec's frozen values); R conditions provide images/ reference maps, N conditions have only text descriptions, evaluation must not add deduction items due to lack of references for N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_sand_ant.png | Sand-Walking Ant | 3D_object image_to_3d |
+| images/ref_outpost_base.png | Base | 3D_object image_to_3d |
+| images/ref_scene_sand_field.png | Sandy Terrain Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (place towers to shape path → pathfinding → adjust → defend waves); path changing/recalculation/refund/dune shift are all within the tower defense system, no cross-system causal chains; multi-enemy concurrent pathfinding (B1); in-game layout retention (P1), restart clears; difficulty lies in pathfinding implementation, not system coupling (S upper bound)"
+  downgrade_boundary: "Fixed to a single path and removing dune shift remains S (simpler, approaching G026 category)"
+  upgrade_boundary: "If element stacking or branch upgrades change subsequent wave rules, upgrade to M (compare G028)"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); object task assets are: arrow_tower, sand_barrier, moving_dune, ant_burrow, sand_ant, outpost_base. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 1 item; covers action: dune_shift.
+- video/audio/mechanic/UI: 2/13/1/1 tasks respectively; if an item is 0, it must be explicitly N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

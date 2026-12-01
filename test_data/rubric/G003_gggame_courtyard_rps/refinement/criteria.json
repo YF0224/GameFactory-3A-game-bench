@@ -1,0 +1,413 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G003_gggame_courtyard_rps",
+  "criteria": [
+    {
+      "id": "G003.GF.0009.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Goal: Highlight the gesture selected by the user after submission.\nTest Action: User submits Scissors once and waits for revelation.\nPass Condition: During the wait, only Scissors remains selected and highlighted in the user's interface.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0010.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Goal: Enlarge both players' hand shapes during revelation.\nTest Action: Complete a submission by both parties and enter the revelation phase.\nPass Condition: Both players' hand shapes show an enlargement effect during the revelation period.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0011.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Goal: Display floating text for steps gained when the winner gains steps.\nTest Action: Complete a round of punches with a winner and loser.\nPass Condition: Floating text corresponding to the actual steps gained appears at the winner's position.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0014.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Goal: Outer-layer pants marker transitions with the pants-wearing action.\nTest Action: Perform a pants-wearing action when legal conditions are met.\nPass Condition: The marker transitions to the worn state during the pants-wearing process, rather than appearing directly at settlement.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0018.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_view",
+      "requirement": "Fix Goal: Switch to panoramic composition upon victory.\nTest Action: Achieve final victory through normal gameplay.\nPass Condition: Panoramic composition appears after victory.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0019.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_view",
+      "requirement": "Fix Goal: Desaturate the screen after the user is eliminated.\nTest Action: Get eliminated through normal gameplay.\nPass Condition: The entire gameplay screen desaturates after elimination.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0030.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Goal: Display a pants icon next to the pants count.\nTest Action: Open the action page to view your pants count.\nPass Condition: A recognizable pants icon is present next to the pants count text.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0004.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Goal: Explain the meaning of the idle countdown.\nTest Action: Enter the action phase and view the idle countdown.\nPass Condition: The countdown clearly states that remaining steps will be discarded upon expiration.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0036.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Goal: Explain that the user already holds a knife when picking up a knife is rejected.\nTest Action: Attempt to pick up a knife again while already holding one.\nPass Condition: The interface clearly displays the rejection reason: already holding a knife.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003.GF.0038.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Goal: Hit feedback indicates the hit player.\nTest Action: Hit a legal target through normal gameplay.\nPass Condition: The hit notification clearly identifies the actual player who was hit.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.vfx.0013.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "flash",
+      "requirement": "Effect Goal: A brief blade flash appears upon completing the knife pickup, then disappears\nAcceptance Criteria:\n- A brief blade flash appears upon completing the knife pickup, then disappears\n- Triggered via delivered native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real knife pickup completion event; End: Brief flash ends, not persistent.\n- Effect binds to real object/position, multiple and concurrent triggers do not cross objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.vfx.0018.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect Goal: Play panoramic confetti after the victory event, without affecting camera composition\nAcceptance Criteria:\n- Play panoramic confetti after the victory event, without affecting camera composition\n- Triggered via delivered native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real victory event; End: Ends and recycles upon entering settlement.\n- Effect binds to real object/position, multiple and concurrent triggers do not cross objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G003_gggame_courtyard_rps_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: gg_master (002 GG Master)\nDescription: Cheerful anime-style young man with brown short hair, green short tang-style jacket over cream inner shirt, red waistband with three rock-paper-scissors themed charms, dark wide trousers and brown boots, five-head anime proportions, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"gg_master\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- 002_anime_front.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "002_anime_front.png"
+      ],
+      "asset_id": "G003_gggame_courtyard_rps_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported gg_master (002 GG Master)\nDescription: Cheerful anime-style young man with brown short hair, green short tang-style jacket over cream inner shirt, red waistband with three rock-paper-scissors themed charms, dark wide trousers and brown boots, five-head anime proportions, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- 002_anime_front.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "002_anime_front.png"
+      ],
+      "import_id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_001.v1",
+      "asset_id": "G003_gggame_courtyard_rps_obj_001"
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G003_gggame_courtyard_rps_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: rail_tycoon (007 Big Capitalist)\nDescription: Portly well-off tycoon in anime style, curled mustache, black top hat, short tailcoat with pocket-watch chain, striped trousers, heavy rounded silhouette unified to the anime house style, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"rail_tycoon\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- 007_identity_reference.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "007_identity_reference.png"
+      ],
+      "asset_id": "G003_gggame_courtyard_rps_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported rail_tycoon (007 Big Capitalist)\nDescription: Portly well-off tycoon in anime style, curled mustache, black top hat, short tailcoat with pocket-watch chain, striped trousers, heavy rounded silhouette unified to the anime house style, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- 007_identity_reference.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "007_identity_reference.png"
+      ],
+      "import_id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_002.v1",
+      "asset_id": "G003_gggame_courtyard_rps_obj_002"
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G003_gggame_courtyard_rps_obj_003 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: rail_gunner (012 Railgun)\nDescription: Anime-style schoolgirl with tea-brown short hair and a side hair clip, beige knit vest over white short-sleeve shirt, dark-gray pleated skirt, brown shoes with white loose socks, no dark tights, sport shorts underneath, five-head anime proportions, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"rail_gunner\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G003_gggame_courtyard_rps_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported rail_gunner (012 Railgun) are correct.\nDescription: Anime-style schoolgirl with tea-brown short hair and a side hair clip, beige knit vest over a white short-sleeve shirt, dark-gray pleated skirt, brown shoes with white loose socks, no dark tights, sport shorts underneath, five-head anime proportions, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_003.v1",
+      "asset_id": "G003_gggame_courtyard_rps_obj_003"
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G003_gggame_courtyard_rps_obj_004 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: storm_mage (023 Lightning Mage)\nDescription: Anime-style wizard with black vertical hair and a beard, blue-and-gold robed outfit, lightning motifs as surface decoration only baked into cloth pattern, no electric effects on body geometry, five-head anime proportions, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"storm_mage\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G003_gggame_courtyard_rps_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported storm_mage (023 Lightning Mage) are correct.\nDescription: Anime-style wizard with black vertical hair and a beard, wearing a blue-and-gold robed outfit. Lightning motifs serve as surface decoration only, baked into the cloth pattern, with no electric effects on body geometry. Five-head anime proportions, single character, Y-up axis, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope: Textures/Materials only: Primary color zones, surface patterns, material texture, and consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot assignment and positioning are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_004.v1",
+      "asset_id": "G003_gggame_courtyard_rps_obj_004"
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G003_gggame_courtyard_rps_obj_005 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: duel_knife (Elimination Short Knife)\nDescription: Blunt ceremonial courtyard duel knife with wooden grip and cloth tassel, clearly a game prop rather than a weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"duel_knife\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G003_gggame_courtyard_rps_obj_005",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_005.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported duel_knife (Elimination Short Blade) are correct.\nDescription: Blunt ceremonial courtyard duel knife with wooden grip and cloth tassel, clearly a game prop rather than a weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Primary color zones, surface patterns, material texture, and consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_005.v1",
+      "asset_id": "G003_gggame_courtyard_rps_obj_005"
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G003_gggame_courtyard_rps_obj_006 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: pants_layer_marker (Pants Outer Layer Marker)\nDescription: Stylized oversized cartoon pants layer piece in brick-red cloth with white stitching, attachable outer marker for 0-3 pants count display, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"pants_layer_marker\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G003_gggame_courtyard_rps_obj_006",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_006.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported pants_layer_marker (outer pants layer marker) are correct.\nDescription: Stylized oversized cartoon pants layer piece in brick-red cloth with white stitching, attachable outer marker for 0-3 pants count display, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot attachment and positioning are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G003_gggame_courtyard_rps.import.3d_object.G003_gggame_courtyard_rps_obj_006.v1",
+      "asset_id": "G003_gggame_courtyard_rps_obj_006"
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_scene.G003_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G003_scene_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_scene in the engine.\nAsset: G003_scene_001 ()\nDescription: Anime-style courtyard league arena, a four-sided residential courtyard with independent player yards connected by stone paths, low brick walls, wooden benches and potted plants, a central reveal pedestal with rock-paper-scissors totem and lanterns, warm afternoon light, unified brick-red and tile-gray palette\nTarget Mount: {\"asset_name\": \"G003_scene_001\", \"layout_constraints\": \"Each player has an independently recognizable small yard + unified scene with paths/low walls/benches/plants (V09); central reveal pedestal; movement destination = any small yard floor; visual distance between homes does not increase movement cost; walls and decorations do not introduce door rules; outdoor trajectories are presentation layer only (A03)\"}\nAsset Requirements: {\"layout_constraints\": \"Each player has an independently recognizable small yard + unified scene with paths/low walls/benches/plants (V09); central reveal pedestal; movement destination = any small yard floor; visual distance between homes does not increase movement cost; walls and decorations do not introduce door rules; outdoor trajectories are presentation layer only (A03)\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_courtyard_sketch.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_courtyard_sketch.png"
+      ],
+      "asset_id": "G003_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.3d_scene.G003_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G003_scene_001 () are correct.\nDescription: Anime-style courtyard league arena, a four-sided residential courtyard with independent player yards connected by stone paths, low brick walls, wooden benches, and potted plants, a central reveal pedestal with a rock-paper-scissors totem and lanterns, warm afternoon light, unified brick-red and tile-gray palette.\nAsset Requirements: {\"layout_constraints\": \"Each player has an independently identifiable small yard + unified scene with roads/low walls/benches/flowers and plants (V09); central reveal pedestal; movement destination = any small yard floor; visual distance between homes does not increase movement cost; walls and decorations do not introduce door rules; outdoor trajectories are presentation layer only (A03)\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_courtyard_sketch.png\nEvaluation Criteria: Textures/Materials only: Main color zones, surface patterns, material texture must be consistent with the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot integration and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_courtyard_sketch.png"
+      ],
+      "import_id": "G003_gggame_courtyard_rps.import.3d_scene.G003_scene_001.v1",
+      "asset_id": "G003_scene_001"
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.cg_video.G003_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G003_cg_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of cg_video in the engine.\nAsset: Alley Entrance Match Start (Alley Entrance Match Start)\nDescription: Panoramic view of Tailor Fist Alley in the afternoon, curtains drawn back, lanterns swaying; four contestants (green-clad youth, top-hatted wealthy merchant, knit-vest girl, blue-and-gold robed mage) step into their respective small yards one by one for introduction, the rock-paper-scissors totem on the reveal pedestal rotates; camera pushes in from the alley entrance to the reveal pedestal.\nTarget Mount: {\"asset_name\": \"Alley Entrance Match Start\", \"trigger\": \"Once per match, when the host starts the match and before the first-round move window opens; Esc/touch screen button to skip → directly enter first-round move, countdown does not start during playback\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match, when the host starts the match and before the first-round move window opens; Esc/touch screen button to skip → directly enter first-round move, countdown does not start during playback\", \"start_condition\": \"Once per match, when the host starts the match and before the first-round move window opens; Esc/touch screen button to skip → directly enter first-round move, countdown does not start during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter first-round move, countdown does not start during playback\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G003_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.cg_video.G003_cg_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Objective: Import G003_cg_002 into the specified delivery and connect it to the actual slot/event to verify cg_video adaptation in the engine.\nAsset: Match Encounter (Match Encounter)\nDescription: The full-screen interface for throwing hands expands; silhouettes of contestants from each courtyard face off, with hand gesture icons brewing at their fingertips; countdown numbers drop, and the camera quickly sweeps past each small courtyard.\nTarget Mounting: {\"asset_name\": \"Match Encounter\", \"trigger\": \"Once per match when the full-screen throw-hands interface appears for the first round; Skip → Directly enter throw-hands operation (countdown proceeds as usual), countdown freezes during playback\"}\nAsset Requirements: {\"cg_type\": \"Event\", \"duration_sec\": 5, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match when the full-screen throw-hands interface appears for the first round; Skip → Directly enter throw-hands operation (countdown proceeds as usual), countdown freezes during playback\", \"start_condition\": \"Once per match when the full-screen throw-hands interface appears for the first round; Skip → Directly enter throw-hands operation (countdown proceeds as usual), countdown freezes during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter throw-hands operation (countdown proceeds as usual), countdown freezes during playback\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G003_cg_002",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.cg_video.G003_cg_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Objective: Import G003_cg_004 into the specified delivery and connect it to the actual slot/event to verify cg_video adaptation in the engine.\nAsset: Birth of the Fist King (Birth of the Fist King)\nDescription: The Fist King ascends the reveal platform, raising both fists high as confetti falls and everyone cheers; the camera pulls back to a panoramic view of the alley courtyards; eliminated players sneak away in line with tails between their legs, and the cloth curtains close (dual imagery).\nTarget Mounting: {\"asset_name\": \"Birth of the Fist King\", \"trigger\": \"Once per match at the endgame (when the last survivor is determined), before the settlement panel appears (shared dual imagery for win/loss); Skip → Directly enter the endgame settlement panel\"}\nAsset Requirements: {\"cg_type\": \"Ending\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match at the endgame (when the last survivor is determined), before the settlement panel appears (shared dual imagery for win/loss); Skip → Directly enter the endgame settlement panel\", \"start_condition\": \"Once per match at the endgame (when the last survivor is determined), before the settlement panel appears (shared dual imagery for win/loss); Skip → Directly enter the endgame settlement panel\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter the endgame settlement panel\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G003_cg_004",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.audio.G003_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Objective: Import G003_sfx_001 into the specified delivery and connect it to the actual slot/event to verify audio adaptation in the engine.\nAsset: select_confirm ()\nDescription: Soft UI tap confirming a rock-paper-scissors selection\nTarget Mounting: {\"asset_name\": \"select_confirm\", \"trigger\": \"Throw Hands Submission (F05)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 0.4, \"loop\": false, \"trigger\": \"Throw Hands Submission (F05)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G003_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.audio.G003_vo_012.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Objective: Import G003_vo_012 into the specified delivery and connect it to the actual slot/event to verify audio adaptation in the engine.\nAsset: opening_narration ()\nDescription: Warm playful storyteller voice, courtyard league opener, brief\nTarget Mounting: {\"asset_name\": \"opening_narration\", \"trigger\": \"C01 Opening Video Narration (After host starts, before first-round throw hands)\"}\nAsset Requirements: {\"audio_type\": \"dialogue\", \"duration_sec\": 4.0, \"loop\": false, \"trigger\": \"C01 Opening Video Narration (After host starts, before first-round throw hands)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\", \"language\": \"Chinese\", \"speaker_id\": \"narrator\", \"emotion\": \"joyful\", \"text\": \"The annual league of Caiquan Alley has begun—throw your hands and win back your opponent's pants!\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G003_vo_012",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.motion.G003_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G003_mot_001 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: rps_throw (Throw Hands Reveal)\nDescription: Anime boy winds up and throws a rock-paper-scissors pose with a confident grin, in-place\nTarget Mounting: {\"source_asset\": \"gg_master\", \"motion_name\": \"rps_throw\", \"action_name\": \"Throw Hands Reveal\", \"related_object_tasks\": [{\"task_id\": \"G003_gggame_courtyard_rps_obj_001\", \"asset_name\": \"gg_master\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Throw Hands Reveal\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- 002_anime_front.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "002_anime_front.png"
+      ],
+      "asset_id": "G003_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.motion.G003_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G003_mot_002 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: grab_knife (Grab Knife)\nDescription: Anime boy picks up a ceremonial duel knife from a stand and raises it, in-place\nTarget Mounting: {\"source_asset\": \"gg_master\", \"motion_name\": \"grab_knife\", \"action_name\": \"Grab Knife\", \"related_object_tasks\": [{\"task_id\": \"G003_gggame_courtyard_rps_obj_001\", \"asset_name\": \"gg_master\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Grab Knife\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 2.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"gameplay_event:grab_knife\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- 002_anime_front.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "002_anime_front.png"
+      ],
+      "asset_id": "G003_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.motion.G003_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G003_mot_003 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: eliminated_stagger (Elimination Stagger)\nDescription: Anime boy staggers comically as his pants fly off, covering himself and wobbling off balance, in-place\nTarget Mounting: {\"source_asset\": \"gg_master\", \"motion_name\": \"eliminated_stagger\", \"action_name\": \"Elimination Stagger\", \"related_object_tasks\": [{\"task_id\": \"G003_gggame_courtyard_rps_obj_001\", \"asset_name\": \"gg_master\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Elimination Stagger\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- 002_anime_front.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "002_anime_front.png"
+      ],
+      "asset_id": "G003_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.motion.G003_mot_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G003_mot_004 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: rps_throw (Throw Hands Reveal)\nDescription: Portly tycoon shakes his fist three times then throws a rock-paper-scissors pose with flourish, in-place\nTarget Mounting: {\"source_asset\": \"rail_tycoon\", \"motion_name\": \"rps_throw\", \"action_name\": \"Throw Hands Reveal\", \"related_object_tasks\": [{\"task_id\": \"G003_gggame_courtyard_rps_obj_002\", \"asset_name\": \"rail_tycoon\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Throw Hands Reveal\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- 007_identity_reference.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "007_identity_reference.png"
+      ],
+      "asset_id": "G003_mot_004",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.motion.G003_mot_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G003_mot_005 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: cut_slash (Cut (Comedic))\nDescription: Tycoon swings the ceremonial duel knife in a clearly playful exaggerated slash, no gore, in-place\nTarget Mounting: {\"source_asset\": \"rail_tycoon\", \"motion_name\": \"cut_slash\", \"action_name\": \"Cut (Comedic)\", \"related_object_tasks\": [{\"task_id\": \"G003_gggame_courtyard_rps_obj_002\", \"asset_name\": \"rail_tycoon\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Cut (Comedic)\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 2.25, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- 007_identity_reference.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "007_identity_reference.png"
+      ],
+      "asset_id": "G003_mot_005",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G003_gggame_courtyard_rps.import.motion.G003_mot_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G003_mot_006 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: victory_cheer (Victory Cheer)\nDescription: Tycoon raises both fists and laughs in triumph on the reveal pedestal, in-place\nTarget Mounting: {\"source_asset\": \"rail_tycoon\", \"motion_name\": \"victory_cheer\", \"action_name\": \"Victory Cheer\", \"related_object_tasks\": [{\"task_id\": \"G003_gggame_courtyard_rps_obj_002\", \"asset_name\": \"rail_tycoon\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Victory Cheer\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"gameplay_event:victory_cheer\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- 007_identity_reference.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "007_identity_reference.png"
+      ],
+      "asset_id": "G003_mot_006",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g3/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g3/vfx.json",
+    "import.json": "test_data/outputs/playtest/g3/import.json"
+  }
+}

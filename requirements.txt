@@ -1,0 +1,33 @@
+# Benchmark orchestration and evaluation; use Python 3.11 for these pins.
+# Install: python -m pip install -r requirements.txt
+# Direct versions observed locally; not a complete transitive lockfile.
+requests==2.34.2
+PyYAML==6.0.3
+numpy==2.4.6
+Pillow==10.4.0
+huggingface_hub==0.36.2
+
+# Stage 2 image, geometry, video, and motion measurements.
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.37.2
+pyiqa==0.1.13
+trimesh==4.5.3
+scikit-image==0.24.0
+scikit-learn==1.5.2
+# Direct dependency of CG temporal-quality measurements; use one OpenCV build.
+opencv-python-headless==5.0.0.93
+soundfile==0.14.0
+scipy==1.17.1
+matplotlib==3.11.2
+
+# Stage 2 audio aesthetics; torchaudio must match the pinned torch version.
+torchaudio==2.5.1
+audiobox-aesthetics==0.0.4
+
+# Generation backends have their own environments.
+# Engine editors, agent CLIs, Node.js/npm, ffmpeg/ffprobe, fpcalc, browsers,
+# and model weights are installed separately. See README.md.
+# Optional macOS native-input helpers: pyobjc-framework-Quartz and
+# pyobjc-framework-Cocoa. Optional ffmpeg fallback: imageio-ffmpeg.
+# Development tests require pytest (not part of the evaluation runtime).

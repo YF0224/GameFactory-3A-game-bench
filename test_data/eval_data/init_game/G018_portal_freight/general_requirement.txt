@@ -1,0 +1,273 @@
+# "Inter-Room Transport at Space Cargo Station" | Portal Mapping Mechanism Input Specification
+
+```yaml
+case_id: G018
+base_case_id: G018
+title: Inter-Room Transport at Space Cargo Station
+category: Puzzle / Investigation
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1018
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Inter-Room Transport at Space Cargo Station"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added cargo specs/portal mapping order/dual-zone sync/settlement idempotency, world settings, presentation feedback, video and positive scope list); Running Engine: **Unity 2022.3 (URP Render Pipeline)** (spec, rubric, and asset task JSONL engine fields remain consistent); Input Method: Keyboard and Mouse.
+- Originality Boundary: Portals are public domain mechanisms; all names, scenes, copy, and art in this work must be original, using no names, characters, or designs from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Cargo Room Instances > Generator Free Supplements; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: 3D single-player portal puzzle carrying. Capabilities included in this test case: Three-room frozen layouts, dual-portal placement and momentum mapping, three types of cargo box carrying, pressure plate linkage, automatic recovery of stuck objects, two-zone state synchronization, idempotent results, opening/first transport/results videos.
+- S02 One-sentence core loop: Plan door positions → Place portals → Carry objects/self → Complete goals.
+- S03 Flow: Room 1 single-room basic carrying (2 boxes) → Room 2 pressure plate linkage (3 boxes + 1 pressure plate) → Room 3 momentum carrying (throwing boxes across a gap, 2 boxes) → Results.
+- S04 Minimum complete flow: Start screen, three-room portal placement and carrying operations, three-room goal judgment, results, room-level reset, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: No step-based failure state (60-step bandwidth per room is hint-only); R room-level one-click reset; stuck objects auto-eject after 3 seconds; restart from settlement interface; Esc pauses.
+- S06 Current Match Coupling Boundaries Overview: Entry momentum determines exit motion via mapping formula (Mapping System → Momentum System); pressure plate load determines door/elevator opening (Pressure Plate System → Access Control System).
+
+## 2. Complete Core Loop and Phases [S06–S10]
+
+Full Loop: Launch and Start Screen → Room 1 Basic Transport → Room 2 Pressure Plate Linkage → Room 3 Momentum Transport → Settlement → Restart/Return. Six elements for each stage are as follows (referencing corresponding rules in spec §3–§7 and §9):
+
+- S06 Launch and Start Screen
+  - input: System startup load complete (triggered by: System); Player presses Enter/clicks "Start Mission"
+  - precondition: Build is launchable and scene load complete
+  - state_change: Enter "Start Screen" state; trigger opening video per §10 C01 on first entry
+  - feedback: Interface presented per §9 F10 (Mission Brief: target box count for three rooms)
+  - next_actions: Enter "Room 1"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Room 1 Single-Room Basic Transport
+  - input: WASD move, Left/Right click place portal, E pick up/place, Q throw box, R reset, Esc pause (triggered by: Player)
+  - precondition: Start screen completed (Room 1 unlocked by default)
+  - state_change: Load Room 1 frozen layout; 2 Standard Boxes S awaiting transport
+  - feedback: Portal afterimage/suction/landing/weight feedback presented per §9 F05
+  - next_actions: All delivered in Room 1 → "Room 2 Unlocked"
+  - outcome: Room 1 completion marker retained within match (V04)
+- S08 Room 2 Pressure Plate Linkage
+  - input: Same as S07 (Trigger: Player)
+  - precondition: All cargo boxes delivered in Room 1
+  - state_change: Load Room 2 frozen layout; 3 boxes (S×2 + H×1) and pressure plate-linked access control available
+  - feedback: Pressure plate load and door open/close status displayed synchronously (HUD minimap)
+  - next_actions: All delivered in Room 2 → "Room 3 Unlocked"
+  - outcome: Room 2 completion marker retained within match
+- S09 Room 3 Momentum Transport
+  - input: Same as S07 (Trigger: Player)
+  - precondition: All cargo boxes delivered in Room 2
+  - state_change: Load Room 3 frozen layout; cross-gully momentum transport (L×1 + S×1)
+  - feedback: Throw box trajectory and exit momentum inheritance representation
+  - next_actions: All delivered in Room 3 → "Settlement" (play C03 first)
+  - outcome: Settle per V01
+- S10 Settlement
+  - input: Enter = Restart / Esc = Return to Start Screen (triggered by: Player)
+  - precondition: All cargo boxes delivered in all three rooms (V01)
+  - state_change: Enter "Settlement" state; scene frozen
+  - feedback: Settlement panel displays total steps, time taken, delivered list
+  - next_actions: Restart (full clear) or Return
+  - outcome: No cross-match writes
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: Distance in meters; speed in meters/second; steps and box counts are integers.
+- G02 Portals (frozen values in this package): Blue/Orange pair, can only be placed on dedicated door wall surfaces (white panels), door faces are paired ellipses (radius 1.2 m); portal positions can be changed anytime; both player and cargo boxes can traverse.
+- G03 Mapping Formula and Cooldown (frozen values in this package): Exit speed magnitude = entry speed magnitude (conservation); exit direction = entry direction rotated by the angle between the two door normals (angle tolerance ±2°); 0.3 second cooldown after teleportation (same portal cannot be traversed again during cooldown, preventing infinite loops). Momentum mapping oracle example: Entering Door A horizontally at 6 m/s (normal horizontal inward), angle between door normals 90° → exit speed magnitude **6 m/s**, direction rotated 90° outward along Door B normal; any deviation (exceeding ±2° or magnitude change) results in FAIL.
+- G04 Pressure Plates and Weight (frozen values in this package): Pressure plate load ≥1 unit (any box type or player counts as 1) triggers corresponding door/elevator opening, closes upon departure; elevator carries player and boxes vertically at 3 m/s.
+- G05 Step Count and Stuck Objects (frozen values for this package): 60-step bandwidth per room (step = one door delivery or one batch of transport displacement commands; exceeding bandwidth only triggers a warning, not a failure); crate stuck in door edge/gap → automatically snap back to position 1 second before sticking after 3 seconds (automatic stuck object recovery; soft lock is considered a defect red line); fixed_seed=1018 freezes the layout of the three rooms; Esc pauses and freezes physics and timer; window loss of focus automatically pauses.
+- G06 Cargo Specs and Targets (frozen values in this package): Three box types—Standard Box S (1×1×1 m, weight 40, brown label), Heavy Box H (1×1×1 m, weight 80, dark gray label), Long Box L (2×1×1 m, occupies 2 grids, weight 60, blue label); Distribution per room = Room 1 S×2, Room 2 S×2 + H×1, Room 3 L×1 + S×1 (total 7 boxes); Target zones marked with color + letter label (S/H/L) matching box type, only matching targets count towards completion; boxes cannot be stacked or rotated (placement snaps to world axes).
+- G07 Portal Mapping and Order (frozen values in this package): Exit point = entry point mapped one-to-one via local 2D coordinates (u,v) on door face to same (u,v) position on opposite door with flipped normal; multiple objects reaching door face in same frame settled serially by contact order (first in, first out); objects currently traversing when portal position is changed complete the current teleportation using the old portal (teleportation not interrupted, object does not disappear).
+- G08 Dual-Zone Sync and Settlement Idempotency (frozen values in this package): Pressure plate/elevator/door states are shared between two zones (change in either zone results in consistent HUD and judgment in the other zone in the same frame); `delivered` event issued only once per box (first arrival at matching target); moving box away from target and back does not recount (idempotent); progress = delivered box count/7.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: WASD = Move; Left Click = Place Blue Portal; Right Click = Place Orange Portal; E = Pick Up/Put Down Cargo Box; Q = Throw Held Cargo Box (exit momentum inherited); R = Room-Level Reset; Esc = Pause; Enter on Settlement Screen = Restart.
+- I02 Input Semantic Boundaries: Placing portals on non-door walls is invalid; Q is invalid when not holding a box; Crossing during cooldown does not trigger teleportation (slides along the portal surface); Inputs are invalid during pause or settlement; Rejected inputs do not count towards steps.
+- I03 Mouse controls view (first-person, see F01).
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; Gameplay keys do not chain input when the panel is open; Multiple inputs in the same frame are resolved in the order of Portal Placement → Pick Up/Put Down → Throw.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 UI States That Must Be Displayed: Current room number, step bandwidth hint, held box type and weight bar, progress (delivered/7), minimap (two-zone layout + door position connections + pressure plate/door status); See rubric for HUD comparison.
+- I07 Input Latency Targets: Movement/Portal Placement key press to visual feedback ≤ 80 ms; Box Pick Up/Throw interaction feedback ≤ 100 ms.
+
+## 5. Cargo Rooms and Content List [L01–L04]
+
+- L01 Generated Objects: Dispatcher (player, first-person hands visible), Standard Box S×4, Heavy Box H×1, Long Box L×1, Blue/Orange Portals, Pressure Plate ×1, Elevator Platform ×1, Doors ×2, Target Spots ×7 (marked by box type); Space station decorations are presentation layer only.
+- L02 Cargo Rooms: Three single-screen cargo rooms (approx. 20×12 meters), chasm and door wall layouts frozen by seed=1018; Each room's target area has box type matching indicators (color + letter labels).
+- L03 Target/Interactive/Scene/UI Objects: Interface elements referenced in this spec §3–§9 (Start Screen/HUD/Settlement/Pause/Video Playback Layer) and interactive objects exist by category and are accessible at runtime; Quantities and attributes follow L01/L02 and G series standards.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Position and Direction Mapping (Core Mechanic)
+  - input: Crossing portal (player/cargo box)
+  - precondition: Object contacts portal surface and is not within 0.3 second cooldown
+  - state_change: Entry position and velocity vector → Exit position (based on G07 (u,v) mapping and normal flip) and rotated velocity vector (G03 formula)
+  - observable: `portal_transit` event (including entry/exit positions and velocity vectors, angle difference); Exit velocity is unaffected by weight (conservation of momentum applies to all box types)
+  - invalid_case: Contact during cooldown → No teleportation (slides along portal surface); No event if not in contact
+  - recovery: Stuck objects automatically recover per M04
+- M02 Teleportation Cooldown and Order
+  - input: Teleportation complete (system)
+  - precondition: Teleportation event just occurred
+  - state_change: Crossing the same portal within 0.3 seconds cooldown does not trigger teleportation; Multiple objects in the same frame are resolved serially based on G07 contact order
+  - observable: `cooldown` event and transit sequence (including object ID and order)
+  - invalid_case: Objects currently crossing when portal placement changes complete teleportation via the old portal (not interrupted)
+  - recovery：—
+- M03 Pressure Plates and Weight
+  - input: Cargo box/player placed on pressure plate
+  - precondition: Object contacts pressure plate collider
+  - state_change: Load ≥1 → Corresponding door/elevator platform opens; Returns to closed state upon leaving; Status is shared across two zones (G08)
+  - observable: `plate` event (load value, on/off status) synchronized with two-zone HUD
+  - invalid_case: Door lock remains closed when load is 0
+  - recovery: Returns to closed state immediately when object is removed
+- M04 Stuck Object Recovery
+  - input: Cargo box stuck in door edge/gap (system detection)
+  - precondition: Cargo box velocity below threshold and located at door edge/gap collider
+  - state_change: Bounces back to position 1 second before getting stuck after 3 seconds
+  - observable: `stuck_recover` event (including before/after position comparison)
+  - invalid_case: Normal movement does not trigger
+  - recovery: Failure to recover within timeout is recorded as a defect red line (FAIL, not player failure)
+- M05 Settlement Idempotency
+  - input: Cargo box placed on matching target spot (system detection)
+  - precondition: Box type matches target spot label and is stationary
+  - state_change: First achievement → `delivered` event + progress+1; Moving away and back does not recount (idempotent); All three rooms delivered → Triggers settlement
+  - observable: `delivered` event sequence (including box ID, box type, target spot) and progress status
+  - invalid_case: Target spots with mismatched box types are not counted (prompt "Target spot mismatch")
+  - recovery: Can be freely moved and rearranged; progress does not revert
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Portal Mapping System → to_system=Momentum Transport System; changed_state=Entry velocity determines exit motion and landing point via conservation and normal rotation (prerequisite for throwing boxes across chasms); Verification method=Probe passes through portal at fixed 6 m/s, checking state_before (entry vector) and state_after (exit vector) against G03 oracle.
+- E02 from_system=Pressure Plate System → to_system=Access Control System; changed_state=The load-bearing value determines whether the door/lift platform opens and closes and the passable route (state shared by both zones); verification method=state_before/after comparison of door opening and closing under the 3 states of empty plate/box placed/person standing.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All 7 crates in all three rooms delivered according to crate type matching → settlement (display steps and time used).
+- V02 Failure Condition: No step-based failure state; if a stuck object does not recover within 3 seconds, it is considered a defect (red line marked as FAIL, not player failure).
+- V03 Recovery Semantics: R key for one-click room-level reset (crate positions/door positions/mechanisms in that room return to initial state; delivered status and progress in other rooms are retained); stuck objects automatically snap back; restart globally from the settlement screen.
+- V04 persistent_state: None (full clear on restart; indoor mechanism states retained only within the session).
+- V05 persistent_state Lifecycle: Current action-level states are settled immediately; Current session-level states (delivered progress/room completion flags) are retained within the session and cleared on restart; No cross-session persistent states.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—dual safety via automatic stuck object recovery + room-level reset; All key objectives are achievable through normal operations.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Near-future deep-space logistics era; Orbital freight hub "Hub Seven" handles transit colony supplies; Tonight, automated sorting arms failed and stopped; Stranded cargo must be manually returned to positions before the dawn shift.
+- W02 Scene Location: Hub Seven's Zone B Cargo Deck—three serially connected cargo rooms (Base Module/Linkage Module/Trench-Crossing Module); outside the door is the starry sky and port lights seen through portholes.
+- W03 Player Identity and Current Mission: Player is a night-shift freight dispatcher; Current mission: Use portable paired portals to return all 7 stranded cargo items to their corresponding berths.
+- W04 Failure Cost and Ending Expression: No failure state in this work; Abandoning the mission (returning to start screen) is expressed as "Shift Delayed" in settlement text; Completion shows cargo bay lights lighting up sequentially in C03.
+- W05 Narrative Source: Standard Box S = Colony city ration turnover box; Heavy Box H = Industrial machine tool parts (pressure plate linkage designed for it); Long Box L = Cross-shift combined transport long item (occupies two slots); Portals = Hub-equipped "Paired Rift Devices", blue/orange pairs. All original.
+- W06 Visual Style and Color/Material: Stylized sci-fi industrial style; Main Color = Cool White Alloy (#B8C4CC series) + Door Orange/Blue Glow (#E8722A/#2A7FE8); Materials primarily consist of matte alloy, warning stripes, and glowing door surfaces; Target positions use box-type colors + letter labels.
+- W07 Environmental Atmosphere and Sound Language: Silent deck with low-gravity feel—constant airlock hum and ventilation sounds; Sound effect language is "hydraulic + teleportation hum + dull thud on landing (tiered by weight)", all sound effects delivered per §9 F06 frozen list.
+- W08 Storytelling Method: Opening video (C01) explains failure and mission → First successful transport video (C02) as positive feedback node → Settlement video (C03) concludes; Story is packaging only, does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: First-person; Mouse controls yaw/pitch (pitch ±80°); No auto-centering; Camera dips 5° when holding heavy box (simulating weight, see F05); Camera bounds = cargo room wall colliders (cannot pass through); After R room-level reset, camera returns to room spawn point facing frozen initial angle.
+- F02 Key Action Camera Changes: FOV rapidly expands from 75° to 85° upon portal crossing and rebounds within 0.3 seconds (teleportation weightlessness sensation); Camera tilts up slightly 2° when thrown box hits target spot; No slow motion.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: Slowly flowing starlight in portholes, ventilation airflow streams, constantly lit target spot labels; Does not obstruct door walls and pressure plates.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Place Portal | Portal surface ripple expands 0.3s + corresponding color glow | Portal anchor hum | Persistent once expansion completes |
+| Cross Portal | Teleportation afterimage (fades out in 0.4s) + portal surface suction ripple; FOV change | Teleportation hum (same frame as crossing) | Stops when object leaves portal surface |
+| Pick Up Box | Box rises to chest level + HUD weight bar pops up | Hydraulic lift sound | Persistent while holding |
+| Move While Holding Heavy Box | Camera dips 5° + movement speed reduced by box type (H×0.6, L×0.75) | Footsteps become heavier | Restores upon putting down |
+| Place on Ground | Dust ring at landing point (size tiered by weight) + box slight compression rebound | Dull thud (three volume levels for S/H/L) | Stops when rebound completes |
+| Throw Box | Box trajectory line from hand (fades out in 0.3s) | Throwing wind sound | Stops upon landing |
+| Pressure Plate Trigger | Plate sinks + indicator light on (synchronized display in two zones) | Mechanical click | Constantly lit while under load |
+| Target Spot Delivery | Target spot label lights up + box outline highlight | Confirmation beep | delivered status constantly lit |
+| Target position mismatch | Tag flashes red 1 time＋「Crate type mismatch」text | Short negative tone | Ends at 0.4s |
+| Stuck Object Recovery | Box teleportation afterimage bounces back | Spatial rebound sound | Stops when bounce back completes |
+| All Complete | Deck light groups light up sequentially | Departure prompt sound | Fades out upon entering settlement |
+
+- F06 Key Sound Effect List: Portal anchor, teleportation hum, lift, landing (three tiers), throw, click, confirmation beep, negative sound, rebound sound, departure prompt sound; Ambient sounds: Airlock hum + ventilation (constant loop, muted on pause); Loop sound start/end: Ambient sounds start with room load, fade out 0.5s with settlement; No voiceover required.
+- F07 VFX Information and Occlusion Constraints: Portal surface glow color (blue/orange) conveys pairing information; Target spot labels convey matching information; Afterimages and ripples ≤ 35 particles per frame, do not obstruct portal placeable areas on walls and pressure plate hitboxes.
+- F08 Audio-Visual Sync: Teleportation hum starts and ends in the same frame as crossing event; Dull thud syncs with landing frame in three tiers by box type; Confirmation beep triggers on delivered event frame.
+- F09 Screen Shake: Dull thuds accompanied by small shake for 0.1s (H box 0.15s medium amplitude); Settings interface provides "Camera Shake On/Off" (disabling does not affect hit detection).
+- F10 Front-end Interface: Start Screen (Mission Briefing/Start/Settings/Exit) → HUD (Room Number, Step Bandwidth, Held Box Type and Weight Bar, Progress delivered/7, Minimap with two-zone layout + door position connections + pressure plate/door status icons) → Settlement (Steps/Time/List/Restart/Return) → Pause Panel (Continue/Room Reset/Return/Settings); Key states attached with icons + letter text (Box Type S/H/L labels, Door Orange/Blue icons), not relying solely on color distinction; Window loss of focus automatically pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Space Freight Station Opening (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, before entering Room 1 from Start Screen for the first time
+  - Content and Character Scene: Night view of Hub Seven freight deck, automated sorting arms sparking and stalled, dispatcher picks up paired portal device, berth lights for 7 stranded cargo items flashing
+  - Asset Correspondence: Freight deck, portals, three types of cargo boxes share source design with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter Room 1; Natural completion → Enter Room 1
+  - State Consistency: No game timer advances during playback; Entry state = 0/7 delivered
+- C02 First Successful Transport (Event, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted in the next frame after the first `delivered` event occurs (once per session)
+  - Content and Character Scene: A cargo box slides out of the portal into the berth, berth light turns from red to green, deck broadcast says "Item 1 returned"
+  - Asset Correspondence: Cargo box, portal, berth consistent with in-game assets
+  - Skippable: Esc to skip → Return to current room to continue; Natural completion → Return to current room to continue
+  - State Consistency: Triggers only after actual delivery, box position and progress remain unchanged upon return
+- C03 All Cargo Departed (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, after all delivered in Room 3, before settlement panel
+  - Content and Character Scene: Berth lights for all seven cargo items turn green, cargo bay gate opens, dispatcher watches supply ship depart
+  - Asset Correspondence: Deck, cargo boxes, berths consistent with in-game assets
+  - Skippable: Esc/Enter Skip → Directly enter settlement panel; Natural completion → Enter settlement panel
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities Included in This Test Case: Three-room frozen layout portal puzzle, three types of cargo box transport (S/H/L matching delivery), momentum mapping, pressure plate linkage, automatic stuck object recovery, two-zone state synchronization, settlement idempotency.
+- N02 Processes and Interfaces Included in This Test Case: Start Screen, three-room progression, settlement, pause (including auto-pause on focus loss), room-level reset and global restart.
+- N03 Presentation Abilities Included in This Test Case: Opening/First Transport/Settlement videos (C01–C03), all event feedback and sound effects from §9 F04–F09, sci-fi industrial atmosphere.
+- N04 Input Range: Keyboard + Mouse (WASD/Left Right Keys/E/Q/R/Esc/Enter); No touch, controller, or multiplayer requirements.
+- N05 Audio Range: §9 F06 frozen sound effect list + airlock/ventilation ambient sounds; No voiceover or background music track requirements.
+- N06 Presentation Layer Freedom: Deck decorations, color scheme details, and particle parameters not frozen in §9 are generation freedoms, handled by L04, not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; planned reference images (dispatcher arm, three types of cargo boxes, portal device, freight deck scene, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including full generation prompts), managed as pending prerequisite dependencies, formal task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-session multi-system coupling: Mapping→Momentum, Pressure Plate→Door Lock, two reproducible A→B edges (C2); Mechanisms and delivered states retained between rooms (P1); Multi-solution layout and room-level reset recovery (R2); Physics and mechanisms concurrent (B1); New box type matching and settlement idempotency remain in-session rules, do not change tier"
+  downgrade_boundary: "Downgrade to S if momentum inheritance is removed (crossing portal resets velocity to zero) and pressure plate linkage is removed"
+  upgrade_boundary: "Upgrade to L-Regular if door positions/mechanism results are retained across rooms and change subsequent room rules or ending"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 4 (text-to-3D 1, image-to-3D 3); object task assets are: crate_std, crate_heavy, crate_long, portal_device. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 1; covers action: portal_open_close.
+- video/audio/mechanic/UI: 3/9/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

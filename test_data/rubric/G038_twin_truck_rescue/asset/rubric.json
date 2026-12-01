@@ -1,0 +1,1666 @@
+{
+  "game_id": "G038_twin_truck_rescue",
+  "assets": {
+    "G038_cg_001": {
+      "assertions": []
+    },
+    "G038_cg_002": {
+      "assertions": []
+    },
+    "G038_cg_003": {
+      "assertions": []
+    },
+    "G038_scene_001": {
+      "assertions": []
+    },
+    "G038_twin_truck_rescue_obj_008": {
+      "assertions": []
+    },
+    "G038_twin_truck_rescue_obj_009": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G038_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_001",
+          "asset_name": "countdown_beep",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Synchronized start countdown beep with a clear low tail for both clients",
+          "duration_sec": 0.4,
+          "sample_rate": 48000,
+          "seed": 5381,
+          "trigger": "3-2-1 synchronized countdown after both ends are ready (one beep per second)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Synchronized start countdown beep with a clear low tail for both clients",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_002",
+          "asset_name": "winch_cable_creak",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Steel winch cable creak and ratchet clicks with layered tension variants from slack to critical",
+          "duration_sec": 1.2,
+          "sample_rate": 48000,
+          "seed": 5382,
+          "trigger": "Winch connection (1 second) and rope tensioning/critical gear switching",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Steel winch cable creak and ratchet clicks with layered tension variants from slack to critical",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_003",
+          "asset_name": "cable_snap",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Cable snap with sharp whip crack and recoiling steel whip tail, no distortion",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5383,
+          "trigger": "Rope breaks if distance >12 meters (same frame as whip-end effect)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Cable snap with sharp whip crack and recoiling steel whip tail, no distortion",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_004",
+          "asset_name": "cargo_transfer",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Cargo transfer whoosh with a soft landing thud in a truck bed",
+          "duration_sec": 0.9,
+          "sample_rate": 48000,
+          "seed": 5384,
+          "trigger": "Double confirmation of transfer completion (supply crate flies into B's cargo bed)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Cargo transfer whoosh with a soft landing thud in a truck bed",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_005",
+          "asset_name": "collision_crash",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Heavy truck collision impact with rock crunch and cargo shift rattle",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5385,
+          "trigger": "Collision/falling off cliff (same frame as dust explosion)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Heavy truck collision impact with rock crunch and cargo shift rattle",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_006",
+          "asset_name": "rockfall_rumble",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Distant rockfall rumble with rolling scree patter, warning flavor for blocked zone approach",
+          "duration_sec": 1.5,
+          "sample_rate": 48000,
+          "seed": 5386,
+          "trigger": "Rockfall zone blocked warning (triggered at close range)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Distant rockfall rumble with rolling scree patter, warning flavor for blocked zone approach",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_007",
+          "asset_name": "rock_clearing",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Pneumatic rock drill bursts with debris clatter, loopable segments that rise with clearing progress",
+          "duration_sec": 2.0,
+          "sample_rate": 48000,
+          "seed": 5387,
+          "trigger": "B holds E to clear obstacles (progressive)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Pneumatic rock drill bursts with debris clatter, loopable segments that rise with clearing progress",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_008",
+          "asset_name": "road_cleared",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Road cleared confirmation with dust settle swish and a short bright resolve note",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5388,
+          "trigger": "Rockfall zone cleared (warning tape removed)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Road cleared confirmation with dust settle swish and a short bright resolve note",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_009",
+          "asset_name": "radio_chime",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Two-tone radio chime with a soft static tail, non-verbal coordination cue",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5389,
+          "trigger": "Opposite end arrives at delivery station (waiting→icon same frame) and collaboration prompt",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Two-tone radio chime with a soft static tail, non-verbal coordination cue",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_010",
+          "asset_name": "victory_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Victory sting with warm brass chords and a mountain-echo tail",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5390,
+          "trigger": "V01 Success settlement (victory imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Victory sting with warm brass chords and a mountain-echo tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_011": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_011",
+          "asset_name": "defeat_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Defeat sting with muted low strings and a cold wind tail",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5391,
+          "trigger": "V02 Failure settlement (failure imagery); Disconnection safe ending does not play victory imagery",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Defeat sting with muted low strings and a cold wind tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_012": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_012",
+          "asset_name": "engine_tractor_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless heavy winch tractor engine loop at mid load suitable for runtime pitch modulation, no manufacturer identity",
+          "duration_sec": 8,
+          "sample_rate": 48000,
+          "seed": 5392,
+          "trigger": "Vehicle A driving loop throughout (pitch varies with speed)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless heavy winch tractor engine loop at mid load suitable for runtime pitch modulation, no manufacturer identity",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_013": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_013",
+          "asset_name": "engine_recovery_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless recovery truck engine loop slightly higher pitch character than the tractor, suitable for runtime modulation",
+          "duration_sec": 8,
+          "sample_rate": 48000,
+          "seed": 5393,
+          "trigger": "Vehicle B driving loop throughout (pitch varies with speed)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless recovery truck engine loop slightly higher pitch character than the tractor, suitable for runtime modulation",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G038_sfx_014": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G038_twin_truck_rescue",
+          "task_id": "G038_sfx_014",
+          "asset_name": "mountain_wind_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless mountain valley wind ambience with distant scree falls and bird-free rocky stillness, no voices or music",
+          "duration_sec": 14,
+          "sample_rate": 48000,
+          "seed": 5394,
+          "trigger": "Full-cycle ambient loop (mute on pause, fade out on settlement)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+        "general_requirement_sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless mountain valley wind ambience with distant scree falls and bird-free rocky stillness, no voices or music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G038_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G038_scene_001",
+      "game_id": "G038_twin_truck_rescue",
+      "sources_sha256": "172b6fde03453d137e9aa8881ec45e0bfcd354c41d84644c56f0c1118d7aa14b",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The scene is clearly not a mountain valley environment, or lacks recognizable valley space.",
+              "id": "R01",
+              "pass_criterion": "Mountainous enclosure and valley space are recognizable in the six views, presenting an overall valley rescue route scene.",
+              "requirement": "The main subject of the scene is a mountain valley rescue route.",
+              "sources": [
+                {
+                  "quote": "Mountain valley rescue route",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "View coverage is insufficient to determine if the overall terrain constitutes a valley."
+            },
+            {
+              "fail_criterion": "The image clearly presents strong direct sunlight in clear skies, nighttime, or other environmental expressions clearly opposite to an overcast morning.",
+              "id": "R02",
+              "pass_criterion": "Sky and environmental lighting together present an overcast morning atmosphere, dominated by soft diffuse daylight, with no obvious clues indicating a different time of day.",
+              "requirement": "The environment represents an overcast morning.",
+              "sources": [
+                {
+                  "quote": "at overcast morning",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The sky is invisible or rendered lighting does not reflect the time of day, making it impossible to distinguish an overcast morning from other times."
+            },
+            {
+              "fail_criterion": "The foothill area is clearly visible but lacks a camp, or the camp is obviously located in an incorrect position such as the mountaintop.",
+              "id": "R03",
+              "pass_criterion": "A recognizable assembly camp is located at the foot of the mountain, serving as the loading starting area for the route.",
+              "requirement": "An assembly camp is set up at the foot of the mountain.",
+              "sources": [
+                {
+                  "quote": "staging camp at the foot",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Loading point is at the foothill camp",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The camp or its elevation relationship with the mountain body is obscured, making confirmation impossible."
+            },
+            {
+              "fail_criterion": "The camp area is fully displayed but lacks supply vans, or contains only vehicles with clearly different purposes.",
+              "id": "R04",
+              "pass_criterion": "Stationary supply vans are visible in the foothill camp, corresponding to the supply vehicles awaiting rescue; static images do not prove actual mechanical failure.",
+              "requirement": "The foothill camp contains stationary supply vans awaiting rescue.",
+              "sources": [
+                {
+                  "quote": "staging camp at the foot with a stalled supply van",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Vehicles are obscured, too small, or the camp area is not displayed, making it impossible to confirm vehicle identity and location."
+            },
+            {
+              "fail_criterion": "The complete route is visible but lacks a stable road along the river valley, or the road is clearly not a flat, wide road.",
+              "id": "R05",
+              "pass_criterion": "A flat, wide road extending along the river valley is recognizable, clearly distinct from the dangerous canyon path.",
+              "requirement": "A flat, wide stable road extending along the river valley is established.",
+              "sources": [
+                {
+                  "quote": "a long safe river road",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Stable road detour is 1200 meters (flat wide road)",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "River valley, road width, or road surface are obscured, making it impossible to judge stable road characteristics."
+            },
+            {
+              "fail_criterion": "Lacks a canyon shortcut, the shortcut is clearly not narrow, or the complete path shows the shortcut is not shorter than the stable road; the two roads clearly do not share start and end points.",
+              "id": "R06",
+              "pass_criterion": "A narrow shortcut traversing the canyon is recognizable; both roads connect common start and end points, and the fully visible path reflects that the stable road is a detour while the shortcut is shorter, without determining exact meter counts based on this.",
+              "requirement": "Both roads share start and end points, and the narrow canyon shortcut is shorter than the stable road.",
+              "sources": [
+                {
+                  "quote": "a long safe river road and a shorter narrow canyon shortcut",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Loading point (foothill camp) → Delivery station share start and end points",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Any path has invisible segments, making it impossible to track connectivity or compare complete path lengths."
+            },
+            {
+              "fail_criterion": "When the canyon shortcut is fully visible, there are not three recent rockfall piles, or the rock piles are clearly not on this shortcut.",
+              "id": "R07",
+              "pass_criterion": "Three separate rockfall piles are recognizable on the canyon shortcut, with debris accumulation appearing as recent landslides rather than just intact mountain bodies.",
+              "requirement": "There are three recent rockfall piles on the canyon shortcut.",
+              "sources": [
+                {
+                  "quote": "a shorter narrow canyon shortcut with three fresh rockfall piles",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Parts of the shortcut are not shown, rock piles obscure each other, or independent rock piles cannot be distinguished from background rock bodies, making quantity or status unconfirmable."
+            },
+            {
+              "fail_criterion": "The route is fully displayed along the road, but there are no checkpoint markers, or only irrelevant objects that cannot be identified as route checkpoints.",
+              "id": "R08",
+              "pass_criterion": "Checkpoint markers are visible along the road, serving as clear route node indicators; their spacing is not assumed to be 200 meters based on static images.",
+              "requirement": "Checkpoint markers are set up along the route.",
+              "sources": [
+                {
+                  "quote": "checkpoint marker posts every 200 meters",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Markers are too small, obscured, or road coverage is insufficient, making checkpoint markers unidentifiable."
+            },
+            {
+              "fail_criterion": "The route endpoint is fully visible but lacks a delivery transfer station, or the station is clearly located before the pass rather than beyond it.",
+              "id": "R09",
+              "pass_criterion": "A recognizable delivery transfer station is located in the route endpoint area beyond the mountain pass.",
+              "requirement": "The delivery transfer station is located on the other side of the pass.",
+              "sources": [
+                {
+                  "quote": "delivery relay station over the pass",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Delivery station is beyond the pass",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The pass, station, or spatial relationship between the two are not fully displayed, making it impossible to judge the station's location."
+            },
+            {
+              "fail_criterion": "Relevant terrain is fully visible but lacks rock walls, or the rock walls appear completely as smooth artificial surfaces without weathering or erosion features.",
+              "id": "R10",
+              "pass_criterion": "Visible rock walls have irregular contours or surface changes formed by wind erosion and weathering, readable as naturally eroded rock bodies.",
+              "requirement": "Mountain rock walls exhibit wind erosion and weathering features.",
+              "sources": [
+                {
+                  "quote": "wind-carved rock walls",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Material is weathered rock",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Rock walls are too distant, poorly lit, or obscured, making it impossible to discern their surface and contour features."
+            },
+            {
+              "fail_criterion": "The scene presents as a display of disconnected objects, collage panels, or contains text layouts or UI in the lower half.",
+              "id": "R11",
+              "pass_criterion": "Camp, roads, valley, and endpoint form a coherent scene space, not an object display or collage; the image does not contain text layouts or UI in the lower half.",
+              "requirement": "Delivery is a coherent scene space, containing no object displays, collage panels, or UI layouts.",
+              "sources": [
+                {
+                  "quote": "Scene: 1 unit; must generate a coherent playable space, without lower-half text, collage panels, object lineups, or UI.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The six views do not cover the overall scene, making it impossible to judge spatial organization or the existence of additional layout content."
+            },
+            {
+              "fail_criterion": "Camp, road facilities, and stations clearly present an overall design theme opposite to mountain engineering rescue.",
+              "id": "R12",
+              "pass_criterion": "The overall design language of the camp, road facilities, and delivery station reflects mountain engineering rescue purposes, without requiring decorative components not specified in the original text.",
+              "requirement": "The scene adopts a mountain engineering rescue design style.",
+              "sources": [
+                {
+                  "quote": "Mountain engineering rescue style",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Facility details and overall environment are not fully displayed, making it impossible to identify the design theme."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view static rendering cannot prove road length in world units or actual checkpoint spacing; visual inspection covers only relative path relationships and the existence of markers.",
+          "requirement": "Stable road 1200 meters, dangerous road 800 meters, checkpoint spacing 200 meters.",
+          "sources": [
+            {
+              "quote": "Stable road 1200 meters / Dangerous road 800 meters; one checkpoint every 200 meters",
+              "source": "task_json"
+            },
+            {
+              "quote": "checkpoint marker posts every 200 meters",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The causal relationship between random seeds and frozen positions requires generation configuration or reproducible run evidence, which static rendering cannot prove.",
+          "requirement": "Rockfall zone locations and debris distribution are frozen by the specified seed.",
+          "sources": [
+            {
+              "quote": "Locations of 3 rockfall zones and debris distribution are frozen by seed=1038",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Static images cannot prove the construction method or runtime behavior of colliders and interaction trigger volumes; the scene provides only a visual shell and does not bear engine judgment responsibility.",
+          "requirement": "The scene serves only as a visual shell; collision, obstruction, obstacle clearance progress, and winch connection judgments are constructed by engine program objects.",
+          "sources": [
+            {
+              "quote": "visual shell only",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Collision/obstruction/obstacle clearance progress volumes/winches connection judgments are constructed by engine program objects; the scene graph does not carry judgments.",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Vehicle parking and identity can be visually inspected, but whether it is truly broken down or can be towed for rescue belongs to runtime state and cannot be proven by static rendering.",
+          "requirement": "The supply vehicle is in a broken-down and trapped state.",
+          "sources": [
+            {
+              "quote": "a stalled supply van",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static rendering can check spatial coherence but cannot prove that the route is actually drivable or forms a complete playable flow.",
+          "requirement": "Scene space is playable.",
+          "sources": [
+            {
+              "quote": "Must generate a coherent playable space",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view rendering alone cannot prove the source of creation or the originality of all models; design sources and authorization reviews are required.",
+          "requirement": "Scene art is original and does not use commercial work names or designs.",
+          "sources": [
+            {
+              "quote": "All names, vehicles, cargo, mountains, copy, and art in this work must be original and must not use any commercial work names, characters, or designs.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G038_twin_truck_rescue_obj_008": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G038_twin_truck_rescue_obj_008",
+      "game_id": "G038_twin_truck_rescue",
+      "sources_sha256": "d377bbb922d81e3746a27225871a85ffbb81e0c83f588d6000e5b1d7c6c0c603",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The fully visible main body of the asset does not have the shape of a checkpoint marker.",
+              "id": "R01",
+              "pass_criterion": "The whole is recognizable as a roadside rescue checkpoint marker with a clear pole-shaped main body.",
+              "requirement": "The asset identity is a roadside rescue checkpoint marker.",
+              "sources": [
+                {
+                  "quote": "Roadside recovery checkpoint marker post",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main body is occluded or cropped, making it impossible to identify the overall type."
+            },
+            {
+              "fail_criterion": "The pole body is fully visible but lacks band markings.",
+              "id": "R02",
+              "pass_criterion": "There are clearly distinguishable band marking components on the pole body.",
+              "requirement": "The marker has a band marking structure corresponding to reflective tape.",
+              "sources": [
+                {
+                  "quote": "orange reflector band",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Relevant surfaces are not visible, or the image is insufficient to distinguish band markings from lighting and shadows."
+            },
+            {
+              "fail_criterion": "The visible marking bands are clearly non-orange.",
+              "id": "R03",
+              "pass_criterion": "The dominant visible color of the marking bands is orange.",
+              "requirement": "The reflective tape is orange.",
+              "sources": [
+                {
+                  "quote": "orange reflector band",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Marking bands are missing, invisible, or lighting makes their true color indeterminable."
+            },
+            {
+              "fail_criterion": "The flag face is missing in the full view, or the flag face is obviously a large component occupying the main body.",
+              "id": "R04",
+              "pass_criterion": "The standard pole has a flag panel, and the flag panel is a small attached component relative to the whole.",
+              "requirement": "The marker is equipped with a small flag.",
+              "sources": [
+                {
+                  "quote": "small flag",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The flag face is occluded, laterally overlapped, or cropped, making it impossible to confirm its existence and relative size."
+            },
+            {
+              "fail_criterion": "The pole body clearly exhibits a material inconsistent with steel.",
+              "id": "R05",
+              "pass_criterion": "The visible material appearance of the pole body is consistent with the metallic look of steel.",
+              "requirement": "The pole body has a steel appearance.",
+              "sources": [
+                {
+                  "quote": "lightweight steel pole",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Simplified shading, coating, or lighting is insufficient to identify the pole body material."
+            },
+            {
+              "fail_criterion": "The asset contains multiple independent complete markers or additional irrelevant independent props.",
+              "id": "R06",
+              "pass_criterion": "The asset presents as one complete marker object, with the flag and marking bands as its components.",
+              "requirement": "Only one complete marker object is presented.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Screen cropping or part occlusion makes it impossible to judge the number and ownership of complete objects."
+            },
+            {
+              "fail_criterion": "The main body adopts dense and complex geometric shapes, significantly deviating from the low-poly style.",
+              "id": "R07",
+              "pass_criterion": "The overall geometry is significantly simplified, forming a low-poly shape with generalized blocks.",
+              "requirement": "Adopts low-poly visual style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering resolution or lighting is insufficient to identify the degree of geometric simplification."
+            },
+            {
+              "fail_criterion": "The visible main body surface mainly shows continuous smooth transitions, lacking the required planar faceting.",
+              "id": "R08",
+              "pass_criterion": "Main surfaces are planar blocks, with distinguishable transitions between faces.",
+              "requirement": "Surface uses flat faceting presentation.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Surfaces are overexposed, too dark, or too small to distinguish faceting from smoothing."
+            },
+            {
+              "fail_criterion": "The main body outline is interfered with by cluttered protrusions or complex branching, making the contour obviously unclean.",
+              "id": "R09",
+              "pass_criterion": "The main body outline is clean and clear, with the pole and flag shapes easily recognizable.",
+              "requirement": "Maintain a simple and clear contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main body blends with the background, is occluded, or cropped, making it impossible to observe the complete outline."
+            },
+            {
+              "fail_criterion": "The surface has obvious fine textures, dense tiny carvings, or other dense surface details.",
+              "id": "R10",
+              "pass_criterion": "Visible surfaces remain simplified, without fine surface details.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image clarity is insufficient to determine if fine surface details exist."
+            },
+            {
+              "fail_criterion": "The overall design clearly presents a style inconsistent with the mountain engineering rescue context.",
+              "id": "R11",
+              "pass_criterion": "The overall shape presents a practical mountain road engineering rescue signage style.",
+              "requirement": "Conforms to a clear design style for mountain engineering rescue.",
+              "sources": [
+                {
+                  "quote": "Mountain engineering rescue style",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Visible shape information is insufficient to identify its design style."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view angles do not provide observation distance, display scale, or background in the usage scenario, failing to prove long-distance recognizability; the original text also did not specify a distance threshold.",
+          "requirement": "Recognizable from a long distance.",
+          "sources": [
+            {
+              "quote": "readable at distance",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static appearance cannot prove actual weight or lightweight structure.",
+          "requirement": "The pole body has lightweight properties.",
+          "sources": [
+            {
+              "quote": "lightweight steel pole",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "An object standing upright in an image cannot prove that the model coordinate system uses Y-up; coordinate or export information is required.",
+          "requirement": "Adopts the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view angles can check low-poly appearance but cannot measure actual triangle count or prove minimization.",
+          "requirement": "Minimize triangle count as much as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Band structures and orange color can be checked from images, but true reflective performance requires controlled lighting or material information for verification.",
+          "requirement": "The marking bands have reflective properties.",
+          "sources": [
+            {
+              "quote": "orange reflector band",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Flapping is a dynamic effect; fixed static views cannot prove flag motion.",
+          "requirement": "The checkpoint flag has a flapping effect.",
+          "sources": [
+            {
+              "quote": "Checkpoint flag flapping",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Originality and commercial work sources require creation process or source evidence and cannot be proven solely by six-view static rendering.",
+          "requirement": "Art is original and does not use commercial work names, characters, or designs.",
+          "sources": [
+            {
+              "quote": "All names, vehicles, cargo, mountains, copy, and art in this work must be original and must not use any commercial work names, characters, or designs.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G038_twin_truck_rescue_obj_009": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G038_twin_truck_rescue_obj_009",
+      "game_id": "G038_twin_truck_rescue",
+      "sources_sha256": "ffdc296734ff68cf2edb8ad315c8f1e1a568c4d971b042b1ef252df3e27b3783",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The main body clearly belongs to other props, or lacks the support and sign face constituting a warning sign.",
+              "id": "R01",
+              "pass_criterion": "The main body is recognizable as a mountain road warning sign composed of a support pole and a warning sign face.",
+              "requirement": "The asset identity is a mountain road warning sign.",
+              "sources": [
+                {
+                  "quote": "mountain warning signpost",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main body is occluded or cropped, making it impossible to identify the prop identity."
+            },
+            {
+              "fail_criterion": "The support pole is fully visible but straight overall, without bending.",
+              "id": "R02",
+              "pass_criterion": "The support pole has clearly visible bending, with no restriction on bending angle or position.",
+              "requirement": "The warning sign support pole is bent.",
+              "sources": [
+                {
+                  "quote": "Bent steel mountain warning signpost",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The visible range of the support pole is insufficient to determine if it is bent."
+            },
+            {
+              "fail_criterion": "The main body clearly exhibits wood, stone, or other material appearances inconsistent with steel components.",
+              "id": "R03",
+              "pass_criterion": "The main body components have a distinguishable steel material look, allowing for paint coverage.",
+              "requirement": "The warning sign main body has a steel material appearance.",
+              "sources": [
+                {
+                  "quote": "steel mountain warning signpost",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Coating, lighting, or visible range provides insufficient material clues to discern a steel look."
+            },
+            {
+              "fail_criterion": "Relevant areas are fully visible but lack chevron panels, have no angled features, or blank boards are filled with text and additional markings.",
+              "id": "R04",
+              "pass_criterion": "Panels with chevron angled features are visible, and the board surface remains blank; it is not restricted whether the angle is expressed by contour or directional graphics.",
+              "requirement": "Equipped with blank chevron panels.",
+              "sources": [
+                {
+                  "quote": "blank chevron panel",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The panel front is not visible, or clarity is insufficient to judge angled features and blank status."
+            },
+            {
+              "fail_criterion": "The sign face area is fully displayed but still lacks a rockfall hazard plate, or its content clearly expresses other hazards.",
+              "id": "R05",
+              "pass_criterion": "In addition to the chevron panel, a plate expressing rockfall hazard is visible, with distinguishable warning meaning.",
+              "requirement": "Equipped with a rockfall hazard warning plate.",
+              "sources": [
+                {
+                  "quote": "chevron panel and rockfall hazard plate",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Relevant plates are occluded, facing away from the camera, or warning content is unrecognizable."
+            },
+            {
+              "fail_criterion": "Paint is fully visible but lacks yellow or black, or uses clearly different colors.",
+              "id": "R06",
+              "pass_criterion": "The warning sign paint distinguishably includes yellow and black, with no restriction on stripe direction, area ratio, or color value.",
+              "requirement": "Uses yellow and black paint.",
+              "sources": [
+                {
+                  "quote": "yellow-black paint",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, occlusion, or color distortion makes reliable judgment of yellow and black coloring impossible."
+            },
+            {
+              "fail_criterion": "Paint is fully visible but appears uniformly new overall, with no distinguishable weathering.",
+              "id": "R07",
+              "pass_criterion": "The paint surface has visible weathering or aging effects, expressible through generalized fading, wear, or mottling.",
+              "requirement": "The paint has a weathered feel.",
+              "sources": [
+                {
+                  "quote": "weathered yellow-black paint",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The paint surface display is too small, or lighting makes weathering indistinguishable from shadows."
+            },
+            {
+              "fail_criterion": "Asset content contains multiple independent props, or displays multiple separate objects instead of a complete warning sign.",
+              "id": "R08",
+              "pass_criterion": "Asset content is one complete warning sign, with the pole and required plates organized as a single prop.",
+              "requirement": "Only one complete prop is presented.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Only one object is allowed per item; combinations must be split into separate tasks.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The view does not cover the complete asset, making it impossible to confirm the existence of additional independent props; do not infer internal mesh object count from this."
+            },
+            {
+              "fail_criterion": "The whole clearly adopts dense carving or highly smooth complex styling language, lacking low-poly style.",
+              "id": "R09",
+              "pass_criterion": "The whole is presented with simplified geometric shapes, having a clear low-poly design style.",
+              "requirement": "Adopts low-poly visual style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Render size or visible range is insufficient to identify styling style."
+            },
+            {
+              "fail_criterion": "Structural transitions are fully visible but all expressed as continuous smooth surfaces, lacking flat faceting features.",
+              "id": "R10",
+              "pass_criterion": "Visible surfaces and structural transitions are expressed as planar blocks, with a clear sense of faceting.",
+              "requirement": "Surfaces exhibit a flat faceting effect.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or view distance makes surface faceting indeterminable."
+            },
+            {
+              "fail_criterion": "The outer contour is interfered with by irrelevant protrusions, fragments, or chaotic adhesion, making the main form difficult to recognize.",
+              "id": "R11",
+              "pass_criterion": "The outer contours of the pole and plate are clear and concise, with the bent structure still easily recognizable.",
+              "requirement": "Maintain a clear and simple outer contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background, occlusion, or cropping makes the asset outer contour unrecognizable in full."
+            },
+            {
+              "fail_criterion": "The surface obviously adds dense micro-scratches, tiny relief carvings, and other fine details.",
+              "id": "R12",
+              "pass_criterion": "The surface remains generalized, without distinguishable fine microscopic details; weathered paint may use large-block variations.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "View clarity or display distance is insufficient to determine if fine surface details exist."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed static rendering cannot prove the up-axis setting of the model coordinate system; coordinate axes or model data verification is required.",
+          "requirement": "The model uses Y-axis up.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static images cannot prove actual triangle count or its degree of minimization, and the original text also did not provide quantitative standards for determining minimization.",
+          "requirement": "Minimize triangle count as much as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view rendering cannot prove creation source and originality; external evidence such as production source is required for verification.",
+          "requirement": "Art is original and does not use commercial work names, characters, or designs.",
+          "sources": [
+            {
+              "quote": "All names, vehicles, cargo, mountains, copy, and art in this work must be original and must not use any commercial work names, characters, or designs.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G038_twin_truck_rescue",
+    "source": {
+      "path": "test_data/eval_data/init_game/G038_twin_truck_rescue/general_requirement.txt",
+      "sha256": "ac048107a17a6ae0af273e9b2beedbea196f06ab16671cc091387592a4c09f1d"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creation Baseline [W01–W08]\n- W01 World and Era Background: The logistics era of the \"Yunling Road\" Rescue Alliance—mountain floods and rockfalls cause accidents on the ancient Yunling Road year-round, and two-vehicle rescue teams (towing + obstacle clearance) are the last guarantee for the mountainous material lifeline.\n- W02 Scene Location: A section of the ancient Yunling Road—the loading point is at the foot-of-mountain camp, and the delivery station is beyond the pass; the stable road winds along the river valley for 1200 meters, while the dangerous road cuts through the canyon for a shortcut of 800 meters, with 3 rockfall zones between narrow bends; a section checkpoint is set every 200 meters.\n- W03 Player Identity and Current Mission Motivation: Two players are Driver A of the towing vehicle (winch operator) and Driver B of the obstacle clearance vehicle (transfer operator)—a truck carrying 8 pieces of rescue supplies is broken down and trapped on the ancient road, and must be towed to the delivery station within 600 seconds, with at least 6 pieces of supplies intact.\n- W04 Cost of Failure and Ending Expression: Timeout or insufficient qualification equals \"Supplies Stranded\"—night falls in the valley, camp lights go out (C03 Failure Imagery); successful rescue equals delivery station lights on, supplies stored (C03 Victory Imagery).\n- W05 Narrative Source: Vehicle A = orange and white painted winch towing truck; Vehicle B = obstacle clearance truck with cargo bed and rock drilling tool rack; Trapped supply truck = broken-down mountain supply truck; Rockfall zones = collapse sections of weathered canyon rock walls. All original, no commercial work naming used.\n- W06 Visual Style and Color Materials: Mountain engineering rescue style; Main colors = Rock Brown #7A6A5A, Rescue Orange #E4762C, Valley Cyan #5E8C6A, Steel Gray #4A4F55; Materials are weathered rock, roll cage steel, canvas cargo covers, and wet gravel.\n- W07 Environmental Atmosphere and Sound Language: Mountain wind and falling gravel as base; Sound effect language = dual engines, winch, ropes, rockfalls, collisions, communication prompts, delivery (F06 Freeze List); Mixing priority: Communication/Alarms > Rockfalls/Broken Ropes > Collisions > Engines > Mountain Wind Ambience.\n- W08 Story Expression Method: C01 Opening explains being trapped and two-vehicle division of labor → During the process, rope tension and rockfall warnings carry collaborative tension → C03 Settlement with dual imagery conclusion; Narrative serves only as packaging and does not change values.",
+    "w06_verbatim": "- W06 Visual Style and Color Materials: Mountain engineering rescue style; Primary colors = Rock Brown #7A6A5A, Rescue Orange #E4762C, Valley Cyan #5E8C6A, Steel Gray #4A4F55; Materials are weathered rock, roll cage steel, canvas cargo covers, and wet gravel.",
+    "palette_hex": [
+      "#7A6A5A",
+      "#E4762C",
+      "#5E8C6A",
+      "#4A4F55"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

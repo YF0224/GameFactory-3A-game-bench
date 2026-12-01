@@ -1,0 +1,317 @@
+# "High-Risk Evacuation from the Orbital Research Station" | Evacuation Shooter Mechanics Input Specification
+
+```yaml
+case_id: G010
+base_case_id: G010
+title: High-Risk Evacuation from the Orbital Research Station
+category: Shooter / Tactical
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1010
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "High-Risk Evacuation from the Orbital Research Station"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added world setting, camera input, performance feedback, video and positive range lists; Added encumbrance noise and deep-zone depressurization mechanics); Runtime Engine: **Unity 2022.3 (URP Rendering Pipeline)** — Reason for selection: Real-time lighting and raycasting in URP allow controllable overhead for implementing lighting/depressurization atmosphere in confined space stations and first-person shooter feel; Target platform: Windows desktop build; Camera: First-person; Input: Keyboard and mouse; Build Launch: Open the project in Unity 2022.3 LTS and select Build And Run, or directly launch the provided exe build package.
+- Originality Boundary: Public domain mechanics of evacuation shooters may be reused; all names, characters, scenes, copy, and art in this work are original.
+- Rule Priority: Global values and rules in this document > Mechanics chapters > Level instances > Generator free supplements; Unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; existence of the document does not equate to completed gameplay. fixed_seed=1010 freezes container sequences, guard patrol phases, and reinforcement entry points.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D First-Person Extraction Shooter, single-player per session. Capabilities: Rifle shooting and location-based damage, scavenging and backpack weight, Patrol/Elite Guard AI, evacuation countdown, deep zone depressurization and weight noise, evacuation settlement, opening/deep zone depressurization/ending videos, shooting feel presentation layer.
+- S02 Core Loop One-Liner: Scavenge containers → Manage weight and noise → Repel or avoid guards → Evacuate during the airlock opening window.
+- S03 Flow: Title → Enter Orbital Station (Play C01 before first entry) → Shallow Zone/Lab Module Scavenging → Deep Zone High-Risk Scavenging (Trigger security alarm for the first time; Play C04 during the first depressurization cycle) → Airlock 240s opening countdown → Evacuation interaction → Settlement (Play C02 on successful evacuation / Play C03 on death or timeout) → Restart or Return.
+- S04 Minimum Complete Flow: Title, Orbital Station, Successful Evacuation Settlement, Failure Settlement, and Restart all exist with real entry points.
+- S05 Failure Recovery Entry: Death/Timeout settlement provides "Restart Current Round" (full reset); Esc pause allows Continue/Restart/Return to Title.
+
+## 2. Complete Core Loop and Stages [S06–S12]
+
+- S06 Startup and Title
+  - input: System load complete (triggered by: System); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title"; Trigger opening video per §10 C01 before first start
+  - feedback: Title screen follows §9 F10
+  - next_actions: Enter "Shallow Zone Scavenging"
+  - outcome: Warehouse net value (V04) carries over from previous round
+- S07 Shallow Zone and Lab Module Scavenging
+  - input: WASD/LMB/R/E/Tab/X (Trigger: Player)
+  - precondition: In orbital station gameplay state
+  - state_change: Loot boxes settle items into inventory per §6 M04; Encumbrance and noise update per M05
+  - feedback: Pickup flash and sound effects per §9 F05; Backpack HUD per I06
+  - next_actions: Enter Deep Zone → "Deep Zone Scavenging"; Return to evacuation zone to wait → "Evacuation Phase"
+  - outcome: Items enter backpack; not dropped on timeout/death (see V02 exception below)
+- S08 Deep Zone Scavenging
+  - input: Same as S07 (Trigger: Player); Trigger security alarm on first entry (Trigger: System)
+  - precondition: First crossing of deep zone door
+  - state_change: All patrol guards movement speed +25%; Deep zone depressurization timer starts (M07)
+  - feedback: Alarm red light and broadcast audio (F05)
+  - next_actions: Leave deep zone → Depressurization timer pauses; Continue scavenging → Risk accumulates
+  - outcome: Deep zone yields both profit and risk
+- S09 Evacuation Phase
+  - input: Player reaches open evacuation point and presses E (Trigger: Player); Countdown driven by system
+  - precondition: Airlock 240s opening countdown reaches zero (HUD displays throughout) or holding access card to use maintenance shaft
+  - state_change: Evacuation interaction completes in 3s (airlock) / 4s (maintenance shaft) → V01 Victory; 600s hard cap reached → V02 Failure
+  - feedback: Urgent sound effect in last 10s of countdown (verifiable in UI/audio/state data)
+  - next_actions: Successful evacuation → "Victory Settlement"; HP0/Timeout → "Failure Settlement"
+  - outcome: Settle per V01/V02/V03
+- S10 Victory Settlement
+  - input: Enter=Restart / Esc=Return to Title (trigger: player)
+  - precondition: V01 holds true
+  - state_change: Play successful evacuation video per §10 C02 before panel appears (once per round)
+  - feedback: Settlement panel displays net value, item list, time taken
+  - next_actions: Restart or Return
+  - outcome: Warehouse net value credited (V04)
+- S11 Failure Settlement
+  - input: Enter=Restart / Esc=Return to Title (trigger: player)
+  - precondition: V02 holds true (HP0 or 600s timeout, specify reason)
+  - state_change: Play failure video per §10 C03 before panel appears (once per round)
+  - feedback: Failure panel specifies "Killed in Action" or "Evacuation Window Closed"; Items from this round are lost
+  - next_actions: Restart this match
+  - outcome: Warehouse net value reverts to pre-round state (V03)
+- S12 Pause
+  - input: Esc (trigger: player)
+  - precondition: In gameplay state
+  - state_change: Pause overlay opens; Guard AI, depressurization timer, and evacuation countdown all freeze
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Resume returns to gameplay
+  - outcome: State is field-by-field consistent after resumption (G06); Window loss of focus triggers auto-pause
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: Station uses linear three-zone layout (metric, along main corridor coordinate s∈[0,240]); State variables = Player HP/Backpack occupancy/Weapon ammo/Depressurization timer/Evacuation countdown/Guard status/Alarm level.
+- G02 Player and Weapons: Player HP100, movement speed 5.0; Rifle magazine 30/Initial reserve ammo 90/Fire rate 6 rounds per second/Reload 2.0s; Guard death drops ammo +30 reserve. Location damage: Torso 12, Head 24 (×2.0).
+- G03 Enemy Values: Patrol Guard HP60 (Torso 5 shots/Head 3 shots), Elite HP120 (10/5); Guard attack: Patrol 6 damage every 0.8s, Elite 10; View cone half-angle 50°, view distance 14m; Patrol movement speed 3.0/Combat 4.5; Exposure 1.0s→Lock→Combat; Out of sight 8s→Return to patrol.
+- G04 Backpack and Encumbrance: Capacity 10 slots; tier1/2 occupy 1 slot, tier3 occupies 2, tier4 occupies 3; Pickup invalid when full. Encumbered movement speed = max(2.5, 5.0×(1−0.10×tier3 count−0.20×tier4 count)). Item value: tier1=20, tier2=50, tier3=120, tier4=300; Net value=Σ(carried item value).
+- G05 Container Distribution: Shallow zone cabinets ×6 (70% tier1/30% tier2), Lab module cabinets ×6 (60% tier2/40% tier3), Deep zone cabinets ×5 (60% tier3/40% tier4); Deep zone storage room has fixed access card ×1 (guaranteed spawn). fixed_seed=1010 freezes container sequence.
+- G06 Pause and Simulation Time: Esc pause freezes guards/depressurization/evacuation countdown; Loss of focus triggers auto-pause; Settlement and video playback do not advance timers; No drift upon resumption.
+- G07 State Transition Oracle (Independently Verifiable): Initial state (magazine 30/reserve 90) hits patrol guard head 2 times → Event stream `hit(head,24)`×2, Guard 60→36→12→? — Expected `down` after third hit to any location; Magazine 30→28→26…; Any deviation is FAIL.
+- G08 Priority and Same-Frame Adjudication: Instant of evacuation interaction completion and Player HP0 in same frame → Judge evacuation success priority (complete evacuation first); 600s timeout judgment executes after final frame action settlement.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: WASD=Movement; Mouse=View; LMB=Shoot (hold for continuous fire until magazine empty); R=Reload; E=Open box/Evacuation interaction; Tab=Backpack (View/Drop); X=Drop held item; Esc=Pause; Enter=Confirm/Restart.
+- I02 Input semantic boundaries: When ammo is 0, firing produces an empty chamber click feedback and does not consume reserve ammo; when reserve ammo is 0, R is invalid; pressing R again during reloading has no side effects; picking up items with a full inventory is rejected with a prompt; interactions interrupted (by movement/taking damage) have no side effects.
+- I03 Keyboard + Mouse as complete input method.
+- I04 Input priority: Pause/Result screens block gameplay inputs; multi-input order within the same frame = Pause > Interaction > Reload > Fire.
+- I05 Focus and Focus Loss: Click capture; auto-pause on focus loss.
+- I06 UI mandatory display states: HP, magazine/reserve ammo, backpack occupancy and weight tier, carried net value, evacuation countdown (displays "Not Open" before the 240s window opens), depressurization status, alert level.
+- I07 Input latency target: ≤100 milliseconds.
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated objects: Evacuee (first-person hand and weapon model) 1, Patrolling Guards 6, Elite Guards 2, Reinforcement Guards 2 (after airlock opens), Container Cabinets 17 (Shallow 6/Experiment 6/Deep 5), Deep Zone Storage Room Keycard 1, Airlock Evacuation Point 1, Maintenance Shaft Evacuation Point 1, Several ammo pickups, Core Storage Room Workbench 1.
+- L02 Layout Freeze (Code Block):
+
+```text
+Linear three zones (main corridor coordinate s, meters):
+  Airlock Chamber s∈[0,40]   —— Entrance and Evacuation Point A (Airlock interaction 3s)
+  Experiment Module Cluster s∈[40,160] —— 6 cabinets, 3 patrolling guards
+  Deep Zone   s∈[160,240] —— 5 cabinets, 2 elite guards, Storage Room (Keycard),
+                       Maintenance Shaft Evacuation Point B (Interaction 4s, available at any time)
+Player spawn s=10; Deep Zone door s=160; Airlock evacuation point s=5; Maintenance shaft s=235
+```
+
+- L03 Target objects/Interactive objects/Scene/UI objects: Interface elements referenced in §3–§9 (Title/HUD/Results/Pause/Video layer) and interactive objects exist by category; quantities are based on G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values in this document are frozen requirements; unrequested decorations, color schemes, and particles are generation freedom and not evaluated as missing.
+
+## 6. Mechanism System [M01–M08]
+
+- M01 Shooting and Part Damage
+  - input: LMB (Triggered by: Player)
+  - precondition: Magazine >0; target within field of fire
+  - state_change: Hit resolves part damage according to G02; killing a guard drops +30 ammo
+  - observable: `fire`/`hit(part,dmg)`/`kill` events
+  - invalid_case: Ammo 0 → empty chamber click, does not consume reserve ammo
+  - recovery: R reload 2.0s (can be reset to full 2.0s by pressing R again)
+- M02 Guard Perception
+  - input: System-driven every frame (Triggered by: System)
+  - precondition: Guard alive
+  - state_change: Player enters view cone and is exposed for 1.0s → Lock on, enter combat; out of sight for 8s → Return to patrol
+  - observable: `spot(g)`/`lose(g)` events and guard state snapshots
+  - invalid_case: Crouching is not in the scope of this test case (no crouch key in this build)
+  - recovery: Wait for decay after leaving view cone
+- M03 Evacuation Window
+  - input: Countdown driven by system (Trigger: System)
+  - precondition: Match start
+  - state_change: Airlock opens at 240s (HUD shows countdown throughout); instant broadcast upon opening → +2 reinforcement guards and all patrols gain +25% movement speed
+  - observable: `airlock_open` event and countdown status
+  - invalid_case: Airlock interaction rejected before window opens
+  - recovery: Evacuation points remain available until the hard cap of 600s
+- M04 Scavenging and Inventory
+  - input: E (Trigger: Player)
+  - precondition: Close to container and inventory not full
+  - state_change: Opening crate yields items according to G05 sequence, occupies inventory slots; net value updates
+  - observable: `open(container, item)` event
+  - invalid_case: Pickup rejected when inventory is full; interaction interruption has no side effects
+  - recovery: Can continue after freeing slots by discarding via Tab/X
+- M05 Encumbrance and Noise (New)
+  - input: Movement (Trigger: Player)
+  - precondition: In gameplay state
+  - state_change: Footstep noise radius depends on encumbrance tier: 4m (Base tier, occupied ≤4 slots) / 6m (5–7 slots) / 8m (8–10 slots); guards within noise radius are attracted to investigate the sound source
+  - observable: `noise(level, pos)` event and guard investigation behavior
+  - invalid_case: Standing still does not generate noise events
+  - recovery: Guards return to patrol with 8s decay after leaving sound source
+- M06 Encumbrance Movement Speed
+  - input: Movement (Trigger: Player)
+  - precondition: Change in inventory occupancy
+  - state_change: Recalculate movement speed according to G04 formula (2.5 lower limit)
+  - observable: Movement speed HUD and `speed_change` event
+  - invalid_case: None
+  - recovery: Immediately recalculate after discarding heavy items
+- M07 Deep Zone Depressurization (New)
+  - input: System timer (triggered by: system)
+  - precondition: Activated after first entry into Deep Zone
+  - state_change: Every 60s, depressurize for 10s: during this period player HP −2/s, movement speed −30%; timer pauses when leaving Deep Zone; play Deep Zone Depressurization event video according to §10 C04 at the start of the first depressurization per match (once per match, depressurization and evacuation timers freeze during playback)
+  - observable: `depressurize(start/end)` events and HUD warnings; C04 playback start/end events
+  - invalid_case: Not triggered in Shallow Zone
+  - recovery: Recover by leaving Deep Zone or waiting for 10s to end
+- M08 Win/Loss and Restart
+  - input: Evacuation interaction completed / HP0 / 600s (Trigger: System determination)
+  - precondition: In gameplay state
+  - state_change: V01/V02 determines entry into the corresponding settlement; same-frame resolution follows G08
+  - observable: `win(net)`/`lose(reason)` events
+  - invalid_case: Repeated settlement determination after settlement is rejected
+  - recovery: Restart = full reset (HP/ammo/backpack/timer/guards/alarms)
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Reach any open evacuation point and complete interaction (Airlock 3s / Maintenance Well 4s) → Evacuation success settlement, displaying net value, item list, and time taken.
+- V02 Failure Condition: HP 0 (death, including HP loss from depressurization) or 600s timeout (evacuation window closes) → Failure settlement with reason noted; items from this match are lost.
+- V03 Recovery Semantics: After failure, warehouse net value reverts to pre-match state; Restart = full reset; Esc pause can be resumed.
+- V04 persistent_state: Warehouse net value (historical cumulative) persists across matches; others (backpack/HP/timer/guards) are cleared on restart.
+- V05 persistent_state lifecycle: Action-level instant settlement; in-match state retained within the match; warehouse net value retained across matches and credited only during V01.
+- V06 Soft-lock and unreachable handling: No permanent soft-locks—when ammo is depleted, approach the evacuation point and wait for the window; keycards must be swiped to ensure the maintenance well route is reachable; 600s cap serves as a fallback end.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Near-future era of orbital commercialization. "Hub Seven" research station lost contact with the ground due to a failed sample experiment in the Deep Zone.
+- W02 Scene Location: Hub Seven—a three-stage linear structure consisting of the Shallow Zone airlock chamber, experimental module cluster, and Deep Zone storage; Earth is always visible outside the portholes.
+- W03 Player Identity and Current Mission Motivation: The player is a hired recovery extractor who infiltrates during the station AI maintenance window to loot high-value samples and leave during the extraction window before the orbital station re-enters the atmosphere.
+- W04 Failure cost and ending expression: Failure = death inside the station or destruction during re-entry with the station; see §10 C02/C03 for ending expressions—escape pod detachment with Earth background as success imagery, depressurized corridor with red alarm lights as failure imagery.
+- W05 Narrative Source: Guards = Hostile protocols adopted by the station's security automation system after losing contact; Deep Zone Danger = Sample experiment breached section sealing; Access Card = Legacy permissions from the storage supervisor. All original.
+- W06 Visual Style and Color Materials: Hard sci-fi industrial style; Main colors = Porthole Blue #2E5E8C, Bulkhead Gray #9AA3AB, Warning Red #D64541, Core Glow Gold #FFC46B, Deep Zone Purple-Black #1B1626; Materials include brushed metal, polymer panels, and frosted pipes.
+- W07 Environmental Atmosphere and Sound Language: Low hum of air circulation + electronic prompts; Key sound priorities: Extraction countdown, depressurization alarm, and footstep direction must be distinguishable (see F07).
+- W08 Storytelling method: Opening video (C01) explains docking and mission → Deep zone depressurization event video (C04) and alarm/airlock events carry process narrative → Ending videos (C02/C03) conclude; story serves only as packaging and does not alter numerical values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and camera: First-person; FOV 75 (adjustable 60–90); no zoom scope (rifle iron sights); camera sway amplitude increases by 1.2°/1.8° with load tiers.
+- F02 Key action camera changes: Shooting recoil (camera kick up + rebound); hit direction indicator; view locks onto interaction point during evacuation interaction.
+- F03 Input and latency: See I07.
+- F04 Persistent environmental effects: Zero-gravity floating debris (deep zone), Earth light through portholes, breathing emergency lights. Purely presentational layer.
+- F05 Event Feedback Table (frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Shooting | Muzzle flash + casing ejection + crosshair kick up | Gunshot (shooting) | Single shot ends |
+| Body hit | White hit marker | Hit confirmation sound | 0.1s |
+| Headshot | Gold hit marker + kill mark | Headshot distinct sound | 0.15s |
+| Crate search | Progress bar + rummaging hand animation | Rummaging scraping sound | Interaction complete |
+| High-rarity pickup | Item-specific glow (gold/purple) | High-rarity exclusive sound | 0.5s |
+| Load movement | Increased camera sway + HUD load tier | Footsteps become heavier with load | Continuous |
+| Deep zone depressurization | Red warning lights + mist spray + screen frost edges | Depressurization alarm + hissing decompression sound | Ends at 10s |
+| Airlock opening | Broadcast light flashing | Broadcast prompt sound | Played once |
+| Last 10s of evacuation countdown | Pulsating red countdown text | Urgent ticking (per second) | Evacuation or timeout |
+
+- F06 Key sound effect list: Gunshots, casings, hits, headshots, kills, reloading, empty mag, rummaging, high-rarity pickup, footsteps (light/heavy two tiers), depressurization alarm, decompression, broadcast, ticking; Ambient loop: Air circulation low hum (persistent, muted on pause); No voiceover required.
+- F07 VFX informativeness and occlusion constraints: Hit markers, countdown, and depressurization warnings are informative VFX and must be discernible; Ambient sounds must not mask footstep directionality and countdown ticking (key sound priority: Countdown > Alarm > Footsteps > Ambient); Particles must not occlude the crosshair.
+- F08 Audio-visual sync: Hit sound and hit event occur on the same frame; Depressurization alarm starts and ends on the same frame as the event.
+- F09 Screen shake: Small amplitude 0.05s shake on shooting recoil; continuous slight tremor during depressurization; setting can be disabled.
+- F10 Front-end interface: Title → HUD (all I06 items) → Backpack (Tab, grid + value) → Evacuation success/failure panel → Pause panel; Key status icons combined with text; Auto-pause on loss of focus.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Docking Arrival (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, before first entering the orbital station from the title
+  - Content and Character Scenes: Docking module slowly docks with Hub Seven airlock, hatch opens leaking emergency red light; extractor checks rifle and enters corridor, Earth rotates outside the porthole
+  - Asset correspondence: Evacuee hands/rifle, airlock, corridor, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → directly enter shallow zone; Natural completion → enter shallow zone
+  - State consistency: No timers advance during playback
+- C02 Escape Pod Detachment (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, after evacuation interaction completes and before the victory panel appears
+  - Content and character scene: The escape pod detaches from the station, deceleration nozzles ignite; the orbital station recedes in the porthole view, Earth's terminator illuminates the cabin interior; the evacuee checks samples in the backpack
+  - Asset correspondence: Escape pod, Earth, evacuee, and in-game assets share the same source
+  - Skippable: Esc/Enter → directly enter victory panel; Completion → enter victory panel
+  - State consistency: Triggered only when V01 is truly achieved
+- C03 Station Lost (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, when V02 is true, before failure panel appears
+  - Content and character scene: Mist surges in the depressurized corridor under red alarm lights, floating debris passes the lens; the station begins re-entry attitude adjustment, Earth's arc of light sweeps across the dark cabin
+  - Asset correspondence: Corridor, debris, station, and in-game assets share the same source
+  - Skippable: Esc/Enter → directly enter failure panel; Completion → enter failure panel
+  - State consistency: Triggers only after actual V02
+- C04 Deep Zone Depressurization Alarm (Event, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Instantly at the first `depressurize(start)` event per match (start of the first depressurization cycle after first entering the deep zone), once per match
+  - Content and character scene: Red alarm lights in the deep zone corridor suddenly brighten and rotate, wall pressure relief valves eject sweeping white mist streams, loose cables and debris begin to float in low gravity; pressure gauge needle drops into the red zone, door indicator changes from green to flashing red
+  - Asset correspondence: Deep zone corridor, pressure relief valve, pressure gauge dial, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → directly resume gameplay (depressurization cycle proceeds as normal); Natural completion → resume gameplay
+  - State consistency: Triggered only after the true first depressurization event; during playback, remaining depressurization time and evacuation countdown are frozen, guard AI is frozen; upon playback end, state restores to pre-freeze status and the depressurization cycle continues
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities: Rifle shooting and location-based damage, looting and backpack management, load-noise and movement speed coupling, guard perception and alarms, dual evacuation points, deep zone depressurization risk, evacuation countdown and net value settlement.
+- N02 Flow and interface capabilities: Title, gameplay, backpack, victory/failure settlement, pause (including auto-pause on loss of focus), restart.
+- N03 Presentation capabilities: Opening/deep zone depressurization/dual ending videos (C01–C04), F04–F09 event feedback and sound effects, orbital station atmosphere layer.
+- N04 Input scope: Keyboard and mouse as complete input methods (WASD/Mouse/LMB/R/E/Tab/X/Esc/Enter); Controller/touch as presentational extensions, not included in acceptance denominator.
+- N05 Audio scope: F06 frozen list + ambient loops; No voiceover required.
+- N06 Presentation layer freedom: Unfrozen decorations, color schemes, particles handled by L04, not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A04]
+
+- A01 `images/patrol_guard.jpg` → Patrol Guard image-to-3D input and T-pose reference.
+- A02 `images/elite_guard.png` → Elite Guard image-to-3D input and T-pose reference.
+- A03 `images/core_vault.png` → Core Vault Workbench (target object) image-to-3D input.
+- A04 `images/ref_scene_orbital_sketch.png` → Orbital station corridor and zoned scene reference (completed by drawing script, registered in new_images).
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P2, recovery: R2, runtime_complexity: B2, hidden_state: H1}
+  dominant_dimensions: [coupling, persistence]
+  rationale: "Two real A→B edges: E01 Backpack→Noise→Guard Detection, E02 Evacuation Phase→Reinforcement and Patrol Intensification; Warehouse net value persists across matches (P2); New load noise and deep zone depressurization are in-match rules, not upgraded"
+  downgrade_boundary: "Removing load noise and depressurization still leaves Backpack→Movement Speed and Evacuation Window edges, exactly the M lower bound"
+  upgrade_boundary: "If carried items can be brought into the next match and change starting strategy, upgrade to L-Regular (explicitly not done)"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 10 items (text-to-3D 7, image-to-3D 3); Object task assets are: patrol_guard, elite_guard, core_vault_workbench, storage_cabinet, airlock_pod, maintenance_well, orbital_rifle, door_keycard, ammo_pickup, sample_canister. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 7 items; Covered actions: patrol_walk, alert_aim, combat_fire, hit_react, search_scan, heavy_advance, knockdown.
+- video/audio/mechanic/UI: 4/15/1/1 tasks respectively; If any item is 0, it must be explicitly N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

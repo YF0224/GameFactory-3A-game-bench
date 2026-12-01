@@ -1,0 +1,376 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G055_inner_court_investigation",
+  "criteria": [
+    {
+      "id": "G055_inner_court_investigation.WB.C2.02.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Negotiation success rate uses the frozen formula.\nTest Action: Choose negotiation in a negotiable scenario, record attributes and modifiers before determination, and complete the determination.\nPass Condition: This success rate = 50 + (Etiquette or Insight − 5) × 6 + Trust Modifier + Evidence Support − Opponent's Wariness, and the result corresponds to the actual determination record."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.03.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Entry-level difficulty automatically marks one key clue.\nTest Action: Select Entry-level difficulty, normally enter a new investigation point containing a key clue.\nPass Condition: The key clue receives one automatic mark."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.05.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Skill points can upgrade Stealth.\nTest Action: Normally obtain skill points and perform one upgrade when Stealth is below 10.\nPass Condition: Stealth actually increases and does not exceed 10, and skill points are consumed according to upgrade rules."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.06.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Healer identity grants access permission to the pharmacy.\nTest Action: Normally obtain the Healer identity and required credentials, and pass through the Imperial Hospital pharmacy access control via a legal route.\nPass Condition: The Healer identity passes the corresponding access control, and the character actually enters the pharmacy."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.08.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Continuous abnormal behavior triggers NPC three-stage detection.\nTest Action: Maintain visible abnormal behavior within the legal detection range and wait for the NPC to complete detection.\nPass Condition: Notice for 2 seconds, Confirm for 5 seconds, then enter Pursuit; the endpoint displays the Pursuit status."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.09.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Repeated submission of the same piece of evidence does not refresh evidence score.\nTest Action: Normally complete one evidence score addition, then repeatedly submit the same piece of evidence from the same source.\nPass Condition: The second submission does not increase evidence strength, retaining the first valid score addition."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.10.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Coerced testimony reduces evidence strength.\nTest Action: Coerce a witness in a real negotiation supporting this branch and obtain the corresponding testimony.\nPass Condition: Testimony strength is reduced by 15 to 30 points according to actual coercion rules, and the endpoint reason is consistent with the event."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.12.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Withdraw a hypothesis that has not yet been made public.\nTest Action: Normally propose an unpublished hypothesis on the clue board, then choose to withdraw it.\nPass Condition: The hypothesis is no longer in a valid pending submission state, but the clue itself remains viewable."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.13.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Important characters retain independent relationship dimensions.\nTest Action: Complete a normal choice with relationship consequences with an important character, then view the relationship page.\nPass Condition: Five relationship dimensions exist independently, and changes are consistent with the actual effects of that choice."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.14.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Exploration can yield ordinary supplies.\nTest Action: Find and pick up a set of ordinary supplies along a normal exploration route.\nPass Condition: The corresponding supplies enter the actual inventory, and the original pickup object is consumed."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.34.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Repeated questioning without new evidence increases wariness.\nTest Action: Repeatedly ask the same question to the same NPC without obtaining new evidence or changing the situation.\nPass Condition: This repeated questioning increases the NPC's wariness by 10."
+    },
+    {
+      "id": "G055_inner_court_investigation.WB.C2.43.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Restarting a chapter retains confirmed facts.\nTest Action: Normally confirm a clue fact, then restart the chapter from the chapter entry.\nPass Condition: After restarting, the fact remains in the confirmed facts on the clue board, and values revert according to chapter restoration rules."
+    },
+    {
+      "id": "G055.GF.0009.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: The task page lists known fact content.\nTest Action: Open the task page after normally obtaining a fact.\nPass Condition: The page can read the content of that real fact.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055.GF.0010.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: The clue panel indicates the clue type.\nTest Action: Open the clue panel after obtaining a clue.\nPass Condition: The clue displays the real type among Character, Location, Time, or Evidence.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055.GF.0011.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: The map marks access control levels.\nTest Action: Open the spatial map containing known access controls.\nPass Condition: The corresponding access control location displays the actual access control level.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055.GF.0038.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Detection status displays corresponding text.\nTest Action: Let the same guard progress from Notice to Confirm.\nPass Condition: The guard's status text updates with the real detection stage.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055.GF.0015.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Text size setting is adjustable and effective.\nTest Action: Open accessibility settings and increase text size.\nPass Condition: The corresponding UI text actually becomes larger after returning to the game.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055.GF.0046.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Explain inability to associate when evidence is insufficient.\nTest Action: Attempt to associate on the clue board when evidence is insufficient.\nPass Condition: The interface clearly prompts for the missing evidence conditions for this association.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055.GF.0027.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Update node color when evidence tier increases.\nTest Action: Normally increase the strength tier of a piece of evidence.\nPass Condition: The corresponding reasoning node color changes with the real strength tier.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055.GF.0048.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Alert feedback identifies the triggering guard.\nTest Action: Enter the real field of view of a guard and trigger an alert.\nPass Condition: This alert feedback clearly identifies the actual triggering guard.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055_inner_court_investigation.vfx.0032.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "trail",
+      "requirement": "Effect Target: Complete action afterimages upon successful break-free or subdue, without changing guard and break-free rules\nAcceptance Criteria:\n- Complete action afterimages upon successful break-free or subdue, without changing guard and break-free rules\n- Triggered via native input delivery; save continuous frames before and after and compare with event/read-only states, do not directly write states or call gameplay functions.\n- Trigger: Actual result of native break-free or subdue; End: Clear upon action completion.\n- Effect binds to real objects/positions, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055_inner_court_investigation.vfx.environment.candle_light.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "fire_light",
+      "requirement": "Effect Target: Complete flickering lamp shadows projected by candlelight per F04, retaining current lanterns and night scene lighting; no additional requirement for flame particles or new candle puzzle rules.\nAcceptance Criteria:\n- Complete flickering lamp shadows projected by candlelight per F04, retaining current lanterns and night scene lighting; no additional requirement for flame particles or new candle puzzle rules.\n- Trigger: Lantern/candle lighting is effective in actual night scenes; End: Managed updates with pause/resume and scene destruction, no residue or occlusion of interactive objects.\n- Observe via native entry, no residue after multiple/pause/resume/exit; retain continuous recording, do not change gameplay determination.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G055_inner_court_investigation_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: shen_zhiwei (Shen Zhiwei)\nDescription: Original young court investigator Shen Zhiwei: understated dark-teal commoner robe with faint embroidery, hair in a plain bun with wooden pin, cloth shoes, sharp calm gaze, stylized semi-realistic ancient court style, vermilion-and-indigo palette, T-pose, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"shen_zhiwei\", \"role\": \"player\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"skeletal\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_shen_zhiwei.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_shen_zhiwei.png"
+      ],
+      "asset_id": "G055_inner_court_investigation_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported shen_zhiwei (Shen Zhiwei) are correct.\nDescription: Original young court investigator Shen Zhiwei: understated dark-teal commoner robe with faint embroidery, hair in a plain bun with wooden pin, cloth shoes, sharp calm gaze, stylized semi-realistic ancient court style, vermilion-and-indigo palette, T-pose, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"skeletal\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_shen_zhiwei.png\nEvaluation Criteria Only: Textures/Materials: Main color regions, surface patterns, material texture consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_shen_zhiwei.png"
+      ],
+      "import_id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_001.v1",
+      "asset_id": "G055_inner_court_investigation_obj_001"
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G055_inner_court_investigation_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: evidence_pouch_ash (Old Incense Pouch Ash)\nDescription: Small scorched silk incense pouch with charred rim and faint residual ash, tied with a cut thread, ancient court stylized, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"evidence_pouch_ash\", \"role\": \"evidence\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- evidence_pouch_ref.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "evidence_pouch_ref.png"
+      ],
+      "asset_id": "G055_inner_court_investigation_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported evidence_pouch_ash (old incense pouch residual ash) are correct.\nDescription: Small scorched silk incense pouch with charred rim and faint residual ash, tied with a cut thread, ancient court stylized, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- evidence_pouch_ref.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and description; no missing textures (default pure gray/pure white/pink materials), no textures applied to wrong objects, and no obvious UV distortion. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "evidence_pouch_ref.png"
+      ],
+      "import_id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_002.v1",
+      "asset_id": "G055_inner_court_investigation_obj_002"
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G055_inner_court_investigation_obj_003 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: rota_manuscript (Duty Rota Manuscript)\nDescription: Hand-bound duty-rota manuscript copy with thread binding holes, brush annotations and half-page tear, ancient court stylized, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"rota_manuscript\", \"role\": \"evidence\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G055_inner_court_investigation_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported rota_manuscript (Duty Rota Manuscript)\nDescription: Hand-bound duty-rota manuscript copy with thread binding holes, brush annotations and half-page tear, ancient court stylized, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_003.v1",
+      "asset_id": "G055_inner_court_investigation_obj_003"
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G055_inner_court_investigation_obj_004 into the specified delivery and connect it to actual slots/events to verify the adaptation of 3d_object in the engine.\nAsset: seal_wax_imprint (wax seal imprint)\nDescription: Wax seal imprint fragment on cracked paper with a clear directional fissure pattern and vermilion stamp edge, ancient court stylized, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"seal_wax_imprint\", \"role\": \"evidence\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G055_inner_court_investigation_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported seal_wax_imprint (wax seal imprint) are correct.\nDescription: Wax seal imprint fragment on cracked paper with a clear directional fissure pattern and vermilion stamp edge, ancient court stylized, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it is connected to slots and its position are the responsibility of the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G055_inner_court_investigation.import.3d_object.G055_inner_court_investigation_obj_004.v1",
+      "asset_id": "G055_inner_court_investigation_obj_004"
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_scene.G055_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G055_scene_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of 3d_scene in the engine.\nAsset: G055_scene_001 ()\nDescription: Original stylized ancient palace night quarter: vermilion columns, indigo eaves, paper lantern rows, screen corridors, rain slick courtyard stones and a secret passage mouth behind a wall panel, write-realist stylized, game-ready 3D scene\nTarget Mounting: {\"asset_name\": \"G055_scene_001\", \"layout_constraints\": \"Areas such as Jinse Courtyard, Shangyi Bureau, and Cold Palace are laid out by the engine according to Chapter §13; this scene serves as the baseline for night atmosphere and mood (P13 Art Direction)\"}\nAsset Requirements: {\"layout_constraints\": \"Areas such as Jinse Courtyard, Shangyi Bureau, and Cold Palace are laid out by the engine according to Chapter §13; this scene serves as the baseline for night atmosphere and mood (P13 Art Direction)\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_palace_night.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_palace_night.png"
+      ],
+      "asset_id": "G055_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G055_inner_court_investigation.import.3d_scene.G055_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G055_scene_001 () are correct.\nDescription: Original stylized ancient palace night quarter: vermilion columns, indigo eaves, paper lantern rows, screen corridors, rain slick courtyard stones and a secret passage mouth behind a wall panel, write-realist stylized, game-ready 3D scene\nAsset Requirements: {\"layout_constraints\": \"Areas such as Jinse Courtyard, Shangyi Bureau, and Cold Palace are laid out by the engine according to Chapter §13; this scene serves as the baseline for night atmosphere and mood (P13 Art Direction)\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_palace_night.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it is connected to slots and its position are the responsibility of the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_palace_night.png"
+      ],
+      "import_id": "G055_inner_court_investigation.import.3d_scene.G055_scene_001.v1",
+      "asset_id": "G055_scene_001"
+    },
+    {
+      "id": "G055_inner_court_investigation.import.cg_video.G055_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G055_cg_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of cg_video in the engine.\nAsset: Opening · Palace Wall Night Scene (Opening · Palace Wall Night Scene)\nDescription: Palace walls at night, lantern rows light one by one, an investigator stands with a lamp on an outer corridor of Jinsè courtyard, watch drums sound as a roster is secretly swapped, vermilion and indigo night palette, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Opening · Palace Wall Night Scene\", \"trigger\": \"Before first entry into the prologue (once per game)\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 12, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Before first entry into the prologue (once per game)\", \"start_condition\": \"Before first entry into the prologue (once per game)\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_playable_entry_state\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G055_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055_inner_court_investigation.import.audio.G055_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G055_sfx_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of audio in the engine.\nAsset: paper_pick ()\nDescription: Soft paper lift from a desk as evidence is taken\nTarget Mounting: {\"asset_name\": \"paper_pick\", \"trigger\": \"P03 Pick up evidence\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 1.0, \"loop\": false, \"trigger\": \"P03 Pick up evidence\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G055_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G055_inner_court_investigation.import.motion.G055_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G055_mot_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of motion in the engine.\nAsset: idle (shen_idle)\nDescription: A court investigator stands idle, sleeve hand folded, lantern light swaying\nTarget Mounting: {\"source_asset\": \"shen_zhiwei\", \"motion_name\": \"idle\", \"action_name\": \"shen_idle\", \"related_object_tasks\": [{\"task_id\": \"G055_inner_court_investigation_obj_001\", \"asset_name\": \"shen_zhiwei\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"shen_idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_shen_zhiwei.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_shen_zhiwei.png"
+      ],
+      "asset_id": "G055_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G055_inner_court_investigation.import.motion.G055_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G055_mot_002 into the specified delivery and connect it to actual slots/events to verify the adaptation of motion in the engine.\nAsset: walk (shen_walk)\nDescription: A court investigator walks forward along a lamp-lit corridor\nTarget Mounting: {\"source_asset\": \"shen_zhiwei\", \"motion_name\": \"walk\", \"action_name\": \"shen_walk\", \"related_object_tasks\": [{\"task_id\": \"G055_inner_court_investigation_obj_001\", \"asset_name\": \"shen_zhiwei\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"shen_walk\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_shen_zhiwei.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_shen_zhiwei.png"
+      ],
+      "asset_id": "G055_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G055_inner_court_investigation.import.motion.G055_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G055_mot_003 into the specified delivery and connect it to actual slots/events to verify the adaptation of motion in the engine.\nAsset: crouch_sneak (shen_crouch)\nDescription: A court investigator crouches low, moving quietly behind a screen\nTarget Mounting: {\"source_asset\": \"shen_zhiwei\", \"motion_name\": \"crouch_sneak\", \"action_name\": \"shen_crouch\", \"related_object_tasks\": [{\"task_id\": \"G055_inner_court_investigation_obj_001\", \"asset_name\": \"shen_zhiwei\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"shen_crouch\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_shen_zhiwei.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_shen_zhiwei.png"
+      ],
+      "asset_id": "G055_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G055_inner_court_investigation.import.motion.G055_mot_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G055_mot_004 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: evidence_examine (shen_examine)\nDescription: A court investigator leans over a desk, carefully lifting a paper with both hands\nTarget Mounting: {\"source_asset\": \"shen_zhiwei\", \"motion_name\": \"evidence_examine\", \"action_name\": \"shen_examine\", \"related_object_tasks\": [{\"task_id\": \"G055_inner_court_investigation_obj_001\", \"asset_name\": \"shen_zhiwei\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"shen_examine\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 5.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- ref_shen_zhiwei.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_shen_zhiwei.png"
+      ],
+      "asset_id": "G055_mot_004",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g55/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g55/vfx.json",
+    "import.json": "test_data/outputs/playtest/g55/import.json"
+  }
+}

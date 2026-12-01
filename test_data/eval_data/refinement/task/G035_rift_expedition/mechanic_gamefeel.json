@@ -1,0 +1,222 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G035_rift_expedition.WB.C2.19.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G035_rift_expedition",
+    "repair_goal": "The Exchange Merchant trades 30 ore for one rare card.",
+    "test_action": "With sufficient resources, choose the path at the Exchange Merchant that pays 30 ore.",
+    "pass_condition": "30 ore is deducted and one seed-determined Power Strike or Scorch Shot card is gained.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 45
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G035_rift_expedition.WB.C2.22.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G035_rift_expedition",
+    "repair_goal": "Power Strike consumes 1 energy and deals 10 base damage.",
+    "test_action": "Obtain Power Strike normally and play it on a legal enemy with no extra damage modifiers.",
+    "pass_condition": "Energy is deducted by 1, the enemy settles 10 damage, and the end-point state matches this play.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 46
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G035_rift_expedition.WB.C2.23.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G035_rift_expedition",
+    "repair_goal": "At end of turn poison settles and decays by one stack.",
+    "test_action": "Poison an enemy for 3 stacks with a real card, then end the turn normally.",
+    "pass_condition": "At this end of turn 3 poison damage is dealt and the stack count becomes 2.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 47
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G035_rift_expedition.WB.C2.41.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G035_rift_expedition",
+    "repair_goal": "Supply contamination carries over to the next battle.",
+    "test_action": "Normally choose the damaged supply point on floor 1, then enter the next battle.",
+    "pass_condition": "The contamination marker is still present, and the next battle's enemy base attack increases by 2.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 48
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0008.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "input_feedback",
+    "repair_goal": "A hovered card scales to 1.15 times.",
+    "test_action": "Move the mouse onto a visible card.",
+    "pass_condition": "The whole card scales by 1.15 times.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 51
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0009.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "input_feedback",
+    "repair_goal": "Legal targets are highlighted when dragging a card.",
+    "test_action": "Pick up a card that has legal targets but do not release it yet.",
+    "pass_condition": "During the drag, legal targets show dedicated highlighting.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 52
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0010.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "input_feedback",
+    "repair_goal": "The card shakes left and right when energy is insufficient.",
+    "test_action": "Try to use a card when energy is insufficient.",
+    "pass_condition": "The rejected card shakes left and right once.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 53
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0011.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "input_feedback",
+    "repair_goal": "Drawn cards fly into the hand.",
+    "test_action": "Trigger one draw normally.",
+    "pass_condition": "The new card lands in the hand with a visible flight animation.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 54
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0014.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "camera_view",
+    "repair_goal": "After choosing a route the camera pans to the chosen node.",
+    "test_action": "Choose one legal node on the route page.",
+    "pass_condition": "The camera pans along the chosen route to that node.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 55
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0022.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "camera_shake_stability",
+    "repair_goal": "An ordinary strike does not trigger the heavy-strike screen shake.",
+    "test_action": "Perform one ordinary strike and one real heavy strike separately.",
+    "pass_condition": "The heavy strike triggers the screen shake, and the ordinary strike does not trigger the same shake.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 56
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0026.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "camera_shake_stability",
+    "repair_goal": "The boss attack screen shake lasts 0.2 seconds.",
+    "test_action": "Let the boss complete one actual attack and record the camera.",
+    "pass_condition": "This attack's screen shake lasts 0.2 seconds and then resets.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 57
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0001.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "ui_state",
+    "repair_goal": "The second-floor open state is shown across pages.",
+    "test_action": "After normally opening the second floor, switch among existing pages.",
+    "pass_condition": "The second-floor open marker stays visible on the related pages.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 58
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0040.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "ui_state",
+    "repair_goal": "A block icon is shown beside the block value.",
+    "test_action": "Obtain block legally and view the status bar.",
+    "pass_condition": "There is a recognizable block icon beside the block value.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 59
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G035.GF.0048.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G035_rift_expedition",
+    "category": "event_feedback",
+    "repair_goal": "Poison tick damage feedback identifies the affected enemy.",
+    "test_action": "Normally poison one enemy and cause one tick of damage.",
+    "pass_condition": "This tick feedback clearly corresponds to the enemy actually affected.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 60
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

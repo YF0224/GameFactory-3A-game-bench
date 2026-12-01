@@ -1,0 +1,269 @@
+# "Floating Island Garrison Contesting Communication Nodes" | Counter Encounter and Point Capture Mechanism Input Specification
+
+```yaml
+case_id: G022
+base_case_id: G022
+title: Floating Island Garrison Contesting Communication Nodes
+category: Strategy / Base Assault
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1022
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Floating Island Garrison Contesting Communication Nodes"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed zkx review ruling—complete turns and action order, four-adjacency movement and Manhattan range/vision, round=floor(x+0.5) rounding (AUD10), grass detection 2-grid rule and grid occupation mutual exclusion (AUD11), capture phase end +1 and 5 ownership changes, adjacency pause/leave zeroing (AUD12), 40-turn end 1:0 victory judgment fix and annihilation ruling (AUD13); **Tier upgraded from S to M**; supplemented world setting, camera input, performance feedback, cutscene videos, and positive scope list); Runtime Engine: **Godot 4.x (Windows Desktop Build)**—Reason for choice: 24×24 grid turn-based encounter delivered for instant browser play, grid pathfinding and point capture turn logic overhead is controllable; Camera: Top-down/isometric camera (focuses on target node at turn start, no auto-follow); Input: Keyboard/Mouse (select unit/grid); Build Launch: Open project in Godot 4.x and build Windows desktop package, run on Windows desktop or local headless launch.
+- Originality Boundary: Public domain mechanisms of counter encounters and point capture contests are reusable; all names, units, scenes, copy, and art in this work are original, using no names, characters, or designs from commercial works.
+- Rule Priority: This document's global values and rules > Mechanism Chapter > Map Instances > Generator Free Supplements; unspecified values may serve as explicitly marked configuration defaults, must not be disguised as established requirements of this text.
+- This document is for game generation models, aiming to output a playable turn-based point capture encounter game; existence of document does not equal gameplay completion, static pages or demo videos cannot alone prove playability. fixed_seed=1022 freezes enemy AI sequence and node positions.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Turn-based single-encounter squad tactics (6 v 6), single-player single-match. Capabilities included in this test case: Complete turn (Player Phase + Enemy Phase) action order, 4-adjacent movement and Manhattan range, three-unit type counters, grass stealth and 2-tile detection, tile occupancy mutual exclusion, communication node contest and 5 ownership changes, 40-turn settlement, opening/contest/settlement videos, turn-based feel presentation layer.
+- S02 Core loop in one sentence: Deploy → Schedule movement and actions based on counters → Grass information asymmetry and capture holding → Node ownership change → Settlement.
+- S03 Flow: Title → Deployment Interface (play C01 before first entry) → Player Phase/Enemy Phase alternation (each unit moves once + acts once per phase) → Node contest and ownership change (play contest video per §10 C02 on first change) → Occupy all nodes, wipe out enemy, or 40-turn settlement (play C03 before panel) → Restart or Return.
+- S04 Minimum Complete Flow: Deployment Interface, Turn Actions, Capture Determination, Win/Loss Settlement, Restart must all exist with real entry points.
+- S05 Failure Recovery Entry: One-click restart on settlement interface (deployment and battle fully reset per seed); Esc pauses during turn.
+- S06 In-Match Coupled Edges Overview: E01 Grass Concealment System → Target Selection System (concealment changes selectable target set); E02 Stationing System → Node Ownership System (cross-turn stationing accumulation changes ownership and victory/defeat)—see §6 M02/M03.
+
+## 2. Complete Core Loop and Phases [S07–S12]
+
+- S07 Launch and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; play opening video per §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Deployment Interface"
+  - outcome: No cross-match state written
+- S08 Deployment Interface
+  - input: Select placement grid (Trigger: Player)
+  - precondition: In deployment state; 6-unit squad fixed (Sentry ×2, Ranger ×3, Support ×1)
+  - state_change: Friendly 6 units placed (grid occupation mutually exclusive); Enemy same composition AI positioned by seed
+  - feedback: Deployment grid + occupation highlight
+  - next_actions: Confirm deployment → "Player Phase"
+  - outcome: Deployment complete, enter 1st complete turn
+- S09 Player Phase
+  - input: Left-click select unit → grid = move; click enemy unit = attack; click friendly wounded = heal; click node grid = station; End = end phase (Trigger: Player)
+  - precondition: In player phase; unit has not moved or acted this phase (each unit max one move + one action, cannot move again after action, AUD10)
+  - state_change: Resolve per §6 M01–M03; movement by four-adjacency shortest path steps, range/vision by Manhattan distance; enemies in grass only visible/selectable within 2 grids (AUD11)
+  - feedback: Per §9 F05 (fog reveal, capture ring, heal pulse, unit fall)
+  - next_actions: End or all units acted → "Enemy Phase"
+  - outcome: Capture progress +1 at phase end (AUD12)
+- S10 Enemy Phase
+  - input: Enemy AI action (Trigger: System)
+  - precondition: Player phase ended
+  - state_change: Enemy AI acts per seed sequence; same-frame resolution per G05
+  - feedback: Enemy actions presented unit by unit (visible parts)
+  - next_actions: Enemy phase end → Next turn "Player Phase" or endgame judgment
+  - outcome: Enemy capture progress +1 at phase end (AUD12)
+- S11 Endgame Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 or V02 holds (occupy all nodes/annihilate enemy/more nodes at end of turn 40 → win; own side annihilated or tied/behind at end of turn 40 → loss; both sides annihilated in same frame → player loss)
+  - state_change: Enter corresponding settlement; play settlement video per §10 C03 before panel appears (once per match, dual imagery for win/loss)
+  - feedback: Settlement panel displays turn count, surviving units, node ownership
+  - next_actions: Restart (full seed reset) or return to title
+  - outcome: No cross-match state written
+- S12 Pause
+  - input: Esc (Trigger: Player); Window loss of focus auto-triggers (Trigger: System)
+  - precondition: During any phase
+  - state_change: Pause overlay opens, turn progression freezes (turn-based with no real-time timer, freezing input and AI progression)
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Continue → return to current phase
+  - outcome: State is consistent field-by-field after resumption
+
+## 3. Numerical Standards and Global Rules [G01–G05]
+
+- G01 Unified Scale: Grid coordinates; turn order as unit action order; HP/damage as integers.
+- G02 Units and Counters (frozen values in this package): Three unit types—Sentry (HP 120, Atk 40, Armor 10, Range 1, Move 3), Ranger (HP 80, Atk 30, Armor 5, Range 6, Move 4), Support (HP 60, Atk 20, Armor 0, Range 4, Move 3, can heal +15). Mutual counters: Ranger counters Sentry, Sentry counters Support, Support counters Ranger; counter coefficient ×1.5, countered ×0.75, same type ×1.0. Damage = max(1, round(Atk × Counter Coefficient − Armor)), **round uses non-negative rounding floor(x+0.5) (AUD10)**. Independent oracle examples: Ranger vs Sentry = floor(30×1.5+0.5)−10 = 45−10 = **35**; Sentry vs Support = floor(40×1.5+0.5)−0 = **60**; Support vs Ranger = floor(20×1.5+0.5)−5 = 30−5 = **25**.
+- G03 Turns and Actions (zkx ruling frozen, AUD10): **One full round = Player Phase + Enemy Phase**; each unit may move once and act once per phase, **cannot move after acting**; movement distance is based on steps along the shortest four-way adjacency path; range/vision is based on **Manhattan distance**; tiles with occupancy or blocking are impassable (mutual grid exclusion).
+- G04 Vision and Grass (zkx ruling frozen, AUD11): Normal vision **8 tiles** (Manhattan); **enemy units in grass are only visible/selectable within 2 tiles of any own unit**, reverting to normal rules upon leaving grass; **same-tile contact prohibited** (tile occupancy mutual exclusion); **adjacent 1 tile must reveal**; unseen enemies must not have their current position leaked via HUD/effects.
+- G05 Capture, Endgame, and Same-Frame Ruling (zkx ruling frozen, AUD12/13): Capture progress increases by **+1 only at the end of each phase** for the occupying side; continuous presence for **5 own phase ends** with no enemy within 1 adjacent tile → ownership change; progress **pauses** when enemy is adjacent; if occupier leaves/dies, **incomplete progress resets to zero**; completed ownership remains until enemy re-completes 5 times. Endgame: Immediate victory upon occupying all 3 nodes or annihilating enemy; immediate defeat upon own annihilation (**player loses if both sides annihilated in same frame**); **compare node counts at end of 40th full turn, more nodes means win (1:0 also wins), tie or behind means loss** (fixing original error of "loss if not occupying all 3 nodes"). fixed_seed=1022 freezes enemy AI sequence and node positions; damage uses deterministic formula, no probability checks. Esc pauses and freezes turn progression.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: Left-click select unit → grid point = move; click enemy unit = attack; click own wounded unit = heal; click node tile = garrison; End = end phase; Esc = pause; Enter on settlement screen = restart.
+- I02 Input Semantic Boundaries: Insufficient movement/range/out of sight targets are rejected without consuming action; acted units cannot act again (cannot move after acting); occupied or blocked tiles cannot be entered; input invalid during pause/settlement.
+- I03 Keyboard and mouse are complete input methods; no controller required.
+- I04 Input Priority: Pause and settlement states block all gameplay input; Same-frame multiple inputs resolved in order declared by each mechanism in §6 (AUD01 event order).
+- I05 Focus and Blur: Click canvas to capture input focus; Panel layer blocks click-through; Window blur auto-pauses.
+- I06 UI Mandatory States: Current turn number (1–40), Phase (Player/Enemy), remaining action markers for each unit, HP, node ownership and hold progress (0–5), visible enemy set, allied alive count.
+- I07 Input Latency Target: Click to visual feedback ≤150 milliseconds (WebGL standard, P95, ≥30 samples/category).
+
+## 5. Map and Content List [L01–L04]
+
+- L01 Generated Objects: Own side 6 units (Sentry×2, Ranger×3, Support×1, fixed composition; Sentry/Ranger refer to A01/A02 reference images); Enemy same composition AI; 3 communication nodes; several grass modules; floating island decorations are presentation layer.
+- L02 Map (frozen code block scope):
+
+```text
+Single floating island encounter map: 24×24 grid, double landing wings and central three nodes
+Node and grass layout frozen by seed=1022; boundaries impassable
+Normal vision 8 tiles (Manhattan); enemies in grass only visible/selectable within 2 tiles; adjacent 1 tile must reveal
+Tile occupancy mutual exclusion: tiles with occupancy or blocking cannot be entered
+Capture: +1 at phase end, continuous 5 own phase ends with no enemy within 1 adjacent tile → ownership change
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements referenced in §3–§9 (deployment/turn HUD/settlement/pause panels) and interactables (nodes, grass, units) exist by category and are accessible at runtime; quantity and attributes follow corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles, color schemes, particle parameters, and sound tones without specified values are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Deliver layout_manifest.json per zkx ruling (instance IDs, coordinates, colliders, passability relations, script event tables, seed and hash; diff=0 for restarts with same version and seed; decorative scene.glb does not replace numerical levels, navigation maps, or colliders).
+
+## 6. Mechanism Systems [M01–M03]
+
+- M01 Unit Counters (Core Mechanic)
+  - input: Attack command (triggered by: player/enemy AI)
+  - precondition: Target visible, within range (Manhattan), and attacker has remaining actions this phase
+  - state_change: Deduct target HP per G02 counter table and floor(x+0.5) rounding formula; remove unit when HP reaches zero
+  - observable: Sequential attack events (including both sides' types, coefficients, damage, action cost)
+  - invalid_case: Unseen target/out of range rejected without consuming action
+  - recovery: Heal +15 (Support) or endgame restart
+- M02 Formation, Vision, and Grass (Core Mechanic)
+  - input: Move and Garrison (triggered by: player/enemy AI)
+  - precondition: In own phase and unit has remaining movement
+  - state_change: Move via shortest path in four-directional adjacency; targets within normal vision 8 tiles visible; enemies in grass only visible/selectable within 2 tiles of any own unit; adjacent 1 tile must reveal; tile occupancy mutual exclusion (occupied/blocked tiles cannot be entered)
+  - observable: Visibility status and stealth removal events, tile occupancy rejection events
+  - invalid_case: Movement steps exceed limit/target tile occupied or blocked → rejected without consumption
+  - recovery: Leaving grass restores normal visibility rules
+- M03 Node Capture Contest and Endgame (Core Mechanic)
+  - input: Node tile garrison command; endgame judgment (triggered by: player/system)
+  - precondition: Unit located on node tile
+  - state_change: Occupying side garrison progress +1 at each **phase end**; continuous 5 own phase ends with no enemy within 1 adjacent tile → node ownership change; progress pauses when enemy adjacent; incomplete progress resets to zero if occupier leaves/dies; ownership remains until enemy re-completes 5 times. Endgame per G05: 3/3 or annihilation immediate win; annihilation immediate loss (player loses if both sides annihilated in same frame); more nodes at end of 40 turns wins (**1:0 also wins**), tie/behind loses
+  - observable: Node ownership events, garrison phase count (0–5), endgame judgment events (including node count)
+  - invalid_case: Acted units cannot act again; triggering judgment after settlement is rejected
+  - recovery: One-click restart on settlement screen (full seed reset)
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Grass Stealth System → to_system=Target Selection System; changed_state=Enemies in grass removed from selectable target set (restored within 2 tiles), altering attack and movement decisions; verification method=Comparison of state_before/after selectable target sets for the same unit inside/outside grass.
+- E02 from_system=Garrison System → to_system=Node Ownership System; changed_state=Cross-turn garrison accumulation (phase end +1, 5 times for change, pause on adjacency, reset on leave) determines node ownership and 40-turn victory/defeat; verification method=Reconciliation of garrison phase count and ownership event trace.
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Conditions: Capture 3/3 nodes, or annihilate all 6 enemy units, or have more owned nodes than the enemy at the end of the 40th full round (1:0 also wins) → Victory Settlement (display turn count and surviving units).
+- V02 Failure Conditions: All 6 allied units are annihilated (if both sides are annihilated in the same frame, it counts as player failure), or node count is tied/lower at the end of turn 40 → Failure Settlement (specify reason and node count).
+- V03 Recovery Semantics: One-click restart from the settlement screen; deployment, nodes, and enemy AI sequence are fully reset by seed; no saves within an encounter.
+- V04 persistent_state: None (full clear on restart; no out-of-match growth or unlocks).
+- V05 persistent_state lifecycle: Action-level instant settlement; session-level state retained within session, cleared on restart; no cross-session retention.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives achievable through normal operations (40-turn cap provides clear endgame); turn-based has no real-time deadlock surface; restart on settlement screen is final recovery path; missing recovery entry must not be interpreted as normal failure.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Floating Island Communication Blackout Period—Communication nodes of the Link Archipelago are cut off one after another by enemy forces; the garrison must recapture the nodes within the blackout window.
+- W02 Scene Location: A single floating island encounter map (double landing wings and three central nodes), with nodes connected by suspension bridges and meadows.
+- W03 Player Identity and Current Task Motivation: Player is captain of the Floating Island Guard; motivation is to deploy Sentries, Rangers, and Supports to recapture 3 communication nodes or annihilate enemy forces under vision and grass concealment.
+- W04 Failure Cost and Ending Expression: Victory = nodes reconnected, chain lights lighting up sequentially (C03 victory imagery); Defeat = guard loses contact, silence period extended (C03 defeat imagery); distinguish victory/defeat reasons by node count at end of 40 turns.
+- W05 Narrative Source: Sentry = Link Heavy Guard; Ranger = Meadow Scout; Support = Signal Medic; Communication Node = Archipelago Relay Tower; Grass = Floating Island High Meadow. All original.
+- W06 Visual Style and Color/Material: Bright meadow and floating rock style; Primary colors = Meadow Green #7FBF6A, Floating Rock Off-White #DCE6EA, Signal Blue #4A6F8C, Heavy Iron Brown #8A7A66, Alert Orange #E4762C; Materials include wickerwork, light armor, and glowing relays.
+- W07 Environmental Atmosphere and Sound Language: Floating island wind and distant waves as base; sound effect language is "turn start + fog reveal + capture ring + heal pulse + unit fall + endgame horn", all sound effects delivered per §9 F06 frozen list; mixing priority: Endgame and annihilation alarm > Capture/Reveal > Combat > Environmental wind/waves.
+- W08 Story Expression Method: Opening video (C01) explains silence period and node objectives → Contest video (C02) carries narrative process of first ownership change → Settlement video (C03) concludes with dual win/loss imagery; narrative prompts do not block control or change values; early failure allows direct entry to defeat ending.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Top-down/isometric camera supports focusing on target node at turn start, moving units do not trigger auto-follow camera (FEEL01); camera reset only on explicit scene switch/reset, does not pass through occluders or leak information outside vision.
+- F02 Key Operation Camera Changes: Slight zoom-in 0.05s on capture ownership change; slow zoom-out on annihilation endgame; provide "Camera Shake On/Off" and "Reduce Dynamic Effects" settings (disabling does not affect judgment or values).
+- F03 Input and Latency: See I07 (≤150ms WebGL P95); frame stutter does not change turn judgment.
+- F04 Persistent Environmental Effects: Floating island cloud flow, meadow swaying, node tower breathing lights, grass wind sway. Purely presentation layer, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Turn/Phase Start | Phase banner + current actor highlight | Turn start sound | Banner retracts in 0.5s |
+| Move Confirm | Path line fade + landing ripple | Move confirm sound | Move complete |
+| Attack Hit | Hit spark + damage number | Attack hit sound | Ends in 0.15s |
+| Counter Hit | Number enlarge + counter color frame | None (number carries) | Ends in 0.2s |
+| Heal Pulse (support_heal) | Green pulse ring + +15 number | Heal pulse sound | Ends in 0.3s |
+| Grass Reveal (fog_reveal) | Fog reveal tile + unit appear | Reveal short sound | Reveal complete |
+| Garrison Progress (capture_ring) | Capture ring +1 segment | Capture ring sound | Phase settlement complete |
+| Node Ownership Change | Node tower flag change + ripple spread | Ownership change sound | Change complete |
+| Unit Fall (unit_defeat) | Fall dissipate | Fall sound | Dissipate complete |
+| Endgame Banner (match_end_banner) | Win/Loss banner + node light sequence | Endgame horn/bass | Enter settlement |
+
+- F06 Key Sound Effect List (9 one_shot + 1 environmental loop, all frozen requirements): Turn start sound, move confirm sound, attack hit sound, heal pulse sound, grass reveal sound, capture ring sound, node ownership change sound, unit fall sound, victory horn/defeat bass (one each); environmental loop: floating island wind/waves. No voiceover requirements. Vibration events to scheduling log ≤50ms, log contains source_event_id/monotonic time/amplitude/duration_ms/channel/device_available; verify scheduling and disable behavior when no vibration hardware, do not claim physical motor vibrated.
+- F07 VFX Information and Occlusion Constraints: Fog boundary, grass concealment box, capture ring, node ownership flag, garrison progress segments are informational VFX, must be clearly discernible; **unseen enemies must not have their current position leaked via HUD/effects** (AUD11); particles do not occlude units and nodes; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Hit sound and spark same frame; reveal sound and appearance same frame; ownership change sound and flag change same frame; endgame horn and banner same frame.
+- F09 Screen Shake: Slight shake on annihilation endgame (≤ 1.5% of screen height); cancel unfinished shakes and effects on pause/settlement/restart; setting can disable (FEEL04).
+- F10 Frontend Interface: Title (Start/Settings/Exit) → Deployment Interface (6 unit placement) → Turn HUD (I06 full items + phase banner) → Settlement Panel (turn count/surviving/node ownership/reason/restart/return) → Pause Panel (continue/restart/return/settings); key status icons + text combined; window focus loss auto-pauses; narrative beat prompts do not block control.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Silent Link (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before first entry from title to deployment interface
+  - Content and Character Scene: Panoramic view of floating island link—signal lights on three relay towers extinguish one by one, guard troops land on island from double landing wings, camera pushes toward central node cluster
+  - Asset Correspondence: Sentry/Ranger/Support, communication nodes share source design with in-game models/textures
+  - Skippable: Enter/Space or skip button → directly enter deployment interface; natural completion → enter deployment interface
+  - State Consistency: Hash of initial state is identical after skip or natural completion; no game timing advances during playback
+- C02 Contest Relay (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, at first node ownership change (first flag change on any node)
+  - Content and Character Scene: Moment capture ring fills 5 segments, node tower changes flag, ripples spread along link to adjacent nodes, garrisoned unit raises flag to signal
+  - Asset Correspondence: Communication nodes, garrisoned units share source with in-game models
+  - Skippable: Esc/Enter skip → directly continue turn (ownership state maintained); natural completion → continue turn
+  - State Consistency: Turn progression freezes during playback, restores to pre-freeze state instantly upon playback end
+- C03 Link Reconnection (Ending, 6 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, after V01 or V02 is established, before settlement panel appears
+  - Content and Character Scene: Victory imagery = three node signal lights reconnect and light up, link light bands traverse floating island, guard flags rise; Defeat imagery = node lights extinguish, silence ripples spread, guard gathers tattered flags
+  - Asset Correspondence: Communication nodes, guard troops share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Player can deploy 6 units (M01/M02 standards), move via four-directional adjacency and act via Manhattan range (G03), use grass concealment and 2-tile detection to establish information advantage (G04), garrison nodes to accumulate ownership (M03), win by occupying 3/3, annihilation, or having more nodes at end of 40 turns (V01, including 1:0 win judgment).
+- N02 Process and Interface Abilities: Deployment, turn actions, capture judgment, victory/defeat settlement (distinguishing reason and node count), pause (including auto-pause on focus loss), one-click restart.
+- N03 Presentation Abilities: C01–C03 videos, F04–F09 all event feedback and sound effects (fog reveal/capture ring/flag change/heal/fall/endgame banner), floating island link atmosphere layer.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 frozen sound effect list (9 one_shot + 1 environmental loop); no voiceover requirements.
+- N06 Presentation Layer Freedom: Unfrozen decorative shapes, color schemes, particle parameters, and timbres are generation freedoms, borne by L04, not evaluated as missing; production construction, resource gathering, out-of-turn growth, multi-map campaigns, hit probability and critical hits, multiplayer are not in this round's acceptance denominator (original convergence list scope bears this positively).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → Sentry (Link Heavy Guard) image-to-3D input and T-pose reference.
+- A02 `images/generated_ref_02.png` → Ranger (Meadow Scout) image-to-3D input and T-pose reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B2, hidden_state: H2}
+  dominant_dimensions: [hidden_state, coupling]
+  rationale: "In-match multi-system coupling: Grass stealth → target selection (E01) and cross-turn garrison → node ownership (E02) form two reproducible A→B edges (C2); grass 2-tile detection and no leak of unseen enemies constitute multi-layer hidden state driving judgment (H2); 6v6 multi-unit turn concurrent actions (B2); capture progress retained in-match (P1); 40-turn cap provides clear endgame (R1 reason for upgrading to M: grass stealth affects target selection, cross-turn garrison affects node ownership and victory/defeat, exceeding S single closed loop—zkx review ruling upgrades tier)"
+  downgrade_boundary: "Downgrade to S if grass information advantage and capture garrison chain are removed (pure annihilation encounter)"
+  upgrade_boundary: "Upgrade to L-Regular if unit states persist across encounters and alter subsequent composition rules"
+  stress_axes: []
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 5 (text-to-3D 3, image-to-3D 2); object task assets are: sentry_guard, meadow_ranger, signal_medic, comm_relay_node, tall_grass_tile. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 12; covering actions: move, attack, hit, death, move, attack, hit, death, move, heal, hit, death.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

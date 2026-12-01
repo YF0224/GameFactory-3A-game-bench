@@ -1,0 +1,326 @@
+# "Branch Exploration of Alien Rift Valley" | Branch Route Construction Long-Flow Mechanism Input Specification
+
+```yaml
+case_id: G035
+base_case_id: G035
+title: Branch Exploration of Alien Rift Valley
+category: Roguelite / Card / Auto-battler
+tier: L-Regular
+engine: ue5
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1035
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Branch Exploration of Alien Rift Valley"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed ydg feedback—P0 route map fix (damaged supply point enters Layer 1 Branch 4, K02 full chain reachable), initial ore 30 (Layer 1 gamble mine optional), ore usage completed (trader 30 ore or 15 HP for rare card; camp before Layer 3 20 ore restores 15 HP), player HP 50 written into G04, rare card caliber split (normal pool = Shield Wall/Charge Energy, rare = Strong Strike/Incendiary Bomb only via high-yield battle/elite battle/trader), deck limit 16→10, high-yield battle = 2 Outer Edge Monsters (reward = rare card + 40 ore), save/load RNG cursor saved (gamble mine result unchanged after load, preventing farming), poison wording corrected to 'reduced to 2 layers', cards 8→6 types, Layer 1 choice determines Layer 2 opening, boss intent preview + defense/buff turns, K01 changed to A/B comparison probe, T6 sound effects upgraded to frozen requirements (AUDIO_QUALITY effective, original N/A statement abolished), T8 deleted D2 fallback major item; added world setting, camera input, performance feedback, cutscene video and positive scope list); Running Engine: **Unreal Engine 5**—Reason for selection: Three-layer route map camera panning, cross-node persistent state and save system long-flow mature under UE5's level streaming and serialization system, Niagara particles carry node and card performances; Camera: Side-view combat stage + route map overhead view (camera pans along route after node selection); Input: Keyboard and Mouse (select node/play card/save interaction); Target Platform: Windows 64-bit Desktop (UE5 build); Build Launch: Open project in UE5, Package Windows build and run directly.
+- Originality Boundary: All names, rift valleys, cards, enemies, copy, and art in this work must be original, not using any commercial work's names, characters, or card faces.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Rift Valley Examples > Generator Free Supplement; Unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S07]
+
+- S01 Type: Branching route construction Roguelite (turn-based card combat).
+- S02 Core loop in one sentence: View route map → Select branch → Event/Combat → Build & Strengthen → Elite/Boss → Save → Go deeper.
+- S03 Flow: Outer Edge Exploration Layer (Layer 1, choose 1 of 4 branches) → Elite Rift Layer (Layer 2, choose 1 of 2 branches, availability affected by Layer 1 choice) → Camp Node → Boss Core Layer (Layer 3, fixed boss) → Defeat boss for settlement.
+- S04 Minimum complete flow: Route map, node interaction, event options, combat interface, reward selection, Save Stone interaction, settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Node Save/Load (death without loading is failure) + One-click Restart (reproduce with same seed); Esc to pause.
+- S06 Current Run Coupling Edge Overview: Route Map System → Risk System (branches determine risk/reward combinations); Construction System → Combat System (deck determines combat power and tactics).
+- S07 Cross-Stage Structure and State Retention: Three layers progress sequentially; route records, construction (deck/ore/HP), enemy buff markers persist across nodes; Save Stone saves full state (including RNG cursor), load restores.
+
+## 2. Complete Core Loop and Stages [S08–S16]
+
+Complete Loop: Main Menu → Start Match → Route Map Selection → Node Execution (Event/Combat) → Reward and Construction → Save Stone (Three-Layer Cycle) → Victory Settlement; Any gameplay stage can be paused with Esc; HP reaches zero in combat and no load immediately enters failure settlement. Six elements for each stage are as follows (referencing corresponding rules in §3–§7 of this spec):
+
+- S08 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit), display current seed, can input or randomize
+  - feedback: Main menu and seed input interface
+  - next_actions: Player clicks "Start" → S09
+  - outcome: No state side effects
+- S09 Start Match
+  - input: Player clicks "Start" (carries interface seed; evaluation default fixed_seed=1035)
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Player HP 50, Initial Ore 30, Starting Deck 8 cards, Layer 1 Route Map unfolds
+  - feedback: HUD displays Ore/HP/Deck Count (see §4 I06)
+  - next_actions: Enter S10 Route Map Selection
+  - outcome: No cross-match state (see §7 V05)
+- S10 Route Map Selection (Per Layer)
+  - input: Player clicks selectable node (according to §4 I01 key bindings)
+  - precondition: Current layer nodes unfolded; Layer 2 only opens branches unlocked by Layer 1 choice (see §3 G02)
+  - state_change: Branch selected, selected path record saved to disk; camera pans along route to selected node (see §9 F01)
+  - feedback: Node hover halo and risk/reward labels (see §9 F05)
+  - next_actions: Enter S11 Node Execution; Esc → S14
+  - outcome: Route record persists across nodes
+- S11 Node Execution (Event/Combat)
+  - input: Event = Options (1–4); Combat = Play Card/End Turn; Enemy executes according to script and intent (system)
+  - precondition: Node selected
+  - state_change: Gamble Mine/Trade/Supply/Camp take effect; Combat settles according to §3 G04/G05 ('Supply Contamination' increases enemy attack by +2); High-yield battle is 2 Outer Edge Monsters
+  - feedback: Event panel and combat feedback (see §9 F03/F05)
+  - next_actions: Node complete → S12 (Combat Victory/Event Settlement); Player HP reaches zero and no load → S16; Esc → S14
+  - outcome: Ore/HP/Deck/Marker state updated
+- S12 Reward and Construction
+  - input: Player chooses reward card (Normal choose 1 of 2 / Rare card added to deck)
+  - precondition: Combat node victory
+  - state_change: Reward added to deck (deck limit 10, must discard 1 card if exceeded); +20/+40 ore credited
+  - feedback: Reward panel and combat power panel updated (see §9 F05)
+  - next_actions: Enter S13 Save Stone
+  - outcome: Construction persists across nodes
+- S13 Save Stone (After Node Completion)
+  - input: Player interacts with Save Stone (E)
+  - precondition: Node completed
+  - state_change: Overwrite single save slot (route/build/minerals/HP/buff markers/**RNG cursor**)
+  - feedback: Rune ring rotation and save success halo (see §9 F05)
+  - next_actions: Enter next floor S10 or Boss Floor; Esc → S14
+  - outcome: Save written to disk; random results remain unchanged after loading
+- S14 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase of S10–S13
+  - state_change: Pause panel opens, freezing combat and event flow
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Continue" → Return to original phase; "Restart" → S09; "Return to Menu" → S08
+  - outcome: No side effects
+- S15 Victory Settlement
+  - input: System settlement
+  - precondition: Defeat Boss (see §7 V01)
+  - state_change: Display victory settlement (route selection, final build state, remaining HP and minerals); ending branches based on presence of "Supply Contamination" (return with crystal / purple mist follows, see §10 C03/C04)
+  - feedback: Corresponding Ending CG and full-screen effects (see §9 F05 and §10 C03/C04)
+  - next_actions: Enter to Restart → S09; Return to Menu → S08
+  - outcome: Judged and settled per §7 V01/V03
+- S16 Defeat Settlement
+  - input: System settlement
+  - precondition: HP reaches zero in combat without loading a save (instant loss at any node, see §7 V02)
+  - state_change: Display defeat settlement (note which node caused the fall)
+  - feedback: Defeat imagery and defeat_sting (no CG; see §9 F05/W08)
+  - next_actions: Enter for one-click restart → S09 (seed reproduction); Return to menu → S08
+  - outcome: Judged and settled per §7 V02/V03 (full reset)
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: HP/Damage/Block in points, Minerals in units, Cards in sheets; turn-based with no real-time timer (except event interface).
+- G02 Route Map and Branches (frozen values for this package): Three-layer fixed structure—**Layer 1 has 4 branches** [Combat (Stable), Rift Gamble Mineral Event, Combat (High Reward), Damaged Supply Point]; Layer 2 has 2 branches [Elite Battle, Trader Event + Fringe Monster Battle]—**Layer 1 choice determines Layer 2 availability**: Choose Gamble → unlocks "Trader + Battle"; Choose High Reward Battle → unlocks "Elite Battle"; Choose Stable Battle or Supply Point → both branches available; Layer 3 is fixed Boss, **with a Camp node before Layer 3** (see G03④). Risk/Reward labels for branches are visible before selection; route map layout is frozen by seed; start screen displays seed, allowing input or randomization (evaluation default 1035); different seeds yield different route maps and event sequences.
+- G03 Risk Events (frozen values for this package): ① Rift Gamble—bet 20 minerals, 50% chance to gain 60 minerals / 50% chance to lose 20 HP, result determined by seed pre-generated sequence; ② Trader—exchange **30 minerals or 15 HP** for 1 Rare Card (Power Strike or Burning Shot, determined by seed); ③ Damaged Supply Point—gain 1 Common Card for free (Shield Wall or Charge, determined by seed), enemy attack +2 for all subsequent battles in this run (marked "Supply Contamination", persists across nodes); ④ Camp (before Layer 3)—spend 20 minerals to recover 15 HP (unavailable if insufficient minerals, can be skipped).
+- G04 Combat and Build (frozen values for this package): Player **HP 50 (max 50)**, **initial minerals 30**. Turn-based, 3 energy per turn, draw 5 cards; starting deck of 8 cards—Strike x4 (1 cost, 6 dmg), Defend x4 (1 cost, 5 block); **Common Reward Pool = Shield Wall (2 cost, 12 block), Charge (1 cost, +2 Strength this turn); Rare Cards = Power Strike (1 cost, 10 dmg), Burning Shot (1 cost, 5 dmg + 3 stacks Poison)**; **Deck limit 10 cards** (must discard 1 card to add if limit exceeded). Enemies—Fringe Monster HP 20/Atk 5; Elite HP 45/Atk 10; **Boss HP 80, Intent Cycle [Attack 14 / Defend 8 / Attack 14 / Buff (Atk +2, cumulative within battle)] with next-turn intent always previewed**; **High Reward Battle = 2 Fringe Monsters**. Combat Victory: Normal Battle (Stable) +20 minerals + choose 1 Common Card (Shield Wall/Charge); High Reward Battle = Rare Card +40 minerals; Elite Battle = Rare Card +20 minerals.
+- G05 Build Limit and Power Curve (frozen values for this package): 3 stacks of Poison deal 3 damage at end of turn and **reduce to 2 stacks** (stacks −1 per turn); Strength adds to base damage of attack cards and resets at end of turn; build history exports to power panel (cumulative damage/block curve).
+- G06 Save/Load and Failure (frozen values for this package): Save Stone appears after each node completion, interact to save (**overwrite single save slot**)—route/build/minerals/HP/enemy buff markers/**RNG cursor**; **random results such as gamble remain unchanged after loading** (cursor restored to prevent save-scumming); death in combat without loading → defeat settlement; loading restores full state at Save Stone point; one-click restart clears all state (reproduces route map and event sequence with same seed).
+- G07 Verification and Independent Oracle (frozen values for this package): Combat Oracle—Strength 2 Strike must deal 8 dmg, 3 stacks Poison must deal 3 dmg at turn end and **reduce to 2 stacks**; Route Oracle—same seed yields identical route map layout and branch labels node-by-node across two runs, different seeds yield different results; Event Oracle—same seed yields identical gamble result sequence node-by-node; Save/Load Oracle—state snapshot diff before and after save/load = 0 and gamble results remain unchanged after load; any deviation is FAIL.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: Click route node = select; click card = play; E = end turn and interact with Save Stone; 1–4 = event options; Esc = pause; Enter on settlement screen = restart.
+- I02 Input Semantic Boundaries: Playing card with insufficient energy is rejected; betting/trading/camping with insufficient minerals is rejected; when deck is full (10 cards), reward requires discarding 1 card before adding; input invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI Must-Display States: Current layer of route map (including Layer 2 availability), minerals, HP, deck count, enemy buff markers must be persistently displayed; Boss next-turn intent always previewed; current seed displayed on start screen and editable.
+- I07 Input latency target: Click-to-visual feedback ≤100 ms (desktop standard, P95, ≥30 samples/category).
+
+## 5. Rift and Content List [L01–L04]
+
+- L01 Generated Objects: Route map and node icons, **6 Card Types (Strike/Defend/Heavy Strike/Shield Wall/Charge Up/Burning Bomb)**, 3 Enemy Types (Outer/Elite/Boss, original designs), Prospector character, Event panel, Save stone, HUD (Ore/HP/Deck/Markers).
+- L02 Level: Single three-layer exploration; route map layout, gamble result sequence, and enemy scripts frozen by seed=1035.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements (menu/HUD/settlement panel) and interactables referenced in this spec §3–§7 exist by category and are accessible at runtime; quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation layer aspects without specified values (decorative models, color schemes, particles) are generation freedom and must not be evaluated as missing; implementation defaults must be clearly marked and consistent with core mechanics. Audio is a frozen requirement (delivered item-by-item per F06 list, missing items counted as FAIL, adjudicated by T6; original statement "AUDIO_QUALITY frozen as N/A" is abolished).
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Route Map Branches (Core Mechanic)
+  - input: Node selection
+  - precondition: Current layer nodes expanded and branch unlocked (Layer 2 restricted by Layer 1 choice, see §3 G02)
+  - state_change: Different branches → different risk/reward combinations; selected path recorded to disk; Layer 2 availability updated
+  - output: Resolve branches and availability rules per §3 G02
+  - observable: Route map state events, selected path record, Layer 2 unlock/lock events
+  - invalid_case: Clicking locked branch is rejected with no side effects
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Risk Events
+  - input: Event node interaction (options)
+  - precondition: Event node selected; resource conditions for gamble/trade/camp met
+  - state_change: Gamble/trade/supply/camp takes effect (changes to minerals, HP, deck, enemy buffs)
+  - output: Resolve per §3 G03
+  - observable: Event options and result state diff (seed pre-generated sequence)
+  - invalid_case: Betting/trading/camping with insufficient minerals is rejected with no side effects
+  - recovery: Execute per §7 V03/V04
+- M03 In-Game Build
+  - input: Reward selection
+  - precondition: Combat victory and deck not full (10 card limit, must discard 1 if full)
+  - state_change: Choose 1 of 2 Common Cards / add Rare Card to deck; build stacking → power curve change
+  - output: Calculate per §3 G04
+  - observable: Build history and power panel
+  - invalid_case: Cannot add to deck without discarding when full; Rare Cards sourced only from High Reward Battles/Elite Battles/Trader
+  - recovery: Execute per §7 V03/V04
+- M04 In-Game Save/Load
+  - input: Save Stone interaction
+  - precondition: Node completed
+  - state_change: Save route/build/minerals/HP/buff markers/RNG cursor (overwrite single save slot) → load restores full state with unchanged random results
+  - output: Resolve according to §3 G06
+  - observable: Snapshot diff=0 before and after save/load; assertion that gamble results remain unchanged after load
+  - invalid_case: Cannot save during combat; load entry invalid when no save exists
+  - recovery: Execute per §7 V03/V04
+- M05 Seed Replay
+  - input: fixed_seed=1035 (editable on start screen)
+  - precondition: Match initialization
+  - state_change: Same seed yields identical route map and event sequence; different seeds yield different results
+  - output: Resolve per §3 G02/G07
+  - observable: Same seed dual-run diff=0
+  - invalid_case: Invalid seed input handled by system default randomization and displayed truthfully
+  - recovery: Execute per §7 V03/V04
+
+Cross-stage consequence table (at least 1 explicit A→B→C chain, early state observable in later stages):
+
+- K01 Phase A (Layer 1 branch selection: A=High Reward Battle, B=Gamble etc.) → Phase B (Branches produce different build/mineral/HP snapshots and write to disk) → Phase C (Deck/minerals/HP at start of Elite Layer correspond one-to-one with Layer 1 choices; tactics and resources available for Boss Battle determined entirely by build completeness from first two layers); Verification Method = A/B comparison probe: Run two games selecting A and B respectively in Layer 1, verify that deck/mineral/HP snapshot differences at start of Elite Layer correspond one-to-one with Layer 1 choices (e.g., Game A contains Rare Card and +40 minerals, Game B has minerals ±60/−20 HP).
+- K02 Phase A (Select Damaged Supply Point in Layer 1 to gain Common Card and accept "Supply Contamination" marker) → Phase B (Enemy attack +2 takes effect immediately in every subsequent battle and reconciled battle-by-battle) → Phase C (This buff persists in Elite/Boss battles, difficulty increase visible in combat log, and ending branches based on presence of contamination); Verification Method = Assertion of marker persistence across nodes + reconciliation of enemy attack at each stage.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Defeat the boss at the end of the route → Victory Settlement (displays route choices, final deck build, remaining HP and minerals); ending chooses one of two options based on whether "supply contamination" is present.
+- V02 Failure Condition: HP reaches zero during combat without loading a save → Failure Settlement (notes which node caused defeat, immediate loss judgment).
+- V03 Restore semantics: Node save/load (restore state at the Save Stone point, random results remain unchanged) + One-click restart (full clear, reproduce with same seed); no mid-combat saves.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives are achievable through normal operations, or trigger V02 failure path to settlement; save/load/restart serves as final recovery outlet; when unreachable, resolve per V02 failure semantics rather than waiting indefinitely.
+- V05 persistent_state Lifecycle: Current action-level state resolved instantly; current match-level state (route/build/minerals/HP/buff markers) **persists across nodes within the match** (P-level cross-stage); Save Stone save/load (including RNG cursor); restart clears all state; no cross-match retention.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The alien rift "Echo Rift" in the Frontier Era is rumored to harbor core crystals capable of brightly illuminating colonies; the rift "remembers" the choices of intruders—paths taken, supplies collected, and exposure to purple mist all leave marks in its depths.
+- W02 Scene Location: Three-layer rift exploration stage—Outer Layer (fungus mats and floating rocks), Elite Fissure Layer (crystal cluster fissures), Core Layer (behemoth nest crystal cave); rune save stones and trader camps scattered between layers.
+- W03 Player Identity and Current Mission Motivation: Player is a hired explorer; descending into the rift with a survey staff and starting deck to retrieve the core crystal—balancing minerals and HP on the route map, grinding the deck into a form capable of defeating the core behemoth.
+- W04 Cost of Failure and Ending Expression: Exploration failure = signal lost in the depths of the rift (failure imagery: signal interruption); victory ending branches based on presence of "Supply Contamination"—no contamination = return with crystal, rift returns to calm; with contamination = purple mist follows out of the valley, seeping into the surface (L-level narrative consequence).
+- W05 Narrative Source: Fringe Monsters/Elite Monsters/Core Behemoth are original designs (rift crystallized creatures); Trader = outsider merchant scavenging the rift; Save Stone = rift rune memorial pillar; Gamble = unexplored crystal veins in deep fissures. All original, no commercial work names used.
+- W06 Visual Style and Color/Material: Alien sci-fi style; Primary Colors = Amethyst #7B4FD0, Deep Blue #2EA89E, Rock Gray #5A6472, Fluorescent Cyan #3ED3C2; Materials include glowing crystal clusters, fungal mat bioluminescence, weathered rock walls, and metal exploration equipment.
+- W07 Environmental Atmosphere and Sound Language: Rift hum and crystal vibration as base; sound effect language = path selection/gamble/trade/contamination/save-load/card play/hit/block/poison/boss roar/victory/defeat (F06 frozen list); mixing priority: Boss roar and victory/defeat settlement > events and combat > card operations > environmental hum.
+- W08 Story Expression Method (L-tier frozen node table, trigger timing → dialogue/subtitles, ≤2 sentences per node, skippable, game pauses when story interface opens): Opening (C01 + Explorer dialogue "Exploration Log, Day 1. The rift is breathing.") → Trader Node (Trader dialogue "Blood or minerals, you must leave one behind.") → After choosing Supply Point (Explorer dialogue "The purple mist from the supply box stuck to me, things in the rift are fiercer.") → Before Boss Battle (C02 + Explorer dialogue "The core... has awakened.") → Victory · No Contamination (C03 + Explorer dialogue "Core crystal secured. Log ended.") → Victory · With Contamination (C04 + Explorer dialogue "Got the crystal, but the purple mist came out with me."); Defeat has no CG (defeat_sting + defeat settlement panel). Narrative is packaging only, does not alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Side-view combat stage + top-down route map; zoom in 5% then back when playing card (0.3 seconds); boss entrance zooms out then slow push-in (1.5 seconds); after selecting node on route map, camera pans along route to next layer.
+- F02 Key Action Camera Changes: Power Strike (damage ≥10) and Boss Attack hit cause 0.2 seconds medium amplitude shake + 0.08 seconds freeze frame; can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤100ms desktop P95); hovering over card floats it up and scales to 1.15x; drag to target to play card, valid targets highlighted; insufficient energy causes card to shake left/right and energy number to flash red; cards fly from deck to hand when drawn; damage, block, and status stack changes must show floating text.
+- F04 Persistent Environmental Effects: Pulsating light of crystal clusters, slow movement of floating rocks, spore drift of fungus mats, rift fog convection. Purely presentational, does not participate in verification.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Route Node Selected | Node lights up + camera pans along route | node_select | Pan complete |
+| Gamble Success | Crystal eruption + mineral gain floating text | gamble_win | Ends in 1.2 seconds |
+| Gamble Failure | Fissure collapse + −20 HP floating text | gamble_lose | Ends in 1.2 seconds |
+| Trade Confirmed | Rare Card added to deck | trade_confirm | Add complete |
+| Contamination Active | Purple mist attaches to HUD marker (enemies glow purple thereafter) | contamination | Attachment complete |
+| Save | Rune ring rotation + save success halo | save_stone | Halo ends |
+| Load | Reverse-flash effect | load_restore | Flash ends |
+| Play Card | Card lands + target highlighted | card_play | Resolution complete |
+| Attack Hit (Strike/Power Strike) | Blade light/shockwave + damage floating text (Power Strike also shakes screen) | staff_hit | Ends in 0.3 seconds |
+| Charge | Red aura | — (No dedicated sound effect, shares attachment and attack hit sounds) | Ends in 0.5 seconds |
+| Gain Block | Shield bubble | block_gain | Ends in 0.3 seconds |
+| Poison Tick | Green bubble jump damage | poison_tick | Jump damage ends |
+| Boss Attack | Shockwave + 0.2 seconds screen shake + 0.08 seconds freeze frame | boss_roar | Ends in 0.3 seconds |
+| Victory/Defeat Settlement | Full-screen effects (dual ending imagery see W04) | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (14 one_shot tracks + 1 ambient loop, all frozen requirements): node_select, gamble_win, gamble_lose, trade_confirm, contamination, save_stone, load_restore, card_play, staff_hit, block_gain, poison_tick, boss_roar, victory_sting, defeat_sting; Ambient loop: rift_ambience (rift hum and crystal vibration background noise; muted on pause, fades out 0.5 seconds on settlement; always lower than combat audio). Voiceover consists of W08 six-node dialogues.
+- F07 VFX Information and Occlusion Constraints: Route map availability status, risk/reward labels, "Supply Contamination" marker, Boss intent preview are informational UI elements and must be clearly legible; hand cards must not occlude route map and intent bar; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Path selection sound and node lighting up on same frame; gamble sound and eruption/collapse on same frame; save sound and rune ring on same frame; hit sound and blade light/floating text on same frame; settlement sound and full-screen effects on same frame.
+- F09 Screen Shake: Only Power Strike and Boss Attack cause 0.2 seconds medium amplitude + 0.08 seconds freeze frame; pause/settlement cancels unfinished shake and effects; settings allow disabling (camera shake on/off; damage numbers on/off).
+- F10 Front-end Interface: Title (Start/Settings/Exit, including seed display and input) → Route Map Interface (current layer/availability/selected path/node labels) → Event Panel (options 1–4) → Combat HUD (HP/Energy/Deck Count/Intent Bar/Contamination Marker, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Reward Panel → Settlement Panel (Victory shows route selection/final build state/remaining HP and minerals; Defeat notes which node caused fall; Enter to restart); key state icons combined with text; window loses focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Descent into the Rift (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before entering the match from the title screen for the first time (before the Layer 1 route map expands)
+  - Content and Character Scene: The Prospector rappels down into a vast alien rift—glowing fungal mats and floating rocks below, amethyst pulsing in the depths; the camera sinks to the valley floor following the descending perspective
+  - Asset Correspondence: The Prospector, Outer Rim scene, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → directly enter Layer 1 route map; natural completion → enter Layer 1 route map
+  - State Consistency: Initial state is consistent after skipping or natural completion; No game timer advances during playback; Opening CG can be skipped again on restart
+- C02 Core Awakening (Combat, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before Boss Battle load
+  - Content and Character Scene: A massive crystal heart deep within the geode cracks open, and the multi-eyed, crystal-armored core leviathan awakens from the crystal clusters
+  - Asset Correspondence: The Core Leviathan shares the same source as the in-game model
+  - Skippable: Esc/Enter to skip → directly enter Boss Battle; natural completion → enter Boss Battle
+  - State Consistency: No game timer advances during playback; does not affect starting hand and state
+- C03 Retrieving the Crystal (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Played exclusively with C04 before the settlement panel appears, only if V01 is achieved and the "Supply Contamination" tag is not present
+  - Content and Character Scene: The Prospector holds the glowing core crystal high, the rift calms, and a beam of light rises toward the surface
+  - Asset Correspondence: The Prospector shares the same source as the in-game model
+  - Skippable: Esc/Enter to skip → directly enter victory settlement panel; Natural completion → enter victory settlement panel
+  - State Consistency: Triggered only upon achieving true V01 without the contamination tag; no game timer advances during playback
+- C04 Purple Mist Follows (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Played exclusively with C03 before the settlement panel appears, only if V01 is achieved and the "Supply Contamination" tag is present
+  - Content and Character Scene: The Prospector climbs out of the rift with the core crystal, purple mist trails behind and seeps into the ground
+  - Asset Correspondence: The Prospector shares the same source as the in-game model
+  - Skippable: Esc/Enter to skip → directly enter victory settlement panel; Natural completion → enter victory settlement panel
+  - State Consistency: Triggered only upon achieving true V01 with the contamination tag; no game timer advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Players can select branches on the three-layer route map (M01), trigger Gamble Mine/Exchange/Supply/Camp events (M02), build a deck subject to a 10-card limit (M03), save/load via Save Stones with unchanged random results (M04), reproduce the full process using a seed (M05), defeat the Core Leviathan to achieve V01, and select one of two endings based on the contamination tag.
+- N02 Flow and Interface Capabilities: Route map, node interaction, event options, combat interface, reward selection, Save Stone interaction, settlement, and pause (including auto-pause on focus loss) all have real entry points.
+- N03 Presentation Capabilities: C01–C04 videos, F04 persistent environment, all rows of F05 event feedback table, 15 entries of F06 sound effects, W08 dialogue for six nodes, F09 vibration and settings toggle.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (14 one_shot + 1 ambient loop) + W08 voice lines (6 entries).
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not gameplay layout (route maps, battlefields, etc., are based on the frozen values in this spec); R conditions provide reference images in images/, N conditions have text descriptions only, and evaluators must not add deduction items for N conditions due to lack of reference images.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_rift_explorer_tpose.png | Prospector (Player Character) | 3D_object image_to_3d |
+| images/ref_core_leviathan.png | Core Leviathan (Boss) | 3D_object image_to_3d |
+| images/ref_save_stone.png | Save Stone | 3D_object image_to_3d |
+| images/ref_scene_rift_outer.png | Outer Rim Scene | 3D_scene image_to_scene |
+| images/ref_scene_rift_fissure.png | Elite Fissure Layer Scene | 3D_scene image_to_scene |
+| images/ref_scene_rift_core.png | Boss Core Layer Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P2, recovery: R3, runtime_complexity: B1, hidden_state: H1}
+  dominant_dimensions: [persistence]
+  rationale: "Cross-stage long dependencies: Two A→B→C chains, K01 (Layer 1 branch selection → one-to-one correspondence with Elite Layer snapshots → Boss Battle resource dependency) and K02 (Supply Contamination tag persists across nodes and determines the ending), where routes/decks/resources/tags persist across nodes and alter subsequent battles and endings (P2); branch→risk, deck→combat coupling (C2); Gamble Mine result sequences are hidden from the player (H1); loading saves must maintain historical consistency with the RNG cursor (R3); turn-based with no real-time pressure (B1)"
+  downgrade_boundary: "Downgrade to M if cross-node deck retention and buff tags are removed (reset independently at each node)"
+  upgrade_boundary: "Upgrade to L-Stress if adding multiplayer synchronization or combined state stress axis with ≥3 systems mutually influencing"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 3; must generate coherent playable spaces, no lower-half text, collage panels, object lineups, or UI.
+- object: 22 items (text-to-3D 17, image-to-3D 5); object task assets are: rift_explorer, rift_stalker, exchange_merchant, rim_critter, core_leviathan, save_stone, ore_crack, damaged_supply_cache, card_strike, card_defend, card_power_strike, card_bulwark, card_energize, card_burn_shell, node_battle, node_battle_rich, node_gamble, node_elite, node_trader, node_supply, node_boss, node_save_stone. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 11 items; covering actions: idle, attack, block, hit_react, death, idle, attack, hit_react, death, idle, trade.
+- video/audio/mechanic/UI: 4/21/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

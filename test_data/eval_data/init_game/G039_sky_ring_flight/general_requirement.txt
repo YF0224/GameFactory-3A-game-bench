@@ -1,0 +1,285 @@
+# "Wind Field Ring-Passing in the Sky Archipelago" | 3D Flight Ring-Passing Mechanism Input Specification
+
+```yaml
+case_id: G039
+base_case_id: G039
+title: Wind Field Ring-Passing in the Sky Archipelago
+category: Racing / Vehicle
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1039
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Wind Field Ring-Passing in the Sky Archipelago"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporated yyy feedback—sky ring track world setting, frozen flight feel (pitch/roll/acceleration/stall warning/reset orientation), wind lines and airflow particles, ring-passing pulse and trail VFX, ring-passing sound cues, reference image binding and positive scope list); Runtime Engine: **Unity 2022.3 LTS + URP**—Reason for selection: Flight control, triggers, wind fields, and ring track prototypes are easier to verify deterministically under URP; Target Build: Windows/macOS 64-bit desktop package; Reference Resolution 1920×1080 (1280×720 minimum usable); Camera: Third-person chase camera (rear upper tail); Input: Keyboard and Mouse; Build Launch: Open project in Unity 2022.3, build desktop executable, and run directly.
+- Originality Boundary: All names, aircraft, ring frames, archipelagos, copy, and art in this work must be original. Do not use names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapters > Route Instances > Generator Free Supplements; Unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: 3D flight ring-passing time challenge (12 rings, three-stage route).
+- S02 Core loop in one sentence: Adjust attitude → Pass through ring → Handle wind field/stall → Collision reset → Complete route.
+- S03 Flow: Takeoff → Low-altitude introductory rings (Rings 1–4) → Wind field zone ring chain (Rings 5–8) → High-altitude precision rings (Rings 9–12) → Finish settlement.
+- S04 Minimum Complete Flow: Start screen, takeoff, flight HUD, missed ring warning, reset, settlement, restart must all exist and have real entry points.
+- S05 Failure Recovery Entry: Collision returns to the nearest checkpoint before the ring (ring order does not regress); Timeout or exceeding reset limit results in failure, allowing one-click restart; Esc to pause.
+- S06 Overview of Coupling Boundaries in This Match: Collision Reset System → Ring Order Progress System (reset does not regress ring order); Wind Field System → Flight Trajectory System (regional wind continuously offsets trajectory).
+
+## 2. Complete Core Loop and Phases [S07–S12]
+
+Complete Loop: Main Menu → C01 Takeoff → Low-Altitude Introductory Rings → Wind Field Zone Ring Chain → High-Altitude Precision Rings → Endpoint Settlement → Restart/Return to Menu; Esc can pause at any flight stage. The six elements for each stage are as follows (referencing corresponding rules in spec §3–§7):
+
+- S07 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete (C01 can play before first entry)
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main Menu Interface (F10)
+  - next_actions: Click "Start" → S08
+  - outcome: No state side effects
+- S08 Takeoff
+  - input: Player presses Shift to accelerate and pushes forward (W for pitch) to climb (I01)
+  - precondition: C01 finished or skipped; Glider stationary on takeoff platform, speed 0
+  - state_change: Glider lifts off and climbs to cruise speed 60; Total timer of 420 seconds starts upon completion of takeoff (G05)
+  - feedback: Trail expands, airflow particles sweep past (F04/F05), see HUD I03
+  - next_actions: Reach Ring 1 → S09
+  - outcome: Time taken for takeoff phase counts towards total timer
+- S09 Low-Altitude Introductory Rings (Rings 1–4)
+  - input: Player pilots via pitch/roll/acceleration
+  - precondition: Takeoff completed
+  - state_change: Pass through Rings 1–4 in order (radius 6); Missed rings do not count and trigger warning (M02)
+  - feedback: Ring-passing pulse and sound cue (F05)
+  - next_actions: Pass Ring 4 → S10; Collision → Reset (M04); Esc → S12
+  - outcome: Ring order advances 1→4, timer continuous
+- S10 Wind Field Zone Ring Chain (Rings 5–8)
+  - input: Continuous piloting corrections for crosswind yaw (G06)
+  - precondition: Ring 4 passed
+  - state_change: Crosswind 15/sec continuously offsets trajectory; 2 updraft columns available for assisted climb (G06)
+  - feedback: Wind lines and airflow particles (F04/F05), HUD wind zone indicator (I03)
+  - next_actions: Pass Ring 8 → S11; Stall → Recover per M01; Esc → S12
+  - outcome: Ring order advances 5→8; Wind zone trajectory differential can be exported (E02)
+- S11 High-Altitude Precision Rings (Rings 9–12) → Endpoint Settlement
+  - input: Precise attitude adjustment (ring radius narrows to 4)
+  - precondition: Ring 8 passed
+  - state_change: Pass through Rings 9–12 in order; After passing Ring 12 → V01 Settlement (display time used and reset count); 11th reset or 420 seconds timeout → V02 Failure
+  - feedback: C03 Settlement Video (Dual Imagery) + Settlement Panel
+  - next_actions: Enter to Restart → S07; Return to Menu → S07
+  - outcome: Determine and settle according to V01/V02
+- S12 Pause
+  - input: Player presses Esc
+  - precondition: In any flight stage S08–S11
+  - state_change: Freeze timer, wind field, and stall determination (G06)
+  - feedback: Pause Menu (Continue/Restart/Return/Settings)
+  - next_actions: Esc/Continue → Return to original stage; Restart → S07
+  - outcome: After resuming, all timing accumulates continuously from the freeze point with no drift
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Speed in units/sec, coordinates in units, angles in degrees; Time in game simulation seconds (frozen when paused).
+- G02 Flight and Stall (Frozen Values in This Package): Base cruise speed 60, speed range 40–90 (Shift accelerates to 90, release key drops back to 60, drop is natural decay due to air resistance); Speed <40 triggers stall—vertical fall 20/sec and control torque halved; Dive or accelerate to bring speed back to ≥50 to exit stall; Stall warning (HUD yellow warning and warning sound when speed ≤45, G07); W/S for pitch, A/D for roll, both continuous inputs.
+- G03 Route and Ring-Passing (Frozen Values in This Package): Route has **12 rings** total—Low-Altitude Introductory Rings 4 (Rings 1–4), Wind Field Zone Ring Chain 4 (Rings 5–8), High-Altitude Precision Rings 4 (Rings 9–12); Rings are circular with radius 6 (high-altitude rings narrow to radius 4); Aircraft center must pass through ring plane and be ≤6 from ring center (≤4 for high-altitude rings) to count; Must pass rings in order 1→12; Passing an unlocked ring does not count and triggers missed ring warning; Ring positions frozen by seed=1039.
+- G04 Determination and Independent Oracle (Frozen Values in This Package): Stall Oracle—Speed dropping to 35 inevitably triggers stall event with fall rate 20; Diving to 55 inevitably exits stall. Wind Field Oracle—Flying straight towards Ring 6 in no-wind zone for 10 seconds results in 0 lateral displacement (yaw 0); Same operation in wind field zone for 10 seconds results in 150 lateral displacement (±15 tolerance). Ring-Passing Oracle—Passing Rings 1 and 2 in order counts for progress; Flying straight to Ring 3 plane (skipping Ring 2) does not count and triggers missed ring warning. Any deviation is FAIL.
+- G05 Failure and Reset (Frozen Values in This Package): Collision with island body/ring frame/water surface → Reset to checkpoint behind nearest passed ring (1 per ring); Reset limit **10 times** (11th time is failure); Route total time limit **420 seconds** (calculated from takeoff lift-off, pause not counted), timeout is failure.
+- G06 Wind Field and Pause (frozen values in this package): Wind field area (rings 5–8 section) has persistent crosswind 15/sec (fixed direction, seed frozen); The area also contains 2 rising air current columns (radius 10, vertical +25/sec); High-altitude precision ring area has no wind but ring diameter narrows to radius 4. Esc pause freezes timing, wind field, and stall judgment; UI transitions do not advance game state.
+- G07 Reset Orientation and Feel (Frozen Values in This Package): After reset, nose faces route direction of next target ring (attitude angle reset to route tangent, speed restored to 60 cruise); Roll information—Camera horizon tilts synchronously with roll, HUD provides pitch/roll readings; Input-to-attitude visible response ≤100 milliseconds (I07).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: W/S = Pitch (Pull/Push); A/D = Roll; Shift = Accelerate; R = Manual confirm reset after collision; Esc = Pause; Enter on Settlement Screen = Restart.
+- I02 Input Semantic Boundary: Control inputs accepted but effect halved during stall; Inputs invalid during pause/settlement; No mouse aiming required.
+- I03 HUD must display: Speed, current ring order (next target ring), timer (420 seconds remaining), reset count (0–10), stall warning (yellow) and stall alarm (red), wind zone prompt (entering/leaving wind field area), pitch/roll angle readings (G07).
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; gameplay keys do not interfere when panels are open; multi-inputs in the same frame are settled in the order declared by each mechanism in §6.
+- I05 Focus and Click-Through Rules: Click canvas to capture input focus; Panel layer blocks click-through; Window loss of focus automatically pauses (G06).
+- I06 UI must display status: Display statuses required by each rule in this spec according to §3 G01 scale and §7 settlement fields (speed/ring order/timer/reset/stall/wind zone), see rubric for HUD comparison.
+- I07 Input latency target: Key press to visible pose response ≤100 ms (desktop P95, ≥30 samples per input type).
+
+## 5. Route and Content List [L01–L04]
+
+- L01 Generated Objects: Aircraft 1 (original design), Rings 12 (kit instantiation), Checkpoint buoys before rings 12, Thermal column markers 2, Wind vanes/weathercocks several (wind zone boundaries), Takeoff platform 1, HUD.
+- L02 Route (Frozen Layout): Single three-stage ring-passing route; Ring positions, airflow column positions, and wind field vectors frozen by seed=1039, no random expansion; Checkpoints before rings located 20 units below and behind each ring (for reset).
+- L03 Target/Interactive/Scene/UI Objects: The interface elements (menus/HUD/results panel) and interactables (ring-passing trigger volumes, colliders, checkpoint reset volumes, air column trigger volumes) referenced in this spec §3–§7 exist by category and are accessible at runtime; **procedural ring-passing trigger volumes must not be baked into decorative scene models**—the ring frame model is a visual asset, while the trigger volume is constructed via engine triggers (a key focus of Layer A asset diagnostics).
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 3D Attitude and Stall (Core Mechanism)
+  - input: Pitch/Roll/Acceleration input (Player)
+  - precondition: In flight stage (not paused/settling/resetting)
+  - state_change: Attitude angle changes continuously; Speed <40 → Stall (fall 20/sec, control halved); Speed ≥50 → Resume cruise; ≤45 → Stall warning (Yellow)
+  - output: Settle flight status per G02
+  - observable: Stall entry/exit/warning events and speed/attitude sampling stream
+  - invalid_case: Attitude input invalid during reset or pause; Halved input during stall is a rule, not an error
+  - recovery: Dive or accelerate back to ≥50 to exit stall (M01 self-recovery); Follow M04 after collision
+- M02 Ordered Ring-Passing
+  - Input: Cross the ring plane (system-determined volume)
+  - precondition: Ring is at unlocked sequence number (all previous rings passed)
+  - state_change: Only current sequence ring counts and advances ring order; Missed rings do not count
+  - output: Settle ring order per G03
+  - observable: ring_passed event (ring number) and miss_warning event
+  - invalid_case: Out-of-order ring passing is not counted and triggers a missing ring warning (no side effects); the hitbox radius uses the frozen value from G03 (6 / high altitude 4)
+  - recovery: Turn back to pass missed ring, then continue advancing in order
+- M03 Wind Field
+  - Input: Enter/exit wind field zones and air current columns (system-determined volumes)
+  - precondition: Aircraft is in route space
+  - state_change: Crosswind 15/sec in wind zone continuously offsets trajectory (yaw must be corrected); Gain vertical velocity +25/sec inside airflow columns
+  - output: Apply wind and airflow per G06
+  - observable: Wind field enter/exit events and position differential stream (10 sec lateral shift 150±15 reproducible)
+  - invalid_case: No crosswind outside wind zone (E02 control probe)
+  - recovery: Use airflow columns to climb or conventional dive to recover altitude
+- M04 Collision Reset
+  - input: Impact with island body/ring frame/water surface (System) + Manual R confirm
+  - precondition: Collision occurs and player confirms (R); Or automatic (water surface)
+  - state_change: Return to checkpoint behind nearest passed ring; Nose faces next target ring (G07); Speed restored to 60; Ring order progress maintained without regression; Reset count +1
+  - output: Count and determine per G05
+  - observable: respawn event (includes checkpoint ID, ring order, reset count, orientation)
+  - invalid_case: R invalid when no collision; Reset invalid during settlement/pause
+  - recovery: 11th collision → V02 Failure; Reset is the only recovery entry
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Collision Reset System → to_system=Ring Order Progress System; changed_state=Ring order does not regress after reset (passed rings maintained, current target ring unchanged), reset orientation points to next target ring; Verification method=state_before/after ring order comparison (ring order differential before/after reset = 0).
+- E02 from_system=Wind Field System → to_system=Flight Trajectory System; changed_state=Continuous crosswind alters trajectory after entering wind field zone (150±15 lateral shift in 10 seconds without correction), vertical component +25/sec inside airflow columns; Verification method=Trajectory differential sampling of same operation inside/outside wind zone.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Pass through 12 rings in order → Final settlement (display time used and reset count).
+- V02 Failure Condition: Resets exceed 10 times or 420 seconds timeout → Failure settlement (note current ring order and reason).
+- V03 Recovery Semantics: Collision returns to the checkpoint before the most recent ring to continue (ring order and timer are not reset); After failure judgment, one-click restart performs a full reset (seed reproduction).
+- V04 persistent_state: In-match (Ring order progress and reset count retained in-match; fully cleared on restart).
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—Key targets can be achieved through normal flight, or trigger V02 failure path to enter settlement; Restart on settlement screen is the final recovery outlet.
+- V05 persistent_state Lifecycle: Current action-level state settled immediately; Current match-level state (ring order/reset/timer) retained in-match, cleared on restart; No cross-match state.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: "Migratory Bird Festival" of the "Floating Archipelago"—Every year when monsoons shift, archipelago messengers pilot gliders along the 12-ring sky road to deliver the first letter of the new year to each island's lighthouse; The sky road passes through wind valleys and cloud columns, representing the highest tribute to pilot skill.
+- W02 Scene Location: The Archipelago Sky Road suspended above the sea of clouds—the takeoff platform stands on the cliff top of the first island, rings 1–4 are laid along the low-altitude island edges, rings 5–8 cross the wind valley (persistent crosswinds, dual air current columns), rings 9–12 ascend into narrow high-altitude rings, and the final ring hovers above the lighthouse on the last island.
+- W03 Player Identity and Current Mission Motivation: The player is a candidate messenger pilot for the archipelago, who must pass through all 12 rings in order within 420 seconds, with no more than 10 resets, to complete the first official delivery.
+- W04 Cost of Failure and Ending Expression: Timeout or exceeding reset limit = "Letter Delayed"—Lighthouse light dims, envelope swept away by wind (C03 Failure Imagery); Completing route = Lighthouse lights up, envelope delivered (C03 Victory Imagery).
+- W05 Narrative Source: Glider = Messenger Mail Glider (Biplane light aviation style); Ring-Passing = Suspended ring gates of the Archipelago Lighthouse Alliance; Airflow Columns = Rising warm currents of Wind Valley; Checkpoint Buoys = Rescue buoys of the Lighthouse Alliance. All original, no commercial work naming used.
+- W06 Visual Style and Color/Material: Bright sea-of-clouds illustration style; Main colors = Cloud White #F4F7F2, Mail-Wing Red #D9553F, Lighthouse Gold #E8B84B, Distant Island Cyan #6A9C8F; Materials include canvas wing surfaces, balsa wood fuselage, copper-colored ring frames, and semi-transparent wind lines.
+- W07 Environmental Atmosphere and Sound Language: High-altitude wind howl and distant seabird sounds as base; Sound effect language = Engine, wind lines, ring-passing cue, stall alarm, reset (F06 Frozen List); Mixing priority: Stall Alarm > Missed Ring Warning > Ring-Passing Cue > Engine > Wind Environment.
+- W08 Story Expression Method: C01 Opening explains Migratory Bird Festival and delivery task → Wind lines and ring gate pulses carry route progression during process → C03 Settlement dual imagery concludes; Narrative serves only as packaging, does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person chase camera, rear upper tail (distance 8 units, height 3 units, FOV 62°); Camera horizon tilts synchronously with roll (Roll information, G07); Smooth camera follow (damping 0.1); C key resets camera to direct rear; Camera does not enter island bodies; HUD does not obscure next target ring at 1920×1080, remains readable at 1280×720 (I03).
+- F02 Key Operation Camera Changes: Slight FOV +4° (0.3 sec) at moment of ring-passing; Medium amplitude shake for 0.3 sec on collision/reset; Camera sinks to follow during stall to express falling sensation; Can be disabled in settings (F09).
+- F03 Input and Latency: See I07 (≤100ms P95); hit-stop does not change timing standard.
+- F04 Persistent Environmental Effects: slow-moving sea of clouds, wind lines constantly drifting in wind zones (direction = crosswind direction), rising particles within air columns, mist from island-edge waterfalls, and breathing lights on checkpoint buoys; all are purely visual effects (hitboxes are independent).
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Lift-off | Trail expansion + Platform airflow particles | wind_swell (short) | Climb to cruise |
+| Ring-Passing | Ring gate pulsing halo + FOV +4° (0.3 sec) | ring_pass_chime | Pulse dissipates |
+| Missed Ring | Target ring number highlighted with orange frame + screen edge faint flash | ring_miss_warning | Pass next valid ring or reset |
+| Enter Wind Zone | Wind line density increase + HUD wind zone indicator | wind_zone_loop starts | Leave wind zone |
+| Enter Thermal Column | Rising particles wrap around fuselage | thermal_whoosh | Leave thermal column |
+| Stall Warning (≤45) | HUD speedometer turns yellow | stall_pre_warning | Speed recovers or stalls |
+| Stall (<40) | HUD red alert + camera dip + increased wind noise | stall_alarm | Speed ≥50 to recover |
+| Collision | Impact white flash + 0.3s medium shake + debris | crash_impact | Reset confirmation |
+| Reset | Fade out/in back to checkpoint + nose oriented toward target ring | reset_woosh | Reset complete |
+| Timeout/Defeat | Vignette + "TIME OUT / RETRY LIMIT" banner | timeout_alarm | Enter defeat settlement |
+| Settlement | C03 plays (dual imagery) + settlement panel | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (11 one_shot + 3 ambient loops, all frozen requirements): wind_swell, ring_pass_chime, ring_miss_warning, stall_pre_warning, stall_alarm, thermal_whoosh, crash_impact, reset_woosh, timeout_alarm, victory_sting, defeat_sting (11 one_shot total); Ambient loops: wind_loop (high-altitude wind howl), wind_zone_loop (wind zone noise, intensity varies by position), engine_loop (Mail Wing aircraft engine, pitch varies with speed). No voiceover required.
+- F07 VFX Informational and Occlusion Constraints: Target ring highlight, wind line direction, and stall warning box are informational VFX and must be clearly distinguishable; Ring-pass pulse and trails must not occlude the next target ring or HUD; Non-settlement full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Ring-pass sound and pulse on same frame; Stall alarm sound and red alert on same frame; Reset sound and fade out/in on same frame; Wind zone sound and wind line density change on same frame.
+- F09 Screen Shake: Collision/Reset 0.3s medium amplitude (amplitude equivalent to 6 px); Ring pass 0.1s slight; Pause/Settlement cancels ongoing shake; Settings allow disabling (camera shake on/off).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Flight HUD (Speed/Ring Order/Timer/Reset Count/Stall Warning/Wind Zone Indicator/Attitude Angle Reading, see I03) → Pause Panel (Continue/Restart/Return/Settings) → Settlement Panel (Time, Ring Order, Reset Count, Rating; Enter to Restart); Key status icons used with text; Window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Migratory Bird Festival Takeoff (Opening, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, after clicking "Start" from title for the first time, before takeoff platform positioning
+  - Content and Character Scene: Sunrise over sea of clouds, island lighthouses lighting up sequentially, Messenger Mail Wing aircraft unfolding canvas wings on takeoff platform, camera sweeps from above lighthouse to directly behind platform
+  - Asset Correspondence: Mail Wing aircraft, ring gates, takeoff platform share source models with in-game assets
+  - Skippable: Esc/Enter to skip → Directly enter takeoff platform standby; Natural completion → Enter takeoff platform standby
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Key Ring Pass and Airflow Event (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once upon first entry into rising thermal column in current game (picture-in-picture, does not interrupt controls), max once per game
+  - Content and Character Scene: Fuselage lifted by rising particles, passing through pulse halo of wind valley ring gate, wind lines sweeping past camera from side
+  - Asset Correspondence: Mail Wing aircraft and ring gates share source
+  - Skippable: Esc/Enter to skip → Immediately return to flight view; Natural completion → Auto return
+  - State Consistency: Does not interrupt flight control; Game timer progresses normally during playback
+- C03 Route Result (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory Imagery = Final island lighthouse lights up, envelope delivered, Mail Wing aircraft circles tower; Defeat Imagery = Lighthouse light dims, envelope blown away by wind, aircraft stops beside checkpoint buoy
+  - Asset Correspondence: Mail Wing aircraft, ring gates, buoys share source models with in-game assets
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Player can pilot Mail Wing aircraft to complete takeoff and three route segments (M01–M03), pass 12 rings in order (M02), use thermal columns to climb and correct crosswind yaw (M03), reset after collision without reverting ring order (M04/E01), and complete delivery within 420 seconds (V01).
+- N02 Flow and Interface Abilities: Main menu, takeoff, three route segments, endpoint settlement, timeout/reset limit defeat, pause (including auto-pause on focus loss), and one-click restart all have real entry points.
+- N03 Presentation Abilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, F06 14 sound effects, F09 vibration and setting toggle.
+- N04 Input Scope: Keyboard is complete input method; Mouse is menu auxiliary; Gamepad/touch are presentational layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (11 one_shot + 3 ambient loops); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not route layout (ring positions/thermal columns/wind fields based on this spec L02 and seed); R conditions provide images/ reference images, N conditions have text descriptions only, evaluation must not add deduction items for N conditions lacking references.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_sky_glider_sketch.png | Messenger Mail Wing Aircraft | 3D_object image_to_3d |
+| images/ref_ring_gate_sketch.png | Suspended Ring Gate | 3D_object image_to_3d |
+| images/ref_scene_sky_islands_sketch.png | Floating Archipelago Sky Road | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling, runtime_complexity]
+  rationale: "In-game multi-system coupling: Collision reset→Ring order, Wind field→Trajectory two reproducible A→B edges (C2); Real-time 3D flight and continuous wind field judgment (B2); Ring order progress advances in-game (P1); Checkpoint reset without ring order reversion, stall self-recovery (R2); Full state visibility (H0)"
+  downgrade_boundary: "Downgrade to S if ordered ring passing and reset retention are removed (any ring pass counts, collision restarts)"
+  upgrade_boundary: "Upgrade to L-Regular if ring order progress or results persist across games and unlock new routes"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); Object task assets are: sky_glider, ring_gate_kit, thermal_column_marker, checkpoint_beacon, wind_stream_vane, takeoff_skydeck. Only one object allowed per item; Combined objects must be split into independent tasks.
+- motion: 1 item; Covers action: ring_bank_turn.
+- video/audio/mechanic/UI: 3/14/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

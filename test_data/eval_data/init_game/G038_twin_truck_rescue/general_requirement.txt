@@ -1,0 +1,312 @@
+# "Mountain Dual-Vehicle Rescue Transport" | Dual-End Cooperative Rescue Mechanism Input Specification
+
+```yaml
+case_id: G038
+base_case_id: G038
+title: Mountain Dual-Vehicle Rescue Transport
+category: Racing / Vehicle
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 2
+fixed_seed: 1038
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Mountain Dual-Vehicle Rescue Transport"; Version: mechanics-v3 (2026-10-11 Integrity Revision: absorbed yyy feedback—dual-vehicle role restructuring (tow truck + clearance truck), winch rope and towing, rockfall clearance and road restoration, rescue target state machine, host authority and join/disconnect/pause semantics, load differences in braking/suspension/steering, rockfall/dust/collision/mountain wind/cargo impact feedback, reference image binding and positive scope list); Running Engine: **Unity 2022.3 (URP Rendering Pipeline)**—Reason for selection: mature implementation of dual-end vehicle synchronization, complex mountain roads, and cargo/rope physics using Unity PhysX (wheeled vehicles/joints) and Netcode LAN sessions; Target Build: Windows 64-bit desktop package (one process per dual client); Reference Resolution 1920×1080; Camera: Third-person chase camera (local to each end); Input: Keyboard and Mouse; Build Startup: Open project in Unity 2022.3, build Windows executable, then start two processes separately, host creates room, client joins by room code.
+- Originality Boundary: All names, vehicles, cargo, mountains, copy, and art in this work must be original, without using names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanics Chapter > Route Examples > Generator Free Additions; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+- Multiplayer Acceptance Boundary: This test case must be accepted with **two real clients**; single-machine dual-client simulation is only for development diagnosis and evidence pre-check, and must not produce any formal multiplayer PASS. The parent_submetric structure for formal MULTIPLAYER_SESSION_SUCCESS_RATE / PEER_STATE_CONSISTENCY_DIFF metrics is not yet bound (contract gap, P0 registered), and is recorded as local diagnostic / UNKNOWN during formal evaluation runs.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Dual-end cooperative mountain rescue transport driving (Towing + Clearing dual responsibilities). Not single-player delivery, not racing competition, not open world.
+- S02 Core Loop in One Sentence: On-site transfer loading → Connect winch → Dual-road towing and clearing → Delivery → Cargo damage settlement.
+- S03 Flow: Create/Join and Role Assignment → On-site Transfer Phase (B transfers supplies, A connects winch) → Mountain Transport Phase (Stable/Dangerous roads parallel, rockfall clearing) → Convergence Delivery Phase (Settlement upon both vehicles arriving).
+- S04 Minimum Complete Flow: Create/Join, Role Preparation, Dual-vehicle Driving, Winch Connection, Rollover Reset, Rockfall Clearing, Delivery Interaction, Settlement, Restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Rollover reset (cargo damage counted, no rollback); rope reconnection; one-click restart on loss judgment; disconnection safe end on one end does not judge PASS; either end Esc to pause.
+- S06 Overview of In-Match Coupling Boundaries: Transfer Load System → Dual-Vehicle Control System (B's load and A's towing equivalent load change acceleration/steering parameters); Cargo Damage System → Delivery Settlement System (durability loss en route determines qualified pieces); Road State System → Towing Passage System (rockfall zones block dangerous roads, restored after clearance).
+
+## 2. Complete Core Loop and Stages [S07–S13]
+
+Complete Loop: Main Menu → Create Room/Join → Role Preparation → On-Site Transfer Segment → Mountain Transport Segment → Convergence Delivery Segment → Settlement → Restart/Return to Menu; Any gameplay phase can be paused by either end via Esc (dual-end synchronous freeze). The six elements for each stage are as follows (referencing corresponding rules in this spec §3–§7):
+
+- S07 Creation and Joining
+  - input: Host clicks "Create Room" (system generates room code); Client enters room code to "Join"
+  - precondition: Both clients started and versions match
+  - state_change: Room established, both parties enter room (lobby interface shows readiness status of both ends)
+  - feedback: Room code and peer readiness prompt (I03/F10)
+  - next_actions: Both ends enter → S08
+  - outcome: No gameplay state side effects; joining rejected with prompt if versions mismatch
+- S08 Role Division and Preparation
+  - input: Both ends select roles individually (A Tow Truck / B Clearance Truck, first-come-first-served, conflicts resolved by ascending client ID); click "Ready"
+  - precondition: Both ends in room
+  - state_change: Both ends marked ready; 3-second countdown synchronizes start after both ends are ready (seed=1038 distributed to both ends)
+  - feedback: Role assignment panel and readiness status (I03)
+  - next_actions: Both ends ready → S09
+  - outcome: Lock roles and route data, enter on-site transfer segment
+- S09 On-Site Transfer Segment (Loading Segment)
+  - input: B end drags transfer supplies (0–4 items, double confirmation required, I02); A end drives near stranded supply vehicle and presses E to connect winch (G07)
+  - precondition: Synchronous start completed, 8 supply items from stranded vehicle present
+  - state_change: B load changes weight → control parameters (G02); A connection puts rescue target into connected state (G08 state machine)
+  - feedback: Load snapshot and rope connection status displayed consistently on both ends (I03/F05)
+  - next_actions: Both confirm departure (each press Enter) → S10; Esc → S13
+  - outcome: Transfer and connection states saved as initial transport state for this match
+- S10 Mountain Transport Segment
+  - input: Dual-end driving (per §4 I01); B end holds E to clear obstacles in rockfall zones on dangerous road (G08); A end drives while towing
+  - precondition: Transfer segment completed; both vehicles can choose stable/dangerous road (M03)
+  - state_change: Towing load changes A acceleration (G02); rockfall zone blocked→clearing→cleared (G08); collision/fall deducts cargo durability per G03; rollover resets to nearest checkpoint via R
+  - feedback: Rope tension, dust, rockfall warning, peer arrival status (I03/F05)
+  - next_actions: Both vehicles arrive at delivery station → S11; 600 seconds exhausted → S12 (loss judgment); one end disconnects → S12 (safe end); Esc → S13
+  - outcome: Cargo damage and route records accumulate, waiting for both vehicles to arrive for settlement
+- S11 Convergence Delivery Segment
+  - input: Both ends press E at delivery station to deliver (idempotent)
+  - precondition: At least one vehicle arrived at delivery station; settlement only when both vehicles arrive (M06)
+  - state_change: First arriving end shows waiting; both vehicles arrive → settle qualified/damaged items one by one → determine V01/V02
+  - feedback: Delivery event and qualified item count (I03/F05)
+  - next_actions: Settlement → S12
+  - outcome: Total qualified items and cargo damage log finalized
+- S12 Settlement
+  - input: System settlement (V01 Success / V02 Failure or disconnection safe end)
+  - precondition: Both vehicles arrived for settlement, 600-second timeout, or one end disconnected
+  - state_change: Display each vehicle's route, item count, item-by-item durability, total qualified items; disconnection safe end displays "Session Interrupted"
+  - feedback: C03 Settlement Video (success/failure dual imagery, disconnection does not play victory imagery) + Settlement Panel
+  - next_actions: Enter to restart → S07 (new room); Return to Menu → Main Menu
+  - outcome: Judge and settle according to V01/V02; disconnected matches do not judge PASS (counted in session success rate statistics)
+- S13 Pause
+  - input: Either end presses Esc
+  - precondition: In any gameplay phase S09–S11
+  - state_change: Dual-end simulation, timing, and rope/rockfall states synchronously frozen (G06)
+  - feedback: Dual-end pause panel (Continue/Restart/Exit)
+  - next_actions: Both ends continue → return to original phase; Restart → S07
+  - outcome: After resumption, all timing accumulates continuously from the freeze point, consistent on both ends
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: Speed m/s, Distance m, Durability Points, Cargo counted by piece; Time uses game simulation seconds (frozen on pause).
+- G02 Vehicles and Load (Frozen Values for this Package): Two real clients each control 1 vehicle—A Tow Truck (winch towing, no cargo bed), B Clearance Truck (cargo bed load limit 4 items); Stranded Supply Vehicle 1 (rescue target, carrying 8 supply items). B Vehicle Load Coefficient—No-load acceleration 8 m/s², Full load 4 items 4 m/s², 2 items 6 m/s² (linear interpolation); Full load steering sensitivity is 70% of no-load, 2 items 85%. A Vehicle Towing—Towing equivalent load = target vehicle self-weight 2 items equivalent + target vehicle remaining supply items; Towing acceleration = 8/(1 + 0.5 × equivalent load items). Load oracle: B no-load 0→20 m/s takes 2.5 seconds, full load 5 seconds; A remaining 4 items (equivalent 6 items) towing acceleration 2 m/s² (0→20 m/s takes 10 seconds), B transfers 4 items then remaining 0 (equivalent 2 items) acceleration 4 m/s² (takes 5 seconds).
+- G03 Cargo Durability and Damage (Frozen Values for this Package): Each cargo item durability 100 (shared durability account between B vehicle cargo bed and target vehicle, follows the item); Collision impact ≥5 m/s deducts 10 per item, ≥10 m/s deducts 30 per item; Rollover fall (landing after >2 meters off ground) deducts 20 per item; At delivery, durability ≥60 counts as qualified item, <60 counts as damaged item.
+- G04 Routes (Frozen Values for this Package): Loading Point → Delivery Station share start/end points; Stable Road detour 1200 meters (flat wide road); Dangerous Road shortcut 800 meters (narrow bends + gravel speed bumps + 3 rockfall zones); Both vehicles can choose routes independently; Section checkpoints every 200 meters (for rollover reset).
+- G05 Judgment and Independent Oracle (Frozen Values for this Package): Cargo damage oracle—Full load B vehicle hits rock wall at 12 m/s (impact ≥10), 4 items each deduct 30, durability 100→70, all 4 items qualified at delivery (70≥60); After another cliff fall (each deducts another 20), durability 50, all 4 items become damaged at delivery. Time limit **600 seconds**; Both vehicles arrive and total qualified items **≥6** judges win; Qualified <6 or timeout judges loss; Repeated delivery interactions do not score repeatedly (idempotent).
+- G06 Disconnect, Pause, and Sync (Frozen values in this package): Host is the authoritative end (60 Hz simulation, state snapshots sent at 10 Hz); one side disconnects → session ends safely (not judged as PASS, no crash), counted in session success rate; either side pressing Esc pauses and freezes simulation and timing on both ends (only authoritative end has authoritative timing); concurrent interactions by both ends on the same target in the same frame are adjudicated by ascending client ID (A before B); fixed_seed=1038 freezes gravel distribution, rockfall zone locations, and weather effects.
+- G07 Winch and Rope (frozen values for this package): When Vehicle A is ≤8 meters from the target vehicle, press E to connect the winch (connection takes 1 second); maximum rope length is 12 meters—when the distance between the two vehicles exceeds 12 meters, rope tension exceeds the limit and triggers a rope break event (connection disconnects, target vehicle remains in place, can drive closer to reconnect); during towing, a distance of 8–12 meters is the safe range; rope status (slack/taut/critical) is visible on both ends.
+- G08 Rockfall Clearance and Road Restoration (Frozen Values for this Package): 3 rockfall zones on dangerous road (positions frozen by seed=1038), initial state blocked (physically blocks all vehicles); B clearance truck drives to adjacent position of rockfall zone and holds E for 5 seconds → clearing → cleared (road restored, all vehicles can pass); A tow truck cannot clear obstacles; Clearing interruption (release E) retains progress but slowly decays (press again within 2 seconds to continue).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: W/A/S/D = Driving; Space = Handbrake; E = Interaction (connect winch/deliver/clear obstacles); R = Confirm rollover reset; Esc = Pause; Settlement interface Enter = Restart.
+- I02 Input Semantic Boundary: Interactions not involving own vehicle are invalid; B end transfer requires 1 confirmation from each side to take effect (unilateral dragging is invalid); A cannot clear obstacles, B cannot connect winch; Cannot drive before confirming rollover; Inputs invalid during pause/settlement.
+- I03 Dual-end HUD: Own Vehicle Load, Per-item Cargo Durability, Route Hint, Opponent Arrival Status (waiting/delivered), Rope Status (Slack/Tense/Critical/Broken), Rockfall Area Status (blocked/clearing/cleared count 0–3).
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; Gameplay keys do not leak through when panels are open; Same-frame multiple inputs adjudicated concurrently per G06.
+- I05 Focus and Click-Through Rules: Clicking canvas captures input focus; Panel layer blocks click-through; Window loss of focus automatically pauses (dual-end synchronous).
+- I06 UI States That Must Be Displayed: Own Vehicle Role (A/B), Remaining Time (600 seconds), Estimated Qualified Items, Own Vehicle Load and Durability Table, Opponent Status, Rope and Rockfall Area Status (see I03).
+- I07 Input Latency Target: Local key press to visible vehicle feedback ≤100 milliseconds (P95 per end, ≥30 samples per input type; network round-trip not deducted from local input latency).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated objects: Tow Truck A x1, Recovery Truck B x1, Stranded Supply Vehicle x1 (rescue target), Supply Crates x8, Winch Rope Device x1, Rockfall Piles x3, Cliff Face/Gravel, Loading Point and Delivery Station, Road Section Checkpoint Markers, Dual-end HUD.
+- L02 Level (Frozen Layout): Single mountain map (shared start/end points + stable/dangerous dual roads); Gravel distribution, positions of 3 rockfall zones, and weather performance frozen by seed=1038; Stable Road 1200 meters / Dangerous Road 800 meters, one checkpoint every 200 meters.
+- L03 Target Objects/Interactive Objects/Scene/UI Objects: Interface elements (Lobby/HUD/Settlement Panel) and interactive objects (winch connection judgment body, rope physics constraint, rockfall zone blocker and clearance progress body, delivery station trigger body, checkpoint) cited in this spec §3–§7 exist by category and are accessible at runtime; Collisions and blocking are constructed by engine physics bodies, decorative models must not replace judgment bodies; Quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Role Division and Transfer Load (Main Mechanism)
+  - input: Lobby role selection (player) + B end drag transfer (double confirmation, I02)
+  - precondition: Both parties in room and roles assigned; target vehicle present and B cargo bed not full during transfer
+  - state_change: B load changes weight → changes acceleration/steering parameters; A towing equivalent load changes in real-time with target vehicle remaining items
+  - output: Settle control parameters for both vehicles per G02
+  - observable: Load snapshot (item count per vehicle, target vehicle remaining items) and control parameter differential events
+  - invalid_case: Transfer confirmed by only one side is ineffective; Transfer rejected after B cargo bed full with 4 items; A has no transfer permission
+  - recovery: Can be withdrawn before transfer confirmation; one-click restart after a negative judgment performs a full reset
+- M02 Cargo Damage
+  - input: Collision/rollover fall (system)
+  - precondition: Cargo is in the vehicle (B cargo bed or target vehicle)
+  - state_change: Deduct cargo durability based on impact level; settle as qualified/damaged upon delivery
+  - output: Settle durability according to G03
+  - observable: Cargo damage events (impact value, deduction, remaining durability, vehicle holding cargo) and durability logs
+  - invalid_case: Contact at speed <5 m/s does not deduct durability; physics are frozen during pause
+  - recovery: Durability is not recoverable; rollover reset does not revert deducted cargo damage
+- M03 Route Selection
+  - input: Entering a fork (driving)
+  - precondition: Transport segment in progress
+  - state_change: Stable route is longer (safe) vs. dangerous route is shorter (rockfall zone blockage, cargo damage risk); two vehicles can take different routes (A towing and B carrying cargo can split up)
+  - output: Record route mileage according to G04
+  - observable: Route record events (vehicle, route, mileage)
+  - invalid_case: Cannot force through when the dangerous route rockfall zone is blocked (physical blockage)
+  - recovery: If mistakenly entering the dangerous route, reverse back to the fork or wait for B to clear obstacles
+- M04 Winch Towing and Ropes
+  - input: A side presses E to connect/target vehicle follows (system physics)
+  - precondition: Distance from A to target vehicle ≤8 meters and not connected
+  - state_change: After connection, target vehicle enters connected→towing; if distance >12 meters during towing, trigger rope break event (connection_broken, target vehicle stays in place)
+  - output: Tow with acceleration according to G02; determine rope break according to G07
+  - observable: Connection/rope break events (including distance and tension level), target vehicle position logs
+  - invalid_case: Repeatedly pressing E during connection has no effect; pressing E on B side cannot connect the winch
+  - recovery: After rope break, A drives close again within ≤8 meters to reconnect (1 second); target vehicle retains all states in place
+- M05 Rockfall Clearance and Road Restoration
+  - input: B side holds E (clear obstacles)
+  - precondition: B is adjacent to the rockfall zone and the rockfall zone status is blocked or clearing
+  - state_change: blocked→clearing (5-second progress, interruption preserves progress, re-pressing within 2 seconds resumes)→cleared; after cleared the road is restored to all vehicles
+  - output: Update road status according to G08
+  - observable: Rockfall zone status events (zone ID, status, progress) and road restoration events
+  - invalid_case: Clearing obstacles on A side is invalid; already cleared zones cannot be cleared again
+  - recovery: Progress is retained if clearing is interrupted; negative judgment restart restores the initial state of 3 blocked zones
+- M06 Delivery Idempotency and Disconnection Safety
+  - input: Delivery station interaction/session disconnect
+  - precondition: Both vehicles enter the delivery station range; or one side disconnects during the session
+  - state_change: Settlement occurs only when both vehicles arrive; repeated interactions do not score repeatedly; one side disconnects→safe end, no PASS judgment
+  - output: Settle qualified items and win/loss according to G05
+  - observable: Delivery events (idempotency flag) and consistent settlement summary for both ends
+  - invalid_case: If only one vehicle arrives first, repeatedly pressing E only shows waiting, no settlement
+  - recovery: Disconnected matches are not judged as PASS; one-click restart from the settlement screen (new room)
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Transfer Load System → to_system=Dual-Vehicle Control System; changed_state=B's loaded item count real-time changes its acceleration and steering sensitivity (empty load 8/100% vs. full load 4/70%), while the target vehicle's remaining item count changes A's towing equivalent load (remaining 4 items→acceleration 2, empty→4); verification method=same segment dual-state acceleration sampling (state_before/after control parameters) + A's acceleration difference before and after B's transfer.
+- E02 from_system=Cargo Damage System → to_system=Delivery Settlement System; changed_state=Durability deduction en route determines qualified/damaged item count and final judgment upon delivery; verification method=cargo damage event logs→item-by-item durability reconciliation upon delivery.
+- E03 from_system=Road Status System → to_system=Towing Passage System; changed_state=Dangerous route rockfall zone blocked physically blocks A's towing passage, restored after B clears obstacles to cleared; verification method=blocked state A collision stop event→clearing progress→cleared state A passage event flow.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Both vehicles arrive at the delivery station within 600 seconds and total qualified items ≥6 → Victory settlement (displays each vehicle's route, item count, and per-item durability).
+- V02 Failure Condition: Qualified items <6 or timeout → Failure settlement; one side disconnects → safe end, not judged as PASS (no win/loss recorded, counted in session success rate).
+- V03 Recovery Semantics: Rollover presses R to reset to the nearest road segment checkpoint (cargo damage counted, load retained, timer continues); reconnect broken rope; judgment of loss allows one-click restart with full reset (seed reproduction).
+- V04 persistent_state: In-match (load/cargo damage/delivery/rockfall zone status retained in-match; full clear on restart).
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives can be achieved through normal operations (take the stable route or clear obstacles if the dangerous route is blocked), or trigger the V02 failure path to enter settlement; restart from the settlement screen is the final recovery outlet.
+- V05 persistent_state Lifecycle: Current action-level states are settled immediately; current match-level states (load/cargo damage/road status) are retained in-match and cleared on restart; no cross-match states.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The logistics era of the "Yunling Road" Rescue Alliance — flash floods and rockfalls cause accidents on the Yunling Ancient Road year-round; two-vehicle rescue teams (towing + clearance) are the last guarantee for the mountain supply lifeline.
+- W02 Scenario Location: A section of the Yunling Ancient Road—loading point at the foot-of-mountain camp, delivery station beyond the pass; stable route winds along the river valley for 1200 meters, dangerous route cuts through the canyon for 800 meters, with 3 rockfall zones between narrow bends; checkpoint every 200 meters.
+- W03 Player Identity and Current Mission Motivation: Two players are respectively Driver A (Tow Truck/Winch Operator) and Driver B (Clearance Truck/Transfer Operator) — a truck carrying 8 rescue supplies has broken down and is stranded on the ancient road. It must be towed to the delivery station within 600 seconds, with at least 6 supplies intact.
+- W04 Failure Cost and Ending Expression: Timeout or insufficient qualified items = "Supplies Stranded"—night falls in the valley, camp lights dim (C03 failure imagery); successful rescue = delivery station lights on, supplies stored (C03 victory imagery).
+- W05 Narrative Source: Vehicle A = winch tow truck with orange-white livery; Vehicle B = obstacle clearance truck with cargo bed and rock drilling tool rack; stranded supply vehicle = broken-down mountain supply truck; rockfall zones = collapsed sections of weathered canyon walls. All original, no commercial work names used.
+- W06 Visual Style and Color Materials: Mountain engineering rescue style; Primary colors = Rock Brown #7A6A5A, Rescue Orange #E4762C, Valley Cyan #5E8C6A, Steel Gray #4A4F55; Materials are weathered rock, roll cage steel, canvas cargo covers, and wet gravel.
+- W07 Environmental Atmosphere and Sound Language: Mountain wind and rolling gravel as base; sound effect language = dual engines, winch, ropes, rockfalls, collisions, communication prompts, delivery (F06 frozen list); mixing priority: Communication/Alarms > Rockfalls/Rope Breaks > Collisions > Engines > Mountain Wind Ambient.
+- W08 Storytelling Method: C01 opening explains being stranded and dual-vehicle division of labor → rope tension and rockfall warnings carry collaborative tension during the process → C03 settlement dual imagery conclusion; narrative is only packaging, does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person chase camera for each end, follow distance 7 meters, height 2.8 meters, FOV 62°; camera pulls out to 9 meters when A is towing to include the target vehicle; C key resets camera; camera does not enter rock bodies; HUD does not obstruct the forward view at 1920×1080, remains readable at 1280×720 (I06).
+- F02 Key Operation Camera Changes: Collision/cliff fall 0.3 seconds medium amplitude vibration; rope break instant 0.25 seconds short vibration + camera flicks glance toward target vehicle; rockfall zone clearance completion 0.2 seconds light vibration; setting can be disabled (F09).
+- F03 Input and Latency: See I07 (≤100ms local P95); frame stutter does not change timing metrics.
+- F04 Persistent Environmental Effects: Mountain wind dust mist, distant mountain clouds, fine debris rolling down gravel slopes, checkpoint flags fluttering; all purely presentational layer.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Sync Start Countdown | Dual-end 3-2-1 numbers | countdown_beep (dual-end sync) | Start instant |
+| Winch Connection | Rope tightening effect + connection confirmation icon | winch_cable_creak | Connection complete (1 second) |
+| Rope Tension/Critical | Rope color gradient yellow→red | winch_cable_creak (intensity level) | Return to safe range |
+| Rope Break | Rope snap whip effect + 0.25 seconds short vibration | cable_snap | Rope break event end |
+| Transfer Confirmation | Supply crate flies from target vehicle into B cargo bed (1 second) | cargo_transfer | Loading complete |
+| Collision/Cliff Fall | Dust burst + cargo shake + 0.3 seconds medium vibration | collision_crash | 0.3 seconds end |
+| Rockfall Zone Blocked | Yellow-black warning tape + rock pile blockage | rockfall_rumble (triggered at close range) | Clearance complete or leave |
+| Clearing in Progress | Rock drilling sparks and flying debris (progress ring 5 seconds) | rock_clearing (follows progress) | cleared |
+| Road Restored | Warning tape removed + dust mist disperses | road_cleared | Warning tape disappears |
+| Opponent Arrives at Delivery Station | Opponent status icon waiting→delivered | radio_chime | Both ends arrive |
+| Settlement | C03 plays (dual imagery) + settlement panel | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (11 one_shot + 3 ambient loops, all frozen requirements): countdown_beep, winch_cable_creak, cable_snap, cargo_transfer, collision_crash, rockfall_rumble, rock_clearing, road_cleared, radio_chime, victory_sting, defeat_sting (total 11 one_shot); ambient loops: engine_tractor_loop (A), engine_recovery_loop (B), mountain_wind_loop (mountain wind). No voiceover requirements (communication prompts expressed via prompt sounds).
+- F07 VFX Information and Occlusion Constraints: Rope tension color change, rockfall zone warning tape, clearing progress ring, opponent status icons are informational VFX, must be clearly distinguishable; dust/debris particles must not occlude HUD or forward view; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Winch sound and tightening effect same frame; rope break sound and whip effect same frame; clearing sound and sparks same frame; arrival prompt sound and icon same frame.
+- F09 Screen Shake: Collision/cliff fall 0.3 seconds medium amplitude (6 px equivalent); rope break 0.25 seconds short vibration; pause/settlement cancels ongoing vibrations; setting can be disabled (each end sets independently).
+- F10 Frontend Interface: Main Menu (Create/Join/Exit) → Lobby (Room Code, Role Selection, Ready, Opponent Ready) → Driving HUD (Role/Countdown/Load/Durability Bar/Rope/Rockfall Zone/Opponent Status, see I03/I06) → Pause Panel (Continue/Restart/Exit) → Settlement Panel (Each vehicle's route, item count, item-by-item durability, total qualified, rating; Enter to restart); key status icons combined with text; window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Rescue Departure (Opening, 7 seconds, 1280×720@24fps)
+  - Trigger Timing: Before sync start countdown when both ends are ready, once per match (played same frame on both ends)
+  - Content and Character Scene: Morning mist at foot-of-mountain camp, stranded supply vehicle with hazard lights on parked in canyon, A tow truck winch ready, B clearance truck driving toward rockfall zone, camera dives from pass to dual-vehicle convergence
+  - Asset Correspondence: Dual trucks, stranded vehicle, rockfall piles share source with in-game models
+  - Skippable: Esc/Enter skips → directly enters countdown; Natural completion → enters countdown
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Dual-Vehicle Collaboration and Road Events (Event, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once when the first rockfall zone is cleared in this match (road restoration event) (picture-in-picture, does not interrupt operation), max once per match
+  - Content and Character Scene: B clearance truck drills through rockfall, debris flies, warning tape removed, A tow truck drags supply vehicle through the opened narrow bend
+  - Asset Correspondence: Dual trucks, rockfall piles share source with in-game models
+  - Skippable: Esc/Enter to skip → immediately return to driving view; natural completion → auto return
+  - State Consistency: Does not interrupt driving control; game timer progresses normally during playback
+- C03 Rescue Result (Ending, 7 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match before settlement panel appears when V01/V02 is met (does not play victory imagery for safe end due to disconnection)
+  - Content and Character Scene: Victory imagery = delivery station lights on, supply crates stored, dual vehicles honk; Failure imagery = valley nightfall, camp lights dim, supply crates stranded in place
+  - Asset Correspondence: Supply crates, delivery station, dual trucks share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Dual-end players can divide labor (towing/clearance), transfer loading (M01), winch towing and rope break reconnection (M04), clear rockfalls to restore roads (M05), split routes to reach delivery (M03/M06), rescuing ≥6 qualified supply items within 600 seconds (V01).
+- N02 Process and Interface Abilities: Create/join room, role selection and ready, sync start, dual-end HUD (rope/rockfall zone/opponent status), pause (dual-end sync), settlement and one-click restart all have real entry points.
+- N03 Presentation Abilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, F06 14 sound effects, F09 vibration and setting toggle.
+- N04 Input Scope: Keyboard is the complete input method; mouse is menu assistance; controller/touch are presentational layer extensions, not included in acceptance denominator; local input for each end.
+- N05 Audio Scope: F06 frozen sound effect list (11 one_shot + 3 ambient loops); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportion of corresponding assets, not map layout (dual routes/rockfall zones/checkpoints based on this spec L02 and seed); R conditions provide images/ reference images, N conditions have only text descriptions, evaluation must not add deduction items because N conditions lack references.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_rescue_truck_a_sketch.png | A Tow Truck | 3D_object image_to_3d |
+| images/ref_rescue_truck_b_sketch.png | B Clearance Truck | 3D_object image_to_3d |
+| images/ref_supply_crate_sketch.png | Rescue Supply Crate | 3D_object image_to_3d |
+| images/ref_scene_mountain_road_sketch.png | Yunling Ancient Road | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-match multi-system coupling: Transfer Load→Dual-Vehicle Control, Cargo Damage→Delivery, Road Status→Towing Passage three reproducible A→B edges (C2); Dual-vehicle real-time driving + rope physics + rockfall clearance concurrency (B2); Load/Cargo Damage/Road Status retained in-match (P1); Rollover checkpoint reset and cargo damage not reverted, rope break reconnection, clearing interruption continuation (R2); Dual-end state consistency visible (H0)"
+  downgrade_boundary: "Removing dual-end collaboration and load/cargo damage/road coupling (single vehicle fixed cargo no damage direct delivery) downgrades to S"
+  upgrade_boundary: "If transport performance is retained across matches and unlocks vehicles or routes, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: tractor_truck_a, recovery_truck_b, supply_crate_set, trapped_supply_vehicle, winch_cable_unit, rockfall_pile, delivery_station, checkpoint_marker, mountain_signpost. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 1 item; covers action: winch_pull.
+- video/audio/mechanic/UI: 3/14/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

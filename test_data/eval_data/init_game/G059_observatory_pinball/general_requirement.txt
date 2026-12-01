@@ -1,0 +1,273 @@
+# Miniature Observatory Physical Pinball｜Mechanism Multiplier Pinball Mechanics Input Specification
+
+```yaml
+case_id: G059
+base_case_id: G059
+title: Miniature Observatory Physical Pinball
+category: Sports / Rhythm / Physics
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1059
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: Miniature Observatory Physical Pinball; Version: mechanics-v3 (2026-10-11 completeness revision: added same-frame multiball out-of-bounds and continuous-collision rules, camera bounds, world setting, presentation feedback, and video and positive-scope checklists); Runtime engine: **Unity 2022.3 (URP render pipeline)** (spec, rubric, and asset task JSONL engine fields kept consistent); Input method: keyboard and mouse.
+- Originality boundary: All names, pinball tables, mechanisms, copy, and art in this work must be original; do not use the names, themed tables, or designs of any commercial work.
+- Rule precedence: global values and rules in this file ＞ mechanics chapters ＞ pinball table instances ＞ generator free supplements; unspecified values may be used as explicitly labeled configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-table physical pinball arcade. Capabilities included in this test case: Frozen table layout, three mechanism chains and multiplier, multiball state and ball icons, same-frame out-of-bounds merge settlement, stable continuous collisions, two-level camera, opening/multiball/settlement videos.
+- S02 Core Loop in One Sentence: Launch eject → Flipper control → Mechanism trigger → Multiplier accumulation → Multiball management → Out-of-bounds recovery → Settlement.
+- S03 Process: Single-ball warm-up phase (multiplier starts) → Mechanism chain phase (increase multiplier in order) → Multiball climax phase (unlock multiball) → Settlement upon ball exhaustion.
+- S04 Minimum Complete Process: Launch, left/right flippers, mechanism targets, multiplier display, out-of-bounds recovery, settlement, and restart must all exist with real entry points.
+- S05 Failure recovery entry points: single ball pocketed with launch chances remaining→automatically launch a new ball to continue; ball count exhausted→1-key restart; Esc to pause.
+- S06 Coupling edges of this round at a glance: mechanism order system→multiplier scoring system (raise the multiplier in order, reset the group chain when out of order); multiball state system→out-of-bounds recovery system (recover ball by ball under multiball, same-frame out-of-bounds are merged and consume 1 chance).
+
+## 2. Complete Core Loop and Phases [S06–S10]
+
+Full Cycle: Startup and title → single-ball warm-up → mechanism chain → multiball climax → settlement when ball count is exhausted → restart/return. The six elements of each stage are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build passes startup and the table is frozen per seed=1059
+  - state_change: Enter "Title" state; trigger opening video per §10 C01 on first entry
+  - feedback: Title screen presented per §9 F10 (target line 10000 goal)
+  - next_actions: Enter the "single-ball warm-up stage"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Single-Ball Warm-up Stage
+  - input: Space to charge and launch, left/right Shift flippers, scroll wheel to zoom, Esc to pause (triggering party: player)
+  - precondition: Launch chances >0 and no ball on the table
+  - state_change: Launched into the table; multiplier starts at ×1; A/B/C group chains available
+  - feedback: Starlight trail and impact feedback presented per §9 F05
+  - next_actions: Complete any group in order → multiplier +1 → "mechanism chain stage" rhythm
+  - outcome: Score and multiplier accumulate within the round
+- S08 Mechanism Chain Stage
+  - input: Flipper control (triggering party: player)
+  - precondition: Ball is on the table
+  - state_change: A1→A2→A3 / B1→B2 / C1→C2→C3 advance in order; out-of-order hits reset that group chain (multiplier does not regress)
+  - feedback: Group chain progress lights and multiplier jump feedback
+  - next_actions: Complete group C → unlock multiball → "multiball climax stage" (play C02 first)
+  - outcome: Multiplier and score accumulate continuously
+- S09 Multiball Climax Stage
+  - input: Flipper control (triggering party: player)
+  - precondition: Group C complete, +2 balls enter
+  - state_change: Each ball has independent physics and scoring; recover balls one by one with ball identifiers; same-frame multiball out-of-bounds settle per G07 merged rules
+  - feedback: Multiball starlight and all machine lights fully lit
+  - next_actions: Chances reach 0 → "settlement" (play C03 first)
+  - outcome: Determined per V01/V02
+- S10 Settlement
+  - input: Enter = Restart / Esc = Return to Title (Trigger: Player)
+  - precondition: Launch chances reach 0
+  - state_change: Enter the "settlement" state; physics frozen
+  - feedback: Settlement panel shows total score, highest multiplier, and multiball duration
+  - next_actions: Restart (full clear) or Return
+  - outcome: No cross-match writes
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified scale: score counted by points, multiplier by multiple, balls by count; time uses game simulation seconds (frozen while paused).
+- G02 Pinball table and physics (values frozen in this package): a single observatory pinball table (slanted surface, original design); 1 left and 1 right flipper each, top launch rail; pinball diameter 2.7 cm scaled proportionally; gravity component along the table surface fixed. High-speed collision reliability red line: at any speed the pinball must not clip through flippers/targets/side walls (collision samples exported, zero clipping events); ≥3 consecutive collisions within a single physics step must still settle stably (use continuous collision detection or sub-stepping, samples exported with zero clipping and zero stalls).
+- G03 Mechanism order and multiplier (values frozen in this package): 3 mechanism groups — A planetary orbit (targets A1→A2→A3 in order), B star chart (B1→B2 in order), C comet (C1→C2→C3 in order); completing any group in order → multiplier +1 (cap ×5); out-of-order hit within a group → that group chain resets (multiplier unchanged); completing group C → unlock multiball (+2 balls).
+- G04 Scoring (values frozen in this package): each target hit scores base 100 × current multiplier; completing a group chain instantly adds 500 × multiplier at that moment; entering the return channel scores 250 × multiplier; total score ＝ weighted sum of events, reconciliation tolerance 0; target line 10000 points.
+- G05 Ball count and out-of-bounds (values frozen in this package): initial launch chances 3; single ball pocketed (no other ball on the table) → chance −1; under multiball, ball-by-ball out-of-bounds only recovers that ball and does not consume a chance; chances reach 0 with score below the target → failure settlement.
+- G06 Judgment and Independent Oracle (Frozen Values in This Package): Scoring Oracle—Hit A1→A2→A3 in order (multiplier ×1 period): 100×3＝300 points, plus 500 for completing the chain → Total 800 points and multiplier rises to ×2, subsequent hits counted at ×2; any deviation in reconciliation results in FAIL. Multiball Oracle—When two balls are in play, 1 ball drains (expected launch chance unchanged, other ball continues); single ball drains (expected chance −1). Launch shot charged by Space (charge 0.5–1.0 seconds linearly maps to launch power). Esc pauses and freezes physics and timing; fixed_seed=1059 freezes playfield perturbation sequence (reproducible launches); window loss of focus automatically pauses.
+- G07 Same-frame multiball out-of-bounds (values frozen in this package): multiple balls go out of bounds simultaneously within the same physics step — recover ball by ball and record each recovery event separately (including ball identifier); if after that step no ball remains on the table and launch chances >0 → the out-of-bounds in that step are merged and treated as a single "pocket event", consuming only 1 launch chance (not deducted per ball count); oracle: two balls out of bounds in the same frame with no third ball on the table → chance −1 (not −2); chances are never negative at any time.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and mouse: left Shift／Z＝left flipper; right Shift／／＝right flipper; Space＝launch charge; Esc＝pause; Enter on the settlement screen＝restart.
+- I02 Input semantic boundaries: charging is invalid when no ball is on the launch rail; input is invalid during pause/settlement; flipper keys use held-state semantics.
+- I03 No gamepad requirement; score, multiplier, remaining launch chances, group chain progress, and balls on table must be persistently displayed.
+- I04 Input priority: pause and settlement states block all gameplay input; left and right flippers are both valid in the same frame; launching is available only when a ball is on the launch rail.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI must display: score, multiplier, launch chances, group chain progress (groups A/B/C), balls on table; see the rubric for the HUD cross-reference.
+- I07 Input latency targets: flipper press-to-lift feedback ≤ 30 milliseconds (critical to pinball feel); launch charge sampling ≤ 50 milliseconds.
+
+## 5. Pinball Table and Content List [L01–L04]
+
+- L01 Generated Objects: 1 Pinball Machine (original design), 8 Targets (A×3, B×2, C×3), Left/Right Flippers, Launch Track, Return Channel, HUD (Score/Multiplier/Chances/Chain Progress/Ball Count).
+- L02 Level: single table surface; target layout fixed, table disturbance sequence frozen by seed=1059, no random expansion.
+- L03 Target objects/interactive objects/scenes/UI objects: the interface elements referenced in §3–§9 of this spec (title/HUD/settlement/pause/video playback layer) and the interactive objects exist by category and are enterable at runtime; quantities and properties follow L01/L02 and the G series.
+- L04 Frozen requirements vs implementation defaults vs generation freedom: values and quantities explicitly written in this spec are frozen requirements; table decorations and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation default values must be explicitly labeled and conform to the core mechanics.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Flippers and collisions (main mechanic)
+  - input: Left/right flipper keys
+  - precondition: in the playing state (not paused/settlement)
+  - state_change: Flipper raising changes collision rebound; high-speed collisions do not pass through; ≥3 consecutive collisions in a single step settle stably (G02)
+  - observable: Collision sample stream (including ball identifier, velocity, normal, contact point; zero clipping events)
+  - invalid_case: Flippers frozen during pause
+  - recovery：—
+- M02 Mechanism order and multiplier
+  - input: Pinball hits target (system)
+  - precondition: Ball is in contact with the target collider
+  - state_change: Advance in order within a group, reset when out of order; completing a group chain gives multiplier +1 (≤×5)
+  - observable: Mechanism order events (including ball identifier and target ID) and multiplier state changes
+  - invalid_case: Out-of-order hits grant no score and no multiplier increase
+  - recovery: Complete that group chain in order again
+- M03 Multiball state
+  - input: Complete group C mechanism (system)
+  - precondition: Group C chain complete and not currently in multiball
+  - state_change: +2 balls enter, each with independent physics, independent scoring, and independent ball identifiers
+  - observable: Multiball count and ball-by-ball recovery events (with ball identifiers)
+  - invalid_case: Repeatedly completing group C does not add balls again (outside the multiplier period)
+  - recovery: Recover balls one by one until single ball/zero balls
+- M04 Out-of-bounds and scoring
+  - input: Ball pocketed／ball count exhausted (system)
+  - precondition: Ball crosses the out-of-bounds detection line
+  - state_change: Recover ball by ball; single ball pocketed consumes a launch chance; same-frame multiball out-of-bounds merged per G07 consuming 1 chance; chances reach 0 → settlement
+  - observable: Scoring ledger (weighted sum of events) and launch chance ledger (including same-frame merge event fields)
+  - invalid_case: No further launch when chances are 0
+  - recovery: On loss, 1-key restart
+- M05 Camera and framing
+  - input: Scroll wheel zoom (player)
+  - precondition: In gameplay state
+  - state_change: 1.0×/1.3× two zoom levels (table center as anchor); cannot pan beyond table boundaries; keep full table view during multiball (do not follow a single ball)
+  - observable: Zoom level events; full-view assertion (all four corners visible during multiball)
+  - invalid_case: Zoom does not change judging or physics
+  - recovery：—
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=mechanism order system → to_system=multiplier scoring system; changed_state=completing a group chain in order raises the multiplier +1, after which each hit scores at the new multiplier; out-of-order resets the group chain but does not regress the multiplier; verification method=three-way cross-reference of mechanism order events→multiplier state→scoring ledger (state_before/after).
+- E02 from_system=multiball state system → to_system=out-of-bounds recovery system; changed_state=when balls on table ≥2, pocketing only recovers that ball and launch chances are unchanged; only single-ball pocketing gives chance −1; same-frame multiball out-of-bounds merged consuming 1 (G07); verification method=cross-reference launch chance ledgers for the three pocketing scenarios: multiball/single ball/same frame.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Total score ≥10000 when balls run out → Victory settlement (display total score, highest multiplier, multiball duration).
+- V02 Failure Condition: Launch chances reach zero and total score <10000 → Failure settlement.
+- V03 Recovery Semantics: Single ball drains with remaining chances → Auto-launch new ball to continue (multiplier and score retained); Loss triggers one-key restart with full reset (seed reproduction).
+- V04 persistent_state: within the round (multiplier/ball count/score retained within the round; restart fully clears).
+- V05 persistent_state lifecycle: Current action-level state settles immediately; current run-level state is retained in-match and cleared on restart; there is no cross-run retained state.
+- V06 Soft-lock and unreachable handling: no soft-lock — launch chances exhausted necessarily lead to settlement; a ball stuck (near-zero velocity and outside judging zones) for more than 5 seconds triggers automatic micro-perturbation reset (defect tolerance, sampled and recorded).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and era setting: a fictional brass astronomical era; an old craftsman of the "Star Vault Observatory" moved a lifetime of observed star charts into a pinball machine, letting visitors "run" his starry sky with pinballs.
+- W02 Scene Location: The exhibition hall of the Starry Dome Observatory—a single observatory-themed pinball table (tilted playfield, star trail light strips, brass flippers).
+- W03 Player identity and current task: the player is a visitor to the observatory; current task: light up the three mechanism groups — planetary orbit, star chart, and comet — in order, unlock "Starfield Multiball", and push toward the observation record of 10000 points.
+- W04 Failure cost and ending expression: chances exhausted without hitting the target ＝ "Record Unbroken" (loss copy); upon hitting the target, C03 presents the full starry light band and the observation record title.
+- W05 Narrative source: the three mechanism groups ＝ the old craftsman's three observation notes (planetary orbit/star chart/comet); multiball ＝ the "stars shine together" moment; return channel ＝ strolling the gallery among stars. All original.
+- W06 Visual Style and Color/Material: Pinball machine style with brass and deep blue starry sky; Main colors = Brass Gold (#B08D4F series) + Starry Sky Deep Blue (#1D2B4A series) + Comet Cyan-White (#9FD8E8 series); Materials mainly brass, glowing light strips, and dark playfield.
+- W07 Ambient atmosphere and sound language: the low hum of the machine in a quiet exhibition hall — persistent exhibition-hall ambience; the sound effect language is "launch thump ＋ impact clang ＋ target ding ＋ multiball chorus", with all sound effects delivered per the frozen list in §9 F06.
+- W08 Story expression method: opening video (C01) establishes the observatory and the pinball machine → multiball video (C02) presents "stars shine together" when multiball is first unlocked → settlement video (C03) closes out the observation record; the story is packaging only and does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and camera: side-view fixed full table view (front view, all four table corners visible); scroll wheel two-level zoom (1.0×/1.3×, table center as anchor); camera bounds ＝ table outer frame, cannot pan; keep full view during multiball (to avoid losing balls); camera resets to the default level after restart.
+- F02 Key action camera changes: slight shake for 0.1 seconds at the instant a group chain completes; when multiball enters, the machine light band fully lights ＋ the camera slightly pulls back 5% (0.4 seconds) then returns; no slow motion.
+- F03 Input and latency: See I07 (flipper ≤30 milliseconds).
+- F04 Persistent ambient effects: star-trail light band slowly rotating, table stardust particles, brass flipper reflections; must not obstruct targets or the out-of-bounds detection line.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Launch charge | Charge arc lights up along the rail | Charge hum (loop while held) | Launch |
+| Ball launched into table | Ball pops out ＋ starlight trail starts | Launch thump | Trail persists |
+| Target hit | Target star emblem lights up ＋ impact flash | Impact clang (tiered by group) | 0.3s |
+| Group chain advance | Group chain progress lights light up level by level | Progress ding | Stays lit |
+| Out-of-order reset | That group's progress lights go out ＋ 1 red flash | Low denial sound | 0.3s |
+| Multiplier increase | Multiplier number scales up and bounces ＋ gold halo | Multiplier rise sound | Bounce complete |
+| Multiball unlock | Light band fully lit ＋ two-ball entry starlight | Stars chorus sound | Entry complete |
+| Return channel entry | Channel flow light ＋ 250× multiplier floating score | Channel glide sound | Complete |
+| Ball-by-ball recovery | Ball falls out of bounds and grays out ＋ ball identifier archived | Pocketed thud | Complete |
+| Same-frame multiball out-of-bounds | Both balls gray out simultaneously ＋ "merged, counted as 1" notice | Double-hit merged sound | Complete |
+| Target line breached | Score bar gold burst ＋ "Record Broken" banner | Record bell | Fade out into settlement |
+| Loss | Lights gradually dim | Low closing sound | Enter settlement |
+
+- F06 Key sound effect list: charge hum, launch thump, impact clang (three-group tiers), progress ding, denial sound, multiplier rise, stars chorus, channel glide, pocketed thud, double-hit merge, record bell, closing sound; ambient sound: exhibition-hall low hum ＋ machine operation (persistent loop); loop start/end: charge hum starts/stops with holding, ambience starts with table load and fades out over 0.5s at settlement; no voice-over required.
+- F07 VFX informativeness and occlusion constraints: group chain progress lights and the multiplier number carry mechanism information; ball identifiers (HUD multiball count) carry multiball information; starlight trails and stardust particles ≤ 45 per single frame and must not obstruct targets, flippers, or the out-of-bounds detection line.
+- F08 Audio-visual sync: impact clang syncs with the collision frame; multiplier rise syncs with the multiplier event frame; record bell syncs with the target-achieved frame.
+- F09 Screen shake: small amplitude for 0.1 s on group chain completion; medium amplitude for 0.15 s on same-frame multiball out-of-bounds; the settings screen provides "Camera Shake On/Off" (disabling does not affect judging).
+- F10 Front-end UI: title (Start/target hint/settings/exit) → HUD (score, multiplier, launch chances, A/B/C group chain progress, balls on table) → settlement (total score/highest multiplier/multiball duration/target status/restart/return) → pause panel (resume/restart/settings); key states carry an icon ＋ text (group chains, multiball count, merged-counted-as-1 notice), not distinguished by color alone; auto-pause when the window loses focus.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Opening Observation (Opening, 10 s, 1280×720@24fps)
+  - Trigger Timing: Before first entering the table from the title, 1 time per match
+  - Content and Character/Scene: Night view of the Star Vault Observatory exhibition hall; the camera sweeps past the brass pinball table's star-trail light band; a pinball is pushed onto the launch rail
+  - Asset Correspondence: Pinball table, star-trail light band, and pinball share the same source design as the in-game models
+  - Skippable: Esc/Enter to skip → go directly to the table; natural completion → same
+  - State Consistency: No timing advances during playback; entering state ＝ 3 chances, multiplier ×1
+- C02 Starfield Multiball (Event, 6 s, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted on the next frame after the first completion of group C to unlock the multiball event (1 time per match)
+  - Content and Character/Scene: The three comet targets connect into a light track; two new pinballs slide onto the table from the star-trail light band; the light band fully lights up
+  - Asset Correspondence: Comet targets, pinballs, and light band match the in-game versions
+  - Skippable: Esc to skip → return to the table and continue (multiball state already active); natural completion → same
+  - State Consistency: Triggers only after a real unlock; ball count and scoring unchanged
+- C03 Observation Complete (Ending, 10 s, 1280×720@24fps)
+  - Trigger Timing: Before settlement when launch chances reach 0, 1 time per match
+  - Content and Character/Scene: The table light band freezes level by level according to the final multiplier tier; when the target is achieved, the star chart unfolds above the table and is inscribed "Observation Record"; when not achieved, the lights gently dim
+  - Asset Correspondence: Pinball table, star chart, and light band match the in-game versions
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State Consistency: The achieved/not-achieved presentation matches the real settlement
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: single-table pinball physics, three mechanism chains and multiplier, multiball state and ball identifiers, same-frame multiball out-of-bounds merged settlement, stable continuous collisions, two-level full-view camera, charged launch.
+- N02 Flows and screens included in this test case: title, launch and flipper operation, settlement and loss, pause (including auto-pause on focus loss), 1-key restart.
+- N03 Presentation capabilities included in this test case: opening/multiball/settlement videos (C01–C03), all event feedback and sound effects in §9 F04–F09, and starry machine atmosphere.
+- N04 Input scope: keyboard ＋ mouse (Space/left-right Shift or Z//, scroll wheel/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio scope: §9 F06 frozen sound effect list ＋ exhibition-hall ambience; no voice-over or background music track required.
+- N06 Presentation-layer freedom: table decorations, color details, and particle parameters not frozen in §9 are generation freedom, covered by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (observatory pinball table panorama, three target set designs, pinball and flippers, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (containing the full generation prompts) and are managed as pending prerequisite dependencies; the formal task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "Multi-system coupling within the round: mechanism order→multiplier scoring and multiball state→out-of-bounds recovery (including same-frame merge) are two reproducible A→B edges (C2); multiball concurrent physics and continuous collisions (B2); score/multiplier/chances retained within the round (P1); loss and restart means recovery (R1); newly added same-frame out-of-bounds and camera rules remain within-round physics rules and do not constitute cross-stage persistent consequences"
+  downgrade_boundary: "If the mechanism order and multiplier linkage and the multiball state are removed (fixed-multiplier single-ball table), downgrade to S"
+  upgrade_boundary: "If consecutive runs on multiple tables retain results across rounds and unlock new table rules, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 3 items (text-to-3D 2, image-to-3D 1); object task assets are: star_pinball, planet_target_bank, brass_flipper_pair. Only 1 object allowed per item; composite objects must be split into independent tasks.
+- motion: 1 items; covered actions: ball_launch.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

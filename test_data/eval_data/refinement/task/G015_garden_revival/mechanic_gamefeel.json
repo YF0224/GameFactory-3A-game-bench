@@ -1,0 +1,220 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G015_garden_revival.WB.C2.10.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G015_garden_revival",
+    "repair_goal": "The ability node unlocks the real dash.",
+    "test_action": "Reach the dash node, press E to interact, then press Shift.",
+    "pass_condition": "After unlocking, Shift actually triggers the dash and the end-point character position has changed.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 11
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G015_garden_revival.WB.C2.12.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G015_garden_revival",
+    "repair_goal": "Activate the deep-root checkpoint.",
+    "test_action": "Complete region two normally and use the acquired abilities to reach the deep checkpoint in region three.",
+    "pass_condition": "The checkpoint becomes activated.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 12
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G015_garden_revival.WB.C2.14.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G015_garden_revival",
+    "repair_goal": "The fourth fall resets the current interval.",
+    "test_action": "With cross-region abilities and collection records already present, fall normally four times within the same interval.",
+    "pass_condition": "On the fourth return to the checkpoint, temporary mechanisms/enemy obstacles reset, the count returns to zero, and abilities and collections are retained.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 13
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G015_garden_revival.WB.C2.18.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G015_garden_revival",
+    "repair_goal": "After gaining wall grab, you can wall-jump 3 meters.",
+    "test_action": "With wall grab unlocked, stick to a legal wall and perform a wall jump.",
+    "pass_condition": "The character actually leaves the wall completing a 3-meter wall jump, and the end position matches that displacement.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 14
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G015_garden_revival.WB.C2.40.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G015_garden_revival",
+    "repair_goal": "The photosynthesis crystal count is retained across regions.",
+    "test_action": "Obtain a photosynthesis crystal in region one and go through a normal gate into region two.",
+    "pass_condition": "The cumulative photosynthesis crystal count in region two includes the quantity collected in region one.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 15
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G015_garden_revival.WB.C2.46.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G015_garden_revival",
+    "repair_goal": "Load in the pause menu returns to the saved progress.",
+    "test_action": "After saving normally, keep moving, then pause and choose Load.",
+    "pass_condition": "After exiting the pause you can continue playing, restored to that save's checkpoint/progress.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 16
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0009.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "ui_state",
+    "repair_goal": "The map marks save points.",
+    "test_action": "Enter exploration and open the existing map.",
+    "pass_condition": "The map shows the required save-point marker at the corresponding position.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 20
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0010.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "ui_state",
+    "repair_goal": "The HUD shows the remaining fault-tolerance count.",
+    "test_action": "Cause one normal fall while fault tolerance remains.",
+    "pass_condition": "The fault-tolerance display decreases with the real remaining count, rather than showing the cumulative fall count.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 21
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0029.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "ui_guidance",
+    "repair_goal": "The door frame shows the required ability symbol.",
+    "test_action": "Touch an ability gate while lacking the corresponding ability.",
+    "pass_condition": "That door frame shows an ability symbol consistent with the actual gate requirement.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 22
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0047.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "camera_shake_stability",
+    "repair_goal": "Restarting cancels leftover camera shake.",
+    "test_action": "Trigger shake natively and restart before it ends.",
+    "pass_condition": "After restarting, the camera returns to its baseline pose without inheriting the old shake.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 23
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0053.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "ui_guidance",
+    "repair_goal": "The exploration HUD updates the current stage objective.",
+    "test_action": "Normally complete an exploration objective that advances the stage.",
+    "pass_condition": "The HUD objective updates to the actual next-stage objective.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 24
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0056.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "ui_guidance",
+    "repair_goal": "The shortcut prompt states the destination.",
+    "test_action": "Approach a shortcut whose prompt can be viewed.",
+    "pass_condition": "The prompt clearly states the destination that shortcut actually connects to.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 25
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0060.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "ui_guidance",
+    "repair_goal": "The Load entry explains the rollback boundary.",
+    "test_action": "After saving, keep progressing, then check the Load entry explanation.",
+    "pass_condition": "Before executing, you can read the explanation that Load returns to the most recent save.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 26
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G015.GF.0057.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G015_garden_revival",
+    "category": "input_feedback",
+    "repair_goal": "When the dash is on cooldown, state that it is temporarily unavailable.",
+    "test_action": "After a legal dash, try again before the cooldown ends.",
+    "pass_condition": "The interface clearly prompts that the dash is still on cooldown.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 27
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

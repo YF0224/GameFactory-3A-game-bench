@@ -1,0 +1,374 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G003_gggame_courtyard_rps",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/GG.uproject",
+      "run_name": "retry9_20261015_063356",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G003_gggame_courtyard_rps/retry9_20261015_063356/pipeline/G003_gggame_courtyard_rps_whitebox"
+    },
+    "original_source_content_sha256": "eaaf0ab4e068fd9a7a2a8258cbda95da4dfa21e543819c068c383029cfddae63",
+    "source_content_sha256": "d5bcd5ba35c8ed3f25d4c088e05365a0c16888121527c6e78a96471e6d24d2ab",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G003_gggame_courtyard_rps/input.json",
+    "review_source_manifest_sha256": "4774d3654910228c35976d6ba3c6f66d377105f7db2d724491cf4b35bec3a210",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G003_gggame_courtyard_rps/rubric_whitebox/rubric.json",
+      "sha256": "226815f44235e7191703a3b1230595db7d2b3527189e26f72b472275a3dad9bb",
+      "contract_id": "G003_gggame_courtyard_rps.whitebox.endpoints-v2-candidate.1ef72f506dc3cb958928864c16dd3c26646bc5a1e0efd1cc7c7b3a2bcb4c4a49"
+    },
+    "gamefeel_id": "G003_gggame_courtyard_rps.WB.G.02",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 61,
+            "line_start": 61,
+            "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardScene/Source/CourtyardScene/Private/GGCourtyard.cpp",
+            "quote": "Busy&&Action==TEXT(\"knife\")?FRotator(-60*FMath::Sin(float(Progress*PI)),0,0):FRotator::ZeroRotator"
+          },
+          {
+            "line_end": 17,
+            "line_start": 17,
+            "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardMechanic/Source/CourtyardMechanic/Public/GGCore.h",
+            "quote": "return a==Act::Knife||a==Act::Dress?1.0:a==Act::Move?2.0:3.0;"
+          }
+        ],
+        "mechanic_dependencies": [
+          "A01",
+          "A02",
+          "F05"
+        ],
+        "priority": "P1",
+        "reason": "static_only: Rotation of the grip node during knife-taking is implemented, and the knife is displayed per knife state once complete, with the action taking 1 second; a brief blade flash and the actual knife-taking sound are still missing.",
+        "repair_goal": "A brief blade flash appears when knife-taking completes, then disappears",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0013",
+        "verification_steps": [
+          "After winning steps press Q or click Take knife; observe the 1-second knife-taking action, blade flash, knife-taking sound, and the sustained hold after completion, verifying that a repeated knife-take does not mistakenly play success feedback."
+        ],
+        "requirement": "Placeholder audio acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Pick Up Knife | Knife pickup action + flash of knife light | Knife pickup sound | Action ends after 1 second |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Add the brief blade flash and a placeholder knife-taking sound to the existing white-box knife-taking action; final animation assets are not required."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0013"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G003_gggame_courtyard_rps/review.json",
+    "scope_notes": [
+      "All conclusions are static_only; the engine, build, tests, recording, or game were not run, no network access, calls to other models, or subtasks were made, no files were modified, and the evaluator, queues, or scores were not touched.",
+      "The workspace root is resolved per the repository root (the directory containing README.md). The review subject is strictly limited to input.json's selected_project: initial_game_gen/gpt_sol6p1/G003_gggame_courtyard_rps/retry9_20261015_063356 corresponding to the frozen delivery; it did not switch to a later repair project. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original general_requirement.txt, the frozen rubric's G bindings, and the actual mechanic/UI/scene source code, entry points, related configuration and asset slots have been read; all 39 binding.subchecks of the 8 assertions each output exactly once.",
+      "A read-only SHA-256 comparison was performed over the 85 files enumerated in source_files, all matching the input. The manifest has no binary source candidates, and after excluding caches the selected p project also has no .uasset/.umap or other unparsed content files; the default map is the engine Entry, and gameplay and presentation are created by native modules.",
+      "The actual call chain is HUD native keyboard-mouse/touch input → UGGPublicAdapter::Invoke → AGGController server-side intent → GG::Rules → AGGState::Publish → QueryState → HUD/AGGScene. The scene module client generation entry, the game mode HUD selection, and the event-to-camera and animation consumers were checked.",
+      "The sound-missing conclusion combines complete scene creation and Tick, complete HUD input/drawing, mechanic event publishing, module dependencies, configuration and asset references; it is not concluded from keyword absence alone. The game audio directory and event broadcast still have no executable consumer, and the A3GamePlayable public media utility cannot be treated as this game's implemented placeholder sound.",
+      "searches records the regex queries actually executed and their root-relative scope; native searches used cpp/h/cs/ini file filtering, the audio game-side search excluded A3GamePlayable, and the public media interface was separately checked read-only. Historical logs, screenshots, scores, generation reports, or implementation claims in contracts were not treated as behavioral evidence.",
+      "The same gap keeps its own record in multiple frozen sub-items, with the shared relationship noted in reason; no new rubric requirements were added. The purely server-authoritative constraint G.s0007 is marked NOT_GAMEFEEL and its mechanic dependency is retained.",
+      "IMPLEMENTED_STATIC only means the source call chain exists. All verification_steps are follow-up acceptance plans for real native operation and were not executed this time; readability, sound semantics, sync precision, latency, touch hit-testing, and actual feel are not claimed as passing based on static code."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G003_gggame_courtyard_rps.vfx.0013.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0013",
+    "parent_gamefeel_id": "G003_gggame_courtyard_rps.WB.G.02",
+    "parent_context": {
+      "subcheck_count": 12,
+      "subcheck_status_counts": {
+        "NEEDS_IMPLEMENTATION": 2,
+        "PARTIAL_IMPLEMENTATION": 10
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "A brief blade flash appears when knife-taking completes, then disappears",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "flash"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 2,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 61,
+          "line_start": 61,
+          "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardScene/Source/CourtyardScene/Private/GGCourtyard.cpp",
+          "quote": "Busy&&Action==TEXT(\"knife\")?FRotator(-60*FMath::Sin(float(Progress*PI)),0,0):FRotator::ZeroRotator"
+        },
+        {
+          "line_end": 17,
+          "line_start": 17,
+          "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardMechanic/Source/CourtyardMechanic/Public/GGCore.h",
+          "quote": "return a==Act::Knife||a==Act::Dress?1.0:a==Act::Move?2.0:3.0;"
+        }
+      ],
+      "mechanic_dependencies": [
+        "A01",
+        "A02",
+        "F05"
+      ],
+      "priority": "P1",
+      "reason": "static_only: Rotation of the grip node during knife-taking is implemented, and the knife is displayed per knife state once complete, with the action taking 1 second; a brief blade flash and the actual knife-taking sound are still missing.",
+      "repair_goal": "Add the brief blade flash and a placeholder knife-taking sound to the existing white-box knife-taking action; final animation assets are not required.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0013",
+      "verification_steps": [
+        "After winning steps press Q or click Take knife; observe the 1-second knife-taking action, blade flash, knife-taking sound, and the sustained hold after completion, verifying that a repeated knife-take does not mistakenly play success feedback."
+      ],
+      "requirement": "Placeholder audio acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Pick Up Knife | Knife pickup action + flash of knife light | Knife pickup sound | Action ends after 1 second |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "A brief blade flash appears when knife-taking completes, then disappears",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: the real knife-taking completion event; end: the brief flash ends and is not persistent.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G003_gggame_courtyard_rps.vfx.0013.camera_vfx_v1",
+    "effect_type": "flash",
+    "trigger": "Real knife-taking completion event",
+    "stop_condition": "The brief flash ends and is not persistent",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G003_gggame_courtyard_rps",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/GG.uproject",
+      "run_name": "retry9_20261015_063356",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G003_gggame_courtyard_rps/retry9_20261015_063356/pipeline/G003_gggame_courtyard_rps_whitebox"
+    },
+    "original_source_content_sha256": "eaaf0ab4e068fd9a7a2a8258cbda95da4dfa21e543819c068c383029cfddae63",
+    "source_content_sha256": "d5bcd5ba35c8ed3f25d4c088e05365a0c16888121527c6e78a96471e6d24d2ab",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G003_gggame_courtyard_rps/input.json",
+    "review_source_manifest_sha256": "4774d3654910228c35976d6ba3c6f66d377105f7db2d724491cf4b35bec3a210",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G003_gggame_courtyard_rps/rubric_whitebox/rubric.json",
+      "sha256": "226815f44235e7191703a3b1230595db7d2b3527189e26f72b472275a3dad9bb",
+      "contract_id": "G003_gggame_courtyard_rps.whitebox.endpoints-v2-candidate.1ef72f506dc3cb958928864c16dd3c26646bc5a1e0efd1cc7c7b3a2bcb4c4a49"
+    },
+    "gamefeel_id": "G003_gggame_courtyard_rps.WB.G.02",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 82,
+            "line_start": 81,
+            "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardUI/Source/CourtyardUI/Private/GGHud.cpp",
+            "quote": "TEXT(\"The last survivor is the courtyard champion.\")"
+          },
+          {
+            "line_end": 91,
+            "line_start": 91,
+            "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardMechanic/Source/CourtyardMechanic/Public/GGCore.h",
+            "quote": "if(phase==Phase::Ending){phase=Phase::Settlement;EventAt(\"settlement\");return true;}"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G01",
+          "F05"
+        ],
+        "priority": "P1",
+        "reason": "static_only: The end-of-game text card generated after the last survivor appears and the state handoff into settlement are implemented; the victory-event-driven panoramic cheering, confetti and actual victory sound are still missing. The existing camera consumer branch handles manual composition and hit-shake but has no victory camera or cheering branch.",
+        "repair_goal": "Play panoramic confetti after the victory event; does not handle camera composition",
+        "searches": [
+          {
+            "paths": [
+              "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardScene"
+            ],
+            "query": "SetRelative|Markers|Grip|victory|ShakeStart|revealed"
+          }
+        ],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0018",
+        "verification_steps": [
+          "Eliminate through normal matches down to the last survivor; observe whether panoramic cheering, confetti and the victory sound appear, then wait for the natural transition into settlement, and confirm that only a genuine final outcome triggers it."
+        ],
+        "requirement": "Placeholder audio acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Victory (Last Survivor) | Panoramic cheering + confetti | Victory sound | Enter settlement |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Add white-box panoramic cheering, confetti, and a placeholder victory sound driven by the real victory event, then enter the existing settlement page."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0018"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G003_gggame_courtyard_rps/review.json",
+    "scope_notes": [
+      "All conclusions are static_only; the engine, build, tests, recording, or game were not run, no network access, calls to other models, or subtasks were made, no files were modified, and the evaluator, queues, or scores were not touched.",
+      "The workspace root is resolved per the repository root (the directory containing README.md). The review subject is strictly limited to input.json's selected_project: initial_game_gen/gpt_sol6p1/G003_gggame_courtyard_rps/retry9_20261015_063356 corresponding to the frozen delivery; it did not switch to a later repair project. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original general_requirement.txt, the frozen rubric's G bindings, and the actual mechanic/UI/scene source code, entry points, related configuration and asset slots have been read; all 39 binding.subchecks of the 8 assertions each output exactly once.",
+      "A read-only SHA-256 comparison was performed over the 85 files enumerated in source_files, all matching the input. The manifest has no binary source candidates, and after excluding caches the selected p project also has no .uasset/.umap or other unparsed content files; the default map is the engine Entry, and gameplay and presentation are created by native modules.",
+      "The actual call chain is HUD native keyboard-mouse/touch input → UGGPublicAdapter::Invoke → AGGController server-side intent → GG::Rules → AGGState::Publish → QueryState → HUD/AGGScene. The scene module client generation entry, the game mode HUD selection, and the event-to-camera and animation consumers were checked.",
+      "The sound-missing conclusion combines complete scene creation and Tick, complete HUD input/drawing, mechanic event publishing, module dependencies, configuration and asset references; it is not concluded from keyword absence alone. The game audio directory and event broadcast still have no executable consumer, and the A3GamePlayable public media utility cannot be treated as this game's implemented placeholder sound.",
+      "searches records the regex queries actually executed and their root-relative scope; native searches used cpp/h/cs/ini file filtering, the audio game-side search excluded A3GamePlayable, and the public media interface was separately checked read-only. Historical logs, screenshots, scores, generation reports, or implementation claims in contracts were not treated as behavioral evidence.",
+      "The same gap keeps its own record in multiple frozen sub-items, with the shared relationship noted in reason; no new rubric requirements were added. The purely server-authoritative constraint G.s0007 is marked NOT_GAMEFEEL and its mechanic dependency is retained.",
+      "IMPLEMENTED_STATIC only means the source call chain exists. All verification_steps are follow-up acceptance plans for real native operation and were not executed this time; readability, sound semantics, sync precision, latency, touch hit-testing, and actual feel are not claimed as passing based on static code."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G003_gggame_courtyard_rps.vfx.0018.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0018",
+    "parent_gamefeel_id": "G003_gggame_courtyard_rps.WB.G.02",
+    "parent_context": {
+      "subcheck_count": 12,
+      "subcheck_status_counts": {
+        "NEEDS_IMPLEMENTATION": 2,
+        "PARTIAL_IMPLEMENTATION": 10
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Play panoramic confetti after the victory event; does not handle camera composition",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 2,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 82,
+          "line_start": 81,
+          "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardUI/Source/CourtyardUI/Private/GGHud.cpp",
+          "quote": "TEXT(\"The last survivor is the courtyard champion.\")"
+        },
+        {
+          "line_end": 91,
+          "line_start": 91,
+          "path": "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardMechanic/Source/CourtyardMechanic/Public/GGCore.h",
+          "quote": "if(phase==Phase::Ending){phase=Phase::Settlement;EventAt(\"settlement\");return true;}"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G01",
+        "F05"
+      ],
+      "priority": "P1",
+      "reason": "static_only: The end-of-game text card generated after the last survivor appears and the state handoff into settlement are implemented; the victory-event-driven panoramic cheering, confetti and actual victory sound are still missing. The existing camera consumer branch handles manual composition and hit-shake but has no victory camera or cheering branch.",
+      "repair_goal": "Add white-box panoramic cheering, confetti, and a placeholder victory sound driven by the real victory event, then enter the existing settlement page.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/eval_data/refinement/games/G003_gggame_courtyard_rps/project/Plugins/CourtyardScene"
+          ],
+          "query": "SetRelative|Markers|Grip|victory|ShakeStart|revealed"
+        }
+      ],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0018",
+      "verification_steps": [
+        "Eliminate through normal matches down to the last survivor; observe whether panoramic cheering, confetti and the victory sound appear, then wait for the natural transition into settlement, and confirm that only a genuine final outcome triggers it."
+      ],
+      "requirement": "Placeholder audio acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Victory (Last Survivor) | Panoramic cheering + confetti | Victory sound | Enter settlement |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Play panoramic confetti after the victory event; does not handle camera composition",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: the real victory event; end: ends and recycles when entering settlement.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G003_gggame_courtyard_rps.vfx.0018.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real victory event",
+    "stop_condition": "Ends and recycles when entering settlement",
+    "particle_system_required": false
+  }
+]

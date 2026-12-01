@@ -1,0 +1,874 @@
+{
+  "game_id": "G018_portal_freight",
+  "assets": {
+    "G018_cg_001": {
+      "assertions": []
+    },
+    "G018_cg_002": {
+      "assertions": []
+    },
+    "G018_cg_003": {
+      "assertions": []
+    },
+    "G018_scene_001": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G018_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_001",
+          "asset_name": "portal_anchor",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Energy anchoring hum as a portal snaps onto a wall panel",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5181,
+          "trigger": "M01 Portal Placement",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Energy anchoring hum as a portal snaps onto a wall panel",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_002",
+          "asset_name": "portal_transit",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Whooshing rift transit sound with subtle reverse tail",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5182,
+          "trigger": "Traverse Portal",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Whooshing rift transit sound with subtle reverse tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_003",
+          "asset_name": "pickup_lift",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Hydraulic lift whir as a crate is hefted",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5183,
+          "trigger": "E Pick Up Box",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Hydraulic lift whir as a crate is hefted",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_004",
+          "asset_name": "drop_thud_s",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Light metallic thud of a small crate landing",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5184,
+          "trigger": "S Box Lands",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Light metallic thud of a small crate landing",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_005",
+          "asset_name": "drop_thud_h",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Heavy resonant thud of a heavy crate landing",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5185,
+          "trigger": "H Box Lands",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Heavy resonant thud of a heavy crate landing",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_006",
+          "asset_name": "plate_click",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Mechanical click of a pressure plate engaging",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5186,
+          "trigger": "M03 Pressure Plate",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Mechanical click of a pressure plate engaging",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_007",
+          "asset_name": "deliver_beep",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Confirming delivery beep when a crate reaches its matched berth",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5187,
+          "trigger": "M05 delivered",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Confirming delivery beep when a crate reaches its matched berth",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_008",
+          "asset_name": "reject_buzz",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Short negative buzz for mismatched berth or invalid action",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5188,
+          "trigger": "Target position mismatch/invalid",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Short negative buzz for mismatched berth or invalid action",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G018_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G018_portal_freight",
+          "task_id": "G018_sfx_009",
+          "asset_name": "station_ambience",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Airlock low hum and ventilation hiss inside an orbital station bay, no music",
+          "duration_sec": 30.0,
+          "sample_rate": 48000,
+          "seed": 5189,
+          "trigger": "Ambient Environmental Sound.",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+        "general_requirement_sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Airlock low hum and ventilation hiss inside an orbital station bay, no music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G018_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G018_scene_001",
+      "game_id": "G018_portal_freight",
+      "sources_sha256": "458981a5bcce5bdbb68e4e4ab140069f428cbd78e8345ad490d4ac017af6bc7e",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The scene clearly presents other uses, or has an environmental identity conflicting with the cargo area of an orbital space station.",
+              "id": "R01",
+              "pass_criterion": "The use of visible space and environmental design can be identified as a cargo hold or cargo deck of an orbital space station.",
+              "requirement": "The scene identity is the cargo hold of an orbital freight station.",
+              "sources": [
+                {
+                  "quote": "Orbital freight station cargo bay",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Only a generic indoor space is visible, lacking visible clues sufficient to determine the space station's cargo purpose."
+            },
+            {
+              "fail_criterion": "The visible environment clearly presents a daytime scene contrary to the nighttime setting.",
+              "id": "R02",
+              "pass_criterion": "Visible exterior views or other clear environmental time cues support the nighttime setting.",
+              "requirement": "The cargo hold environment should reflect a nighttime setting.",
+              "sources": [
+                {
+                  "quote": "at night",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Only an enclosed interior with artificial lighting is visible, making it impossible to determine day or night; dimness alone cannot be used to assert nighttime."
+            },
+            {
+              "fail_criterion": "In the fully displayed layout, the number of cargo rooms is not three, or the three cargo rooms are isolated from each other and not connected in series.",
+              "id": "R03",
+              "pass_criterion": "Three cargo rooms and their serial connection relationship can be identified, forming a continuous 3D space.",
+              "requirement": "The three cargo rooms should be connected in series.",
+              "sources": [
+                {
+                  "quote": "three connected chambers",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Three serially connected cargo rooms",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Occlusion or insufficient view coverage prevents confirmation of the total number of rooms or connection relationships."
+            },
+            {
+              "fail_criterion": "Relevant walls are fully visible but lack white panels, or the displayed dedicated panels clearly use other colors.",
+              "id": "R04",
+              "pass_criterion": "Identifiable white dedicated panel areas exist on the walls.",
+              "requirement": "Set up white dedicated wall panels for portals.",
+              "sources": [
+                {
+                  "quote": "white portal-ready wall panels",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Dedicated portal wall (white panels)",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Walls are occluded, exposure is distorted, or panel areas cannot be identified; static images are not used to judge actual portal placement functionality."
+            },
+            {
+              "fail_criterion": "The ground is fully displayed but lacks trench gaps, or the so-called trenches are merely lines drawn on a plane.",
+              "id": "R05",
+              "pass_criterion": "Trenches cutting into the ground, forming spatial gaps, are visible.",
+              "requirement": "There should be trench gaps within the cargo space.",
+              "sources": [
+                {
+                  "quote": "a trench gap",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The area where trenches are located is not visible, or it is impossible to determine from shadows or occlusions whether actual spatial gaps exist."
+            },
+            {
+              "fail_criterion": "The scene is fully displayed but lacks identifiable cargo lift structures.",
+              "id": "R06",
+              "pass_criterion": "Structures identifiable as cargo lifts exist in the scene.",
+              "requirement": "Includes cargo lifts.",
+              "sources": [
+                {
+                  "quote": "cargo lift",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Candidate structures are occluded, or only ordinary platforms are visible, preventing confirmation of their identity as lifts; static images do not prove lifting functionality."
+            },
+            {
+              "fail_criterion": "Lighting fixtures are fully visible, but there are no glowing strips, only other forms of lamps.",
+              "id": "R07",
+              "pass_criterion": "Strip-shaped glowing lighting is visible, with clear luminous expression.",
+              "requirement": "Use glowing strip lighting.",
+              "sources": [
+                {
+                  "quote": "glow strip lighting",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Strips are too small, occluded, or exposure is distorted, making it impossible to discern whether they exhibit glowing lighting characteristics."
+            },
+            {
+              "fail_criterion": "The main color tone of the subject surface is clearly warm, dark, or another color scheme inconsistent with the cool white alloy palette.",
+              "id": "R08",
+              "pass_criterion": "The main surfaces of the scene are dominated by cool white or cool-toned white-gray hues.",
+              "requirement": "The main color scheme adopts a cool white alloy palette.",
+              "sources": [
+                {
+                  "quote": "cool white alloy palette",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Main Color = Cool White Alloy (#B8C4CC series)",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Intense colored light, exposure issues, or insufficient visible area prevent determination of the base tone of the subject surface."
+            },
+            {
+              "fail_criterion": "Decorative colors are fully visible, but orange or blue accents are missing.",
+              "id": "R09",
+              "pass_criterion": "In addition to the cool white main body, two types of local accents, orange and blue, can be identified.",
+              "requirement": "The scene features orange and blue accents.",
+              "sources": [
+                {
+                  "quote": "orange-blue accents",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Decorative areas are not visible, or lighting and exposure make orange and blue colors unreliable to identify."
+            },
+            {
+              "fail_criterion": "The subject modeling clearly adopts a design language conflicting with stylized sci-fi industrial style.",
+              "id": "R10",
+              "pass_criterion": "The visible modeling of buildings and facilities uniformly presents a stylized sci-fi industrial design language.",
+              "requirement": "Adopts stylized sci-fi industrial style.",
+              "sources": [
+                {
+                  "quote": "Stylized Sci-Fi Industrial Style",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Only partial views are seen or identifiable modeling features are lacking, making it impossible to reliably judge the overall style."
+            },
+            {
+              "fail_criterion": "The subject surface clearly features mirror polishing or other material expressions inconsistent with matte alloy.",
+              "id": "R11",
+              "pass_criterion": "The subject surface exhibits an alloy texture with soft reflections, overall consistent with a matte metal appearance.",
+              "requirement": "The main surface material expression is matte alloy.",
+              "sources": [
+                {
+                  "quote": "Materials primarily consist of matte alloy, warning stripes, and glowing door surfaces",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Insufficient lighting or rendering information prevents distinguishing between the material's inherent matte and reflective characteristics."
+            },
+            {
+              "fail_criterion": "Scene surfaces are fully visible, but no identifiable warning stripes are present.",
+              "id": "R12",
+              "pass_criterion": "Identifiable industrial warning stripes exist in the scene, without restricting colors, positions, or quantities not specified in the source text.",
+              "requirement": "The environmental design includes warning stripes.",
+              "sources": [
+                {
+                  "quote": "Warning Stripes",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Relevant surfaces are not visible, or pattern resolution is insufficient to identify whether they are warning stripes."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view static renders lack reliable metric scales and cannot prove absolute physical dimensions; verification via scene scale or engine data is required.",
+          "requirement": "The three rooms are approximately 20×12 meters.",
+          "sources": [
+            {
+              "quote": "Three rooms approx. 20×12 meters",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Seed and specific layout are handled by the engine; the generation process cannot be proven from static images. As this scene serves as thematic background, no requirements for target zone count, precise positions, or layout algorithms are imposed based on this.",
+          "requirement": "Door walls, trenches, and target zones are laid out by the engine according to the specified seed.",
+          "sources": [
+            {
+              "quote": "Door walls/trenches/target zones are laid out by the engine with seed=1018; this scene is thematic background",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "White panel appearance is inspectable, but portal placement and restrictions on non-dedicated walls are runtime mechanisms that must be verified in the engine.",
+          "requirement": "Dedicated white walls actually support portal placement.",
+          "sources": [
+            {
+              "quote": "portal-ready",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Portals can only be placed on dedicated portal walls (white panels)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Game readiness and engine compatibility require checking asset files and performing import or run-time verification; static renders cannot prove this.",
+          "requirement": "The scene meets conditions for game use and is suitable for the specified Unity and URP environments.",
+          "sources": [
+            {
+              "quote": "game-ready 3D scene",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Unity 2022.3 (URP Render Pipeline)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed six-view renders cannot prove creative origin and overall originality; creation records or source review are required.",
+          "requirement": "The scene and art design are original, not using names, characters, or designs from commercial works.",
+          "sources": [
+            {
+              "quote": "All names, scenes, copy, and art in this work must be original, not using any names, characters, or designs from commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G018_portal_freight",
+    "source": {
+      "path": "test_data/eval_data/init_game/G018_portal_freight/general_requirement.txt",
+      "sha256": "898a5a2f764e1b768070520714c1a39e6c508d5eeee1e4f75d72d8934a990291"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creative Baseline [W01–W08]\n- W01 World and Era Background: Near-future deep-space logistics era; the orbital freight hub \"Hub Seven\" is responsible for transshipping colony supplies; tonight, automatic sorting arms failed and shut down, and stranded cargo must be manually returned to position before the dawn shift.\n- W02 Scene Location: Hub Seven's Zone B Cargo Deck—three serially connected cargo rooms (Base Module/Linkage Module/Trench-Crossing Module); outside the door is the starry sky and port lights seen through portholes.\n- W03 Player Identity and Current Task: The player is a night-shift freight dispatcher; current task: use portable paired portals to return all 7 pieces of stranded cargo to their corresponding berths.\n- W04 Failure Cost and Ending Expression: This work has no failure state; abandoning the task (returning to the start screen) is expressed as \"Shift Delayed\" in the settlement text; completion results in C03 presenting the departure scene with cargo hold lights illuminating sequentially.\n- W05 Narrative Source: Standard Box S = Colony city ration turnover box; Heavy Box H = Industrial machine tool parts (pressure plate linkage is designed for it); Long Box L = Cross-shift intermodal long items (occupying double slots); Portals = \"Paired Rift Devices\" equipped at the hub, appearing in blue-orange pairs. All original.\n- W06 Visual Style and Color/Material: Stylized sci-fi industrial style; Main Color = Cool White Alloy (#B8C4CC series) + Door Orange/Blue Glow (#E8722A/#2A7FE8); Materials primarily consist of matte alloy, warning stripes, and glowing door surfaces; Target positions use box-type colors + letter labels.\n- W07 Environmental Atmosphere and Audio Language: Silent deck with low-gravity feel—constant low hum of airlocks and ventilation sounds; audio language is \"hydraulic + portal hum + dull landing thud (graded by weight)\", all sound effects delivered per the frozen list in §9 F06.\n- W08 Storytelling Method: Opening video (C01) explains the malfunction and task → First successful transport video (C02) as a positive feedback node → Settlement video (C03) concludes; story serves only as packaging and does not change mechanism values.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: Stylized sci-fi industrial style; Main Color = Cool White Alloy (#B8C4CC series) + Door Orange/Blue Glow (#E8722A/#2A7FE8); Materials primarily consist of matte alloy, warning stripes, and glowing door surfaces; Target positions use box-type colors + letter labels.",
+    "palette_hex": [
+      "#B8C4CC",
+      "#E8722A",
+      "#2A7FE8"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

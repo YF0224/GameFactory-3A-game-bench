@@ -1,0 +1,314 @@
+# "The Traveling Tinker's Pack Trial" | Backpack Slot Mapping Deck Mechanism Input Specification
+
+```yaml
+case_id: G034
+base_case_id: G034
+title: The Traveling Tinker's Pack Trial
+category: Roguelite / Card / Auto-battler
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1034
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "The Traveling Tinker's Pack Trial"; Version: mechanics-v3 (2026-10-11 completeness revision: incorporates ydg feedback — layout editing locked in the pre-battle/between-battle windows (dragging/rotating rejected during combat), HP 40 persists across battles and does not refill to full, mapping cards record their source item (bonuses are calculated by each respective source item; examples: 2 wrenches with only 1 adjacent to a gear → 4 spin-strike cards, 2 with attack 8, 2 still with attack 6), bonus counting rule (an item pair counts only 1 time; multiple gears/oil/batteries stack, cost floor 0), backpack 6×6→4×4＝16 slots (slot occupancy and rotation become real trade-offs), shuffle semantics fix (discard the entire hand at end of turn; when the draw pile is empty, the discard pile is shuffled back by seed), "Replacement"＝remove＋add-to-hand combination rule, the queen bee only reinforces and does not attack every 4th round, enemy intent preview always on, loot two-group options frozen; added world setting, camera input, presentation feedback (sound effects upgraded to a frozen requirement, T6 arbitration), cutscene video, and positive scope list); Runtime engine: **Godot 4.x (Windows desktop build)** — rationale: turn-based cards＋backpack grid UI delivered as browser instant play, and slot occupancy/rotation/bonus recalculation logic has controllable overhead under Godot; Camera: side-view combat stage (push in 5% when playing a card, slow receding push when the queen bee appears); Input: keyboard and mouse (drag/rotate/play card); Target platform: desktop browser Windows; Build startup: open the project with Godot 4.x and build the Windows desktop package, run on Windows desktop or launch headless on the local machine.
+- Originality Boundary: All names, items, enemies, scenes, copy, and art in this work must be original; do not use names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document ＞ Mechanism Chapters ＞ Pack Instances ＞ Generator Free Supplements; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Turn-based card battler driven by inventory slot layout.
+- S02 Core Loop in One Sentence: Acquire Loot → Inventory Layout → Adjacency Bonuses Apply → Mapping Deck Changes → Turn-Based Combat → Inter-Battle Adjustment.
+- S03 Flow: Initial Pack → First Battle (Basic Layout) → Inter-Battle Window (Loot Choose 1 of 3 + Adjust) → Mid Battle (Adjacent Formation) → Inter-Battle Window → Final Battle (Mature Build) → Victory Settlement; HP reaching zero in any battle results in failure.
+- S04 Minimum Complete Flow: Inventory Interface, Combat Interface, Choose 1 of 3 Loot, Inter-Battle Adjustment (Remove), Resolution, Restart must all exist with real entry points.
+- S05 Failure Recovery Entry: One-click restart on battle failure (seed reproduction); no in-match saves; Esc pause panel.
+- S06 Match Coupling Edge Overview: Adjacent Bonus System → Mapping Deck System (layout instantly rewrites card values); Equipment System → Deck Mapping System (item addition/removal changes deck composition).
+
+## 2. Complete Core Loop and Phases [S07–S16]
+
+Full Loop: Main Menu → Initial Pack → First Battle → Inter-Battle Window → Mid Battle → Inter-Battle Window → Final Battle → Victory Settlement; Esc pause available in any gameplay phase; HP reaching zero in any battle immediately enters failure settlement. The six elements for each phase are as follows (referencing corresponding rules in spec §3–§7):
+
+- S07 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main menu interface
+  - next_actions: Player clicks "Start" → S08
+  - outcome: No state side effects
+- S08 Initial Pack (Pre-Battle Layout Window)
+  - input: Player drags/rotates layout (per §4 I01 key bindings)
+  - precondition: Match initialization: HP 40, starting pack 5 items, deck per initial mapping
+  - state_change: Items placed in slots by shape; bonuses and deck recalculated instantly
+  - feedback: Bonus highlight and connection lines (see §9 F05)
+  - next_actions: Click "Start Battle" → S09
+  - outcome: Layout and deck determined
+- S09 First Battle
+  - input: Player plays card/ends turn (per §4 I01/I02 key bindings); Enemy executes per script and intent preview (system)
+  - precondition: Battle loaded, draw 5 starting cards; **Layout Editing Locked** (drag/rotate rejected during combat)
+  - state_change: Resolve damage/cost per §3 G04/G05; discard all hand cards and redraw at end of turn
+  - feedback: Intent preview and damage floating text (see §9 F03/F05)
+  - next_actions: Enemy HP zero → S10; Player HP zero → S16; Esc → S14
+  - outcome: Battle event log saved to disk
+- S10 Inter-Battle Window (1)
+  - input: Player removes (up to 1 item) → Loot choose 1 of 3 → Layout adjustment
+  - precondition: First Battle victory
+  - state_change: Removed item's cards deleted synchronously; new loot added to pack; layout and deck recalculated instantly; **HP carries over to next battle as-is (no full heal)**
+  - feedback: Loot panel and bonus connection lines refresh (see §9 F05)
+  - next_actions: Click "Start Battle" → S11
+  - outcome: Pack/deck/HP preserved across battles
+- S11 Mid Battle
+  - input: Player plays card/ends turn; Enemy executes per script
+  - precondition: Mid Battle loaded; layout editing locked
+  - state_change: Same resolution rules as S09
+  - feedback: Guard dialogue nodes (see §8 W08 voiceover nodes)
+  - next_actions: Enemy HP zero → S12; Player HP zero → S16; Esc → S14
+  - outcome: Battle event log saved to disk
+- S12 Inter-Battle Window (2)
+  - input: Player removes (up to 1 item) → Loot choose 1 of 3 → Layout adjustment
+  - precondition: Mid Battle victory
+  - state_change: Same as S10; HP continues to carry over across battles
+  - feedback: Queen Bee Awakens Combat CG (see §10 C02)
+  - next_actions: Click "Start Battle" → S13
+  - outcome: Build inheritance
+- S13 Final Battle
+  - input: Player plays card/ends turn; Queen Bee executes per script
+  - precondition: Final Battle loaded; layout editing locked
+  - state_change: Same resolution rules as S09; Queen Bee only buffs and does not attack every 4th turn
+  - feedback: Queen Bee intent preview and buff aura (see §9 F05)
+  - next_actions: Queen Bee HP reaches zero → S15; Player HP reaches zero → S16; Esc → S14
+  - outcome: Determined according to §7 V01
+- S14 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase S08–S13
+  - state_change: Pause panel opens, no settlement advances
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Continue" → Return to original phase; "Restart" → S08; "Return to Menu" → S07
+  - outcome: No side effects
+- S15 Victory Settlement
+  - input: System settlement
+  - precondition: Defeat final battle enemy (see §7 V01)
+  - state_change: Display victory settlement (remaining HP, pack layout, and deck size)
+  - feedback: Power Tower Relit Ending CG (see §10 C03 and §8 W08)
+  - next_actions: Enter to Restart → S08; Return to Menu → S07
+  - outcome: Judged and settled per §7 V01/V03
+- S16 Defeat Settlement
+  - input: System settlement
+  - precondition: Player HP reaches zero in any battle (instant loss, see §7 V02)
+  - state_change: Display Defeat Settlement (noting which battle caused defeat)
+  - feedback: Tools scattered dialogue (see §8 W08 failure nodes)
+  - next_actions: Enter one-click restart → S08 (seed reproduction); Return to Menu → S07
+  - outcome: Judged and settled per §7 V02/V03 (full reset)
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: HP/Damage/Block/Cost are integers; backpack counted by grid coordinates (row, column); turn-based with no real-time timer.
+- G02 Backpack and Items (frozen values for this pack): Backpack **4×4＝16 slots**. 8 Item Types—Wrench (1×2 vertical, tool), Hammer (2×1 horizontal, tool), Lantern (2×2, tool), Tape Measure (1×1, tool), Cloth Bag (1×1), Gear (1×1), Oil (1×1), Battery (1×1); Gears/Oil/Batteries are pure accessories and do not map to cards. Starting Pack: Wrench×2, Tape Measure×2, Gear×1 (total 7 slots); items cannot overlap or go out of bounds. Tight backpack space is part of this pack's design: max 7 items throughout, 4×4 capacity makes "where to place between which two tools" a real trade-off.
+- G03 Adjacency Bonus Relation Table (frozen values for this package): adjacency means four-direction orthogonal shared edges (diagonals do not count). Gear＝each four-direction adjacent tool's mapped cards deal damage +2; Oil＝each four-direction adjacent tool's mapped cards cost −1 (floor 0); Battery＝takes effect only on four-direction adjacent lanterns, strong-light damage +6. Counting rule: **counted by "accessory→tool" item pair** — the same accessory and the same tool sharing multiple edges counts only 1 time; multiple gears/oil/batteries each stack independently. Recalculated immediately when the layout changes.
+- G04 Mapping Rules and Independent Oracle (frozen values for this pack): Deck = union of cards mapped from each item in backpack—Wrench→Spin Strike×2 (1 Cost, ATK 6); Hammer→Heavy Hammer×1 (2 Cost, ATK 14); Lantern→Bright Light×1 (2 Cost, ATK 10); Tape Measure→Measure×2 (0 Cost, ATK 3); Cloth Bag→Stow×1 (1 Cost, Block 8). **Each mapped card records its source item, bonuses calculated per respective source item**. Bonus oracle examples: Wrench with 1 gear adjacent in four directions → that wrench's 2 Spin Strikes ATK 6→8; add 1 oil adjacent → those 2 Spin Strikes Cost 1→0; two gears adjacent to the same wrench → that wrench's Spin Strikes ATK 6→10; **only 1 of 2 wrenches adjacent to a gear → 2 of the 4 Spin Strikes from that wrench are ATK 8, the 2 from the other wrench remain ATK 6**. Any deviation is FAIL.
+- G05 Battle Values (frozen values for this pack): Player HP 40 (**carries over across battles, no full heal**), 3 Cost per turn, draw 5, hand limit 8, block clears at start of own turn; **discard all hand cards at end of turn**. Three-battle enemy scripts (including next-turn intent preview: Attack X / Defend X / Buff, actual execution matches preview): First Battle "Worn Scavenger" HP 25, attacks 6 per turn; Mid Battle "Wasteland Guard" HP 40, attacks 9 and switches to defend 6 every 3rd turn; Final Battle "Core Queen Bee" HP 60, attacks 12 and **only buffs and does not attack every 4th, 8th, 12th... turn** (Attack +1, cumulative within match).
+- G06 Loot and Inter-Battle Adjustment (frozen values for this pack): After First Battle victory, choose 1 from [Hammer, Oil, Cloth Bag]; after Mid Battle victory, choose 1 from [Lantern, Gear, Battery]; operation order in each inter-battle window = first remove (up to 1 item, removal immediately synchronously deletes its mapped cards) → then acquire new loot → layout adjustment; "Replace" means removing old item + placing new loot within the same window. **Layout editing only available pre-battle and in inter-battle windows, locked during combat**.
+- G07 Randomness and Pause (frozen values for this pack): fixed_seed=1034 freezes in-battle shuffle sequence—**when draw pile is empty and cards need to be drawn, shuffle discard pile back into draw pile by seed then draw**; enemy scripts and two loot option sets frozen by same seed; Esc pause does not advance any resolution.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: Drag item = move to slot; Select item + R = rotate 90°; Click card = play; E = end turn; Esc = pause; Enter on settlement screen = restart.
+- I02 Input Semantic Boundary: Out-of-bounds/overlapping placement and rotation are rejected, item returns to original position with no side effects; **layout editing rejected during combat** (only available pre-battle and in inter-battle windows); playing cards with insufficient cost or invalid targets is rejected and does not consume resources; input invalid during enemy turn, pause, or settlement; cannot proceed until 1 item selected in reward screen.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI Must Display States: HP, Cost, Deck/Discard Pile counts (per §3 G01 scale); backpack grid coordinates, adjacent bonus highlights, mapping deck panel always visible for check; enemy next-turn intent preview always displayed.
+- I07 Input Latency Target: Click to visual feedback ≤150 milliseconds (WebGL standard, P95, ≥30 samples/category).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: 8 Item types (original designs), 3 Enemy types, Tinkerer A-Mao character, Inventory grid interface, 5 Card types (Spin Strike/Heavy Smash/Light Beam/Measure/Storage), Loot panel.
+- L02 Levels: Single line 3 battles (First→Mid→Final); enemy scripts, two loot option sets, and shuffle sequence frozen by seed=1034, no random expansion.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements (menu/HUD/settlement panel) and interactables referenced in this spec §3–§7 exist by category and are accessible at runtime; quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; visual layer without given values (decorative shapes, color schemes, particles) is generation freedom, must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing counts as FAIL, adjudicated by T6).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Slot Occupation and Rotation (Main Mechanism)
+  - input: Drag/Rotate command
+  - precondition: In pre-battle or inter-battle layout window (locked during combat); target shape placement valid (not out of bounds/not overlapping)
+  - state_change: Item placed in slot by shape takes effect; illegal (out of bounds/overlap) rejected and returns to original position
+  - output: Resolve layout and bonuses per §3 G02/G03
+  - observable: layout_snapshot event (including grid coordinates) and layout_reject event; edit attempt rejected event during combat
+  - invalid_case: Out of bounds/overlap returns to original position; drag/rotate rejected during combat with no side effects (see §4 I02)
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Adjacent Bonus
+  - input: Layout change (system instantly recalculates)
+  - precondition: Existence of four-way orthogonal shared edge between accessory and tool
+  - state_change: rewrite the damage/cost of mapped cards of adjacent tools per the G03 relation table (calculated separately by source item; an item pair counts only 1 time; multiple accessories stack; cost floor 0)
+  - output: Resolve according to §3 G03/G04
+  - observable: Bonus resolution event (triggering accessory, benefiting tool, values before/after correction)
+  - invalid_case: Diagonals do not trigger; multiple shared edges between same item pair not counted repeatedly
+  - recovery: Execute per §7 V03/V04
+- M03 Equipment Mapping Deck
+  - input: Item acquisition/removal
+  - precondition: Inter-battle window operation (remove up to 1 item)
+  - state_change: Deck adds/removes corresponding cards per mapping union; each mapped card bound to source item
+  - output: Resolve deck delta per §3 G04
+  - observable: Mapping event and deck panel delta (including source marker)
+  - invalid_case: Removed item's cards disappear synchronously; no source-hanging cards
+  - recovery: Execute per §7 V03/V04
+- M04 Inter-Battle Preserve/Remove/Replace
+  - input: Inter-battle window operation (preserve/remove/replace with new loot)
+  - precondition: Previous battle victory; remove up to 1 item within window
+  - state_change: Pack/deck/**HP preserved across battles (no full heal)**; removed item's cards disappear synchronously; replace = remove + acquire combination
+  - output: Resolve according to §3 G06
+  - observable: Inter-battle operation log and pack/HP state evolution events
+  - invalid_case: Removing more than 1 item in single window rejected
+  - recovery: Execute per §7 V03/V04
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Adjacent Bonus System → to_system=Deck Mapping System; changed_state=Layout change (placing gear/oil/battery) instantly rewrites mapped card damage and cost (calculated separately per source item); verification method=state_before/after card panel comparison (gradually applying adjacent accessories to same tool, including "two wrenches one adjacent to gear" source binding example).
+- E02 from_system=Equipment System → to_system=Deck Mapping System; changed_state=Acquiring or removing items changes deck composition per mapping union (removed item's cards disappear synchronously); verification method=Item acquisition/removal event and deck panel delta comparison.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Defeat the final battle enemy → Victory settlement (display remaining HP, inventory layout, and deck size).
+- V02 Failure Condition: Player HP drops to zero in any battle → Failure settlement (note which battle caused the defeat, immediate loss judgment).
+- V03 Recovery Semantics: One-click restart on failure with full reset (starting inventory of 5 items, HP 40, deck according to initial mapping); seed=1034 reproduces shuffling and enemy scripts.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives achievable via normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is final recovery outlet; judge unreachable cases as V02 failure semantics for settlement rather than infinite waiting.
+- V05 persistent_state Lifecycle: Current action-level state resolved instantly; current match-level state (pack layout/items/deck/**HP**) **preserved across battles within match**, cleared on restart; no cross-match preservation (full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Workshop belts in the Wasteland Era rely on old power tower clusters for electricity; mechanical beast herds occupy abandoned workshops, "Pack Trial" is the journeyman assessment of the Tinker Guild—bring only one backpack, fix one tower.
+- W02 Scene Location: Three-stage battle stages in the Wasteland Workshops—the scrapyard for the initial battle, the checkpoint pass for the mid-battle, and the interior of the old power tower (Core Queen Bee Nest Chamber) for the final battle.
+- W03 Player Identity and Current Mission Motivation: Player is A-Mao the Tinker; participating in the "Pack Trial", using wrenches, hammers, lanterns, and tape measures to arrange the optimal layout in a 4×4 pack, crossing wasteland workshops to fix the old power tower occupied by the Core Queen Bee.
+- W04 Failure Cost and Ending Expression: Pack scattered = Trial Failure (failure imagery: tools scattered on the ground); Defeating Queen Bee = Power Tower Relit (victory imagery: tower lights lighting up from bottom to top).
+- W05 Narrative Source: Worn Scavenger/Wasteland Guard/Core Queen Bee are original designs (mechanical beasts and soldiers); Loot choose 1 of 3 = equipment found in workshop ruins; Bonus accessories = jargon translation of gear meshing, oil lubrication, battery power supply. All original, no commercial work naming used.
+- W06 Visual Style and Color/Material: Steampunk Tinkerer Style; Primary Colors = Brass #B08D57, Rust Red #8A4A2E, Leather Brown #6B4F3A, Canvas Beige #D8CBB0; Materials include brass parts, canvas patches, riveted iron plates, and oil stains.
+- W07 Environmental Atmosphere and Sound Language: Wasteland wind noise and distant metal clanging as base; sound effect language = drag to slot/rotate/bonus connection/play card/four attack types/block/buff/victory/defeat (F06 frozen list); mixing priority: Victory/Defeat Settlement ＞ Attack and Bonus ＞ Card and Layout Operations ＞ Environmental Base Noise.
+- W08 Storytelling Method (M-Tier Freeze Node Table, Trigger Timing → Dialogue/Subtitles, ≤2 sentences per node, skippable, game pauses when story interface opens): Opening (C01 + A-Mao's dialogue "One backpack, repair all the way. The trial begins.") → Pre-Mid-Battle (Guard's dialogue "Passage prohibited without permission.") → Pre-Final-Battle (C02 + A-Mao's dialogue "The queen bee inside the power tower... is the endpoint of this trial.") → Victory (C03 + A-Mao's dialogue "The lights are on. Trial complete.") → Failure (A-Mao's dialogue "Tools scattered everywhere... try again." + Failure Settlement Panel). Narrative serves only as packaging and does not alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Side-view combat stage; zoom in 5% then back when playing a card (0.3 seconds); zoom out then slowly push in when the Queen Bee appears (1.5 seconds).
+- F02 Camera Changes for Key Actions: Heavy attack (damage ≥12) and Queen Bee attack hit cause 0.2 seconds of medium-amplitude screen shake + 0.08 seconds of freeze frame; can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤150ms WebGL P95); hovering over a card lifts it up and scales it to 1.15x; dragging items shows grid occupancy projection (green/red), snaps into place upon release, R key rotates with a 0.1-second animation, bonus connections refresh in real-time; drag onto target to play card, valid targets are highlighted; insufficient cost causes card to shake left/right and cost number to flash red; drawn cards fly from deck to hand; floating text for damage and block changes.
+- F04 Persistent Environmental Effects: Wasteland heat haze, slow swinging of gear crane arms, steam pressure release, scattering sparks. Purely visual layer, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Lift Item | Grid occupancy projection appears (green/red) | item_pickup | Projection stabilizes |
+| Item Drops to Grid | Snap into position + bonus connection refresh | item_place | Snapping complete |
+| Rotate Item | 0.1-second rotation animation | item_rotate | Animation complete |
+| Invalid Placement | Red outline + item bounce back | place_reject | Bounce back ends |
+| Adjacent Bonus Change | Connection refresh (gear gold/oil blue/battery yellow arcs) + card value jump | adjacency_bonus | Refresh complete |
+| Play Card | Card lands + target highlighted | card_play | Resolution complete |
+| Spin Strike Hit | Wrench rotation trail + damage floating text | wrench_hit | Ends in 0.3 seconds |
+| Heavy Hammer Hit | Hammer impact + 0.2 seconds screen shake + 0.08 seconds freeze frame | hammer_smash | Ends in 0.3 seconds |
+| Bright Light Hit | Bright light flash white | lantern_flash | Ends in 0.3 seconds |
+| Measure Hit | Tape measure snap back | tape_snap | Ends in 0.3 seconds |
+| Stow Block | Cloth pouch shield bubble | pouch_block | Ends in 0.3 seconds |
+| Enemy Hit | Metal compression and hit reaction | enemy_hit_metal | Ends in 0.3 seconds |
+| Queen Bee Buff | Red aura | queen_buff | Aura persists until next buff |
+| Victory/Defeat Resolution | Full-screen effects (dual imagery see W04) | victory_sting / defeat_sting | Enter resolution panel |
+
+- F06 Key Sound Effect List (15 one_shot + 1 ambient loop, all frozen requirements): item_pickup, item_place, item_rotate, place_reject, adjacency_bonus, card_play, wrench_hit, hammer_smash, lantern_flash, tape_snap, pouch_block, enemy_hit_metal, queen_buff, victory_sting, defeat_sting; Ambient loop: junkyard_ambience (wasteland wind noise and distant metal clanging background noise; mute on pause, fade out 0.5 seconds on settlement; always lower than combat sounds). Voiceovers are W08 five-node lines.
+- F07 VFX Informational and Occlusion Constraints: Bonus connections (colored by accessory type), grid occupancy projections, mapped deck panel, intent preview are informational UI, must be clearly distinguishable; hand cards do not occlude backpack grid and intent bar; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Drop-to-grid sound and snapping same frame; bonus sound and connection refresh same frame; attack sound and trail/impact same frame; buff sound and aura same frame; settlement sound and full-screen effects same frame.
+- F09 Screen Shake: Only heavy attacks and Queen Bee attacks cause 0.2 seconds medium amplitude + 0.08 seconds freeze frame; pause/settlement cancels unfinished shake and effects; can be disabled in settings (camera shake on/off; damage numbers on/off).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Layout Window (Backpack Grid/Bonus Connections/Mapped Deck Panel/Start Battle Button) → Combat HUD (HP/Cost/Deck Count/Intent Bar, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Loot Panel (Choose 1 of 3) → Settlement Panel (Victory shows remaining HP/Inventory Layout/Deck Size; Failure notes which battle caused defeat; Enter to restart); Key status icons combined with text; window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Inventory Trial (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before entering the match from the title for the first time (initial inventory window)
+  - Content and Character Scene: The Tinkerer packs tools into a huge patched backpack in a workshop filled with equipment, walks out of the workshop facing the rust-colored wasteland and distant dim old power towers
+  - Asset Correspondence: Tinkerer A-Mao, wasteland workshop scene and in-game models share sources
+  - Skippable: Esc/Enter to skip → directly enter initial inventory window; natural completion → enter initial inventory window
+  - State Consistency: Initial state is consistent after skipping or natural completion; No game timer advances during playback; Opening CG can be skipped again on restart
+- C02 Queen Bee Awakening (Combat, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before final battle loading
+  - Content and Character Scene: Inside the dim power tower, the Mechanical Queen Bee awakens—abdomen glowing like a reactor core, brass wings unfolding and sparking
+  - Asset Correspondence: Core Queen Bee and in-game models share sources
+  - Skippable: Esc/Enter to skip → directly enter final battle; natural completion → enter final battle
+  - State Consistency: No game timer advances during playback; does not affect starting hand and state
+- C03 Power Tower Relit (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, when V01 is met, before Victory Resolution Panel appears; failure does not show CG (W08 failure lines + defeat_sting + Failure Resolution Panel)
+  - Content and Character Scene: The old power tower lights up layer by layer from bottom to top, sparks flying, the Tinkerer stands under the tower with backpack, twilight light spreads over the wasteland
+  - Asset Correspondence: Tinkerer A-Mao and in-game models share sources
+  - Skippable: Esc/Enter to skip → directly enter victory settlement panel; Natural completion → enter victory settlement panel
+  - State Consistency: Triggers only after true V01; no game timer advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can drag/rotate layout in a 4×4 inventory (M01), gain adjacent bonuses (M02), form a deck via equipment mapping (M03), remove/replace between battles and retain HP across battles (M04), defeat the Core Queen Bee to achieve V01.
+- N02 Flow and Interface Abilities: Layout window, combat interface, choose 1 of 3 loot, inter-battle adjustment, settlement, pause (including auto-pause on focus loss), one-click restart all have real entry points.
+- N03 Presentation Abilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, F06 16 sound effects, W08 five-node lines, F09 vibration and settings switches.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (15 one_shot + 1 ambient loop) + W08 voiceovers 5 lines.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportion of corresponding assets, not gameplay layout (backpack grids, battlefield, etc., follow the frozen values in this spec); R conditions provide images/ reference images, N conditions have only text descriptions, evaluation must not add deduction items because N conditions lack references.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_core_queen.png | Core Queen Bee (Final Battle Enemy) | 3D_object image_to_3d |
+| images/ref_scene_junkyard.png | Wasteland Workshop Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-game multi-system coupling: adjacent bonuses → mapped deck, equipment → deck two reproducible A→B edges (C2); inventory/deck/HP retained across battles (P1); turn-based no real-time pressure (B1); layout and deck visible throughout (H0); failure only restarts (R1)"
+  downgrade_boundary: "Removing adjacent bonuses and equipment mapping (deck fixed regardless of layout changes) downgrades to S"
+  upgrade_boundary: "If inventory construction is retained across runs and determines the starting point of subsequent runs, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 17 items (text-to-3D 13, image-to-3D 4); object task assets are: tinker, wasteland_guard, worn_scavenger, core_queen, item_wrench, item_hammer, item_lantern, item_tape_measure, item_cloth_pouch, item_gear, item_oil_can, item_battery, card_spin_strike, card_heavy_hammer, card_flash, card_measure, card_stow. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 10 items; covering actions: idle, attack, block, hit_react, death, idle, attack, hit_react, death, defend.
+- video/audio/mechanic/UI: 3/21/1/1 tasks respectively; if an item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

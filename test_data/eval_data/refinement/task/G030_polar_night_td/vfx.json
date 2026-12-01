@@ -1,0 +1,1290 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G030_polar_night_td",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G030_polar_night_td/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G030_polar_night_td/project/PolarNightTD.uproject",
+      "run_name": "gamefactory_G030_polar_night_td_20261017_130902",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+    },
+    "original_source_content_sha256": "e293cf4820cf464c801e0fa6642763e1bc9b509efa99433f6ef63f7bc143a48a",
+    "source_content_sha256": "19daddae6817bf8ffce2d9f1a01311d3da47b2bcca0a19ce7f46b3cca9a0525c",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/input.json",
+    "review_source_manifest_sha256": "b7d56e835e7e1e5e9feeb8c63856b1a5f8db7881cede52612ac3f63a3b50a076",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G030_polar_night_td/rubric_whitebox/rubric.json",
+      "sha256": "b5907e6435696c9c1aebab276778fb7e09d1b5d5cc9e66531af26dc4d17df5ad",
+      "contract_id": "G030_polar_night_td.whitebox.endpoints-v2-candidate.7d06c90a415f01bb3a8564654714e22b754b83abb6331b08a62a9efac6a984d1"
+    },
+    "gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 73,
+            "line_start": 73,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "MakeVisual(B.Type,CellToWorld(Cell),B.Id);EventMessage=FString::Printf(TEXT(\"Building #%d placed, ore -%d\"),B.Id,Cost);RecomputePower();"
+          }
+        ],
+        "mechanic_dependencies": [
+          "M01: legal and affordable daytime building"
+        ],
+        "priority": "P1",
+        "reason": "Placement directly creates the final-position geometry and shows text. After a complete check of MakeVisual, component updates, HUD, and audio paths, this row's required 0.2-second rebound, snow dust, or actual build_place audio is absent; generating a static building does not count as having implemented part of this row's presentation.",
+        "repair_goal": "Generate snow dust when a real building is placed, with the particle stage matching the frozen 0.2-second placement window",
+        "searches": [
+          {
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+            ],
+            "query": "rg -n 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity|Priority|Save|Load|Focus|Pause|Settings|Quit|Restart|Repair' project/Source project/Config scripts"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0010",
+        "verification_steps": [
+          "Press Enter to start, press 1, then left-click a legal empty cell, and observe that building's rebound, snow dust, and sound; repeatedly clicking an illegal cell must not play success-placement feedback.",
+          "Verify in a real playtest that the rebound is about 0.2 seconds and confirm the presentation end condition."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Building Placement | Building lands with 0.2s bounce + snow dust | build_place | Placement complete |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "On the success-placement event implement a 0.2-second rebound, placeholder snow dust, and an actual build prompt sound, ending when placement completes."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0010"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/review.json",
+    "scope_notes": [
+      "static_only: this round only performed read-only static source review; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "All paths are resolved against the repository root; only review_task.json's designated initial_game_gen frozen delivery gamefactory_G030_polar_night_td_20261017_130902 was checked, without switching to a later repair project.",
+      "The original general_requirement.txt, all frozen G assertions/subchecks, related mechanic/UI contracts, asset slots, placeholder registry, scene manifest, project configuration, game module source, headers, and prepare_layers.py were checked. Contracts and event declarations serve only as spec or locator clues; conclusions are based on the actual source call chain.",
+      "A total of 8 assertions and 44 subchecks were output, exactly one per frozen sub-condition. G.s0009 is a table title, and G.s0004 and G.s0008 are mechanic definitions, so they do not manufacture duplicate Gamefeel defects.",
+      "The configuration uses /Engine/Maps/Entry and /Script/PolarNightTD.PolarNightGameMode; the GameMode explicitly binds the game HUD and controller and generates the Board. The delivery manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap that could carry this round's missing feedback; shared engine content is not used as evidence of this game's logic implementation.",
+      "NEEDS_IMPLEMENTATION is derived from a complete read of this game's C++ that could express the corresponding behavior, the configuration, and generation entries, combined with the recorded actual searches; a single keyword miss is not used as missing evidence. Paths such as project/Source in searches.query are relative to the frozen delivery root specified by that entry's paths.",
+      "In M01 Connected admits only generators and utility poles, and consumption buildings then continue early because they are unconnected, forming a mechanic prerequisite block for the power supply, combat, mining, overload, and normal long-flow acceptance. This review retains that dependency and does not manufacture its formula or mechanic errors as separate Gamefeel sub-items.",
+      "The audio call chain has no actual placeholder sound implementation, so PENDING_ASSET_INTEGRATION cannot be used to interpret it as merely missing final assets. The F06 text's count statement is inconsistent with the name-by-name enumeration, but the names and event semantics are clear; this round checks against the name-by-name list and adds no quantity requirement.",
+      "The same implementation gap can be cited by multiple frozen bindings, such as ambient loops, F05 feedback, and F08 sync; each entry keeps its original binding, which does not mean multiple sets of effects need to be implemented repeatedly.",
+      "IMPLEMENTED_STATIC only proves a source state-to-display call chain exists and does not mean runtime passing, readability, audio quality, latency, sync precision, feel, or actual key response. All verification_steps are suggested native-input acceptance steps for a later real client, and no actual play or completion was performed this round."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G030_polar_night_td.vfx.0010.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0010",
+    "parent_gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 16,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 12,
+        "PARTIAL_IMPLEMENTATION": 3
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Generate snow dust when a real building is placed, with the particle stage matching the frozen 0.2-second placement window",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 45,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 73,
+          "line_start": 73,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "MakeVisual(B.Type,CellToWorld(Cell),B.Id);EventMessage=FString::Printf(TEXT(\"Building #%d placed, ore -%d\"),B.Id,Cost);RecomputePower();"
+        }
+      ],
+      "mechanic_dependencies": [
+        "M01: legal and affordable daytime building"
+      ],
+      "priority": "P1",
+      "reason": "Placement directly creates the final-position geometry and shows text. After a complete check of MakeVisual, component updates, HUD, and audio paths, this row's required 0.2-second rebound, snow dust, or actual build_place audio is absent; generating a static building does not count as having implemented part of this row's presentation.",
+      "repair_goal": "On the success-placement event implement a 0.2-second rebound, placeholder snow dust, and an actual build prompt sound, ending when placement completes.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+          ],
+          "query": "rg -n 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity|Priority|Save|Load|Focus|Pause|Settings|Quit|Restart|Repair' project/Source project/Config scripts"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0010",
+      "verification_steps": [
+        "Press Enter to start, press 1, then left-click a legal empty cell, and observe that building's rebound, snow dust, and sound; repeatedly clicking an illegal cell must not play success-placement feedback.",
+        "Verify in a real playtest that the rebound is about 0.2 seconds and confirm the presentation end condition."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Building Placement | Building lands with 0.2s bounce + snow dust | build_place | Placement complete |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Generate snow dust when a real building is placed, with the particle stage matching the frozen 0.2-second placement window",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real successful placement; end: the placement feedback ends and is recycled.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G030_polar_night_td.vfx.0010.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real successful placement",
+    "stop_condition": "The placement feedback ends and is recycled",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G030_polar_night_td",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G030_polar_night_td/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G030_polar_night_td/project/PolarNightTD.uproject",
+      "run_name": "gamefactory_G030_polar_night_td_20261017_130902",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+    },
+    "original_source_content_sha256": "e293cf4820cf464c801e0fa6642763e1bc9b509efa99433f6ef63f7bc143a48a",
+    "source_content_sha256": "19daddae6817bf8ffce2d9f1a01311d3da47b2bcca0a19ce7f46b3cca9a0525c",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/input.json",
+    "review_source_manifest_sha256": "b7d56e835e7e1e5e9feeb8c63856b1a5f8db7881cede52612ac3f63a3b50a076",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G030_polar_night_td/rubric_whitebox/rubric.json",
+      "sha256": "b5907e6435696c9c1aebab276778fb7e09d1b5d5cc9e66531af26dc4d17df5ad",
+      "contract_id": "G030_polar_night_td.whitebox.endpoints-v2-candidate.7d06c90a415f01bb3a8564654714e22b754b83abb6331b08a62a9efac6a984d1"
+    },
+    "gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 81,
+            "line_start": 81,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "if(Phase==EPolarPhase::Night&&Day==3)Demand+=5;if(Demand>Supply)"
+          }
+        ],
+        "mechanic_dependencies": [
+          "M02: overload and tower-disconnection order",
+          "M01: consumption-building power prerequisite block"
+        ],
+        "priority": "P1",
+        "reason": "The overload branch only modifies bPowered and Demand and applies a uniform recolor, and it does not save an overload feedback state usable by the HUD. After a complete check of the HUD, event updates, components, and audio paths, the load-bar red flash, the disconnected towers' trip sparks, and overload_alarm are missing.",
+        "repair_goal": "Generate trip sparks on the corresponding tower during a real overload disconnection without modifying the load calculation",
+        "searches": [
+          {
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+            ],
+            "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0013",
+        "verification_steps": [
+          "Build normally so the connected load exceeds the power supply, observe whether the red flash, the disconnected tower's sparks, and the alarm correspond to the same trip, and let it end after balance.",
+          "If consumption buildings stay unpowered so that load cannot form, record the M01 prerequisite block; do not call internal functions to manufacture an overload."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Overload Tower Trip | Load bar flashes red + tripped tower emits \"trip\" sparks | overload_alarm | After balance restored |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "For the real overload trip event implement the load-bar red flash, the corresponding tower's trip sparks, and an actual alarm, ending after the load is balanced."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0013"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/review.json",
+    "scope_notes": [
+      "static_only: this round only performed read-only static source review; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "All paths are resolved against the repository root; only review_task.json's designated initial_game_gen frozen delivery gamefactory_G030_polar_night_td_20261017_130902 was checked, without switching to a later repair project.",
+      "The original general_requirement.txt, all frozen G assertions/subchecks, related mechanic/UI contracts, asset slots, placeholder registry, scene manifest, project configuration, game module source, headers, and prepare_layers.py were checked. Contracts and event declarations serve only as spec or locator clues; conclusions are based on the actual source call chain.",
+      "A total of 8 assertions and 44 subchecks were output, exactly one per frozen sub-condition. G.s0009 is a table title, and G.s0004 and G.s0008 are mechanic definitions, so they do not manufacture duplicate Gamefeel defects.",
+      "The configuration uses /Engine/Maps/Entry and /Script/PolarNightTD.PolarNightGameMode; the GameMode explicitly binds the game HUD and controller and generates the Board. The delivery manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap that could carry this round's missing feedback; shared engine content is not used as evidence of this game's logic implementation.",
+      "NEEDS_IMPLEMENTATION is derived from a complete read of this game's C++ that could express the corresponding behavior, the configuration, and generation entries, combined with the recorded actual searches; a single keyword miss is not used as missing evidence. Paths such as project/Source in searches.query are relative to the frozen delivery root specified by that entry's paths.",
+      "In M01 Connected admits only generators and utility poles, and consumption buildings then continue early because they are unconnected, forming a mechanic prerequisite block for the power supply, combat, mining, overload, and normal long-flow acceptance. This review retains that dependency and does not manufacture its formula or mechanic errors as separate Gamefeel sub-items.",
+      "The audio call chain has no actual placeholder sound implementation, so PENDING_ASSET_INTEGRATION cannot be used to interpret it as merely missing final assets. The F06 text's count statement is inconsistent with the name-by-name enumeration, but the names and event semantics are clear; this round checks against the name-by-name list and adds no quantity requirement.",
+      "The same implementation gap can be cited by multiple frozen bindings, such as ambient loops, F05 feedback, and F08 sync; each entry keeps its original binding, which does not mean multiple sets of effects need to be implemented repeatedly.",
+      "IMPLEMENTED_STATIC only proves a source state-to-display call chain exists and does not mean runtime passing, readability, audio quality, latency, sync precision, feel, or actual key response. All verification_steps are suggested native-input acceptance steps for a later real client, and no actual play or completion was performed this round."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G030_polar_night_td.vfx.0013.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0013",
+    "parent_gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 16,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 12,
+        "PARTIAL_IMPLEMENTATION": 3
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Generate trip sparks on the corresponding tower during a real overload disconnection without modifying the load calculation",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "electric_sparks"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 45,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 81,
+          "line_start": 81,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "if(Phase==EPolarPhase::Night&&Day==3)Demand+=5;if(Demand>Supply)"
+        }
+      ],
+      "mechanic_dependencies": [
+        "M02: overload and tower-disconnection order",
+        "M01: consumption-building power prerequisite block"
+      ],
+      "priority": "P1",
+      "reason": "The overload branch only modifies bPowered and Demand and applies a uniform recolor, and it does not save an overload feedback state usable by the HUD. After a complete check of the HUD, event updates, components, and audio paths, the load-bar red flash, the disconnected towers' trip sparks, and overload_alarm are missing.",
+      "repair_goal": "For the real overload trip event implement the load-bar red flash, the corresponding tower's trip sparks, and an actual alarm, ending after the load is balanced.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+          ],
+          "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0013",
+      "verification_steps": [
+        "Build normally so the connected load exceeds the power supply, observe whether the red flash, the disconnected tower's sparks, and the alarm correspond to the same trip, and let it end after balance.",
+        "If consumption buildings stay unpowered so that load cannot form, record the M01 prerequisite block; do not call internal functions to manufacture an overload."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Overload Tower Trip | Load bar flashes red + tripped tower emits \"trip\" sparks | overload_alarm | After balance restored |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Generate trip sparks on the corresponding tower during a real overload disconnection without modifying the load calculation",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real overload trip; end: ends when the load is balanced or the object is destroyed.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G030_polar_night_td.vfx.0013.camera_vfx_v1",
+    "effect_type": "electric_sparks",
+    "trigger": "Real overload trip",
+    "stop_condition": "Ends when the load is balanced or the object is destroyed",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G030_polar_night_td",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G030_polar_night_td/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G030_polar_night_td/project/PolarNightTD.uproject",
+      "run_name": "gamefactory_G030_polar_night_td_20261017_130902",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+    },
+    "original_source_content_sha256": "e293cf4820cf464c801e0fa6642763e1bc9b509efa99433f6ef63f7bc143a48a",
+    "source_content_sha256": "19daddae6817bf8ffce2d9f1a01311d3da47b2bcca0a19ce7f46b3cca9a0525c",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/input.json",
+    "review_source_manifest_sha256": "b7d56e835e7e1e5e9feeb8c63856b1a5f8db7881cede52612ac3f63a3b50a076",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G030_polar_night_td/rubric_whitebox/rubric.json",
+      "sha256": "b5907e6435696c9c1aebab276778fb7e09d1b5d5cc9e66531af26dc4d17df5ad",
+      "contract_id": "G030_polar_night_td.whitebox.endpoints-v2-candidate.7d06c90a415f01bb3a8564654714e22b754b83abb6331b08a62a9efac6a984d1"
+    },
+    "gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 93,
+            "line_start": 93,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "B.Health-=7;B.bDamaged=true;if(B.Health<=0)"
+          }
+        ],
+        "mechanic_dependencies": [
+          "M03: a line-crusher contacts a utility pole and gnaws it"
+        ],
+        "priority": "P1",
+        "reason": "The gnaw branch directly deducts durability and sets the damaged flag, writing global text only on destruction. After a complete check of object updates and the HUD, there are no continuous electric sparks, durability bar, or shredder_bite audio.",
+        "repair_goal": "Continuously show electric sparks on the pole actually being gnawed; not responsible for the durability bar or HP deduction",
+        "searches": [
+          {
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+            ],
+            "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0014",
+        "verification_steps": [
+          "Build a pole near the enemy's direction of travel, advance normally to the second night, and wait for a line-crusher to make contact; observe that pole's continuous sparks, durability change, and gnaw sound, and confirm the feedback stops when contact ends or the pole is destroyed."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Pole Bitten | Continuous electric sparks on pole + durability bar | shredder_bite | Biting/Destroyed |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Bind the continuous gnaw feedback to the pole being gnawed, showing electric sparks, an actual durability bar, and a placeholder gnaw sound, stopping when the gnaw ends or the pole is destroyed."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0014"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/review.json",
+    "scope_notes": [
+      "static_only: this round only performed read-only static source review; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "All paths are resolved against the repository root; only review_task.json's designated initial_game_gen frozen delivery gamefactory_G030_polar_night_td_20261017_130902 was checked, without switching to a later repair project.",
+      "The original general_requirement.txt, all frozen G assertions/subchecks, related mechanic/UI contracts, asset slots, placeholder registry, scene manifest, project configuration, game module source, headers, and prepare_layers.py were checked. Contracts and event declarations serve only as spec or locator clues; conclusions are based on the actual source call chain.",
+      "A total of 8 assertions and 44 subchecks were output, exactly one per frozen sub-condition. G.s0009 is a table title, and G.s0004 and G.s0008 are mechanic definitions, so they do not manufacture duplicate Gamefeel defects.",
+      "The configuration uses /Engine/Maps/Entry and /Script/PolarNightTD.PolarNightGameMode; the GameMode explicitly binds the game HUD and controller and generates the Board. The delivery manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap that could carry this round's missing feedback; shared engine content is not used as evidence of this game's logic implementation.",
+      "NEEDS_IMPLEMENTATION is derived from a complete read of this game's C++ that could express the corresponding behavior, the configuration, and generation entries, combined with the recorded actual searches; a single keyword miss is not used as missing evidence. Paths such as project/Source in searches.query are relative to the frozen delivery root specified by that entry's paths.",
+      "In M01 Connected admits only generators and utility poles, and consumption buildings then continue early because they are unconnected, forming a mechanic prerequisite block for the power supply, combat, mining, overload, and normal long-flow acceptance. This review retains that dependency and does not manufacture its formula or mechanic errors as separate Gamefeel sub-items.",
+      "The audio call chain has no actual placeholder sound implementation, so PENDING_ASSET_INTEGRATION cannot be used to interpret it as merely missing final assets. The F06 text's count statement is inconsistent with the name-by-name enumeration, but the names and event semantics are clear; this round checks against the name-by-name list and adds no quantity requirement.",
+      "The same implementation gap can be cited by multiple frozen bindings, such as ambient loops, F05 feedback, and F08 sync; each entry keeps its original binding, which does not mean multiple sets of effects need to be implemented repeatedly.",
+      "IMPLEMENTED_STATIC only proves a source state-to-display call chain exists and does not mean runtime passing, readability, audio quality, latency, sync precision, feel, or actual key response. All verification_steps are suggested native-input acceptance steps for a later real client, and no actual play or completion was performed this round."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G030_polar_night_td.vfx.0014.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0014",
+    "parent_gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 16,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 12,
+        "PARTIAL_IMPLEMENTATION": 3
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Continuously show electric sparks on the pole actually being gnawed; not responsible for the durability bar or HP deduction",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "electric_sparks"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 45,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 93,
+          "line_start": 93,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "B.Health-=7;B.bDamaged=true;if(B.Health<=0)"
+        }
+      ],
+      "mechanic_dependencies": [
+        "M03: a line-crusher contacts a utility pole and gnaws it"
+      ],
+      "priority": "P1",
+      "reason": "The gnaw branch directly deducts durability and sets the damaged flag, writing global text only on destruction. After a complete check of object updates and the HUD, there are no continuous electric sparks, durability bar, or shredder_bite audio.",
+      "repair_goal": "Bind the continuous gnaw feedback to the pole being gnawed, showing electric sparks, an actual durability bar, and a placeholder gnaw sound, stopping when the gnaw ends or the pole is destroyed.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+          ],
+          "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0014",
+      "verification_steps": [
+        "Build a pole near the enemy's direction of travel, advance normally to the second night, and wait for a line-crusher to make contact; observe that pole's continuous sparks, durability change, and gnaw sound, and confirm the feedback stops when contact ends or the pole is destroyed."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Pole Bitten | Continuous electric sparks on pole + durability bar | shredder_bite | Biting/Destroyed |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Continuously show electric sparks on the pole actually being gnawed; not responsible for the durability bar or HP deduction",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real gnaw event and its continuous state; end: ends when the gnaw stops or the pole is destroyed.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G030_polar_night_td.vfx.0014.camera_vfx_v1",
+    "effect_type": "electric_sparks",
+    "trigger": "Real gnaw event and its continuous state",
+    "stop_condition": "Ends when the gnaw stops or the pole is destroyed",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G030_polar_night_td",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G030_polar_night_td/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G030_polar_night_td/project/PolarNightTD.uproject",
+      "run_name": "gamefactory_G030_polar_night_td_20261017_130902",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+    },
+    "original_source_content_sha256": "e293cf4820cf464c801e0fa6642763e1bc9b509efa99433f6ef63f7bc143a48a",
+    "source_content_sha256": "19daddae6817bf8ffce2d9f1a01311d3da47b2bcca0a19ce7f46b3cca9a0525c",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/input.json",
+    "review_source_manifest_sha256": "b7d56e835e7e1e5e9feeb8c63856b1a5f8db7881cede52612ac3f63a3b50a076",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G030_polar_night_td/rubric_whitebox/rubric.json",
+      "sha256": "b5907e6435696c9c1aebab276778fb7e09d1b5d5cc9e66531af26dc4d17df5ad",
+      "contract_id": "G030_polar_night_td.whitebox.endpoints-v2-candidate.7d06c90a415f01bb3a8564654714e22b754b83abb6331b08a62a9efac6a984d1"
+    },
+    "gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 76,
+            "line_start": 75,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "Ore-=10;B.Health=B.MaxHealth;B.bDamaged=false;EventMessage=TEXT(\"Pole repair complete: weld-spark feedback has been triggered\");"
+          }
+        ],
+        "mechanic_dependencies": [
+          "M03: a real repair should take 5 seconds; currently it restores immediately"
+        ],
+        "priority": "P1",
+        "reason": "The repair function restores durability immediately, and the text claims weld sparks have been triggered, but there is no weld-spark call. After a complete check of the repair state, Tick, HUD, and audio, there is no 5-second progress ring or repair_weld sound; this static text cannot be used to conclude the feedback is implemented.",
+        "repair_goal": "Show weld sparks during a real repair instead of substituting text that says weld sparks were triggered",
+        "searches": [
+          {
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+            ],
+            "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0016",
+        "verification_steps": [
+          "Let a pole take one gnaw, select it with right click and press R, observe the roughly 5-second progress ring, weld sparks, and repair sound, and have them all end on completion.",
+          "Press R with insufficient ore and an intact pole selected, confirm no successful-repair presentation is shown; do not trigger it by internally writing the damaged state."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Repair Pole | Welding sparks and 5-second progress ring | repair_weld | Repair complete |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "During the real repair lifecycle show weld sparks and a 5-second progress ring, and play an actual repair placeholder sound; end on completion."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0016"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/review.json",
+    "scope_notes": [
+      "static_only: this round only performed read-only static source review; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "All paths are resolved against the repository root; only review_task.json's designated initial_game_gen frozen delivery gamefactory_G030_polar_night_td_20261017_130902 was checked, without switching to a later repair project.",
+      "The original general_requirement.txt, all frozen G assertions/subchecks, related mechanic/UI contracts, asset slots, placeholder registry, scene manifest, project configuration, game module source, headers, and prepare_layers.py were checked. Contracts and event declarations serve only as spec or locator clues; conclusions are based on the actual source call chain.",
+      "A total of 8 assertions and 44 subchecks were output, exactly one per frozen sub-condition. G.s0009 is a table title, and G.s0004 and G.s0008 are mechanic definitions, so they do not manufacture duplicate Gamefeel defects.",
+      "The configuration uses /Engine/Maps/Entry and /Script/PolarNightTD.PolarNightGameMode; the GameMode explicitly binds the game HUD and controller and generates the Board. The delivery manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap that could carry this round's missing feedback; shared engine content is not used as evidence of this game's logic implementation.",
+      "NEEDS_IMPLEMENTATION is derived from a complete read of this game's C++ that could express the corresponding behavior, the configuration, and generation entries, combined with the recorded actual searches; a single keyword miss is not used as missing evidence. Paths such as project/Source in searches.query are relative to the frozen delivery root specified by that entry's paths.",
+      "In M01 Connected admits only generators and utility poles, and consumption buildings then continue early because they are unconnected, forming a mechanic prerequisite block for the power supply, combat, mining, overload, and normal long-flow acceptance. This review retains that dependency and does not manufacture its formula or mechanic errors as separate Gamefeel sub-items.",
+      "The audio call chain has no actual placeholder sound implementation, so PENDING_ASSET_INTEGRATION cannot be used to interpret it as merely missing final assets. The F06 text's count statement is inconsistent with the name-by-name enumeration, but the names and event semantics are clear; this round checks against the name-by-name list and adds no quantity requirement.",
+      "The same implementation gap can be cited by multiple frozen bindings, such as ambient loops, F05 feedback, and F08 sync; each entry keeps its original binding, which does not mean multiple sets of effects need to be implemented repeatedly.",
+      "IMPLEMENTED_STATIC only proves a source state-to-display call chain exists and does not mean runtime passing, readability, audio quality, latency, sync precision, feel, or actual key response. All verification_steps are suggested native-input acceptance steps for a later real client, and no actual play or completion was performed this round."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G030_polar_night_td.vfx.0016.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0016",
+    "parent_gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 16,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 12,
+        "PARTIAL_IMPLEMENTATION": 3
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Show weld sparks during a real repair instead of substituting text that says weld sparks were triggered",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "electric_sparks"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 45,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 76,
+          "line_start": 75,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "Ore-=10;B.Health=B.MaxHealth;B.bDamaged=false;EventMessage=TEXT(\"Pole repair complete: weld-spark feedback has been triggered\");"
+        }
+      ],
+      "mechanic_dependencies": [
+        "M03: a real repair should take 5 seconds; currently it restores immediately"
+      ],
+      "priority": "P1",
+      "reason": "The repair function restores durability immediately, and the text claims weld sparks have been triggered, but there is no weld-spark call. After a complete check of the repair state, Tick, HUD, and audio, there is no 5-second progress ring or repair_weld sound; this static text cannot be used to conclude the feedback is implemented.",
+      "repair_goal": "During the real repair lifecycle show weld sparks and a 5-second progress ring, and play an actual repair placeholder sound; end on completion.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+          ],
+          "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0016",
+      "verification_steps": [
+        "Let a pole take one gnaw, select it with right click and press R, observe the roughly 5-second progress ring, weld sparks, and repair sound, and have them all end on completion.",
+        "Press R with insufficient ore and an intact pole selected, confirm no successful-repair presentation is shown; do not trigger it by internally writing the damaged state."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Repair Pole | Welding sparks and 5-second progress ring | repair_weld | Repair complete |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Show weld sparks during a real repair instead of substituting text that says weld sparks were triggered",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: the real start and continuous state of a native R repair; end: ends after the real repair completes or is interrupted.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G030_polar_night_td.vfx.0016.camera_vfx_v1",
+    "effect_type": "electric_sparks",
+    "trigger": "The real start and continuous state of a native R repair",
+    "stop_condition": "Ends after the real repair completes or is interrupted",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G030_polar_night_td",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G030_polar_night_td/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G030_polar_night_td/project/PolarNightTD.uproject",
+      "run_name": "gamefactory_G030_polar_night_td_20261017_130902",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+    },
+    "original_source_content_sha256": "e293cf4820cf464c801e0fa6642763e1bc9b509efa99433f6ef63f7bc143a48a",
+    "source_content_sha256": "19daddae6817bf8ffce2d9f1a01311d3da47b2bcca0a19ce7f46b3cca9a0525c",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/input.json",
+    "review_source_manifest_sha256": "b7d56e835e7e1e5e9feeb8c63856b1a5f8db7881cede52612ac3f63a3b50a076",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G030_polar_night_td/rubric_whitebox/rubric.json",
+      "sha256": "b5907e6435696c9c1aebab276778fb7e09d1b5d5cc9e66531af26dc4d17df5ad",
+      "contract_id": "G030_polar_night_td.whitebox.endpoints-v2-candidate.7d06c90a415f01bb3a8564654714e22b754b83abb6331b08a62a9efac6a984d1"
+    },
+    "gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 95,
+            "line_start": 95,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "E.Health-=B.Type==EPolarBuildType::ArrowTower?12:2;EventMessage=B.Type==EPolarBuildType::ArrowTower?TEXT(\"Arrow tower fired: frost beast hit\"):TEXT(\"Slowing tower releases the freezing field\");"
+          }
+        ],
+        "mechanic_dependencies": [
+          "M01: consumption buildings currently cannot enter the powered state",
+          "Automatic combat and real hit events"
+        ],
+        "priority": "P1",
+        "reason": "Hits directly deduct HP and update global text; after a complete check of enemy component updates, HUD, and sound calls, there are no projectile tracers, 0.08-second white flash, object damage floating text, or firing/hit sounds. This item does not re-evaluate damage values.",
+        "repair_goal": "Each real turret shot and hit produces a tracer and white flash, without modifying damage or floating text",
+        "searches": [
+          {
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+            ],
+            "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0017",
+        "verification_steps": [
+          "Natively build a powered arrow tower and wait for enemies to enter range, observe each shot's tracer, target white flash, damage floating text, and sound; verify the white-flash duration in a real playtest.",
+          "If the tower cannot be powered, record the M01 prerequisite block, and after restoring a powerable prerequisite accept it through the same native flow."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Tower Fire | Ballistic tracer + enemy flashes white for 0.08s + damage numbers | tower_shot / predator_hit | Instant per shot |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect each real shot and hit to the specified tracer, white flash, floating text, and the two actual placeholder sounds."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0017"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/review.json",
+    "scope_notes": [
+      "static_only: this round only performed read-only static source review; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "All paths are resolved against the repository root; only review_task.json's designated initial_game_gen frozen delivery gamefactory_G030_polar_night_td_20261017_130902 was checked, without switching to a later repair project.",
+      "The original general_requirement.txt, all frozen G assertions/subchecks, related mechanic/UI contracts, asset slots, placeholder registry, scene manifest, project configuration, game module source, headers, and prepare_layers.py were checked. Contracts and event declarations serve only as spec or locator clues; conclusions are based on the actual source call chain.",
+      "A total of 8 assertions and 44 subchecks were output, exactly one per frozen sub-condition. G.s0009 is a table title, and G.s0004 and G.s0008 are mechanic definitions, so they do not manufacture duplicate Gamefeel defects.",
+      "The configuration uses /Engine/Maps/Entry and /Script/PolarNightTD.PolarNightGameMode; the GameMode explicitly binds the game HUD and controller and generates the Board. The delivery manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap that could carry this round's missing feedback; shared engine content is not used as evidence of this game's logic implementation.",
+      "NEEDS_IMPLEMENTATION is derived from a complete read of this game's C++ that could express the corresponding behavior, the configuration, and generation entries, combined with the recorded actual searches; a single keyword miss is not used as missing evidence. Paths such as project/Source in searches.query are relative to the frozen delivery root specified by that entry's paths.",
+      "In M01 Connected admits only generators and utility poles, and consumption buildings then continue early because they are unconnected, forming a mechanic prerequisite block for the power supply, combat, mining, overload, and normal long-flow acceptance. This review retains that dependency and does not manufacture its formula or mechanic errors as separate Gamefeel sub-items.",
+      "The audio call chain has no actual placeholder sound implementation, so PENDING_ASSET_INTEGRATION cannot be used to interpret it as merely missing final assets. The F06 text's count statement is inconsistent with the name-by-name enumeration, but the names and event semantics are clear; this round checks against the name-by-name list and adds no quantity requirement.",
+      "The same implementation gap can be cited by multiple frozen bindings, such as ambient loops, F05 feedback, and F08 sync; each entry keeps its original binding, which does not mean multiple sets of effects need to be implemented repeatedly.",
+      "IMPLEMENTED_STATIC only proves a source state-to-display call chain exists and does not mean runtime passing, readability, audio quality, latency, sync precision, feel, or actual key response. All verification_steps are suggested native-input acceptance steps for a later real client, and no actual play or completion was performed this round."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G030_polar_night_td.vfx.0017.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0017",
+    "parent_gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 16,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 12,
+        "PARTIAL_IMPLEMENTATION": 3
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Each real turret shot and hit produces a tracer and white flash, without modifying damage or floating text",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "trail_flash"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 45,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 95,
+          "line_start": 95,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "E.Health-=B.Type==EPolarBuildType::ArrowTower?12:2;EventMessage=B.Type==EPolarBuildType::ArrowTower?TEXT(\"Arrow tower fired: frost beast hit\"):TEXT(\"Slowing tower releases the freezing field\");"
+        }
+      ],
+      "mechanic_dependencies": [
+        "M01: consumption buildings currently cannot enter the powered state",
+        "Automatic combat and real hit events"
+      ],
+      "priority": "P1",
+      "reason": "Hits directly deduct HP and update global text; after a complete check of enemy component updates, HUD, and sound calls, there are no projectile tracers, 0.08-second white flash, object damage floating text, or firing/hit sounds. This item does not re-evaluate damage values.",
+      "repair_goal": "Connect each real shot and hit to the specified tracer, white flash, floating text, and the two actual placeholder sounds.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+          ],
+          "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0017",
+      "verification_steps": [
+        "Natively build a powered arrow tower and wait for enemies to enter range, observe each shot's tracer, target white flash, damage floating text, and sound; verify the white-flash duration in a real playtest.",
+        "If the tower cannot be powered, record the M01 prerequisite block, and after restoring a powerable prerequisite accept it through the same native flow."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Tower Fire | Ballistic tracer + enemy flashes white for 0.08s + damage numbers | tower_shot / predator_hit | Instant per shot |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Each real turret shot and hit produces a tracer and white flash, without modifying damage or floating text",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real turret shot and hit results; end: the corresponding short-term feedback ends and is recycled.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G030_polar_night_td.vfx.0017.camera_vfx_v1",
+    "effect_type": "trail_flash",
+    "trigger": "Real turret shot and hit results",
+    "stop_condition": "The corresponding short-term feedback ends and is recycled",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G030_polar_night_td",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G030_polar_night_td/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G030_polar_night_td/project/PolarNightTD.uproject",
+      "run_name": "gamefactory_G030_polar_night_td_20261017_130902",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+    },
+    "original_source_content_sha256": "e293cf4820cf464c801e0fa6642763e1bc9b509efa99433f6ef63f7bc143a48a",
+    "source_content_sha256": "19daddae6817bf8ffce2d9f1a01311d3da47b2bcca0a19ce7f46b3cca9a0525c",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/input.json",
+    "review_source_manifest_sha256": "b7d56e835e7e1e5e9feeb8c63856b1a5f8db7881cede52612ac3f63a3b50a076",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G030_polar_night_td/rubric_whitebox/rubric.json",
+      "sha256": "b5907e6435696c9c1aebab276778fb7e09d1b5d5cc9e66531af26dc4d17df5ad",
+      "contract_id": "G030_polar_night_td.whitebox.endpoints-v2-candidate.7d06c90a415f01bb3a8564654714e22b754b83abb6331b08a62a9efac6a984d1"
+    },
+    "gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 96,
+            "line_start": 96,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "CoreHealth=FMath::Max(0.f,CoreHealth-Amount);EventMessage=FString::Printf(TEXT(\"Hearth core hit -%.0f: %s\"),Amount,*Reason);if(CoreHealth<=0)EnterDefeat(Reason);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "M05: enemy contacts the core",
+          "F09: shake-off setting and pause/settlement cancellation"
+        ],
+        "priority": "P1",
+        "reason": "A hit only deducts HP and writes text. After a complete check of the camera, lighting, components, HUD, and audio, this row's required sparks, 0.25-second medium-amplitude shake, event red flash, or core_hit sound are absent. Low-HP text turning red does not equal a hit red flash.",
+        "repair_goal": "Generate sparks when the core takes a real hit; camera shake is handled by Gamefeel",
+        "searches": [
+          {
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+            ],
+            "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0019",
+        "verification_steps": [
+          "Leave an undefended route at the start and wait for an enemy to contact the core naturally, then observe the sparks, brief red flash, sound, and roughly 0.25-second shake.",
+          "Turn shake off through the native settings and repeat the hit, confirming only shake is disabled; pause or enter failure settlement during a hit and confirm unfinished effects are cancelled per the requirement."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Core Hit | Sparks fly + 0.25s medium amplitude shake + red flash | core_hit | Flash ends |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "For a real core hit implement the specified sparks, red flash, cancellable 0.25-second shake, and placeholder sound, ending or cancelling per the requirement."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0019"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/review.json",
+    "scope_notes": [
+      "static_only: this round only performed read-only static source review; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "All paths are resolved against the repository root; only review_task.json's designated initial_game_gen frozen delivery gamefactory_G030_polar_night_td_20261017_130902 was checked, without switching to a later repair project.",
+      "The original general_requirement.txt, all frozen G assertions/subchecks, related mechanic/UI contracts, asset slots, placeholder registry, scene manifest, project configuration, game module source, headers, and prepare_layers.py were checked. Contracts and event declarations serve only as spec or locator clues; conclusions are based on the actual source call chain.",
+      "A total of 8 assertions and 44 subchecks were output, exactly one per frozen sub-condition. G.s0009 is a table title, and G.s0004 and G.s0008 are mechanic definitions, so they do not manufacture duplicate Gamefeel defects.",
+      "The configuration uses /Engine/Maps/Entry and /Script/PolarNightTD.PolarNightGameMode; the GameMode explicitly binds the game HUD and controller and generates the Board. The delivery manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap that could carry this round's missing feedback; shared engine content is not used as evidence of this game's logic implementation.",
+      "NEEDS_IMPLEMENTATION is derived from a complete read of this game's C++ that could express the corresponding behavior, the configuration, and generation entries, combined with the recorded actual searches; a single keyword miss is not used as missing evidence. Paths such as project/Source in searches.query are relative to the frozen delivery root specified by that entry's paths.",
+      "In M01 Connected admits only generators and utility poles, and consumption buildings then continue early because they are unconnected, forming a mechanic prerequisite block for the power supply, combat, mining, overload, and normal long-flow acceptance. This review retains that dependency and does not manufacture its formula or mechanic errors as separate Gamefeel sub-items.",
+      "The audio call chain has no actual placeholder sound implementation, so PENDING_ASSET_INTEGRATION cannot be used to interpret it as merely missing final assets. The F06 text's count statement is inconsistent with the name-by-name enumeration, but the names and event semantics are clear; this round checks against the name-by-name list and adds no quantity requirement.",
+      "The same implementation gap can be cited by multiple frozen bindings, such as ambient loops, F05 feedback, and F08 sync; each entry keeps its original binding, which does not mean multiple sets of effects need to be implemented repeatedly.",
+      "IMPLEMENTED_STATIC only proves a source state-to-display call chain exists and does not mean runtime passing, readability, audio quality, latency, sync precision, feel, or actual key response. All verification_steps are suggested native-input acceptance steps for a later real client, and no actual play or completion was performed this round."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G030_polar_night_td.vfx.0019.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0019",
+    "parent_gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 16,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 12,
+        "PARTIAL_IMPLEMENTATION": 3
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Generate sparks when the core takes a real hit; camera shake is handled by Gamefeel",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 45,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 96,
+          "line_start": 96,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "CoreHealth=FMath::Max(0.f,CoreHealth-Amount);EventMessage=FString::Printf(TEXT(\"Hearth core hit -%.0f: %s\"),Amount,*Reason);if(CoreHealth<=0)EnterDefeat(Reason);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "M05: enemy contacts the core",
+        "F09: shake-off setting and pause/settlement cancellation"
+      ],
+      "priority": "P1",
+      "reason": "A hit only deducts HP and writes text. After a complete check of the camera, lighting, components, HUD, and audio, this row's required sparks, 0.25-second medium-amplitude shake, event red flash, or core_hit sound are absent. Low-HP text turning red does not equal a hit red flash.",
+      "repair_goal": "For a real core hit implement the specified sparks, red flash, cancellable 0.25-second shake, and placeholder sound, ending or cancelling per the requirement.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+          ],
+          "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0019",
+      "verification_steps": [
+        "Leave an undefended route at the start and wait for an enemy to contact the core naturally, then observe the sparks, brief red flash, sound, and roughly 0.25-second shake.",
+        "Turn shake off through the native settings and repeat the hit, confirming only shake is disabled; pause or enter failure settlement during a hit and confirm unfinished effects are cancelled per the requirement."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Core Hit | Sparks fly + 0.25s medium amplitude shake + red flash | core_hit | Flash ends |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Generate sparks when the core takes a real hit; camera shake is handled by Gamefeel",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real core hit; end: the hit presentation window ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G030_polar_night_td.vfx.0019.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real core hit",
+    "stop_condition": "The hit presentation window ends",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G030_polar_night_td",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G030_polar_night_td/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G030_polar_night_td/project/PolarNightTD.uproject",
+      "run_name": "gamefactory_G030_polar_night_td_20261017_130902",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+    },
+    "original_source_content_sha256": "e293cf4820cf464c801e0fa6642763e1bc9b509efa99433f6ef63f7bc143a48a",
+    "source_content_sha256": "19daddae6817bf8ffce2d9f1a01311d3da47b2bcca0a19ce7f46b3cca9a0525c",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/input.json",
+    "review_source_manifest_sha256": "b7d56e835e7e1e5e9feeb8c63856b1a5f8db7881cede52612ac3f63a3b50a076",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G030_polar_night_td/rubric_whitebox/rubric.json",
+      "sha256": "b5907e6435696c9c1aebab276778fb7e09d1b5d5cc9e66531af26dc4d17df5ad",
+      "contract_id": "G030_polar_night_td.whitebox.endpoints-v2-candidate.7d06c90a415f01bb3a8564654714e22b754b83abb6331b08a62a9efac6a984d1"
+    },
+    "gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 85,
+            "line_start": 84,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "void APolarNightBoard::EnterDay(){Day++;Phase=EPolarPhase::Day;PhaseTimeRemaining=bFastMode?12:120;"
+          },
+          {
+            "line_end": 19,
+            "line_start": 18,
+            "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+            "quote": "MoonLight->SetIntensity(2.5f);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "M04: natural day/night transition"
+        ],
+        "priority": "P1",
+        "reason": "The day/night entry only changes the stage, countdown, accumulators, and text; lighting is only set at construction. After a complete check of Tick and the presentation paths, there is no 3-second lighting fade, aurora band emergence, or day_start/night_start audio.",
+        "repair_goal": "Show the aurora band with a 3-second lighting fade on a natural day/night switch, without changing the day/night mechanic",
+        "searches": [
+          {
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+            ],
+            "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0021",
+        "verification_steps": [
+          "During normal play wait for the day countdown to reach zero and then for the following night to end, and observe the roughly 3-second lighting transition, aurora change, and day/night sounds separately; a stage change caused by pause-resume must not substitute for the natural switch."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Day/Night Switch | Lighting gradient over 3s + aurora band appears | day_start / night_start | Gradient complete |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Bind the natural day/night switch to a 3-second lighting fade, the aurora band, and actual day/night prompt sounds, and end the transition when the fade completes."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0021"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G030_polar_night_td/review.json",
+    "scope_notes": [
+      "static_only: this round only performed read-only static source review; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "All paths are resolved against the repository root; only review_task.json's designated initial_game_gen frozen delivery gamefactory_G030_polar_night_td_20261017_130902 was checked, without switching to a later repair project.",
+      "The original general_requirement.txt, all frozen G assertions/subchecks, related mechanic/UI contracts, asset slots, placeholder registry, scene manifest, project configuration, game module source, headers, and prepare_layers.py were checked. Contracts and event declarations serve only as spec or locator clues; conclusions are based on the actual source call chain.",
+      "A total of 8 assertions and 44 subchecks were output, exactly one per frozen sub-condition. G.s0009 is a table title, and G.s0004 and G.s0008 are mechanic definitions, so they do not manufacture duplicate Gamefeel defects.",
+      "The configuration uses /Engine/Maps/Entry and /Script/PolarNightTD.PolarNightGameMode; the GameMode explicitly binds the game HUD and controller and generates the Board. The delivery manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap that could carry this round's missing feedback; shared engine content is not used as evidence of this game's logic implementation.",
+      "NEEDS_IMPLEMENTATION is derived from a complete read of this game's C++ that could express the corresponding behavior, the configuration, and generation entries, combined with the recorded actual searches; a single keyword miss is not used as missing evidence. Paths such as project/Source in searches.query are relative to the frozen delivery root specified by that entry's paths.",
+      "In M01 Connected admits only generators and utility poles, and consumption buildings then continue early because they are unconnected, forming a mechanic prerequisite block for the power supply, combat, mining, overload, and normal long-flow acceptance. This review retains that dependency and does not manufacture its formula or mechanic errors as separate Gamefeel sub-items.",
+      "The audio call chain has no actual placeholder sound implementation, so PENDING_ASSET_INTEGRATION cannot be used to interpret it as merely missing final assets. The F06 text's count statement is inconsistent with the name-by-name enumeration, but the names and event semantics are clear; this round checks against the name-by-name list and adds no quantity requirement.",
+      "The same implementation gap can be cited by multiple frozen bindings, such as ambient loops, F05 feedback, and F08 sync; each entry keeps its original binding, which does not mean multiple sets of effects need to be implemented repeatedly.",
+      "IMPLEMENTED_STATIC only proves a source state-to-display call chain exists and does not mean runtime passing, readability, audio quality, latency, sync precision, feel, or actual key response. All verification_steps are suggested native-input acceptance steps for a later real client, and no actual play or completion was performed this round."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G030_polar_night_td.vfx.0021.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0021",
+    "parent_gamefeel_id": "G030_polar_night_td.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 16,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 12,
+        "PARTIAL_IMPLEMENTATION": 3
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Show the aurora band with a 3-second lighting fade on a natural day/night switch, without changing the day/night mechanic",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "environment"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 45,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 85,
+          "line_start": 84,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "void APolarNightBoard::EnterDay(){Day++;Phase=EPolarPhase::Day;PhaseTimeRemaining=bFastMode?12:120;"
+        },
+        {
+          "line_end": 19,
+          "line_start": 18,
+          "path": "test_data/eval_data/refinement/games/G030_polar_night_td/project/Source/PolarNightTD/PolarNightBoard.cpp",
+          "quote": "MoonLight->SetIntensity(2.5f);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "M04: natural day/night transition"
+      ],
+      "priority": "P1",
+      "reason": "The day/night entry only changes the stage, countdown, accumulators, and text; lighting is only set at construction. After a complete check of Tick and the presentation paths, there is no 3-second lighting fade, aurora band emergence, or day_start/night_start audio.",
+      "repair_goal": "Bind the natural day/night switch to a 3-second lighting fade, the aurora band, and actual day/night prompt sounds, and end the transition when the fade completes.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G030_polar_night_td/gamefactory_G030_polar_night_td_20261017_130902/pipeline/G030_polar_night_td_whitebox"
+          ],
+          "query": "rg -l 'Draw|Canvas|Line|Progress|Spark|Particle|Niagara|Shake|Lerp|Rotation|Scale|Intensity' project/Source project/Config scripts/prepare_layers.py"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0021",
+      "verification_steps": [
+        "During normal play wait for the day countdown to reach zero and then for the following night to end, and observe the roughly 3-second lighting transition, aurora change, and day/night sounds separately; a stage change caused by pause-resume must not substitute for the natural switch."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio is required; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition |\nRequired Row | Day/Night Switch | Lighting gradient over 3s + aurora band appears | day_start / night_start | Gradient complete |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Show the aurora band with a 3-second lighting fade on a natural day/night switch, without changing the day/night mechanic",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real day/night stage change; end: the 3-second transition ends and the environment is retained per the target stage.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G030_polar_night_td.vfx.0021.camera_vfx_v1",
+    "effect_type": "environment",
+    "trigger": "Real day/night stage change",
+    "stop_condition": "The 3-second transition ends and the environment is retained per the target stage",
+    "particle_system_required": false
+  }
+]

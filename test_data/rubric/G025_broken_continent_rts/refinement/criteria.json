@@ -1,0 +1,1290 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G025_broken_continent_rts",
+  "criteria": [
+    {
+      "id": "G025_broken_continent_rts.WB.C2.09.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Scouting a new tile settles intelligence only once.\nTest Action: Use human faction to scout a new tile, then leave and return to that tile.\nPass Condition: Gain 2 intelligence on first visit; returning to the same tile yields no further intelligence."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.10.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Colossal Body clearing a building yields 80 Food.\nTest Action: Use the corresponding Colossal Body faction to normally clear a settleable building.\nPass Condition: Building is cleared, Food increases by 80."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.11.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Occupied nodes produce Field Energy per second.\nTest Action: Occupy a node and run in a stable interval without extra consumption.\nPass Condition: The node generates revenue at 12 Field Energy per second; final resources match the flow."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.12.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Mechanical scanning a new tile yields Data once.\nTest Action: Use Mechanical faction to scan a new tile, then scan the same tile again.\nPass Condition: Gain 3 Data on first scan; repeated scanning of the same tile yields no further settlement."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.13.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Four human infected merge into normal form.\nTest Action: Obtain 4 human infected through normal infection, then perform fusion.\nPass Condition: 4 sources merge into a normal fusion body, not producing a high-tier fusion body."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.14.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Guide signal shifts disaster path laterally.\nTest Action: With 200 Intelligence, execute one legal lateral shift on a disaster prediction path.\nPass Condition: Deduct 200 Intelligence; prediction path shifts 1 segment toward the chosen side."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.15.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Continuous observation identifies target type.\nTest Action: Maintain continuous observation on an unidentified type for 3 seconds.\nPass Condition: That type becomes identified; data is shared with own faction."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.16.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Predatory kill yields corresponding Biomass.\nTest Action: Use Predatory faction to normally kill a target with known max HP.\nPass Condition: This Biomass increment equals 0.1 times the target's max HP."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.17.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Severely injured members automatically disconnect from network.\nTest Action: Let a networked member take real damage until HP drops below 30%.\nPass Condition: That member has disconnected; link buffs and shared support are removed."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.18.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Trigger Drought to reduce resource output.\nTest Action: Trigger Drought with 400 Response Energy; observe effect and recovery.\nPass Condition: Deduct 400 Response Energy; all faction resource output reduced by 50% for 60 seconds then recovers; skill cooldown 90 seconds."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.19.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Absorb Life gains Drive Power according to formula.\nTest Action: Select a legal target with available Life Resources, execute one absorption.\nPass Condition: Drive Power increases by (1 − Target Level / Max Level) × Current HP before absorption, and corresponding Life Resources are deducted."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.20.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Attack Normalization Rule changes real Attack Power.\nTest Action: Normally advance to the pre-declared point where Attack Normalization Rule takes effect, view ordinary units.\nPass Condition: During rule effect, actual ATK for applicable ordinary units is 100."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.21.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Salvage faction clearing buildings yields resources.\nTest Action: Use Salvage faction to normally clear a settleable building.\nPass Condition: Building is cleared; Salvage Goods increase by 60."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.22.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Root Segment Extraction settles yield and risk simultaneously.\nTest Action: Select an extractable root segment to extract, then attempt to extract the same segment again.\nPass Condition: Gain 500 Universal Energy; no repeated profit from same segment; that segment's expansion interval changes from 45 seconds to 22 seconds, lasting 60 seconds."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.24.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Re-equipping the same equipment combination retains ID.\nTest Action: Normally equip Combination A, switch to unlocked Combination B, then switch back to A.\nPass Condition: damage_id for A is the same both times, and different from B's ID; final equipment is A."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.35.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Link Units produced via real production queue.\nTest Action: With sufficient resources, add two Link Units to the queue sequentially via production entry.\nPass Condition: Both requests actually queue and produce each in 6 seconds, cost 40 each; final state has corresponding two new units."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.39.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Use Energy Decoy to mobilize Observation Forces.\nTest Action: With 120 Intelligence and existing responsive Observation Forces, place decoy on a legal tile.\nPass Condition: Deduct 120 Intelligence; Observation Forces actually turn toward that signal target."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.42.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Complete victory objective during global rule effect.\nTest Action: Prepare current target through normal operations, complete the last step while rule is in effect.\nPass Condition: Final state is successful settlement of that target; global rule is still effective at settlement."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.47.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Mechanical units sequentially learn same damage type after hit.\nTest Action: Hit a mechanical target twice consecutively with the same damage_id, after its initial 3-second protection period and when resistance is far below cap.\nPass Condition: After two hits, resistance for that ID increases by 3 percentage points each time; each damage instance uses resistance before that hit."
+    },
+    {
+      "id": "G025_broken_continent_rts.WB.C2.58.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Goal: Reproduce map layout with same seed and size.\nTest Action: Start normally with fixed opening seed and map size, then restart with same configuration.\nPass Condition: Region layouts are consistent both times; final map corresponds to layout record."
+    },
+    {
+      "id": "G025.GF.0011.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Goal: Disaster warning marks affected areas.\nTest Action: Wait for a real disaster warning.\nPass Condition: Area markers corresponding to this disaster are displayed during warning.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025.GF.0012.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Goal: Display countdown bar before rule change.\nTest Action: Normally trigger a rule preview.\nPass Condition: Preview bar decrements over real 15-second window and collapses upon effect.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025.GF.0016.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_view",
+      "requirement": "Fix Goal: Camera zooms out after strategic victory.\nTest Action: Achieve strategic victory through normal gameplay.\nPass Condition: Camera zooms out to panoramic view after this victory.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025.GF.0025.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_shake_stability",
+      "requirement": "Fix Goal: Pause stops event camera shake.\nTest Action: Trigger native disaster shake, pause during shake.\nPass Condition: Shake indeed started; immediately stops upon pause and returns to baseline posture.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025.GF.0037.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Goal: Unavailable buttons show disabled style.\nTest Action: Make an operation unavailable due to insufficient resources, view button.\nPass Condition: Button shows disabled style distinguishable from available buttons before clicking.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025.GF.0034.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Goal: Operation rejection uses recognizable feedback style.\nTest Action: Trigger one real operation success and one operation rejection.\nPass Condition: Rejection feedback style is distinguishable from success feedback.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025.GF.0028.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Goal: Supplement resource icon next to resource value.\nTest Action: Open resource HUD.\nPass Condition: Icon corresponding to resource type is displayed next to resource value.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025.GF.0039.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Goal: Hit feedback locates to actually hit unit.\nTest Action: Select Unit A, let different Unit B actually take hit.\nPass Condition: This hit feedback appears at B.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025_broken_continent_rts.vfx.0016.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "beam",
+      "requirement": "Effect Goal: Light pillar appears at target achievement location upon strategic victory; camera zoom-out handled by Gamefeel\nAcceptance Criteria:\n- Light pillar appears at target achievement location upon strategic victory; camera zoom-out handled by Gamefeel\n- Triggered via delivered native input; save continuous frames before and after and compare with event/read-only state, do not directly write state or call gameplay functions.\n- Trigger: Real strategic victory event; End: Enter settlement end.\n- Effect binds to real object/location; multiple and concurrent triggers do not cross objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, zoom direction, and effect recycling.\nParticle System Required: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G025_broken_continent_rts_obj_001 into specified delivery and connect to actual slot/event, verify 3d_object adaptation in engine.\nAsset: h01u_rescue_militia (H01U Rescue Militia)\nDescription: Rescue militia: full humanoid, rounded closed dark-grey helmet with horizontal amber visor, sand-toned coveralls with teal shoulder guards, dark trousers and boots, teal boxy backpack, dangling repair tool; no ranged weapon upgrade, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"h01u_rescue_militia\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- H01U_rescue_militia.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "H01U_rescue_militia.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Surface textures and materials of imported h01u_rescue_militia (H01U Rescue Militia) are correct\nDescription: Rescue militia: full humanoid, rounded closed dark-grey helmet with horizontal amber visor, sand-toned coveralls with teal shoulder guards, dark trousers and boots, teal boxy backpack, dangling repair tool; no ranged weapon upgrade, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- H01U_rescue_militia.png\nEvaluate Only: Texture/Material: Main color zones, surface patterns, material texture consistency with reference image and description; no missing textures (pure grey/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and position are judged by import item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "H01U_rescue_militia.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_001.v1",
+      "asset_id": "G025_broken_continent_rts_obj_001"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_002 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: m01_quadruped (M01 Quadruped Base Machine)\nDescription: Quadruped base machine: low hexagonal pale armored torso, exactly four dark-grey jointed legs with wide triangular feet, single round teal sensor on the front, rectangular folded module on the back, no human face, four-legged silhouette preserved at higher marks, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"m01_quadruped\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- M01_quadruped.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "M01_quadruped.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported m01_quadruped (M01 Quadruped Base Machine) are correct.\nDescription: Quadruped base machine: low hexagonal pale armored torso, exactly four dark-grey jointed legs with wide triangular feet, single round teal sensor on the front, rectangular folded module on the back, no human face, four-legged silhouette preserved at higher marks, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- M01_quadruped.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture consistency with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "M01_quadruped.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_002.v1",
+      "asset_id": "G025_broken_continent_rts_obj_002"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_003 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: x01_observer (X01 Remote Observer)\nDescription: Remote observer: slender pear-shaped deep-blue torso, two legs two arms, smooth featureless head with three vertical mint-green sensor dots, asymmetric copper arc sensor rack behind the left shoulder, standing pose only, no flight parts, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"x01_observer\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- X01_observer.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "X01_observer.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported x01_observer (X01 Long-Range Observer) are correct.\nDescription: Remote observer: slender pear-shaped deep-blue torso, two legs, two arms, smooth featureless head with three vertical mint-green sensor dots, asymmetric copper arc sensor rack behind the left shoulder, standing pose only, no flight parts, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- X01_observer.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture consistency with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "X01_observer.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_003.v1",
+      "asset_id": "G025_broken_continent_rts_obj_003"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_004 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: n07_armored_wolf (N07 Swift Armored Wolf Beast)\nDescription: Swift armored wolf beast: four-legged wolf form with broad head, dark rust-red body, ivory layered mineral armor on shoulders and back, teal-glow flank markings, low long tail; not a bear, dog or mech, armor is appearance only, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"n07_armored_wolf\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- N07_armored_wolf.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "N07_armored_wolf.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported n07_armored_wolf (N07 Swift Armored Wolf Beast) are correct.\nDescription: Swift armored wolf beast: four-legged wolf form with a broad head, dark rust-red body, ivory layered mineral armor on shoulders and back, teal-glowing flank markings, and a low, long tail; not a bear, dog, or mech. The armor is purely aesthetic. A reference image is provided. Single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- N07_armored_wolf.png\nEvaluation Criteria Only: Textures/Materials: Main color regions, surface patterns, material texture, and consistency with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to the wrong object, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "N07_armored_wolf.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_004.v1",
+      "asset_id": "G025_broken_continent_rts_obj_004"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_005 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: n02_giantcatcher_fish (N02 Giant-Catcher Fish)\nDescription: Giant-catcher aquatic predator fish: streamlined body with strong jaw for anti-titan duty, deep teal upper and pale belly, complete fins, water-movement only, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"n02_giantcatcher_fish\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_05.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_05.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_005",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_005.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported n02_giantcatcher_fish (N02 Giant Catcher) are correct.\nDescription: Giant-catcher aquatic predator fish: streamlined body with a strong jaw for anti-titan duty, deep teal upper body and pale belly, complete fins, water-movement only, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_05.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture must match the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to the wrong object, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_05.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_005.v1",
+      "asset_id": "G025_broken_continent_rts_obj_005"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_006 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: n04_swift_flyer (N04 Swift Flyer)\nDescription: Swift single-headed two-winged flying predator, long wingspan, grey-green body with signal-orange wing tips, readable talons, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"n04_swift_flyer\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_06.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_06.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_006",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_006.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported n04_swift_flyer (N04 Swift Flyer) are correct.\nDescription: A swift, single-headed, two-winged flying predator with a long wingspan. The body is grey-green with signal-orange wing tips. Talons are clearly readable. A reference image is provided. Single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_06.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture must be consistent with the reference image and description; no missing textures (default pure grey/pure white/pink materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_06.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_006.v1",
+      "asset_id": "G025_broken_continent_rts_obj_006"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_007 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: k01_ridge_disaster (K01 Ridge Disaster Body)\nDescription: Ridge disaster body: colossal moving landmass silhouette with rocky shell and crevasse patterns, teal-green fissure glow, no face and no unit details, collider authored in engine, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"k01_ridge_disaster\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_07.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_07.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_007",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_007.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported k01_ridge_disaster (K01 Ridge Disaster Body) are correct.\nDescription: Ridge disaster body: a colossal moving landmass silhouette with a rocky shell and crevasse patterns, teal-green fissure glow, no face and no unit details, collider authored in engine, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- generated_ref_07.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture must match the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_07.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_007.v1",
+      "asset_id": "G025_broken_continent_rts_obj_007"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_008.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_008 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: h06u_light_air_transport (H06U Light Air Transporter)\nDescription: Light single-person flight transport rig with sling-load structure, canvas-grey body with amber indicator lamps, no weapon mounts, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"h06u_light_air_transport\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_08.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_08.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_008",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_008.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported h06u_light_air_transport (H06U Light Aerial Transporter) are correct.\nDescription: Light single-person flight transport rig with sling-load structure, canvas-grey body with amber indicator lamps, no weapon mounts, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_08.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_08.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_008.v1",
+      "asset_id": "G025_broken_continent_rts_obj_008"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_009 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: h07u_engineering_vehicle (H07U Engineering Vehicle)\nDescription: Compact engineering vehicle with folded crane arm and tool rack, sand-toned armor with teal hatch, no weapon appearance, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"h07u_engineering_vehicle\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_09.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_09.png"
+      ],
+      "asset_id": "G025_broken_continent_rts_obj_009",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_009.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported h07u_engineering_vehicle (H07U Engineering Vehicle)\nDescription: Compact engineering vehicle with folded crane arm and tool rack, sand-toned armor with teal hatch, no weapon appearance, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- generated_ref_09.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "generated_ref_09.png"
+      ],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_009.v1",
+      "asset_id": "G025_broken_continent_rts_obj_009"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_010.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_010 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: g01_titan_biped_base (Titan Biped Base Body)\nDescription: Tall bipedal titan base body with layered rock-plated hide and heavy shoulders, base mesh for G01-G05 family derivation via scale and attachments, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"g01_titan_biped_base\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_010",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_010.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported g01_titan_biped_base (Titan Biped Base Body)\nDescription: Tall bipedal titan base body with layered rock-plated hide and heavy shoulders, base mesh for G01-G05 family derivation via scale and attachments, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_010.v1",
+      "asset_id": "G025_broken_continent_rts_obj_010"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_011.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_011 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: d01_energy_lord_base (Energy Lord Base Body)\nDescription: Energy lord base humanoid with field-projector gauntlets and flowing cape of light, base mesh for D01-D10 lord family derivation, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"d01_energy_lord_base\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_011",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_011.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported d01_energy_lord_base (Energy Lord Base Body)\nDescription: Energy lord base humanoid with field-projector gauntlets and flowing cape of light, base mesh for D01-D10 lord family derivation, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_011.v1",
+      "asset_id": "G025_broken_continent_rts_obj_011"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_012.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G025_broken_continent_rts_obj_012 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: p02_infected_host (Infected Fusion Base Body)\nDescription: Infected fusion base body: humanoid host overgrown with translucent fungal growths and bio-glow veins, hunched, base mesh for P02-P05 fusion family derivation, no gore, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"p02_infected_host\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_012",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_012.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported p02_infected_host (Infected Fusion Base Body)\nDescription: Infected fusion base body: humanoid host overgrown with translucent fungal growths and bio-glow veins, hunched, base mesh for P02-P05 fusion family derivation, no gore, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_012.v1",
+      "asset_id": "G025_broken_continent_rts_obj_012"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_013.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_013 into the specified delivery and attach it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: p06_mycelium_web_tile (Mycelium Web Tile Module)\nDescription: Mycelium web tile module: flat fungal network mat with glowing strands, tiling edge for network growth, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"p06_mycelium_web_tile\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_013",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_013.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported p06_mycelium_web_tile (Mycelium Web Tile Module) are correct.\nDescription: Mycelium web tile module: flat fungal network mat with glowing strands, tiling edge for network growth, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope: Textures/Materials only: Primary color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_013.v1",
+      "asset_id": "G025_broken_continent_rts_obj_013"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_014.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_014 into the specified delivery and attach it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: x07_sky_production_platform (Aerial Production Platform)\nDescription: Aerial production platform: floating disc base with hangar bays, lift rotors and sensor crown, strategic production structure, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"x07_sky_production_platform\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_014",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_014.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported x07_sky_production_platform (Aerial Production Platform) are correct.\nDescription: Aerial production platform: floating disc base with hangar bays, lift rotors and sensor crown, strategic production structure, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope: Textures/Materials only: Primary color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_014.v1",
+      "asset_id": "G025_broken_continent_rts_obj_014"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_015.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_015 into the specified delivery and attach it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: b01_swarm_dragonfly_base (Insect Base Unit)\nDescription: Swarm insect base unit: sleek chitinous bipedal-insect hybrid drone with thin wings folded at rest, readable low-poly silhouette for B01-B04 family derivation, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"b01_swarm_dragonfly_base\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_015",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_015.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported b01_swarm_dragonfly_base (Insect Base Unit) are correct.\nDescription: Swarm insect base unit: sleek chitinous bipedal-insect hybrid drone with thin wings folded at rest, readable low-poly silhouette for B01-B04 family derivation, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope: Textures/Materials only: Primary color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_015.v1",
+      "asset_id": "G025_broken_continent_rts_obj_015"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_016.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_016 into the specified delivery and attach it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: e01_world_editor_core (World Editor Core)\nDescription: World editor core: floating faceted obelisk with orbiting terrain shards and energy seams, non-attackable abstract structure, no human features, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"e01_world_editor_core\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_016",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_016.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported e01_world_editor_core (World Editor Core) are correct.\nDescription: World editor core: floating faceted obelisk with orbiting terrain shards and energy seams, non-attackable abstract structure, no human features, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope: Textures/Materials only: Primary color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_016.v1",
+      "asset_id": "G025_broken_continent_rts_obj_016"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_017.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_017 into the specified delivery and attach it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: c02_life_exchange_carrier (Life Exchange Device)\nDescription: Life-exchange device carried by C02: lantern-like apparatus with twin vitality chambers and amber conduits, attachable prop with visible charge state, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"c02_life_exchange_carrier\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_017",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_017.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported c02_life_exchange_carrier (Life Exchange Device) are correct.\nDescription: Life-exchange device carried by C02: lantern-like apparatus with twin vitality chambers and amber conduits, attachable prop with visible charge state, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope: Textures/Materials only: Primary color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_017.v1",
+      "asset_id": "G025_broken_continent_rts_obj_017"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_018.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_018 into the specified delivery and attach it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: h03_field_generator_attachment (Field Generator Attachment)\nDescription: Field generator weapon attachment: shoulder-mounted ring emitter with energy coils, attachable to humanoid units, modular accessory, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"h03_field_generator_attachment\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_018",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_018.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported h03_field_generator_attachment (Field Generator Attachment)\nDescription: Field generator weapon attachment: shoulder-mounted ring emitter with energy coils, attachable to humanoid units, modular accessory, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_018.v1",
+      "asset_id": "G025_broken_continent_rts_obj_018"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_019.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_019 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: s01_salvage_infantry_base (Salvaged Infantry Base Body)\nDescription: Salvage infantry base body in patchwork armor with mismatched plates and scavenged gear, base mesh for S01-S11 family derivation, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"s01_salvage_infantry_base\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_019",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_019.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported s01_salvage_infantry_base (Salvage Infantry Base Body)\nDescription: Salvage infantry base body in patchwork armor with mismatched plates and scavenged gear, base mesh for S01-S11 family derivation, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_019.v1",
+      "asset_id": "G025_broken_continent_rts_obj_019"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_020.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_020 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: t02_root_segment (Root Segment)\nDescription: Creeping root segment: thick gnarled root piece with node joints and faint energy veins, extraction node readable, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"t02_root_segment\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_020",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_020.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported t02_root_segment (root segment) are correct.\nDescription: Creeping root segment: a thick, gnarled root piece with node joints and faint energy veins; the extraction node is legible. Single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and feel must be consistent with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to the wrong objects, and no obvious UV mapping errors. Whether it connects to slots and its position are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_020.v1",
+      "asset_id": "G025_broken_continent_rts_obj_020"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_021.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_021 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: m03_production_mother_core (M03 Production Mother Core)\nDescription: Adaptive machine production mother core: massive immobile hexagonal reactor core with data spires and reconstruction seams, strategic target, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"m03_production_mother_core\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_021",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_021.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported m03_production_mother_core (M03 Production Mother Core) are correct.\nDescription: Adaptive machine production mother core: massive immobile hexagonal reactor core with data spires and reconstruction seams, strategic target, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture/feel must be consistent with reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it connects to slots and its position are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_021.v1",
+      "asset_id": "G025_broken_continent_rts_obj_021"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_022.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_022 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: b05_city_node (B05 City Node)\nDescription: Swarm city node: clustered hive spire with link-antenna crown and hanging pods, population-capacity structure, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"b05_city_node\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_022",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_022.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported b05_city_node (B05 City Node) are correct.\nDescription: Swarm city node: clustered hive spire with link-antenna crown and hanging pods, population-capacity structure, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture/feel must be consistent with reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it connects to slots and its position are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_022.v1",
+      "asset_id": "G025_broken_continent_rts_obj_022"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_023.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_023 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: t01_expansion_core (T01 Expansion Core)\nDescription: Root expansion core: colossal buried heart with concentric growth rings and radiating root crown, non-killable strategic object, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"t01_expansion_core\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_023",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_023.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported t01_expansion_core (T01 Expansion Core) are correct.\nDescription: Root expansion core: colossal buried heart with concentric growth rings and radiating root crown, non-killable strategic object, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture/feel must be consistent with reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it connects to slots and its position are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_023.v1",
+      "asset_id": "G025_broken_continent_rts_obj_023"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_024.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_024 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: e02_response_node (E02 Response Node)\nDescription: Environmental response node: raised dais with sheltering canopy frame and signal lattice, resident-cover structure, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"e02_response_node\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_024",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_024.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported e02_response_node (E02 Response Node) are correct.\nDescription: Environmental response node: raised dais with sheltering canopy frame and signal lattice, resident-cover structure, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot integration and positioning are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_024.v1",
+      "asset_id": "G025_broken_continent_rts_obj_024"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_025.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_025 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: h11_detector_module (H11 Companion Detection Module)\nDescription: Companion detection module: compact sensor drone attachable to a hero slot, three-lens array with sweep light, modular accessory, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"h11_detector_module\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_025",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_025.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported h11_detector_module (H11 Companion Detection Module) are correct.\nDescription: Companion detection module: compact sensor drone attachable to a hero slot, three-lens array with sweep light, modular accessory, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Primary color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_025.v1",
+      "asset_id": "G025_broken_continent_rts_obj_025"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_026.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_026 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: h03u_aa_launcher_attachment (Anti-Air Launcher Attachment)\nDescription: Anti-air launcher attachment: shoulder-carried quad-tube launcher with radar stub, modular accessory for anti-air infantry, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"h03u_aa_launcher_attachment\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_026",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_026.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported h03u_aa_launcher_attachment (Anti-Air Launcher Attachment) are correct.\nDescription: Anti-air launcher attachment: shoulder-carried quad-tube launcher with radar stub, modular accessory for anti-air infantry, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Primary color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_026.v1",
+      "asset_id": "G025_broken_continent_rts_obj_026"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_027.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_027 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: h08u_rail_designator_attachment (Long-Range Rail Designator Attachment)\nDescription: Long-range rail designator attachment: slender railgun with stabilizer fins and scope, modular accessory for the long-range expert, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"h08u_rail_designator_attachment\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_027",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_027.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported h08u_rail_designator_attachment (Long-Range Rail Designator Attachment) are correct.\nDescription: Long-range rail designator attachment: slender railgun with stabilizer fins and scope, modular accessory for the long-range expert, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Primary color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_027.v1",
+      "asset_id": "G025_broken_continent_rts_obj_027"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_028.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_028 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: d04_lord_hammer_attachment (Lord Heavy Hammer Weapon Attachment)\nDescription: Lord heavy hammer attachment: oversized two-handed energy hammer with head capacitor, modular accessory for heavy-strike lords, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"d04_lord_hammer_attachment\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_028",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_028.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported d04_lord_hammer_attachment (Lord Heavy Hammer Weapon Attachment) are correct.\nDescription: Lord heavy hammer attachment: oversized two-handed energy hammer with head capacitor, modular accessory for heavy-strike lords, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Primary color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_028.v1",
+      "asset_id": "G025_broken_continent_rts_obj_028"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_029.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_029 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: n08_lure_strain (N08 Lure Fungal Strain)\nDescription: Lure fungal strain: small immobile spore pod with lure-tendril crown and faint mist, abstract seduction effect only, no gore, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"n08_lure_strain\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_029",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_029.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported n08_lure_strain (N08 Lure Fungal Strain) are correct.\nDescription: Lure fungal strain: small immobile spore pod with lure-tendril crown and faint mist, abstract seduction effect only, no gore, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Primary color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_029.v1",
+      "asset_id": "G025_broken_continent_rts_obj_029"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_030.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G025_broken_continent_rts_obj_030 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: n09_sedentary_vine (N09 Sedentary Vine)\nDescription: Sedentary vine: rooted creeping vine cluster with thorned stems and area-hold posture, terrain-control flora, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"n09_sedentary_vine\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G025_broken_continent_rts_obj_030",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_030.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported n09_sedentary_vine (N09 Sedentary Vine) are correct.\nDescription: Sedentary vine: rooted creeping vine cluster with thorned stems and area-hold posture, terrain-control flora, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Primary color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_object.G025_broken_continent_rts_obj_030.v1",
+      "asset_id": "G025_broken_continent_rts_obj_030"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_scene.G025_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G025_scene_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of 3d_scene in the engine.\nAsset: G025_scene_001 ()\nDescription: Broken continent RTS map: thirteen randomly stitched terrain regions (titan wastes, energy territory, machine zone, infection zone, disaster path, observation range, ecology zone, link zone, editor zone, exchange zone, dispatch zone, salvage zone, root zone) with faction bases, fog of war, seam conflict bands, drifting dust and disaster trails\nTarget Mounting: {\"asset_name\": \"G025_scene_001\", \"layout_constraints\": \"Thirteen regions (R02–R14) randomly stitched, seams are high-conflict zones (seed and map size configured per G09/P01); F01 survivors distributed across regions without adding a fourteenth block; full map starts with black fog, friendly vision illuminated, leaving areas shows gray memory; region boundaries/navigation/colliders produced by mechanic phase per spec, decorative scene.glb does not replace numerical levels (L04/AUD04)\"}\nAsset Requirements: {\"layout_constraints\": \"Thirteen regions (R02–R14) randomly stitched, seams are high-conflict zones (seed and map size configured per G09/P01); F01 survivors distributed across regions without adding a fourteenth block; full map starts with black fog, friendly vision illuminated, leaving areas shows gray memory; region boundaries/navigation/colliders produced by mechanic phase per spec, decorative scene.glb does not replace numerical levels (L04/AUD04)\", \"output_format\": \"glb\"}",
+      "asset_kind": "3d_scene",
+      "reference_images": [],
+      "asset_id": "G025_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G025_broken_continent_rts.import.3d_scene.G025_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G025_scene_001 () are correct.\nDescription: Broken continent RTS map: thirteen randomly stitched terrain regions (titan wastes, energy territory, machine zone, infection zone, disaster path, observation range, ecology zone, link zone, editor zone, exchange zone, dispatch zone, salvage zone, root zone) with faction bases, fog of war, seam conflict bands, drifting dust, and disaster trails.\nAsset Requirements: {\"layout_constraints\": \"Thirteen regions (R02–R14) are randomly stitched, with seams being high-frequency combat zones (seed and map size configured according to G09/P01); F01 survivors are distributed across each region without adding a fourteenth region; the entire map starts with black fog, friendly vision is illuminated, and areas left display gray memory; region boundaries/navigation/colliders are produced during the mechanic phase according to spec, and decorative scene.glb does not replace numerical levels (L04/AUD04)\", \"output_format\": \"glb\"}\nEvaluation Criteria Only: Textures/Materials: Main color zoning, surface patterns, material texture, and consistency with reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether slots and positions are connected is the responsibility of the import evaluation item and is not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [],
+      "import_id": "G025_broken_continent_rts.import.3d_scene.G025_scene_001.v1",
+      "asset_id": "G025_scene_001"
+    },
+    {
+      "id": "G025_broken_continent_rts.import.cg_video.G025_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G025_cg_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of cg_video in the engine.\nAsset: Fourteen Flags (Fourteen Flags)\nDescription: Panoramic view of the broken continent: thirteen drifting regions slowly shift amidst catastrophic dust curtains, fourteen flags intermittently visible in the wind, silhouettes of disaster entities advance on the horizon; no cuts, no UI, no text\nTarget Mounting: {\"asset_name\": \"Fourteen Flags\", \"trigger\": \"Once per match, before entering faction selection from the title screen for the first time; Enter/Space or skip button → directly enter faction selection, skipping results in the same initial state hash as natural playback completion\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 5, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match, before entering faction selection from the title screen for the first time; Enter/Space or skip button → directly enter faction selection, skipping results in the same initial state hash as natural playback completion\", \"start_condition\": \"Once per match, before entering faction selection from the title screen for the first time; Enter/Space or skip button → directly enter faction selection, skipping results in the same initial state hash as natural playback completion\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter faction selection, skipping results in the same initial state hash as natural playback completion\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G025_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.cg_video.G025_cg_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G025_cg_004 into the specified delivery and connect it to actual slots/events to verify the adaptation of cg_video in the engine.\nAsset: Counterpart Clash (Counterpart Clash)\nDescription: Units from two heterogeneous factions meet at a region seam, counter relationships displayed via color frames and damage numbers, disasters or global rules intervene in the background\nTarget Mounting: {\"asset_name\": \"Counterpart Clash\", \"trigger\": \"First cross-faction counterpart clash per match (first engagement between any two units of different factions including counter determination), once per match; Esc/Enter to skip → directly continue battle (combat state maintained), simulation time frozen during playback\"}\nAsset Requirements: {\"cg_type\": \"Combat\", \"duration_sec\": 5, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"First cross-faction counterpart clash per match (first engagement between any two units of different factions including counter determination), once per match; Esc/Enter to skip → directly continue battle (combat state maintained), simulation time frozen during playback\", \"start_condition\": \"First cross-faction counterpart clash per match (first engagement between any two units of different factions including counter determination), once per match; Esc/Enter to skip → directly continue battle (combat state maintained), simulation time frozen during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly continue battle (combat state maintained), simulation time frozen during playback\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G025_cg_004",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.audio.G025_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G025_sfx_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of audio in the engine.\nAsset: resource_gain_tick ()\nDescription: Bright resource income tick with faction-neutral tone\nTarget Mounting: {\"asset_name\": \"resource_gain_tick\", \"trigger\": \"Resource credit (same frame as resource_gain)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 0.3, \"loop\": false, \"trigger\": \"Resource credit (same frame as resource_gain)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G025_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.audio.G025_sfx_011.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G025_sfx_011 into the specified delivery and connect it to actual slots/events to verify the adaptation of audio in the engine.\nAsset: continent_wind_loop ()\nDescription: Broken continent wind ambience loop with faint dust storms, no seam artifacts\nTarget Mounting: {\"asset_name\": \"continent_wind_loop\", \"trigger\": \"Permanent continent ambient sound (muted on pause, fades out over 0.5 seconds on settlement; always lower than warning sounds)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"ambient_loop\", \"duration_sec\": 25.0, \"loop\": true, \"trigger\": \"Permanent continent ambient sound (muted on pause, fades out over 0.5 seconds on settlement; always lower than warning sounds)\", \"stop_condition\": \"pause_or_scene_exit\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G025_sfx_011",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G025_mot_001 into the specified delivery and connect it to actual slots/events to verify the adaptation of motion in the engine.\nAsset: move (Militia Movement)\nDescription: Readable militia march loop with tool sway, in-place\nTarget Mounting: {\"source_asset\": \"h01u_rescue_militia\", \"motion_name\": \"move\", \"action_name\": \"Militia Movement\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_001\", \"asset_name\": \"h01u_rescue_militia\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Militia Movement\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- H01U_rescue_militia.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "H01U_rescue_militia.png"
+      ],
+      "asset_id": "G025_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G025_mot_002 into the specified delivery and connect it to actual slots/events to verify the adaptation of motion in the engine.\nAsset: repair (Militia Repair)\nDescription: Kneeling repair action with tool strokes, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"h01u_rescue_militia\", \"motion_name\": \"repair\", \"action_name\": \"Militia Repair\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_001\", \"asset_name\": \"h01u_rescue_militia\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Militia Repair\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 2.25, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- H01U_rescue_militia.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "H01U_rescue_militia.png"
+      ],
+      "asset_id": "G025_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G025_mot_003 into the specified delivery and connect it to actual slots/events to verify the adaptation of motion in the engine.\nAsset: rescue (Militia Rescue)\nDescription: Lifting a survivor to shoulder carry, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"h01u_rescue_militia\", \"motion_name\": \"rescue\", \"action_name\": \"Militia Rescue\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_001\", \"asset_name\": \"h01u_rescue_militia\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Militia Rescue\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 2.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- H01U_rescue_militia.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "H01U_rescue_militia.png"
+      ],
+      "asset_id": "G025_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_004 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: death (Militia Deactivation)\nDescription: Militia falling to inactive state, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"h01u_rescue_militia\", \"motion_name\": \"death\", \"action_name\": \"Militia Deactivation\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_001\", \"asset_name\": \"h01u_rescue_militia\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Militia Deactivation\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- H01U_rescue_militia.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "H01U_rescue_militia.png"
+      ],
+      "asset_id": "G025_mot_004",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_005 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: move (Observer Movement)\nDescription: Smooth observer glide-walk loop with sensor rack steady, in-place\nTarget Mounting: {\"source_asset\": \"x01_observer\", \"motion_name\": \"move\", \"action_name\": \"Observer Movement\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_003\", \"asset_name\": \"x01_observer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Observer Movement\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- X01_observer.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "X01_observer.png"
+      ],
+      "asset_id": "G025_mot_005",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_006 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: attack (Observer Cast)\nDescription: Observer field-cast attack with arm extension, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"x01_observer\", \"motion_name\": \"attack\", \"action_name\": \"Observer Cast\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_003\", \"asset_name\": \"x01_observer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Observer Cast\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- X01_observer.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "X01_observer.png"
+      ],
+      "asset_id": "G025_mot_006",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_007 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: hit (Observer Hit)\nDescription: Observer flinch from a hit, in-place\nTarget Mounting: {\"source_asset\": \"x01_observer\", \"motion_name\": \"hit\", \"action_name\": \"Observer Hit\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_003\", \"asset_name\": \"x01_observer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Observer Hit\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"damage_or_reaction_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- X01_observer.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "X01_observer.png"
+      ],
+      "asset_id": "G025_mot_007",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_008.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_008 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: death (Observer Deactivation)\nDescription: Observer collapsing to inactive state, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"x01_observer\", \"motion_name\": \"death\", \"action_name\": \"Observer Deactivation\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_003\", \"asset_name\": \"x01_observer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Observer Deactivation\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- X01_observer.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "X01_observer.png"
+      ],
+      "asset_id": "G025_mot_008",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_009 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: move (Titan Movement)\nDescription: Heavy titan stomp loop with mass shift, in-place\nTarget Mounting: {\"source_asset\": \"g01_titan_biped_base\", \"motion_name\": \"move\", \"action_name\": \"Titan Movement\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_010\", \"asset_name\": \"g01_titan_biped_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Titan Movement\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.5, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_009",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_010.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_010 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: attack (Titan Heavy Strike)\nDescription: Titan overhead slam attack, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"g01_titan_biped_base\", \"motion_name\": \"attack\", \"action_name\": \"Titan Heavy Strike\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_010\", \"asset_name\": \"g01_titan_biped_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Titan Heavy Strike\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 2.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_010",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_011.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_011 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: hit (Titan Body Hit)\nDescription: Titan body flinches from a hit, in-place\nTarget Mounting: {\"source_asset\": \"g01_titan_biped_base\", \"motion_name\": \"hit\", \"action_name\": \"Titan Body Hit\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_010\", \"asset_name\": \"g01_titan_biped_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Titan Body Hit\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.25, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"damage_or_reaction_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_011",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_012.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_012 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: death (Titan Collapse)\nDescription: Titan heavy collapse, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"g01_titan_biped_base\", \"motion_name\": \"death\", \"action_name\": \"Titan Collapse\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_010\", \"asset_name\": \"g01_titan_biped_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Titan Collapse\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 2.25, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_012",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_013.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_013 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: move (Lord Movement)\nDescription: Regal energy lord striding loop with cape sway, in-place\nTarget Mounting: {\"source_asset\": \"d01_energy_lord_base\", \"motion_name\": \"move\", \"action_name\": \"Lord Movement\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_011\", \"asset_name\": \"d01_energy_lord_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Lord Movement\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_013",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_014.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_014 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: attack (Lord Cast)\nDescription: Energy lord two-handed field blast cast, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"d01_energy_lord_base\", \"motion_name\": \"attack\", \"action_name\": \"Lord Cast\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_011\", \"asset_name\": \"d01_energy_lord_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Lord Cast\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.75, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_014",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_015.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_015 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: hit (Lord Hit)\nDescription: Energy lord staggers from a hit, in-place\nTarget Mounting: {\"source_asset\": \"d01_energy_lord_base\", \"motion_name\": \"hit\", \"action_name\": \"Lord Hit\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_011\", \"asset_name\": \"d01_energy_lord_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Lord Hit\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"damage_or_reaction_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_015",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_016.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_016 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: death (Lord Deactivation)\nDescription: Energy lord falling with field dissipation, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"d01_energy_lord_base\", \"motion_name\": \"death\", \"action_name\": \"Lord Deactivation\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_011\", \"asset_name\": \"d01_energy_lord_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Lord Deactivation\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.75, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_016",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_017.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_017 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: move (Infected Movement)\nDescription: Hunched infected host shamble loop with fungal sway, in-place\nTarget Mounting: {\"source_asset\": \"p02_infected_host\", \"motion_name\": \"move\", \"action_name\": \"Infected Movement\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_012\", \"asset_name\": \"p02_infected_host\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Infected Movement\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_017",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_018.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_018 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: attack (Infected Host Attack)\nDescription: Infected host claw lunge attack, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"p02_infected_host\", \"motion_name\": \"attack\", \"action_name\": \"Infected Host Attack\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_012\", \"asset_name\": \"p02_infected_host\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Infected Host Attack\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_018",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_019.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_019 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: hit (Infected Host Hit Reaction)\nDescription: Infected host recoil from a hit, in-place\nTarget Mounting: {\"source_asset\": \"p02_infected_host\", \"motion_name\": \"hit\", \"action_name\": \"Infected Host Hit Reaction\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_012\", \"asset_name\": \"p02_infected_host\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Infected Host Hit Reaction\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"damage_or_reaction_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_019",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_020.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_020 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: death (Infected Host Dissolution)\nDescription: Infected host dissolving collapse, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"p02_infected_host\", \"motion_name\": \"death\", \"action_name\": \"Infected Host Dissolution\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_012\", \"asset_name\": \"p02_infected_host\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Infected Host Dissolution\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.75, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_020",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_021.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_021 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: move (Salvage Infantry Movement)\nDescription: Salvage infantry scavenger walk loop with plate rattle, in-place\nTarget Mounting: {\"source_asset\": \"s01_salvage_infantry_base\", \"motion_name\": \"move\", \"action_name\": \"Salvage Infantry Movement\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_019\", \"asset_name\": \"s01_salvage_infantry_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Salvage Infantry Movement\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 2.75, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_021",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_022.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_022 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: attack (Salvage Infantry Shooting)\nDescription: Scrap rifle aim and fire, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"s01_salvage_infantry_base\", \"motion_name\": \"attack\", \"action_name\": \"Salvage Infantry Shooting\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_019\", \"asset_name\": \"s01_salvage_infantry_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Salvage Infantry Shooting\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_022",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_023.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_023 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: hit (Salvage Infantry Hit Reaction)\nDescription: Patchwork armor flinch, in-place\nTarget Mounting: {\"source_asset\": \"s01_salvage_infantry_base\", \"motion_name\": \"hit\", \"action_name\": \"Salvage Infantry Hit Reaction\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_019\", \"asset_name\": \"s01_salvage_infantry_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Salvage Infantry Hit Reaction\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"damage_or_reaction_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_023",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G025_broken_continent_rts.import.motion.G025_mot_024.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G025_mot_024 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: death (Salvage Infantry Collapse)\nDescription: Salvage infantry collapse, one-shot, in-place\nTarget Mounting: {\"source_asset\": \"s01_salvage_infantry_base\", \"motion_name\": \"death\", \"action_name\": \"Salvage Infantry Collapse\", \"related_object_tasks\": [{\"task_id\": \"G025_broken_continent_rts_obj_019\", \"asset_name\": \"s01_salvage_infantry_base\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Salvage Infantry Collapse\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G025_mot_024",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g25/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g25/vfx.json",
+    "import.json": "test_data/outputs/playtest/g25/import.json"
+  }
+}

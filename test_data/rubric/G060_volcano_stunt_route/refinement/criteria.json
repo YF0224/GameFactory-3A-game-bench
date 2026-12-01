@@ -1,0 +1,242 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G060_volcano_stunt_route",
+  "criteria": [
+    {
+      "id": "G060_volcano_stunt_route.WB.C2.19.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix objective: Immediately return to the checkpoint upon stepping into lava.\nTest action: Reach the third segment normally, and step into the lava pool via a viable route.\nPass condition: Immediately register a fall, and the character at the finish returns to the current checkpoint."
+    },
+    {
+      "id": "G060_volcano_stunt_route.WB.C2.37.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Segment 1 score is saved to disk and persists across segments.\nTest Action: Normally complete Segment 1, record the base score and longest chain, then enter Segment 2.\nPass Condition: Segment 1 score is saved; after entering Segment 2, the same base score and longest chain can still be reviewed."
+    },
+    {
+      "id": "G060.GF.0054.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Prompt the impact of early falls on the action window.\nTest Action: Fall twice in the early segment along the normal route, then view the help for the next segment.\nPass Condition: The help explanation states that falls in the previous segment have shortened the current window to an actual 0.8 seconds.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060.GF.0050.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Explain the risk-reward of branch paths before the fork.\nTest Action: Reach the fork between the main path and the branch path, but do not choose a path yet.\nPass Condition: Before choosing, a prompt indicating low risk and stable scoring for the branch path is readable.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060.GF.0045.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Display the chain emblem icon next to the chain multiplier.\nTest Action: Normally establish an action chain and view the CHAIN display.\nPass Condition: A recognizable chain emblem icon appears next to the chain multiplier text.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060.GF.0051.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Display the rejection reason when attempting an air move while not airborne.\nTest Action: Attempt an air move while in a grounded state.\nPass Condition: The interface clearly prompts that the move requires being airborne.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060.GF.0048.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Do not replay the old move name upon a simple jump.\nTest Action: Complete a move and wait for the prompt to end, then only jump without performing a new move.\nPass Condition: The old move name does not pop up again due to this jump.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060_volcano_stunt_route.vfx.0001.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "trail",
+      "requirement": "Effect Target: Change the gray trail from the existing 0.3 seconds to fade out within the required 45 seconds, retaining the slippery hint.\nAcceptance Criteria:\n- Change the gray trail from the existing 0.3 seconds to fade out within the required 45 seconds, retaining the slippery hint.\n- Triggered by delivering native input; save continuous frames before and after with event/read-only state comparison, without directly writing state or calling gameplay functions.\n- Trigger: Real gray ground slide trajectory; End: Fade out and recycle within 45 seconds.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix objects; no residue after pause, restart, stage change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060_volcano_stunt_route.vfx.0002.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "ground_glow",
+      "requirement": "Effect Target: Add visible ground red light warnings before contact at the frozen lava pool.\nAcceptance Criteria:\n- Add visible ground red light warnings before contact at the frozen lava pool.\n- Triggered by delivering native input; save continuous frames before and after with event/read-only state comparison, without directly writing state or calling gameplay functions.\n- Trigger: Lava danger zone is in valid state; End: Clear with the real danger zone lifecycle.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix objects; no residue after pause, restart, stage change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G060_volcano_stunt_route_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: stunt_rider_yan (Certified Rider \"Yan\")\nDescription: Original volcano-route stunt rider in a heat-vented charcoal jacket with ember-orange accent lines, armored gloves, goggles up, board under arm, stylized semi-realistic, rock-black and ember palette, T-pose, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"stunt_rider_yan\", \"role\": \"player\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"skeletal\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_rider_tpose.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_rider_tpose.png"
+      ],
+      "asset_id": "G060_volcano_stunt_route_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported stunt_rider_yan (certified skater \"Yan\") are correct.\nDescription: Original volcano-route stunt rider in a heat-vented charcoal jacket with ember-orange accent lines, armored gloves, goggles up, board under arm, stylized semi-realistic, rock-black and ember palette, T-pose, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"skeletal\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_rider_tpose.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_rider_tpose.png"
+      ],
+      "import_id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_001.v1",
+      "asset_id": "G060_volcano_stunt_route_obj_001"
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G060_volcano_stunt_route_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: big_launch_ramp (Main Path Big Ramp)\nDescription: Steep heat-warped steel-and-basalt launch ramp with ember vents at the lip and guide stripes, stylized semi-realistic, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"big_launch_ramp\", \"role\": \"structure\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G060_volcano_stunt_route_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Objective: Ensure correct surface textures and materials for the imported big_launch_ramp (Main Route Big Jump Ramp)\nDescription: Steep heat-warped steel-and-basalt launch ramp with ember vents at the lip and guide stripes, stylized semi-realistic, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match reference images and description; no missing textures (pure gray/pure white/pink default materials), misapplied objects, or obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_002.v1",
+      "asset_id": "G060_volcano_stunt_route_obj_002"
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G060_volcano_stunt_route_obj_003 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: steadiness_gantry (Branch Path Mechanism Belt)\nDescription: Low training gantry rig of padded rollers, chime gates and score lamps along a stable side path, stylized semi-realistic, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"steadiness_gantry\", \"role\": \"structure\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G060_volcano_stunt_route_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Objective: Ensure correct surface textures and materials for the imported steadiness_gantry (Branch Route Mechanism Belt)\nDescription: Low training gantry rig of padded rollers, chime gates and score lamps along a stable side path, stylized semi-realistic, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match reference images and description; no missing textures (pure gray/pure white/pink default materials), misapplied objects, or obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G060_volcano_stunt_route.import.3d_object.G060_volcano_stunt_route_obj_003.v1",
+      "asset_id": "G060_volcano_stunt_route_obj_003"
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_scene.G060_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G060_scene_001 into the specified delivery and connect to actual slots/events, verifying 3d_scene adaptation in the engine.\nAsset: G060_scene_001 ()\nDescription: Dormant volcano stunt route in three sections: ash-snow mixed gentle slope, cinder jump belt with glowing lava pools and warning markers, and a wide crater band with strong heat shimmer, rock-black and ember palette, stylized semi-realistic, game-ready 3D scene\nTarget Mounting: {\"asset_name\": \"G060_scene_001\", \"layout_constraints\": \"Three sections each 400 m, checkpoint every 100 m; fork/lava pool positions laid out by engine with seed=1060\"}\nAsset Requirements: {\"layout_constraints\": \"Three sections each 400 m, checkpoint every 100 m; fork/lava pool positions laid out by engine with seed=1060\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_volcano_route.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_volcano_route.png"
+      ],
+      "asset_id": "G060_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.3d_scene.G060_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Objective: Ensure correct surface textures and materials for the imported G060_scene_001 ()\nDescription: Dormant volcano stunt route in three sections: ash-snow mixed gentle slope, cinder jump belt with glowing lava pools and warning markers, and a wide crater band with strong heat shimmer, rock-black and ember palette, stylized semi-realistic, game-ready 3D scene\nAsset Requirements: {\"layout_constraints\": \"Three sections of 400 m each, checkpoints every 100 m; fork/lava pool positions laid out by engine with seed=1060\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_volcano_route.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match reference images and description; no missing textures (pure gray/pure white/pink default materials), misapplied objects, or obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_volcano_route.png"
+      ],
+      "import_id": "G060_volcano_stunt_route.import.3d_scene.G060_scene_001.v1",
+      "asset_id": "G060_scene_001"
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.cg_video.G060_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G060_cg_001 into the specified delivery and connect to actual slots/events, verifying cg_video adaptation in the engine.\nAsset: Route Training (Route Training)\nDescription: Dawn on a dormant volcano, a certified rider takes a number plate from a patrol keeper, first jump ramp waiting beyond mixed snow and cinder, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Route Training\", \"trigger\": \"Before first entering Segment 1 (once per game)\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 10, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Before first entering Segment 1 (once per game)\", \"start_condition\": \"Before first entering Segment 1 (once per game)\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_playable_entry_state\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G060_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.audio.G060_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G060_sfx_001 into the specified delivery and connect to actual slots/events, verifying audio adaptation in the engine.\nAsset: carve_snow ()\nDescription: Board carving packed snow, sustained slide\nTarget Mounting: {\"asset_name\": \"carve_snow\", \"trigger\": \"Sliding (Snow Surface)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 1.0, \"loop\": false, \"trigger\": \"Sliding (Snow Surface)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G060_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.motion.G060_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G060_mot_001 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: ride_idle (rider_ride_idle)\nDescription: A rider cruises on a downhill board in a balanced tuck\nTarget Mounting: {\"source_asset\": \"stunt_rider_yan\", \"motion_name\": \"ride_idle\", \"action_name\": \"rider_ride_idle\", \"related_object_tasks\": [{\"task_id\": \"G060_volcano_stunt_route_obj_001\", \"asset_name\": \"stunt_rider_yan\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rider_ride_idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rider_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rider_tpose.png"
+      ],
+      "asset_id": "G060_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.motion.G060_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G060_mot_002 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: jump_tuck (rider_jump)\nDescription: A rider crouches then pops a jump off a ramp, board leveling\nTarget Mounting: {\"source_asset\": \"stunt_rider_yan\", \"motion_name\": \"jump_tuck\", \"action_name\": \"rider_jump\", \"related_object_tasks\": [{\"task_id\": \"G060_volcano_stunt_route_obj_001\", \"asset_name\": \"stunt_rider_yan\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rider_jump\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_ability_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rider_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rider_tpose.png"
+      ],
+      "asset_id": "G060_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G060_volcano_stunt_route.import.motion.G060_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G060_mot_003 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: sp_trick (rider_spin)\nDescription: A rider grabs the board and spins a 360 in mid-air\nTarget Mounting: {\"source_asset\": \"stunt_rider_yan\", \"motion_name\": \"sp_trick\", \"action_name\": \"rider_spin\", \"related_object_tasks\": [{\"task_id\": \"G060_volcano_stunt_route_obj_001\", \"asset_name\": \"stunt_rider_yan\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rider_spin\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"gameplay_event:sp_trick\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rider_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rider_tpose.png"
+      ],
+      "asset_id": "G060_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g60/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g60/vfx.json",
+    "import.json": "test_data/outputs/playtest/g60/import.json"
+  }
+}

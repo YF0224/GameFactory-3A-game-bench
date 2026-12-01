@@ -1,0 +1,291 @@
+# "Production Arrangement in the Maintenance Robot Workshop" | Recipe Logistics Arrangement Mechanism Input Specification
+
+```yaml
+case_id: G044
+base_case_id: G044
+title: Production Arrangement in the Maintenance Robot Workshop
+category: Simulation / Management
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1044
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Production Arrangement in the Maintenance Robot Workshop"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed yyy feedback—P0 three frozen items: ① Provide effective witness layouts not relying on hidden tricks (10 slots ≤14, steady state ≥1 torso/12 seconds, 600 seconds ≥20 units exists with ≥2x margin) and throughput deduction; ② Freeze four routing rules: confluence (≤2 input directions, clockwise priority at same tick), diverter (item-by-item rotation + single-side backpressure), equipment tick order (row-major), and deleting equipment with materials (destroyed into loss ledger); ③ Add local blockage diagnosis (single cell no movement for 20 seconds + output side backlog → highlight cell coordinates and reason), global stop 60-second recovery method remains bounded and reproducible; Also added world setting, fixed camera, event feedback table, sound effect frozen list, cutscene videos and reference image binding); Running Engine: **Godot 4.x (Windows Desktop Build)**—Reason for choice: Grid arrangement, logistics state visualization and debug UI are more important than high-fidelity rendering, Web delivery facilitates diagnosis; **Startup Entry Frozen: Godot 4.x build Windows desktop package, run via local static server on latest stable desktop Chrome/Edge, canvas 1920×1080, minimum usable 1280×720**; Camera: Fixed orthographic top-down (12×8 grid fully visible, no rotation/zoom); Input: Mouse (left click place/select, click segment to turn, right click delete); Build Startup: Open project in Godot 4.x, build Windows desktop package, then run via the above entry.
+- Originality Boundary: All names, equipment, materials, workshops, copy, and art in this work must be original, do not use names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Workshop Instance > Generator Free Supplement; Unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Top-down production line choreography simulation. Not open factory free-building, not turn-based board game, not narrative management.
+- S02 Core loop in one sentence: Issue production commands → Logistics transport → Monitor blockages → Adjust choreography → Delivery settlement.
+- S03 Flow: Preparation choreography (no timer) → Start Operation (600-second timer starts) → Production Run (player freely chooses progression from single-line start → dual-line expansion → bottleneck restructuring) → 600-second delivery settlement.
+- S04 Minimum complete flow: place/rotate/delete commands, logistics operation, diagnostic hints, delivery port counting, settlement, and restart must all exist with real access points.
+- S05 Failure Recovery Entry: Blockages resolved by command rearrangement or "Clear Downstream Buffer" (cooldown 30 seconds); Production line level reset; One-click restart on defeat; Esc to pause.
+- S06 In-Match Coupling Edge Overview: Recipe System → Logistics System (input converted to output according to recipe coefficients and conserved); Logistics Blockage System → Capacity Delivery System (blockage stops production making capacity zero, restores after resolution).
+
+## 2. Complete Core Loop and Phases [S07–S12]
+
+Full Cycle: Main Menu → Preparation Arrangement → Start Operation → Production Run (Monitor/Adjust/Blockage Handling) → 600 Second Delivery Settlement → Restart/Return to Menu; Production phase can be paused with Esc. Six elements for each stage are as follows (referencing corresponding rules in this spec §3–§7):
+
+- S07 Main Menu
+  - input: System startup, player clicks "Start Work"
+  - precondition: Program startup complete (C01 can play before first start work)
+  - state_change: Initialize workshop (14 empty command slots, delivery count 0, empty loss ledger)
+  - feedback: Main Menu Interface (F10)
+  - next_actions: Click "Start Work" → S08
+  - outcome: No state side effects
+- S08 Preparation Arrangement (No Timing)
+  - input: Player places equipment and belt segments, sets recipes and turns (I01)
+  - precondition: Main Menu completed, C01 finished or skipped
+  - state_change: Slot consumption follows G05 standard; Mining ports and delivery ports available per frozen position/rules
+  - feedback: Grid preview, slot count, validity prompts (F05/F10)
+  - next_actions: Click "Start Operation" → S09 (can also start operation without building)
+  - outcome: Layout is the initial state for operation
+- S09 Production Run (600 Second Timing)
+  - input: Player continuously places/turns/deletes; System derives mining rhythm and logistics tick based on seed
+  - precondition: Operation started
+  - state_change: Mining port produces materials → Belt segment transport (confluence/diversion per G05 rules) → Assembly station converts per recipe → Delivery port accounts; Blockages diagnosed and recovered per G05; Command slots added/removed
+  - feedback: Material flow, blockage highlight, capacity curve, HUD (I06)
+  - next_actions: 600 seconds elapsed → S10; Esc → S12; Red line deadlock (unrecoverable) → S10 Defeat
+  - outcome: Delivery count and blockage duration accumulate as settlement basis
+- S10 Delivery Settlement
+  - input: System settlement (600 seconds elapsed or red line deadlock)
+  - precondition: Production phase ended
+  - state_change: Delivery port cumulative ≥20 torso units → V01 Victory; Insufficient → V02 Defeat; Red line deadlock directly defeats
+  - feedback: C03 Settlement Video (Dual Imagery) + Settlement Panel (Capacity Curve/Total Blockage Duration/Loss Ledger, F05/F06)
+  - next_actions: Enter to Restart → S07; Return to Menu → S07
+  - outcome: Determine and settle according to V01/V02
+- S11 Production Line Level Reset
+  - input: Player clicks "Reset Production Line" (in the pause menu or HUD)
+  - precondition: Production phase is in progress
+  - state_change: Clear all belt segments and device buffers; retain placed layout, delivery count, and timer does not rewind (shares a 30-second cooldown with "Clear Downstream Buffer")
+  - feedback: Reset prompt and curve interruption marker (F05)
+  - next_actions: Continue production
+  - outcome: Congestion status reset to zero, progress retained
+- S12 Pause
+  - input: Player presses Esc
+  - precondition: In stage S08–S09
+  - state_change: Freeze logistics simulation and 600-second timer (G06)
+  - feedback: Pause panel (Continue/Reset Production Line/Restart/Return to Menu)
+  - next_actions: Esc/Continue → Return to original stage; Restart → S07
+  - outcome: After resuming, timer accumulates continuously from the freeze point, no drift
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Materials counted by piece, commands counted by slot; time uses game simulation seconds (frozen when paused).
+- G02 Workshop and Nodes (frozen values for this package): Workshop grid 12×8 (columns 1–12, rows 1–8); Node types—Mining Port (**fixed 2: M1 (1,2), M2 (1,6), output direction fixed East, each produces 1 iron scrap every 2 seconds, does not occupy command slots**), Conveyor Belt (1 slot per cell), Splitter Cell (1 slot per cell, see G05), Assembly Station (1 slot per station), **Delivery Port (placed by player, occupies 1 slot, receives incoming bodies from adjacent flow)**; Assembly Station input buffer 4 pieces, output buffer 2 pieces.
+- G03 Three-Tier Recipes (frozen values for this package): R1 Gear = 2 Iron Scraps → 1 Gear (processing 2 seconds/piece); R2 Bearing = 1 Gear + 1 Iron Scrap → 1 Bearing (3 seconds/piece); R3 Robot Body = 2 Bearings + 1 Gear → 1 Body (5 seconds/piece).
+- G04 Verification and Independent Oracle (frozen values for this package): Recipe Conservation Oracle—inputting 10 Iron Scraps through R1 must produce exactly 5 Gears, with no spontaneous creation or destruction; 5 Gears + 5 Iron Scraps through R2 must produce exactly 5 Bearings; 4 Bearings + 2 Gears through R3 must produce exactly 2 Bodies; any reconciliation deviation results in FAIL.
+- G05 Command slots, routing and witness (frozen values in this package, P0 fix):
+  - **Command Slots 14**—Assembly Station 1 slot per station, Conveyor Belt and Splitter Cell 1 slot per cell, Delivery Port 1 slot; Mining Port does not occupy slots; cannot place if slots are full, deletion reclaims slots.
+  - **Convergence**: Each belt cell accepts at most 2 input directions; when multiple items arrive at the same tick, priority is given clockwise (North→East→South→West) to the first arriver, others remain in the original cell waiting for the next tick.
+  - **Splitter Cell**: Single input direction, 2 output directions (straight + lateral); materials are alternately sent to the two output directions on a "piece-by-piece round-robin" basis; when the downstream of one output direction is full, that side pauses (materials accumulate in the splitter cell, capacity 2), while the other side continues; if both sides are full, the entire cell is full and the upstream is blocked.
+  - **Device Reception and Output**: If the material in the adjacent belt tile/mining port is required by the current recipe and the input buffer is not full → immediately intake (1 item per operation); otherwise, the material remains at the boundary. After processing is complete, move the output item to the adjacent tile in the output direction (belt tile/splitter tile/device/delivery port). If that tile is full, temporarily store it in the output buffer (capacity 2). If the output buffer is full, pause processing.
+  - **Tick Order**: Global resolution in row-major order (rows 1→8, within each row columns 1→12 cell by cell), each cell moves out at most 1 piece per tick.
+  - **Delete Devices/Belt Cells with Materials**: Materials on them and in buffers are all destroyed and recorded in the "Loss Ledger" (visible in diagnostics), slots are reclaimed.
+  - **Witness Layout (10 slots ≤14, does not rely on hidden tricks)**: G1 = R1 Assembly Station (2,2) (iron scraps supplied directly from M1 East-facing adjacent); S = Splitter Cell (2,3) (input North = G1 South output; output South → R2, East → (3,3)); R2 = R2 Assembly Station (2,4) (North input Gear, South input Iron Scrap—iron scrap line = (2,6) East-facing + (2,5) North-facing connected from M2); T = R3 Assembly Station (4,3) (West input Gear via (3,3) East-facing, South input Bearing via (3,4) East-facing + (4,4) North-facing connected from R2 East output); D = Delivery Port (5,3) (adjacent to T East). Slot count = Devices 4 (G1/R2/T/D) + Belt Cells 6 (S, (3,3), (2,6), (2,5), (3,4), (4,4)) = **10 ≤14**. Throughput deduction: Bottleneck = G1 Gear production rate (M1 iron scrap 0.5 pieces/sec ÷ 2 iron scraps/gear × 3 gears/body) → steady state ≥ 1 body/12 seconds; accounting for ~30 seconds ramp-up, producing ≥ 20 bodies within 600 seconds has ≥ 2x margin. **This witness requires reachability verification; if runtime recalculation shows it is unreachable, rules or thresholds must be corrected, not relaxed during implementation.**
+  - **Failure Criteria**: Delivering ≥ **20 Bodies** within **600 seconds** is a win; less is a loss; global deadlock (all belt segments and devices stop for 60 seconds and "Clear Downstream Buffer/Reset Production Line" is on cooldown and unavailable) is a red-line loss; **Local Congestion Diagnosis**—if a single cell or device has no material movement for 20 consecutive seconds and there is backlog on its output side → HUD highlight (cell coordinates + reason: downstream full/downstream demand stopped).
+- G06 Randomness and Pause: fixed_seed=1044 freezes mine chute output rhythm and dispatch events; Esc pauses and freezes logistics simulation and 600-second timer, UI transitions do not advance game state; **Full logistics trace exportable** (generation/movement/entry into equipment/exit from equipment/delivery/destruction events and tick sequence number for each material item).
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Mouse & Keyboard: Left-click grid + device button = Place (select recipe and output direction when placing); click belt cell/splitter cell = Rotate or switch splitter output direction (4-direction cycle); Right-click = Delete and reclaim slot (materials go to Loss Ledger); Esc = Pause; Enter on settlement screen = Restart; HUD "Reset Production Line" button.
+- I02 Input Semantic Boundaries: Placement rejected if slots are full and does not consume resources; overlapping placement rejected; input invalid during pause/settlement; "Clear Downstream Buffer/Reset Production Line" unavailable during cooldown.
+- I03 Input Priority: Pause and settlement states block all gameplay inputs; Gameplay keys do not register when panels are open; Multiple inputs in the same frame are settled in the order declared by mechanisms in §6.
+- I04 Focus and Click-Through Rules: Clicking canvas captures input focus; panel layer blocks click-through; window losing focus automatically pauses (G06).
+- I05 No controller requirement; Touch is a presentation layer extension, not included in acceptance denominator.
+- I06 UI states that must be displayed: remaining command slots (14 max and used), remaining time (600 seconds), cumulative torso count at delivery port (x/20), coordinates and reasons for highlighted blocked tiles, current throughput (units/minute or deliveries in the last 60 seconds), entry to loss ledger, mining port rhythm hint.
+
+## 5. Workshop and Content List [L01–L04]
+
+- L01 Generated objects: 2 Mining ports (frozen positions), Conveyor belt tiles (two types: straight/splitter), Assembly tables, Delivery ports, 1 Association order board (C01/W04 settlement imagery), Three material types (Iron scraps/Gears/Bearings) and Torso finished product (original design), Diagnostic panel, Production curve panel.
+- L02 Level (frozen layout): Single-room workshop 12×8 grid; Mining Ports fixed at left edge (1,2) and (1,6), outputting East; remaining layout arranged by player (Delivery Port placed by player).
+- L03 Target Objects/Interactables/Scene/UI Objects: Interface elements referenced in this spec §3–§7 (Menu/HUD/Diagnostic Panel/Production Curve/Settlement Panel) and interactables (grid placement validation, belt cell rotator, splitter configurator, delete/reclaim tool) exist by category and are accessible at runtime; recipe conversion and routing are driven by the engine logistics state machine, decorative models must not replace validation; quantities and attributes follow corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Recipes and Logistics (Core Mechanic)
+  - input: Command arrangement (Place/Rotate/Delete/Recipe and Output Direction settings)
+  - precondition: Sufficient slots, target cell empty (for placement)
+  - state_change: Mining Port produces materials → Belt Cell transport (convergence/splitting per G05) → Assembly Station converts per recipe → Delivery Port records account
+  - output: Conversion and conservation per G03/G04
+  - observable: Material flow (piece count reconciliation, tick sequence) and recipe conservation events; logistics trace exportable
+  - invalid_case: Slot full/overlapping placement is rejected and does not consume resources; materials that do not match the recipe input remain at the equipment boundary
+  - recovery: Delete and rearrange; production-line-level reset clears buffers but retains layout and progress
+- M02 Congestion Diagnosis
+  - input: Logistics saturation (exit full/buffer full/downstream demand stopped, system)
+  - precondition: Production phase
+  - state_change: Exit blockage → upstream belt segments stop production → 20 seconds no movement and output side backlog → Highlight (cell coordinates + reason); global stop for 60 seconds → provide recovery means
+  - output: Record congestion duration and diagnosis per G05
+  - observable: Congestion events (cell coordinates, reason, start/end ticks) and diagnostic localization events
+  - invalid_case: Local highlight does not automatically reroute (prompt only); recovery actions have bounds (30-second cooldown)
+  - recovery: Rearrange to resolve; "Clear Downstream Buffer"; production-line-level reset; red-line deadlock loss is the final outcome
+- M03 Limited Command Slots
+  - input: Place/Delete commands
+  - precondition: Slot accounting per G05
+  - state_change: Slot occupation/reclamation; slot full limits expansion
+  - output: Slot semantics per G05
+  - observable: Slot occupancy status (max 14) and rejection events
+  - invalid_case: Placement rejected if slots full and does not consume resources; deleting devices with materials destroys them into Loss Ledger
+  - recovery: Deletion immediately reclaims slots
+- M04 Multi-Solution Trade-offs and Capacity
+  - input: Arrangement schemes (compact single line/redundant double lines/witness layout etc.)
+  - precondition: Production phase
+  - state_change: Different schemes produce different capacity curves and congestion durations
+  - output: Judgment per G05: 600 seconds ≥ 20
+  - observable: Delivery Port aggregates capacity curve by second and scheme markers (AB_PAIRED difference)
+  - invalid_case: If witness recalculation is unreachable, correct rules rather than relax them (G05)
+  - recovery: Schemes can be changed mid-process (subject to slot and cooldown constraints)
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Recipe System → to_system=Logistics System; changed_state=Assembly Station consumes input per recipe coefficients and converts to output flowing down belts (10 Iron Scraps → 5 Gears conservation), upstream supply rhythm directly determines downstream convertible quantity; verification method=Assembly Station input/output reconciliation flow (state_before/after total material difference = 0).
+- E02 from_system=Logistics Congestion System → to_system=Capacity Delivery System; changed_state=Exit blockage causes upstream production stop, Delivery Port capacity drops to 0, resumes after rearrangement or clearing buffer; verification method=Congestion/clearance events compared with capacity curve differences.
+
+## 7. Success, Failure, and Recovery [V01–V04]
+
+- V01 Success Condition: At 600 seconds, cumulative delivery port count ≥20 torsos → Victory settlement (display capacity curve and total blockage duration).
+- V02 Failure Condition: Less than 20 units at time limit → Failure settlement; Irrecoverable deadlock (belt segments and equipment stopped for 60 seconds and recovery means unavailable due to cooldown) constitutes red-line defeat.
+- V03 Recovery Semantics: Blockages can be resolved via rearrangement/"Clear Downstream Buffer" (30-second cooldown); Line-level reset clears belt segment and equipment buffers, retains placed layout, delivery count and timer do not rewind; One-click restart after defeat performs full reset.
+- V04 persistent_state: In-game (production line layout/materials/delivery count retained in-game; full clear on restart); no cross-game persistence.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—local congestion is diagnosable, rearrangeable, and recoverable within bounds; red-line deadlock path is reachable and results in loss settlement; Restart on settlement screen is the final recovery outlet.
+- V05 persistent_state Lifecycle: Current action-level state settled immediately; current game-level state (layout/materials/delivery count/loss ledger) retained in-game, cleared on restart; no cross-game state (M tier: full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Original post-industrial town "Rivet Bay"—maintenance robots are helpers in every household; the old workshop at the town entrance takes maintenance orders from the Robot Association; the output per 600-second shift is the workshop's reputation.
+- W02 Scene Location: Rivet Bay Maintenance Workshop—12×8 grid workshop floor, left-side mineral feed wall (two mining ports), overhead pendant lights and tool wall; outside the window is the post-rain town skyline.
+- W03 Player Identity and Current Mission Motivation: The player is the workshop's new scheduling engineer, tasked with delivering 20 torsos within this shift using limited 14 instruction slots to retain the workshop's association certification.
+- W04 Failure Cost and Ending Expression: Insufficient capacity or red-line deadlock = pendant lights extinguish, association badge withdrawn (C03 failure imagery); success = conveyor belts fully loaded with bodies queuing out, association badge lit up (C03 victory imagery).
+- W05 Narrative Source: Iron scraps/gears/bearings = three-tier process from raw ore to finished parts; Body = core skeleton order for maintenance robots; Mining Port = wall-mounted mineral chutes. All original, no commercial work names used.
+- W06 Visual Style and Color/Material: Clean engineering grid style; Main colors = Steel Blue #4A6B8A, Workshop Gray #8A9098, Safety Yellow #E8C84B, Warning Red #D9553F; Materials are matte steel, conveyor belt rubber, material granules, and finished metal.
+- W07 Environmental Atmosphere and Sound Language: Workshop ambient noise and distant rain as base; sound effect language = place/delete, processing step, completion, congestion alert, recovery, delivery count (F06 frozen list); mixing priority: Congestion Alert > Recovery/Delivery > Processing Step > Workshop Environment.
+- W08 Storytelling Method: C01 Accept Order/Start Line introduces workshop and goal → Congestion/expansion/restructuring feedback during process carries arrangement rhythm → C03 Settlement dual imagery conclusion; narrative is only packaging, does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Fixed orthographic top-down, entire 12×8 grid visible; camera cannot rotate or zoom; at 1920×1080 each cell and highlight is clearly distinguishable, at 1280×720 remains readable (I06).
+- F02 Key Operation Camera Changes: No camera movement required (fixed position); target cell briefly highlights for 0.3 seconds during place/delete.
+- F03 Input and Latency: Click to visible grid feedback ≤ 100 milliseconds (desktop P95, ≥ 30 samples per input type); frame stalls do not change timing standards.
+- F04 Persistent Environmental Effects: Pendant lights slight sway, conveyor rollers always moving (slow spin when empty/fast spin when full), rain streaks on skyline outside window, mineral chute falling particles; all purely presentational layer.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Place Device/Belt Cell | Landing flash + slot count refresh | place_part | Flash converge |
+| Delete Device/Belt Cell | Dismantle debris + Loss Ledger corner badge +1 | delete_part | Debris converge |
+| Processing Step | Assembly station sparks burst | assemble_step | Step end |
+| Recipe Complete | Finished product lights up and bounces | assemble_complete | Item leaves station |
+| Material enters Delivery Port | Count scroll + body storage rail slide | deliver_tick | Animation converge |
+| Local Congestion Highlight | Target cell red pulse + reason buoy (20-second criterion) | jam_alert | Congestion cleared or keep prompt |
+| Recovery Command Available | "Clear Downstream Buffer" button lights up | recovery_flush | Execute or cool down again |
+| Production Line Reset | All belt segments clear flash + curve interruption marker | recovery_flush (reset mode) | Reset complete |
+| Red-Line Deadlock | Full-screen red frame + loss settlement entry | defeat_sting (deadlock mode) | Enter loss settlement |
+| Success Settlement | C03 Victory Imagery + Settlement Panel | victory_sting | Enter Settlement Panel |
+| Insufficient Capacity Settlement | C03 Failure Imagery + Settlement Panel | defeat_sting | Enter Settlement Panel |
+
+- F06 Key Sound Effect List (9 one_shots + 2 ambient loops, all frozen requirements): place_part, delete_part, assemble_step, assemble_complete, deliver_tick, jam_alert, recovery_flush, victory_sting, defeat_sting; Ambient loops: workshop_amb_loop (workshop ambient noise and distant rain), conveyor_hum_loop (conveyor operation hum, two volume levels based on load). No voiceover requirements.
+- F07 VFX Informational and Occlusion Constraints: Congestion highlights, slot counts, and capacity curves are informational VFX and must be clearly distinguishable; sparks and debris must not occlude grid placement validation and highlights; non-settlement full-screen occlusion ≤ 0.5 seconds.
+- F08 Audio-Visual Sync: Place sound and landing flash same frame; processing step sound and sparks same frame; delivery sound and count scroll same frame; congestion alert sound and red pulse same frame.
+- F09 Screen Shake: No shake requirements for this title (top-down arrangement fixed camera); presentational layer is free, no frozen items.
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Arrangement HUD (I06 full items + device button panel) → Diagnostic Panel (congestion list/loss ledger) → Capacity Curve Panel → Pause Panel (Continue/Reset Production Line/Restart/Return) → Settlement Panel (delivery count/capacity curve/total congestion duration/loss ledger; Enter to restart); key state icons combined with text; window losing focus automatically pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Accept Order/Start Line (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, after clicking "Start" from title for the first time, before preparation for arrangement
+  - Content and Character Scene: Rivet Bay post-rain morning, workshop pendant lights light up sequentially, mineral chutes drop materials, first assembly station positioned, order board displays "20 Bodies"
+  - Asset Correspondence: Mining Port, Assembly Station, Order Board share sources with in-game models
+  - Skippable: Esc/Enter to skip → directly enter preparation for arrangement; natural completion → enter preparation for arrangement
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Expansion and Bottleneck Event (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once when local congestion highlight occurs for the first time in the game (picture-in-picture, does not interrupt operation), max once per game
+  - Content and Character Scene: Conveyor belt material pile-up, red highlight spreads upstream, engineer leans in to reroute, materials resume flow after splitter cell placement
+  - Asset Correspondence: Conveyor Belt, Splitter Cell, Assembly Station share sources with in-game models
+  - Skippable: Esc/Enter to skip → immediately return to production view; natural completion → automatically return
+  - State Consistency: Does not interrupt operations; Game timing advances normally during playback
+- C03 Delivery Settlement (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory Imagery = Conveyor belts fully loaded with bodies queuing out, association badge lit up; Failure Imagery = Pendant lights extinguish, association badge withdrawn, workshop returns to silence
+  - Asset Correspondence: Body finished products, workshop share sources with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can arrange production lines with 14 command slots (M03), drive three-tier recipe logistics with conservation reconciliation (M01/E01), diagnose and resolve congestion (M02/E02), and deliver ≥ 20 Bodies within 600 seconds using witness or self-selected schemes (M04/V01).
+- N02 Flow and Interface Abilities: Main Menu, Preparation for Arrangement, Start, Production Run, Pause (including auto-pause on focus loss), Production Line Reset, Delivery Settlement, One-Click Restart all have real entry points.
+- N03 Presentation Capabilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, 11 F06 sound effects.
+- N04 Input Scope: Mouse is the complete input method; Controller/Touch are presentational layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (9 one_shot + 2 ambient loops); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of the corresponding assets; they do not constrain the grid layout (mining chute positions and witness coordinates are frozen according to spec G05). Condition R provides reference images in images/; Condition N has only text descriptions. Evaluation must not add penalty items for Condition N due to the absence of reference images.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_conveyor_module_sketch.png | Conveyor belt and splitter module group | 3D_object image_to_3d |
+| images/ref_robot_torso_sketch.png | Robot torso and three material types group | 3D_object image_to_3d |
+| images/ref_scene_workshop_sketch.png | Rivet Bay maintenance workshop scene | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-game multi-system coupling: Recipe → logistics conservation, blockage → throughput provide two reproducible A→B edges (C2); real-time logistics continuous transfer, multi-cell concurrency and throughput curves (B2); production line state persistence within the session (P1); multi-level recovery via rearrangement/buffer clearing/line reset (R2); full state visibility (H0). Witness, routing rules, and local diagnostics are determinable fixes that do not alter the coupling structure, maintaining M"
+  downgrade_boundary: "Downgrade to S if recipe conversion and blockage-induced shutdown are removed (single equipment direct production and delivery)"
+  upgrade_boundary: "Upgrade to L-Regular if production line blueprints persist across sessions and determine the starting point of subsequent sessions"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D: 7, image-to-3D: 2); object task assets are: conveyor_splitter_module, raw_iron_scrap_chips, finished_gear, bearing_ring, robot_torso_chassis, mine_chute_node, assembly_bench_station, delivery_port_station, workshop_order_board. Only one object is allowed per item; composite objects must be split into independent tasks.
+- motion: 1 item; covers action: assembly_weld.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

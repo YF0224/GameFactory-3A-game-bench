@@ -1,0 +1,275 @@
+# "Timing Challenge at the Salt Lake Proving Ground" | Checkpoint Timing Mechanism Input Specification
+
+```yaml
+case_id: G036
+base_case_id: G036
+title: Timing Challenge at the Salt Lake Proving Ground
+category: Racing / Vehicle
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1036
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Timing Challenge at the Salt Lake Proving Ground"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporating yyy feedback—adding world setting, camera input, road surface differences, presentation feedback, cutscene videos, and positive scope list; adding dual-route forks, split-timing gates, total time limit, and grip differences in the loose salt crystal zone); Running Engine: **Three.js (WebGL)**—Reason for selection: Single-player vehicle, checkpoints, and timing gates are lightweight scenes; Three.js scene graph + custom vehicle physics and particles (dust/trails) have manageable implementation costs, enabling instant play in browsers; Target Build: Desktop browser static web page (latest stable Chrome/Edge); Reference resolution 1920×1080 (1280×720 is the minimum usable standard); Camera: Third-person chase camera; Input: Keyboard and mouse; Build Launch: Three.js project built as a static web page (bundled with Vite/ESBuild or single-file HTML), run via local static server or by opening index.html directly.
+- Originality Boundary: All names, tracks, vehicles, copy, and art in this work must be original; do not use names, vehicles, tracks, or brand logos from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Track Instances > Generator Free Supplements; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D single-car two-lap checkpoint time trial (includes 1 dual-route fork).
+- S02 Core Loop One-Liner: Drive → Pass Timing Gates → Accumulate Time → Choose Surface and Route → Complete Laps → Settle Best Score.
+- S03 Flow: Start Screen → C01 Opening → Countdown Start → Two-Lap Driving (pass 8 checkpoints/lap + fork choices) → Finish Settlement (Rating/Best Score) → Restart.
+- S04 Minimum Complete Flow: Start Screen, playable driving, checkpoint timing gate sequence, finish settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: R resets to the last checkpoint (timer continues, +3 second penalty); total time limit timeout results in defeat settlement; one-click restart on settlement screen; Esc pauses (timer pauses).
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full Loop: Main Menu → Countdown Start → Two Laps Driving (8 split-timing gates + 1 fork per lap) → Finish Settlement → Restart/Return to Menu; Esc can pause during any driving phase. The six elements for each stage are as follows (referencing corresponding rules in §3–§7 of this spec):
+
+- S06 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete (C01 can play before first entry)
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main Menu Interface (F10)
+  - next_actions: Click "Start" → S07
+  - outcome: No state side effects
+- S07 Countdown Start
+  - input: System enters after player clicks "Start"; throttle can be pre-pressed
+  - precondition: Main Menu completed, C01 finished or skipped
+  - state_change: 3-2-1 countdown (3 seconds); vehicle locked during countdown (G04/I02)
+  - feedback: Countdown numbers + start sound effect (F05/F06)
+  - next_actions: Countdown reaches zero → S08
+  - outcome: Timing starts at the moment of launch (G01/G02)
+- S08 Two Laps Driving (Main Gameplay Phase)
+  - input: Player driving (keys per §4 I01)
+  - precondition: Launch completed
+  - state_change: Pass 8 split-timing gates in order (per lap); choose main line/outer line between gates 4–5 (M04); out-of-bounds, missed points, and resets settled per M01–M03
+  - feedback: Split-timing gate banners, tire tracks/dust/wind (F04/F05), HUD see I06
+  - next_actions: Complete two laps → S09; Total time limit 720 seconds exhausted → S10; Esc → S11
+  - outcome: Accumulated timing, reset penalties included in total score (G02)
+- S09 Finish Settlement
+  - input: System settlement (crossing the finish timing gate)
+  - precondition: Both laps completed in order (V01)
+  - state_change: Display split times for two laps, total score, rating (Gold 480/Silver 540/Bronze 600), number of resets
+  - feedback: C03 finish settlement video + settlement panel (F05/F06)
+  - next_actions: Enter to restart → S06; Return to menu → S06
+  - outcome: Settled according to V01 determination
+- S10 Timeout Defeat Settlement
+  - input: System settlement (total time limit 720 seconds exhausted, V02)
+  - precondition: Two laps not completed in S08 and timed out
+  - state_change: Display timeout defeat settlement (current lap/gate count/time elapsed)
+  - feedback: Timeout alarm + C03 defeat imagery (F05/F06)
+  - next_actions: Enter to restart → S06; Return to menu → S06
+  - outcome: Defeat settlement according to V02
+- S11 Pause
+  - input: Player presses Esc
+  - precondition: In all driving/countdown phases outside S07–S10
+  - state_change: Freeze vehicle and timer (G04)
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc/Continue → return to original stage; Restart → S06
+  - outcome: After resuming, timer accumulates continuously from the freeze point, no drift
+
+## 3. Numerical Standards and Global Rules [G01–G05]
+
+- G01 Unified Scale: Time precise to milliseconds; split/lap/total times are cumulative; reset count is an integer; speed in km/h, distance in meters.
+- G02 Timing Formula and Oracle (frozen values in this package): Lap Time = Timestamp of last timing gate in that lap − Timestamp of first timing gate in that lap; Total Score = Sum of two laps + Σ Reset Penalties (**+3 seconds** each). Independent Oracle Examples: 8 splits each 30.000 seconds → Lap Time 240.000 seconds; Two laps each 240 seconds + 1 reset → Total Score **483.000 seconds**. Rating Bands (frozen): Gold ≤480 seconds, Silver ≤540 seconds, Bronze ≤600 seconds; beyond Bronze shows completion only, no rating.
+- G03 Vehicle and Road Surface Parameters (frozen values in this package): Top Speed 200 km/h; Standard Acceleration 0–100 km/h in 4 seconds; No drift assist in steering, Steering Sensitivity = Base × (1 − 0.5 × v/200) (v in km/h, i.e., 75% at 100 km/h, 50% at 200 km/h); Main Road Surface (compacted salt slab) grip coefficient 1.0, braking distance 40 meters at 100 km/h; Loose Salt Crystal Zone grip coefficient 0.75, braking distance ×1.3 (100 km/h → 52 meters), significantly increased risk of skidding during sharp turns. Track length approx. 4 km, 8 split-timing gates per lap (starting arch also serves as main timing gate).
+- G04 Pause and Randomization: Esc pauses and freezes vehicle and timer; window loss of focus auto-pauses; fixed_seed=1036 freezes track layout (checkpoint positions, forks, loose surface areas, landmarks); this title has no probability checks (wind is presentational, see F04).
+- G05 Timeout (frozen values in this package): Total time limit for the entire course **720 seconds** (counted from when the start countdown reaches zero, pause time excluded); timeout → timeout event → defeat settlement (V02).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: W/S = Throttle/Brake; A/D = Steering; R = Reset to last passed timing gate; Esc = Pause; Enter on settlement screen = Restart.
+- I02 Input Semantic Boundary: Driving inputs are invalid during pause/settlement; throttle can be pre-pressed but vehicle is locked during the 3-second start countdown; rejected inputs produce no state change.
+- I03 Mouse is used only for menus and camera assistance (optional), not a frozen requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; gameplay keys do not interfere when panels are open; multi-inputs in the same frame are settled in the order declared by each mechanism in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window focus loss triggers auto-pause (G04).
+- I06 UI states that must be displayed: Current Lap (1–2), Lap Time, Total Time, Gates Passed (x/8), Reset Count, Current Lap Section Times (refreshes upon passing gate), Timeout Countdown (Remaining Total Time Limit).
+- I07 Input Latency Target: Key press to visible on-screen feedback ≤100 milliseconds (Desktop P95, ≥30 samples per input type).
+
+## 5. Track and Content List [L01–L04]
+
+- L01 Generated Objects: 1 original test vehicle, 8 split-timing gate arches (also serving as start/finish main timing gate), 1 telemetry station, 2 salt crystal rock landmarks, 3 windsocks; decorative items are non-frozen requirements.
+- L02 Track (frozen layout): total length about 4 kilometers, closed loop; the 8 timing gate positions are frozen by seed=1036; outside the white boundary line is the out-of-bounds judgment zone; between gates 4–5 there is 1 dual-route fork — the main line (compacted salt slab, 500 meters long) and the outer line (loose salt crystal belt, 450 meters long, grip 0.75) merge at the fork, and both sides have checkpoint judgment; the loose belt also extends outside two track corners as drift zones.
+- L03 Target/Interactive/Scene/UI Objects: the interface elements (menus/HUD/results panel) and interactive objects (timing gate trigger bodies, out-of-bounds judgment bodies, reset points) referenced in §3–§7 of this spec exist per category and can be entered at runtime; timing gate judgment bodies are built from engine triggers, and decorative arch models must not replace the judgment bodies; counts and attributes are governed by the corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Sequential Timing Gates (Core Mechanic)
+  - input: Crossing judgment (system trigger, millisecond timestamp)
+  - precondition: Vehicle is in a drivable state eligible for timing (not paused/in results)
+  - state_change: Timing gates must be passed in sequence 1→8; missed gate (out of order or skipped) → lap score is not recorded and a missed gate warning is triggered
+  - output: Calculate split times and single-lap time according to G02
+  - observable: Timing gate sequence events (including number and millisecond timestamp), lap_complete event, missed gate warning event
+  - invalid_case: Passing gates out of order is not counted and triggers a missed gate warning (no side effects); triggers are frozen during pause/results phases
+  - recovery: After missing a gate, press R to reset to the last passed gate and pass through in sequence again, or continue to complete the current lap but mark the score as invalid per V02
+- M02 Anti-Cutting
+  - input: Out-of-bounds detection (system, judgment zone outside white boundary lines)
+  - precondition: Vehicle is in a driving state
+  - state_change: Leaving the track boundary → timing continues, vehicle decelerates, and the validity of the current lap's score is marked as invalid (unless R is pressed to reset to a checkpoint and pass remaining timing gates in sequence)
+  - output: Determine score validity according to G02
+  - observable: Out-of-bounds event and score validity marker
+  - invalid_case: Both sides of the fork are legal routes (L02); out-of-bounds judgment must not incorrectly penalize the fork area; samples of false out-of-bounds judgments must be replayable for verification
+  - recovery: Press R after going out of bounds to restore validity (+3 seconds penalty)
+- M03 Reset
+  - input: R key or automatic upon rollover
+  - precondition: Vehicle is in a driving state or rollover state
+  - state_change: Return to the last passed timing gate, reset car heading to the direction of track travel, timing continues, reset count +1, and penalty +3 seconds
+  - output: Apply penalty time according to G02
+  - observable: reset event (including gate number and penalty time) and timing continuity
+  - invalid_case: R is invalid during results/pause phases
+  - recovery: Reset itself restores entry; one-click restart from the results screen is the final exit (V03)
+- M04 Road Surface and Route Fork
+  - input: Choosing main/outer route at the fork (driving); continuous contact with loose zone (system)
+  - precondition: Located in the fork area between gates 4–5 or in the extended loose zone
+  - state_change: Outer route has shorter distance but grip 0.75 (steering and braking decay, skid risk); main route is longer but grip 1.0; route record event (lap number, selected route, split time)
+  - output: Adjust vehicle physical parameters according to G03 grip/braking standards
+  - observable: Route record events and split time differences between the two routes (reproducible with same seed and inputs)
+  - invalid_case: Both sides of the fork area are legal track (M02 does not judge as out-of-bounds)
+  - recovery: Accidentally entering the outer route allows normal completion, or press R to reset to gate 4 and re-select
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Complete two laps in order and cross the main finish timing gate → Settlement (displays two-lap sections, total score, rating, and reset count).
+- V02 Failure Condition: Total time limit of 720 seconds expires without completing two laps → Timeout loss settlement (G05); Completion with uncleared cheat markers → Score displays invalid (no rating awarded).
+- V03 Recovery Semantics: R resets to nearest timing gate (timer continues, +3 second penalty); must reset after going out of bounds to restore validity; one-click restart after timeout loss or settlement.
+- V04 persistent_state: None (full clear on restart; best time is displayed only within the current session, no cross-session saving required).
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives can be achieved through normal operations, or trigger V02 failure path to enter resolution; restart on the resolution screen is the final recovery outlet; when unreachable is determined, resolve according to V02 failure semantics rather than waiting indefinitely.
+- V05 persistent_state Lifecycle: Current action-level state is settled instantly; current match-level state (timing/gate order/reset count) is retained within the match and cleared on restart; no cross-match state (S tier: full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: An era of civilian speed trials on the near-future "White-Eroded Salt Flats"—the Geodetic Survey Bureau opens the dried salt lake test track for one week each year, allowing independent teams to challenge public timing records; beneath the salt slabs lies a layer of undried brine, where loose salt crystal zones can exact a lap-time toll on reckless drivers.
+- W02 Scene Location: White-Eroded Salt Lake Test Track—white salt slab main loop (4 km) plus peripheral loose salt crystal zones; distant low mountains, telemetry stations, and maintenance sheds dot the horizon; 8 split timing gates and start/finish arches are frozen by seed.
+- W03 Player Identity and Current Mission Motivation: The player is a test driver for the independent team "Gray Falcon Squad," driving a self-made prototype test car to challenge the season's public lap record—breaking into the gold standard of 480 seconds within two laps.
+- W04 Cost of Failure and Ending Expression: Time out or invalid score equals "Speed Trial Failed"—team record wall remains blank (C03 failure imagery); finishing within the rating bandwidth means the record is posted on the wall and telemetry station light strips illuminate (C03 victory imagery).
+- W05 Narrative Source: Test car = low-center-of-gravity prototype with enclosed cockpit; split timing gates = standard gantry telemetry gates of the Survey Bureau; loose zone = salt crystal brine precipitation zone; telemetry station = Geodetic Survey Bureau observation tower. All original, no use of commercial work names.
+- W06 Visual Style and Color/Material: High-contrast white salt industrial style; Main colors = Salt White #F2F4EF, Graphite Gray #3A3F45, Telemetry Cyan #2FA8C7, Warning Orange #E4762C; Materials include reflective salt plate ground, graphite car paint, metal gantries, and faded safety strips.
+- W07 Environmental Atmosphere and Sound Language: Dry wind howls and salt surface dust fog as the base; sound effect language = engine, tires, gate pass cues, countdown, results (F06 frozen list); mixing priority: countdown/gate pass cues > missed gate warning > engine > tires > wind environment.
+- W08 Storytelling Method: C01 opening explains Speed Trial Week and team goals → mid-process progression carried by split timing gate banners and dust fog → C03 results conclude with dual imagery; narrative serves only as packaging and does not alter numerical values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person chase camera, follow distance 6 meters, height 2.2 meters, FOV 60°; smooth camera follow (position damping 0.12); C key resets camera to directly behind; camera does not go out of track boundaries; at 1920×1080 HUD does not obscure key gate positions, at 1280×720 maintains readability (I06).
+- F02 Key Action Camera Changes: High-speed section (≥150 km/h) camera FOV +8° (sense of speed); collision/out-of-bounds 0.3 seconds medium amplitude vibration; instant camera realignment upon reset; vibration can be disabled in settings (F09).
+- F03 Input and Latency: See I07 (≤100ms P95); hit-stop does not change timing standard.
+- F04 Persistent Environmental Effects: Salt surface heat haze distortion, constant wind lines and dust fog drift (wind sock indicates wind direction), tire marks fade gradually (30 seconds), telemetry station top lights breathe; wind is purely presentational and does not participate in vehicle physics judgment (G04).
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Countdown Start | 3-2-1 numbers enlarge | countdown_beep×3＋start_release | Start instant |
+| Pass Split Timing Gate | Gate light strip flashes cyan + split time banner 1.5 seconds | gate_pass | Banner retracts |
+| Missed Gate Warning | Orange frame on screen edge + "MISS GATE" prompt | gate_miss | Player passes next legal gate or resets |
+| Out of Bounds | Dust burst + screen desaturation 20% (2 seconds) | offroad_rumble | Return inside bounds |
+| Enter Loose Zone | Car kicks up salt crystal dust fog, tire track color lightens | tire_salt_loop | Leave loose zone |
+| High-Speed Straight (≥150) | Trail elongates + camera FOV +8° | engine_high (pitch varies with speed) | Speed drops below 150 |
+| Reset | Vehicle fades out/in back to checkpoint + camera realigns | reset_woosh | Reset complete |
+| Time Out | Screen vignette + "TIME OUT" banner | timeout_alarm | Enter failure results |
+| Finish Line Results | C03 plays (dual imagery) + results panel | victory_sting / defeat_sting | Enter results panel |
+
+- F06 Key Sound Effect List (9 one_shot + 2 ambient loops, all frozen requirements): countdown_beep, start_release, gate_pass, gate_miss, offroad_rumble, reset_woosh, timeout_alarm, victory_sting, defeat_sting; ambient loops: salt_flat_wind (constant wind howl), prototype_engine (engine, pitch varies with speed). No voiceover requirements.
+- F07 VFX Information and Occlusion Constraints: Split banners, missed gate orange frame, out-of-bounds desaturation are informational VFX and must be clearly distinguishable; dust fog and trails must not obscure HUD and forward timing gates; non-results single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Gate pass sound and gate light strip cyan flash on same frame; countdown sound and numbers on same frame; finish line sound and finish banner on same frame.
+- F09 Screen Shake: Collision/out-of-bounds 0.3 seconds medium amplitude (amplitude 6 px equivalent); pause/results cancel unfinished shake; can be disabled in settings (camera shake on/off).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Driving HUD (laps/single lap/total time/passed gates/reset count/splits/remaining total time limit, see I06) → Pause Panel (Continue/Restart/Back/Settings) → Results Panel (split table, total score, rating, reset count; Enter to restart); key status icons combined with text; window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Speed Trial Week Opening (Opening, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, after clicking "Start" from the title for the first time and before the countdown start
+  - Content and Character Scene: Panoramic view of white salt lake, telemetry station light strips lighting up sequentially, Gray Falcon test car drives out of maintenance shed, camera sweeps past split timing gates and stops at the starting arch
+  - Asset Correspondence: Test car, timing gates, telemetry station share sources with in-game models
+  - Skippable: Esc/Enter to skip → directly enter countdown start; natural completion → enter countdown start
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 High-Speed Section (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once when speed first reaches ≥180 km/h in the current match (does not interrupt controls, picture-in-picture or instant skip), max once per match
+  - Content and Character Scene: Chase camera skims low over salt slabs, trails and dust fog elongate, outer loose zone glints briefly
+  - Asset Correspondence: Test car and track materials share sources
+  - Skippable: Esc/Enter to skip → immediately return to driving view; natural completion → auto return
+  - State Consistency: Does not interrupt driving control; game timing progresses normally during playback (no pause, no bonus)
+- C03 Finish Line and Speed Trial Results (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory imagery = finish banner, telemetry station light strips fully lit, record posted on wall; Failure imagery = time out vignette, team record wall blank, car shadow stopped on salt surface
+  - Asset Correspondence: Test car, telemetry station share sources with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can drive the test car to complete a two-lap timing challenge (M01), choose main/outer routes at forks and bear grip differences (M04), reset after going out of bounds to restore validity (M02/M03), and aim for Gold rating within 720 seconds (V01).
+- N02 Flow and Interface Abilities: Main menu, countdown start, two-lap driving, finish results, time-out failure, pause (including auto-pause on focus loss), and one-click restart all have real entry points.
+- N03 Presentation Abilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, 11 F06 sound effects, F09 vibration and settings toggle.
+- N04 Input Scope: Keyboard is the complete input method; mouse is for menus and optional camera assistance; controller/touch are presentation-layer extensions and do not enter the acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (9 one_shot + 2 ambient loops); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principles: Reference images only constrain the styling, color scheme, and proportions of corresponding assets, not the track layout (gate positions/forks are based on frozen values in spec L02); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluation must not add deduction items due to lack of references for N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_race_car_sketch.png | Gray Falcon Test Car | 3D_object image_to_3d |
+| images/ref_checkpoint_gate_sketch.png | Split Timing Gate Arch Group | 3D_object image_to_3d |
+| images/ref_scene_salt_flat_sketch.png | White-Eroded Salt Lake Test Track | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main closed loop (driving→passing gates→timing→two laps→results); timing gates/out-of-bounds/reset/road surface differences are all within the driving timing system, with no cross-system causal chains; forks are local route choices without escalation (cf. difficulty_design §3.3); vehicle and timer are concurrent (B1); added total time limit/forks/road surface differences are in-match rules and presentation, no escalation"
+  downgrade_boundary: "Removing out-of-bounds judgment, penalties, and forks still results in S (simpler)"
+  upgrade_boundary: "If tire wear persists across laps and alters handling in subsequent laps, escalate to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); object task assets are: salt_flat_prototype_car, checkpoint_gate_kit, telemetry_station, salt_crystal_rock, wind_sock_set, maintenance_shed. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 1 item; covers action: drift_recovery.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,92 @@
+# Ignore heavy assets, envs, model weights, cloned agents
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+.venv-*/
+.env
+build/
+!engine_adapters/godot/build/
+!engine_adapters/godot/build/*.py
+# Eigen, checked out by o-voxel's setup.py rather than vendored.
+models/gen_3d_object/trellis_utils/trellis_2_utils/o-voxel/third_party/
+
+# JavaScript dependencies and test cache
+node_modules/
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Models / assets (leave placeholders only)
+.models/
+*.ckpt
+*.safetensors
+*.bin
+*.pth
+
+# Heavy media (allow the small reference samples in the benchmark test set)
+*.mp4
+*.mov
+*.fbx
+*.glb
+*.obj
+!test_data/test_samples/**/ref_*/**
+!test_data/test_samples/**/source_motions/**
+!test_data/test_samples/**/target_skeletons/**
+!assets/**
+
+# Generated artifacts — keep the per-game skeleton and the README, ignore contents
+test_data/outputs/**
+!test_data/outputs/README.md
+!test_data/outputs/**/
+!test_data/outputs/**/.gitkeep
+
+# Godot editor/import cache
+.godot/
+
+# Cloned code agents
+third_party/*/
+!third_party/README.md
+!third_party/.gitkeep
+
+_cache_code/
+
+# tmp
+.tmp/
+
+# agent
+.codex/
+.codebuddy/
+
+# Downloaded frozen Stage 3 source projects
+test_data/eval_data/refinement/games/*
+!test_data/eval_data/refinement/games/.gitkeep
+
+# Downloaded Stage 2 asset inputs
+test_data/eval_data/asset/*
+!test_data/eval_data/asset/.gitkeep
+
+# Locally drafted evaluation standards and test caches
+test_data/bench_standards/*
+!test_data/bench_standards/.gitkeep
+.pytest_cache/
+
+# Evaluation results are local only; publish just the stage directory placeholders.
+# Override the general output placeholder rule to exclude nested run artifacts.
+test_data/outputs/eval_result/**
+!test_data/outputs/eval_result/.gitkeep
+!test_data/outputs/eval_result/whitebox/
+!test_data/outputs/eval_result/whitebox/.gitkeep
+!test_data/outputs/eval_result/asset_eval/
+!test_data/outputs/eval_result/asset_eval/.gitkeep
+!test_data/outputs/eval_result/refine/
+!test_data/outputs/eval_result/refine/.gitkeep

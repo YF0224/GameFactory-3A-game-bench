@@ -1,0 +1,160 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G040_endurance_race.WB.C2.19.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G040_endurance_race",
+    "repair_goal": "Two collisions or corner-cutting penalties in one lap are judged aggressive.",
+    "test_action": "Complete a lap normally, producing at least 2 valid collision/corner-cutting penalty events during that lap.",
+    "pass_condition": "That lap's settled style is aggressive.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 49
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G040_endurance_race.WB.C2.21.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G040_endurance_race",
+    "repair_goal": "The safety car leads for one lap and then withdraws.",
+    "test_action": "Enter the safety car state through a legal trigger, then complete one leading lap normally.",
+    "pass_condition": "The safety car pits in and returns to green, and the racing rules are restored at the end point.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 50
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0016.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "ui_state",
+    "repair_goal": "The start lights follow the real countdown.",
+    "test_action": "Start a race and observe the start lights.",
+    "pass_condition": "The red lights come on in sequence with the real countdown and turn green at the start.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 61
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0017.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "event_feedback",
+    "repair_goal": "The lap-completion banner retracts automatically.",
+    "test_action": "Keep driving after completing a lap, without triggering other notifications during that time.",
+    "pass_condition": "This lap-completion banner disappears on its own after a limited display period.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 62
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0020.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "ui_state",
+    "repair_goal": "The fuel gauge flashes yellow at low fuel.",
+    "test_action": "Drive normally to bring fuel below the existing low-fuel threshold.",
+    "pass_condition": "The fuel gauge flashes yellow in the low-fuel state.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 63
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0022.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "event_feedback",
+    "repair_goal": "The corner-cutting penalty banner retracts automatically.",
+    "test_action": "Trigger one real corner-cutting penalty, without triggering other notifications during that time.",
+    "pass_condition": "This penalty banner disappears on its own after a limited display period.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 64
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0025.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "camera_view",
+    "repair_goal": "The camera cuts to the safety car when it deploys.",
+    "test_action": "Trigger one real safety car deployment normally.",
+    "pass_condition": "The camera cuts to the safety car for 1 second and then returns to the chase view.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 65
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0042.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "ui_guidance",
+    "repair_goal": "The service duration is shown before the pit stop.",
+    "test_action": "Enter a serviceable position but do not confirm the service yet.",
+    "pass_condition": "Before confirming, one can read the actual duration of this service.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 66
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0046.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "ui_guidance",
+    "repair_goal": "The restart entry explains the scope of the season reset.",
+    "test_action": "View the season restart entry.",
+    "pass_condition": "Before executing, one can read the explanation that restarting clears the season.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 67
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G040.GF.0043.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G040_endurance_race",
+    "category": "input_feedback",
+    "repair_goal": "When there is no save, state that the season cannot be continued.",
+    "test_action": "View the main menu when there is no season save.",
+    "pass_condition": "Beside the continue-season entry it clearly states that no usable save exists.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 68
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

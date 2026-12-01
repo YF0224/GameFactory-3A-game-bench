@@ -1,0 +1,315 @@
+# "Card Expedition of the Sand Sea Brigade" | Card Building Consecutive Battle Mechanism Input Specification
+
+```yaml
+case_id: G033
+base_case_id: G033
+title: Card Expedition of the Sand Sea Brigade
+category: Roguelite / Card / Auto-battler
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1033
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Card Expedition of the Sand Sea Brigade"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed ydg feedback—P0 Charge Up obtainable fix (starting deck changed to Strike 4 + Defend 4 + Charge Up 2, Heavy Strike moved to reward pool), Player HP 50 written into G02, Card Pool 12 cards = 8 types (L01 synchronized correction), Shuffle semantics correction (discard all hand cards at end of turn; when draw pile is empty and cards need to be drawn, shuffle discard pile back into draw pile using seed), Enemy strengthened Strength does not decay within match (TC07 caliber 16→19 established), Hourglass +3 merged into settlement step ①, Block absorbs after Vulnerability multiplier, Boss Attack 16→14, Enemy Block and Status stacks permanently displayed, seed visible and inputtable with dual seed assertion; added world setting, camera input, presentation feedback (sound effects upgraded to frozen requirements, T6 ruling), cutscene videos and positive scope list); Running Engine: **Unity 2022.3 (URP Rendering Pipeline)**—Reason for selection: Overhead for implementing hand/deck/settlement UI logic for turn-based card interface is controllable under Unity URP, target platform Windows desktop build; Camera: Side-view battle stage (zoom in 5% on card play, zoom out slow push on boss entrance); Input: Keyboard and Mouse (click to play card/end turn); Target Platform: Windows Desktop (Unity 2022.3 build); Build Launch: Open project in Unity 2022.3 LTS then Build And Run, or launch the delivered exe build package directly.
+- Originality Boundary: All names, cards, enemies, scenes, copy, and art in this work must be original, without using any names, characters, card faces, or lines from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Expedition Examples > Generator Free Supplements; Unspecified values can serve as clearly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Turn-based card-building consecutive battles (single-line expedition).
+- S02 Core Loop in One Sentence: Check intent → Play cost cards → Status resolution → Battle victory → Choose 1 of 3 rewards → Next battle.
+- S03 Flow: Expedition Start (Starting Deck) → Normal Encounter Battle → Reward Building → Elite Battle → Reward Building → Boss Battle → Victory Settlement; HP reaching zero in any battle results in Defeat Settlement.
+- S04 Minimum Complete Flow: Expedition start entry, battle interface (hand/cost/HP/intent bar), end turn, choose 1 of 3 rewards, resolution interface, restart must all exist with real entries.
+- S05 Defeat Recovery Entry: HP reaching zero judges defeat, one-click restart (seed reproduction); no rollback within a single battle, no mid-game saves; Esc pause panel.
+- S06 In-Match Coupling Edge Overview: Status System → Damage Settlement System (Strength/Vulnerability change card damage according to order table); Battle Victory → Building Inheritance System (HP/Deck/Relics carried into next battle and change start conditions).
+
+## 2. Complete Core Loop and Phases [S07–S16]
+
+Complete Loop: Main Menu → Expedition Start → Normal Encounter Battle → Reward Building → Elite Battle → Reward Building → Boss Battle → Victory Settlement; Esc pause available in any gameplay phase; HP reaching zero in any battle immediately enters Defeat Settlement. Six elements for each phase are as follows (referencing corresponding rules in §3–§7 of this spec):
+
+- S07 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit), display current seed, can input or randomize
+  - feedback: Main menu and seed input interface
+  - next_actions: Player clicks "Start" → S08
+  - outcome: No state side effects
+- S08 Expedition Start
+  - input: Player clicks "Start" (carries interface seed; evaluation default fixed_seed=1033)
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Player HP 50, Starting Deck 10 cards (Strike 4 + Defend 4 + Charge Up 2), No Relics, First Battle = Normal Encounter
+  - feedback: HUD displays HP/Cost/Deck Count (see §4 I06)
+  - next_actions: Enter S09 Normal Encounter Battle
+  - outcome: No cross-match state (see §7 V05)
+- S09 Normal Encounter Battle
+  - input: Player plays cards/ends turn (key bindings per §4 I01/I02); Enemy executes intent cycle (system)
+  - precondition: Battle loaded, draw 5 starting cards
+  - state_change: Settle damage/block/status according to §3 G03 order table; discard all hand cards and redraw at end of turn
+  - feedback: Intent preview and permanent status stack display (see §9 F03/F05)
+  - next_actions: Enemy HP zero → S10; Player HP zero → S16; Esc → S14
+  - outcome: Battle event log saved to disk
+- S10 Reward Building (After Normal Battle)
+  - input: Player chooses 1 out of 3 reward cards from 5 types (3 alternatives drawn by seed)
+  - precondition: Normal Battle Victory
+  - state_change: Selected card added to deck (deck +1); HP/Deck/Relic snapshot carried into next battle
+  - feedback: Reward card glowing border (see §9 F05)
+  - next_actions: Enter S11 Elite Battle
+  - outcome: Building Inheritance (see §7 V05)
+- S11 Elite Battle
+  - input: Player plays cards/ends turn; Enemy executes intent cycle
+  - precondition: Elite Battle loaded
+  - state_change: Same settlement rules as S09; Strength gained by enemy enhancement does not decay within match
+  - feedback: Bandit Leader shout node (see §8 W08 voiceover nodes)
+  - next_actions: Enemy HP zero → S12; Player HP zero → S16; Esc → S14
+  - outcome: Battle event log saved to disk
+- S12 Reward Building (After Elite Battle)
+  - input: Player chooses 1 out of 3 relics (Hourglass/Water Skin/Caravan Flag)
+  - precondition: Elite Battle Victory
+  - state_change: Relic added to slot and changes next battle start (Water Skin +10 HP, Caravan Flag +1 Cost, Hourglass first attack +3)
+  - feedback: Relic slot update and light effect (see §9 F05)
+  - next_actions: Enter S13 Boss Battle
+  - outcome: Relic Inheritance
+- S13 Boss Battle
+  - input: Player plays cards/ends turn; Boss executes intent cycle
+  - precondition: Boss Battle loaded
+  - state_change: Same settlement rules as S09; Giant Serpent Awakens Combat CG (see §10 C02)
+  - feedback: Boss intent and status permanently displayed
+  - next_actions: Boss HP zero → S15; Player HP zero → S16; Esc → S14
+  - outcome: Determined according to §7 V01
+- S14 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase S09–S13
+  - state_change: Pause panel opens, no settlement advances
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Continue" → Return to original phase; "Restart" → S08; "Return to Menu" → S07
+  - outcome: No side effects
+- S15 Victory Settlement
+  - input: System settlement
+  - precondition: Defeat Boss (see §7 V01)
+  - state_change: Display Victory Settlement (Remaining HP, Deck Size, Relic List)
+  - feedback: Arrival at Oasis Ending CG (see §10 C03 and §8 W08)
+  - next_actions: Enter to Restart → S08; Return to Menu → S07
+  - outcome: Judged and settled per §7 V01/V03
+- S16 Defeat Settlement
+  - input: System settlement
+  - precondition: Player HP reaches zero in any battle (instant defeat judgment, see §7 V02)
+  - state_change: Display Defeat Settlement (noting which battle caused defeat)
+  - feedback: Sandstorm engulfment lines (see §8 W08 defeat nodes)
+  - next_actions: Enter one-click restart → S08 (seed reproduction); Return to Menu → S07
+  - outcome: Judged and settled per §7 V02/V03 (full reset)
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: HP/Damage/Block/Cost/Status Stacks are all integers; Turn-based with no real-time timer, time measured in turns.
+- G02 Deck and Shuffle (Frozen Values for this Package): Player HP 50 (Max 50). Card Pool 12 cards—Strike ×4 (1 Cost, Base Atk 6), Defend ×4 (1 Cost, Block 5), Charge Up ×2 (1 Cost, Strength +2 this turn), Heavy Strike ×2 (2 Cost, Base Atk 12); **Starting Deck 10 cards = Strike 4 + Defend 4 + Charge Up 2** (Heavy Strike not in starting deck, obtained via Normal Battle rewards). Draw 5 cards per turn, hand limit 10; **Discard all hand cards at end of turn**; **When draw pile is empty and cards need to be drawn, shuffle discard pile back into draw pile using seed then draw**; Shuffle sequence frozen by seed. Start interface displays current seed, inputtable or random (evaluation default fixed_seed=1033).
+- G03 Status Rules and Settlement Order Table (Frozen Values for this Package): Strength N = Base damage of all attack cards played by self this turn +N; **Player Strength clears to zero at end of turn, Strength gained by enemy enhancement does not decay within match**; Vulnerability N stacks = Incoming attack damage ×(1＋0.5×N) rounded down, stacks −1 at end of turn; Poison N stacks = Take N damage at end of turn then stacks −1. Settlement Order: On Card Play ①Base Damage + Strength (+Hourglass: extra +3 for first attack card this turn) → ②Multiply by Vulnerability multiplier → ③Subtract target's current Block; At End of Turn ④Poison Damage and Stack Decay → ⑤Vulnerability Stacks −1 → ⑥Player Strength Clears to Zero → ⑦Enemy Turn Executes. Player Block clears to zero at start of own turn, Enemy Block similarly.
+- G04 Judgment Formula and Independent Oracle (Frozen Values for this Package): Damage Oracle Example—Player Strength 2 playing Strike: (6＋2)＝8; Target Vulnerability 1 stack → 8×1.5＝12, then subtract target Block; If target also has Poison 4 stacks, they take 4 damage at end of their turn and Poison reduces to 3. Charge Up Obtainable Oracle—Starting deck includes Charge Up 2, playable upon draw for Strength +2. Any deviation is FAIL.
+- G05 Enemy Intent and Values (Frozen Values for this Package): Normal Enemy HP 30, Intent Cycle [Attack 8 / Defend 6]; Elite Enemy HP 50, Intent Cycle [Attack 12 / Enhance (Strength +2, no decay within match) / Attack 12]; Boss HP 90, Intent Cycle [Attack 14 / Attack 14 / Enhance (Strength +3, no decay within match)]. Intent Display Value = Base Attack + Enemy Current Strength; Preview next turn behavior at start of player turn, actual execution must match (Intent Oracle).
+- G06 Cost Economy (Frozen Values for this Package): Cost resets to 3 at start of each turn (4 if holding Caravan Flag); Cost deducted immediately on card play; Insufficient cost makes card play invalid and does not consume cost.
+- G07 Consecutive Battle Inheritance and Relics (frozen values for this package): After each victory, HP/deck/relics are carried over to the next battle as-is (HP does not automatically refill); after a normal battle, draw 3 cards from the reward pool (5 types: Fire Bomb (1 cost, 9 ATK) / Sandstorm (1 cost, apply 2 layers of Vulnerable) / Poison Blade (1 cost, apply 4 layers of Poison) / Iron Wall (2 cost, Block 12) / Heavy Strike (2 cost, base ATK 12)) and choose one to add to the deck based on seed; after an elite battle, choose one relic from three options—Hourglass (first attack card each turn deals +3 damage, applied in resolution step ①) / Waterskin (restore 10 HP at the start of each battle) / Caravan Banner (cost +1 per turn); victory in the expedition after the boss battle. Relic reconciliation oracle: start with +10 HP if holding Waterskin, turn cost 4 if holding Caravan Banner, first attack card this turn deals +3 damage if holding Hourglass. Esc pauses without advancing any resolution.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: Click card = play; E = end turn; 1–5 = quick select hand cards; Esc = pause; Enter on resolution screen = restart.
+- I02 Input Semantic Boundaries: Playing a card with insufficient cost or no valid target is rejected and does not consume the card; input is invalid during enemy turn, pause, or resolution; cannot proceed until 1 item is selected on the reward screen.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI States That Must Be Displayed: HP (max 50), cost, deck/discard pile count, relic slot always visible; **enemy block value and status layers (Vulnerable/Poison) always displayed** (hover for numerical details); enemy next-turn intent preview always displayed; current seed displayed on the start screen and can be entered.
+- I07 Input Latency Target: Click to visual feedback ≤150 milliseconds (desktop build metric, P95, ≥30 samples/category).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: 8 card types (Strike/Defend/Charge/Heavy Strike/Fireball/Sandstorm/Poison Blade/Iron Wall, total 12-card pool), 3 relics, 3 enemy types (Normal/Elite/Boss, original designs), Merchant Leader character, UI (hand, draw pile, discard pile, intent bar, relic bar, deck browser).
+- L02 Levels: Single-line 3 consecutive battles (Normal → Elite → Boss); intent cycles, reward pool content, and shuffle sequence are frozen by seed=1033, with no random expansion.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements (menu/HUD/settlement panel) and interactables referenced in this spec §3–§7 exist by category and are accessible at runtime; quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; visual layer without given values (decorative shapes, color schemes, particles) is generation freedom, must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing counts as FAIL, adjudicated by T6).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Enemy Intent (Main Mechanism)
+  - input: Player turn start (system)
+  - precondition: Battle phase in progress
+  - state_change: Display enemy next-turn behavior preview (Attack X / Defend X / Buff)
+  - output: Resolve preview values and actual execution according to §3 G05
+  - observable: intent_reveal event and actual execution behavior log (consistency assertion)
+  - invalid_case: No intent display outside of battle; inconsistency between preview and execution results in FAIL
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Status Resolution Order
+  - input: Play card / End turn (system)
+  - precondition: During player turn (playing card) or turn-end resolution point
+  - state_change: Resolve according to G03 order table: Play Card ① + Strength + Hourglass → ② Multiply by Vulnerable → ③ Subtract Block; Turn End ④ Poison → ⑤ Vulnerable Decay → ⑥ Player Strength Reset → ⑦ Enemy Turn
+  - output: Resolve according to §3 G03/G04
+  - observable: Resolution event log (with order markers and values for each step)
+  - invalid_case: Disordered or skipped steps result in FAIL; enemy strength does not decay
+  - recovery: Execute per §7 V03/V04
+- M03 Cost Economy
+  - input: Play card / Turn start (system)
+  - precondition: Within turn and sufficient cost
+  - state_change: Reset cost to 3 (4 with Banner) at turn start; deduct cost immediately upon playing card; reject if insufficient without consumption
+  - output: Resolve according to §3 G06
+  - observable: Cost log (turn total, card cost, balance)
+  - invalid_case: Playing card with insufficient cost is rejected and not consumed
+  - recovery: Execute per §7 V03/V04
+- M04 Consecutive Battle Inheritance and Relics
+  - input: Battle victory / Reward selection
+  - precondition: Battle victory resolution completed
+  - state_change: Snapshot of HP/deck/relics carried over to next battle (HP not refilled); reward card or relic added; relics change the start of the next battle
+  - output: Resolve according to §3 G07
+  - observable: Inheritance snapshot diff events, relic effect trigger events
+  - invalid_case: Inheritance diff exceeding selected items results in FAIL
+  - recovery: Execute per §7 V03/V04
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Status System → to_system=Damage Resolution System; changed_state=Strength/Vulnerable change the actual damage of the same attack card according to the order table (Strength 2 changes Strike 6→8; target with 1 layer of Vulnerable changes 8→12); verification method=state_before/after comparison log (apply statuses step-by-step to the same card and target).
+- E02 from_system=Battle Victory System → to_system=Build Inheritance System; changed_state=HP/deck/relic snapshot carried over as-is to the next battle after victory, and relics directly change the start of the next battle (Waterskin +10 HP, Caravan Banner cost 4, Hourglass first attack +3); verification method=inheritance snapshot diff + next battle starting resource comparison.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Defeat Boss Battle → Victory Settlement (display remaining HP, deck size, relic list).
+- V02 Failure Condition: Player HP reaches zero in any battle → Failure Settlement (note which battle caused defeat, immediate loss judgment).
+- V03 Recovery Semantics: One-click restart on failure resets everything (starting deck 10, HP 50, no relics); seed=1033 reproduces draw and encounter sequences (seed can be changed on start screen); no rollback within a single battle.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives can be achieved through normal operations, or trigger V02 failure path to enter resolution; restart on the resolution screen is the final recovery outlet; when unreachable is determined, resolve according to V02 failure semantics rather than waiting indefinitely.
+- V05 persistent_state Lifecycle: Current action-level states are resolved immediately; current run-level states (HP/deck/relics/battle progress) are **preserved across battles within the run**, cleared on restart; no cross-run preservation (full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The sand seas of the Oasis Era rely on scattered oases to maintain trade routes; as the dry season ends, seeds and water for all tribes depend on the 'Heart of the Oasis' crystal to draw water sources—sand bandits occupy trade routes for plunder, and the giant sand sea serpent guarding the ancient path awakens during the sandstorm season.
+- W02 Scene Location: A three-stage consecutive battle arena on the Sand Sea trade route—the caravan camp for common encounters, the bandit stronghold pass occupied by elites, and the ancient path altar guarded by the leader.
+- W03 Player Identity and Current Mission Motivation: The player is the Caravan Guard Captain (Brigade Leader); escort the 'Heart of the Oasis' across the sand sea, delivering seeds and water to the oasis before the river freezes—build a deck with strikes, defenses, and charge-ups to break through three consecutive battles.
+- W04 Cost of Failure and Ending Expression: Caravan defeated = seeds and water lost to the sandstorm (failure imagery: engulfed by sandstorm); defeat the giant serpent = oasis in sight, crystal returns to the spring (victory imagery: reaching the oasis).
+- W05 Narrative Source: Sand Bandit/Bandit Chief/Sand Sea Serpent are original creations; Relic choice of three = Caravan Heritage (Hourglass = Departure Timer, Waterskin = Water Skin, Caravan Banner = Team Flag Commanding Cost); Reward Cards = Moves learned on the journey. All original, no commercial work names used.
+- W06 Visual Style and Color/Materials: Sand Sea caravan style; main colors = Sand Gold #D8B96A, Terracotta #C67B4E, Indigo Cloth #3B4A6B, Oasis Emerald #3E9C6E; materials are linen, leather flasks, copper ornaments, and quicksand.
+- W07 Environmental Atmosphere and Sound Language: Sand sea wind howl as base; sound effect language = draw/play/shuffle/hit/block/status application/relic trigger/reward selection/victory/defeat resolution (F06 frozen list); mixing priority: Victory/Defeat Resolution > Hit and Status > Card Operations > Environmental Wind.
+- W08 Story Expression Method (M-tier freeze node table, trigger timing → lines/subtitles, each node ≤2 sentences, skippable, game pauses when story interface opens): Opening (C01 + Caravan Captain line "The Heart of the Oasis must be delivered. No matter how vast the Sand Sea, it has an end.") → Pre-Elite Battle (Bandit Chief shout "Leave the crystal, and I will let you walk out of the Sand Sea.") → Pre-Boss Battle (C02 + Caravan Captain line "The sand is moving... it's the guardian giant serpent of the ancient path!") → Victory (C03 + Caravan Captain line "Look, the oasis.") → Failure (Caravan Captain line "The sandstorm... swallowed everything." + failure settlement panel). Narrative serves only as packaging and does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Side-view battle stage; zoom in 5% then back out (0.3 seconds) when playing a card; boss entrance zooms out first then slowly pushes in (1.5 seconds).
+- F02 Key Operation Camera Changes: Heavy Strike (damage ≥12) and Boss Attack hit cause 0.2 seconds medium amplitude vibration + 0.08 seconds freeze frame; can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤150ms desktop build P95); hover over card to float up and enlarge by 1.15x; drag to target to play, valid targets highlighted; card shakes left/right and cost number flashes red when cost is insufficient; cards fly from deck to hand when drawn; floating text for damage, block, and status layer changes.
+- F04 Persistent Environmental Effects: Dune heat haze distortion, camp flags fluttering, bonfire embers, faint glow on beast-skin tent tops. Purely visual, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Draw Card | Card flies from deck to hand | card_draw | Positioning complete |
+| Play Card | Card lands + target highlighted | card_play | Resolution complete |
+| Strike Hit | Blade flash + damage floating text | slash_hit | Ends in 0.3 seconds |
+| Heavy Strike Hit | Shockwave + 0.2s screen shake + 0.08s freeze frame | heavy_hit | Ends in 0.3 seconds |
+| Gain Block | Shield bubble | block_gain | Ends in 0.3 seconds |
+| Gain Strength | Red aura | strength_up | Ends in 0.5 seconds |
+| Apply Poison | Green bubbles (damage jump on resolution) | poison_apply | Application complete |
+| Apply Vulnerable | Crack icon | vulnerable_apply | Application complete |
+| Enemy Buff | Intent icon pulsation | enemy_buff | Pulsation ends |
+| Relic Trigger | Relic slot glows | relic_trigger | Ends in 0.5 seconds |
+| Reward Selected | Reward card glowing border | reward_select | Added to deck complete |
+| Shuffle | Cards fly back to draw pile | shuffle | Fly-back complete |
+| End Turn | Turn handover and enemy intent update | end_turn | Intent update complete |
+| Victory/Defeat Resolution | Full-screen effects (dual imagery see W04) | victory_sting / defeat_sting | Enter resolution panel |
+
+- F06 Key Sound Effects List (15 one-shot tracks + 1 ambient loop, all requirements frozen): card_draw, card_play, shuffle, end_turn, slash_hit, heavy_hit, block_gain, strength_up, poison_apply, vulnerable_apply, enemy_buff, relic_trigger, reward_select, victory_sting, defeat_sting; Ambient loop: desert_ambience (desert wind howl and distant camel bell background noise; mute on pause, 0.5-second fade-out at resolution; always lower than combat audio). Voiceovers are W08 five-node lines.
+- F07 VFX Information and Occlusion Constraints: Intent preview, enemy block and status layers, relic slot, cost and HP are informational UI, must be clearly distinguishable; hand cards do not occlude intent bar and enemy status; non-resolution single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Play sound and card landing same frame; hit sound and blade flash/floating text same frame; block sound and shield bubble same frame; status sound and application icon same frame; banner sound and resolution effects same frame.
+- F09 Screen Shake: Only Heavy Strike and Boss Attack 0.2 seconds medium amplitude + 0.08 seconds freeze frame; pause/resolution cancels unfinished vibrations and effects; settings can disable (camera shake on/off; damage numbers on/off).
+- F10 Front-end Interface: Title (Start/Settings/Exit, including seed display and input) → Battle HUD (HP/Cost/Deck Count/Relic Slot/Intent Bar/Enemy Block and Status Layers, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Reward Panel (Choose 1 of 3) → Resolution Panel (Victory shows remaining HP/deck size/relic list; Defeat notes which battle was lost; Enter to restart); key status icons combined with text; window loss of focus automatically pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Sand Sea Expedition (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before entering the match from the title for the first time (first battle load)
+  - Content and Character Scene: Caravan carrying green-glowing crystal boxes crosses the sand sea on golden dunes, Guard Captain gazes at the horizon; camera sweeps over camel train and camp flags
+  - Asset Correspondence: Caravan Leader, Sand Sea Camp scene and in-game models share source
+  - Skippable: Esc/Enter to skip → directly enter Normal Encounter; natural completion → enter Normal Encounter
+  - State Consistency: Initial state is consistent after skipping or natural completion; No game timer advances during playback; Opening CG can be skipped again on restart
+- C02 Serpent Awakening (Combat, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before Boss Battle load
+  - Content and Character Scene: Sand ahead collapses into a vortex, giant serpent with sand-rock scales and crystal crown on forehead rises from the sand roaring
+  - Asset Correspondence: Sand Sea Serpent and in-game model share source
+  - Skippable: Esc/Enter to skip → directly enter Boss Battle; natural completion → enter Boss Battle
+  - State consistency: No game timer advances during playback; does not affect the first battle's starting hand and state
+- C03 Arrival at Oasis (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, when V01 is met, before Victory Resolution Panel appears; failure does not show CG (W08 failure lines + defeat_sting + Failure Resolution Panel)
+  - Content and Character Scene: Caravan crosses the last dune, oasis with palms and blue water spreads out below, 'Heart of the Oasis' crystal shines brightly
+  - Asset Correspondence: Caravan Leader and in-game model share source
+  - Skippable: Esc/Enter to skip → directly enter victory settlement panel; Natural completion → enter victory settlement panel
+  - State Consistency: Triggers only after true V01; no game timer advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Player can build and play 8 types of cards (including gaining strength via charge-up, M02), plan plays based on intent (M01), manage cost (M03), inherit build and relics through three consecutive battles (M04), defeat the giant serpent to achieve V01.
+- N02 Flow and Interface Abilities: Expedition start (including seed input), battle interface, end turn, choose 1 of 3 rewards, resolution interface, pause (including auto-pause on focus loss), one-click restart all have real entry points.
+- N03 Presentation Abilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, F06 16 sound effects, W08 five-node lines, F09 vibration and settings switches.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (15 one_shot + 1 ambient loop) + W08 voiceovers 5 lines.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportion of corresponding assets, not gameplay layout (battlefield layout etc. based on frozen values in this spec); R conditions provide images/ reference images, N conditions have only text descriptions, evaluation must not add deduction items because N conditions lack references.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_caravan_leader_tpose.png | Caravan Leader (Player Character) | 3D_object image_to_3d |
+| images/ref_dune_serpent.png | Sand Sea Serpent (Boss) | 3D_object image_to_3d |
+| images/ref_scene_desert_camp.png | Desert Camp Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H1}
+  dominant_dimensions: [coupling]
+  rationale: "In-game multi-system coupling: Status→Damage Resolution, Victory→Build Inheritance two reproducible A→B edges (C2); HP/deck/relics preserved across battles (P1); single-line 3-battle short flow, hence M; turn-based no real-time pressure (B1); draw order determined by seed but not directly visible to player (H1); failure only restarts (R1)"
+  downgrade_boundary: "Downgrade to S if status resolution order and consecutive battle inheritance are removed (each battle resets to full state independently)"
+  upgrade_boundary: "Upgrade to L-Regular if build or unlocks are preserved across runs and determine the starting point of subsequent runs"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 15 items (text-to-3D 12, image-to-3D 3); object task assets are: caravan_leader, sand_bandit, bandit_chief, dune_serpent, card_strike, card_defend, card_heavy_strike, card_charge_up, card_fire_bomb, card_sandstorm, card_poison_blade, card_iron_wall, relic_hourglass, relic_waterskin, relic_caravan_banner. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 16 items; covering actions: idle, attack, block, power_up, hit_react, death, idle, attack, hit_react, death, defend, idle, attack, hit_react, death, buff.
+- video/audio/mechanic/UI: 3/21/1/1 tasks respectively; if an item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

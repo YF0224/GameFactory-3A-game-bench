@@ -1,0 +1,282 @@
+# "Grapple Inspection of Canyon Wind Towers" | Grapple Swing Climbing Mechanism Input Specification
+
+```yaml
+case_id: G013
+base_case_id: G013
+title: Grapple Inspection of Canyon Wind Towers
+category: Platformer / Runner
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1013
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Grapple Inspection of Canyon Wind Towers"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed zkx review ruling—distinction between 12m detection distance and ≤8m actual connection distance (AUD10), momentum inheritance clamping and projectile oracle tolerance, aerial micro-adjustment cap (AUD11), four-checkpoint allocation and first-point auto-activation, hooked state reset (AUD12); Added world setting, camera input, performance feedback, cutscene videos, gust zone rules and positive scope list); Running Engine: **Unity 2022.3 (URP Render Pipeline)**—Reason for choice: Grapple rope constraints, swing physics and canyon wind field particles have controllable overhead under URP's PhysX/particle system, target platform Windows desktop build; Camera: Third-person follow (mouse controls camera); Input: Keyboard and Mouse; Build Launch: Open project in Unity 2022.3 LTS and Build And Run, or directly run the delivered build package.
+- Originality Boundary: Public domain mechanisms of grapple swinging are reusable; All names, characters, scenes, copy and art in this work are original.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults and must not be disguised as established requirements of this document.
+- This document is for game generation models, aiming to output an operable third-person grapple inspection game; Existence of document does not equal gameplay completion. fixed_seed=1013 freezes anchor distribution, inspection points and gust zone positions.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: 3D third-person grapple swing climbing, single-player single-round, single canyon inspection line. Capabilities included in this test case: Grapple detection/connection two-stage range, rope length constrained swing, momentum inheritance horizontal throw, mid-air fine-tuning, gust zone thrust, four checkpoints (first point auto-activated), fall reset and 240-second time limit, opening/wind field event/settlement video, grapple feel presentation layer.
+- S02 One-sentence core loop: Find valid anchor → Connect and swing to accumulate momentum → Release for horizontal throw at the right moment → Land/Touch down → Activate checkpoint to advance inspection line.
+- S03 Flow: Start screen → Enter canyon (play C01 before first entry) → Tutorial section (1 checkpoint, first point auto-activated) → Long swing section (2 checkpoints + gust zone) → Precision landing section (1 checkpoint) → Reach end tower top → Settlement (play C03 before panel) → Restart or Return.
+- S04 Minimum complete flow: Start screen, operable inspection, settlement screen, and restart must all exist with real entries.
+- S05 Failure Recovery Entry: Fall returns to nearest activated checkpoint (clear rope and speed); 6th fall or 240-second timeout results in defeat; One-click restart in settlement interface; Esc to pause during gameplay.
+- S06 Overview of this round's system coupling edges: Momentum system → Flight landing system (E01), Checkpoint system → Fall reset system (E02), Gust zone → Swing/flight system (E03), see §6 for details.
+
+## 2. Complete Core Loop and Phases [S07–S12]
+
+- S07 Launch and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; Trigger opening video according to §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Tutorial Segment"
+  - outcome: No cross-match state written
+- S08 Tutorial Segment (Checkpoint 1, first point auto-activated)
+  - input: WASD movement, Right Click to fire/anchor, Left Click or press Right Click again to release, E to activate interaction, Esc to pause (Trigger: Player); Anchors frozen by seed (Trigger: System)
+  - precondition: In inspection state and not paused/settling/in video
+  - state_change: Process each input per §6 M01–M04; Speed, rope length, fall count, checkpoints update in real time
+  - feedback: Per §9 F05 (rope tension, swinging wind sound, connection sparks, landing dust)
+  - next_actions: Pass tutorial segment → "Long Swing Segment"; Fall → M04 reset
+  - outcome: Determined per §7 V01/V02
+- S09 Long Swing Segment (Checkpoints 2, 3 + Gust Zones)
+  - input: Same as S08 (Trigger: Player/System)
+  - precondition: Tutorial segment passed
+  - state_change: Large-span anchors and gust zones (E03) link speed, height and landing point selection into a chain; Play wind field event video per §10 C02 upon first entry into gust zone
+  - feedback: Same as S08; Increased rope swing and continuous wind sound within wind zone
+  - next_actions: Pass long swing segment → "Precision Landing Segment"
+  - outcome: In-session state evolution
+- S10 Precision Landing Segment (Checkpoint 4)
+  - input: Same as S08 (Trigger: Player/System)
+  - precondition: Long swing segment passed
+  - state_change: Small anchors and narrow platforms require precise release and aerial micro-adjustments; Reach end tower top after passing
+  - feedback: Same as S08
+  - next_actions: Reach tower top → "Settlement"
+  - outcome: Determined according to §7 V01
+- S11 Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 or V02 established
+  - state_change: Enter corresponding settlement; play settlement video according to §10 C03 before panel appears (once per session, shared dual imagery for win/loss)
+  - feedback: Victory panel displays time and fall count; Defeat panel notes "Excessive Falls" or "Timeout"
+  - next_actions: Restart (full reset) or return to title
+  - outcome: No cross-match state written
+- S12 Pause
+  - input: Esc (Trigger: Player); Window loss of focus auto-triggers (Trigger: System)
+  - precondition: In inspection state
+  - state_change: Pause overlay opens, swing, wind field thrust, falls and 240-second timer all freeze
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Resume returns to inspection
+  - outcome: State is consistent field-by-field after resumption
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Distance in meters; Speed in meters/second; Time in game simulation seconds (paused freezes time).
+- G02 Basic Movement (Frozen values in this package + AUD11): Ground movement speed 4 m/s; No independent jump input (the only advanced displacement in this topic is swinging); Aerial micro-adjustment horizontal acceleration cap 2 m/s².
+- G03 Grapple Detection and Connection (zkx ruling correction, AUD10): Right Click to fire anchor; **12 meters is target detection distance** (candidate anchors within HUD marker range); **Actual connectable distance ≤8 meters** and pitch angle limit 15°–75°; Rope length equals current distance upon connection (no teleportation, no automatic rope retraction), thereafter swing with anchor as center; Targets beyond distance/angle cannot be anchored (illegal anchor rejected without consumption, does not interrupt current swing).
+- G04 Momentum Inheritance and Oracle (Frozen values in this package + AUD11): Velocity vector at release moment is first globally clamped to 15 m/s, then fully inherited as flight initial speed; Thereafter subject to gravity 10 m/s² projectile motion until landing or falling. Independent oracle example: Release at height difference 5 meters with horizontal speed 10 m/s → Flight time t＝sqrt(2×5/10)＝1 second → **Landing point 10 meters from release point**; Oracle runs under no-input conditions after release, time tolerance 0.02 seconds, distance tolerance 0.05 meters; Any deviation exceeding tolerance is FAIL.
+- G05 Falling, Checkpoints and Time Limit (Frozen values in this package + AUD12): 4 checkpoints (Tutorial segment 1, Long swing segment 2, Precision segment 1), **First point auto-activated**; Fall returns to nearest activated checkpoint (clear rope and speed, count +1); Fall limit 5 times (6th time results in defeat); Single game time limit 240 seconds; 240 seconds reaching zero and reaching tower top in same frame → Defeat takes priority.
+- G06 Pause and Randomness: Esc pause freezes swing, wind field and timer; fixed_seed=1013 freezes anchor distribution, inspection points and gust zone positions; Physics uses deterministic formulas, no probabilistic judgment.
+- G07 Gust Zones (v3 new frozen values): 2 gust zones set within long swing segment (positions frozen by seed=1013, ranges distinguishable by ground markers and continuous wind sound, F05/F07); Characters and ropes within wind zone subject to continuous thrust of 1.5 m/s² along wind direction (effective for both aerial flight and hooked swinging), hooked ropes show visual feedback of increased swing; G04 projectile oracle operates outside wind zones, landing points within wind zones calculated with thrust superposition—Independent oracle example: Height difference 5 meters, horizontal speed 10 m/s, tailwind 1.5 m/s², flight 1 second → Landing point ≈ **10.75 meters** (10 + 0.5×1.5×1²), tolerance same as G04.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: WASD＝Ground movement/Aerial micro-adjustment (≤2 m/s²); Right Click＝Fire/Anchor grapple; Left Click or press Right Click again＝Release; E＝Checkpoint interaction activation; Esc＝Pause; Enter in settlement interface＝Restart.
+- I02 Input Semantic Boundary: Beyond-distance/beyond-angle anchor requests rejected without interrupting current swing; Pressing release while unanchored is invalid; Inputs during pause/settlement are invalid and have no side effects.
+- I03 Mouse controls camera (Third-person follow); Click canvas to capture mouse focus.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; mutually exclusive actions in the same frame take the first one according to the order listed in I01.
+- I05 Focus and Blur: Clicking the canvas captures input focus; window blur automatically pauses.
+- I06 UI mandatory display states: Current gravity/swing state, speedometer (m/s), detected candidate anchor markers (within 12m), current connection distance and rope length, fall count (0–5), activated checkpoints (0–4), remaining time (240s countdown).
+- I07 Input latency target: Key press to visual feedback ≤100 milliseconds (P95, ≥30 samples/category).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: 1 Inspector character (refer to A02 reference image); several Wind Tower Cluster anchors (ring-shaped mechanical anchors, refer to A01 reference image); 4 Checkpoint flags (first point auto-activated); 1 End-point tower top platform; 2 Ground markers for gust zones; Canyon decorations are presentation layer only.
+- L02 Level (code block freeze standard):
+
+```text
+Single canyon inspection line (three segments): Tutorial Segment / Long Swing Segment / Precision Landing Segment
+Anchor distribution, inspection points, and gust zone positions are frozen by seed=1013
+Checkpoints: Tutorial 1 (auto-activated) + Long Swing 2 + Precision 1
+Gust Zones: 2 locations within the Long Swing Segment, thrust 1.5 m/s² (along wind direction)
+Canyon floor is the fall detection zone; falling returns player to the nearest activated checkpoint
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements and interactables referenced in §3–§9 (anchors, checkpoints, end platform, gust zone markers) exist by category and are enterable at runtime; quantities and attributes adhere to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; decorative shapes, color schemes, particle parameters, and timbres without specified values are generation freedom and must not be evaluated as missing; deliver layout_manifest.json per zkx ruling (instance IDs, coordinates, colliders, anchor distribution, seed, and hash; reopening with same version and seed yields diff=0; decorative scene.glb does not replace numerical level design and colliders).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Anchor Detection and Connection
+  - input: Right-click aimed at anchor (triggered by: Player)
+  - precondition: Target is markable within 12 meters detection range; actual connection requires distance ≤8 meters and pitch 15°–75° (AUD10)
+  - state_change: Hit valid anchor → hook connects, rope length = current distance (no teleportation, no automatic rope retraction), swing around anchor as center; Detected but out of range/angle → reject without consumption or interruption of current swing
+  - observable: anchor_detected (candidate marker, includes distance/angle fields), anchor_hit/anchor_reject events, and rope length parameter
+  - invalid_case: Release is invalid if not anchored; input rejected during panel phase
+  - recovery: After rejection, continue current swing or re-aim
+- M02 Momentum Inheritance (Core Mechanic)
+  - input: Release key (triggered by: Player)
+  - precondition: In rope-swinging state
+  - state_change: At release instant, velocity vector is first globally clamped to 15 m/s, then fully inherited as initial flight speed → projectile motion until landing/falling; mid-air micro-adjustment allowed (≤2 m/s², G02)
+  - observable: release event (includes clamped velocity vector), landing event (includes landing point); release point-landing point pairing stream verified against G04 oracle (10m/tolerance) and 10.75m example within wind zone
+  - invalid_case: Outside wind zone, no input; oracle deviation beyond tolerance results in FAIL
+  - recovery: Falling follows M04
+- M03 Checkpoints and Time Limit
+  - input: E to activate checkpoint (triggered by: Player); first point auto-activated (triggered by: System)
+  - precondition: Within checkpoint interaction range (or auto-activate first point at level start)
+  - state_change: Record position upon activation; 240-second countdown proceeds independently; first point auto-activation requires no interaction
+  - observable: checkpoint_active event (includes ID and timestamp)
+  - invalid_case: Re-activating an already activated checkpoint has no side effects
+  - recovery: No failure state
+- M04 Fall Reset
+  - input: Fall out of safe zone (triggered by: System)
+  - precondition: In inspection state
+  - state_change: Clear rope and velocity → return to nearest activated checkpoint (AUD12), fall count +1; 6th fall or 240-second timeout → fail settlement
+  - observable: fall_reset event (includes checkpoint ID and count)
+  - invalid_case: Falls after settlement do not trigger reset
+  - recovery: Restart from settlement screen is the final recourse
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Momentum System → to_system=Flight Landing System; changed_state=velocity vector at release determines flight parabola and landing point; verification method=probe records state_before (release point and velocity vector) → predict landing point → compare with state_after (actual landing point), verify against G04 oracle (10 meter pairing, tolerance 0.02s/0.05m).
+- E02 from_system=Checkpoint System → to_system=Fall Reset System; changed_state=nearest activated checkpoint determines reset position and subsequent route; verification method=fall after activating different checkpoints, compare state_before (nearest activated ID) with state_after (reset position) item by item.
+- E03 from_system=Gust Zone → to_system=Swing and Flight System; changed_state=upon entering wind zone, character and rope receive 1.5 m/s² thrust along wind direction, altering swing and projectile trajectories; verification method=compare same release conditions outside wind zone (landing point 10m) and inside downwind zone (landing point ≈10.75m), tolerance same as G04.
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: Activate 4 checkpoints in order (first auto) and reach the final tower top → Settlement (display time used and fall count).
+- V02 Failure Condition: Fall count reaches 6 or 240-second timeout → Failure settlement (state reason); 240 seconds and reaching tower top in same frame → Failure takes priority (AUD12).
+- V03 Recovery Semantics: Single fall returns to nearest activated checkpoint to continue (count retained, clear rope and velocity); One-click restart after failure/completion.
+- V04 persistent_state: None (full clear on restart; checkpoint progress retained only within session).
+- V05 persistent_state Lifecycle: Action-level immediate settlement; in-session state (checkpoints/count/timer) retained within session, cleared on restart; no cross-session retention.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—detection range can mark all candidate anchors, any position allows retry from nearest checkpoint; when judged unreachable, settle per V02 failure semantics rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Wind Tower Inspection Log — Wind tower clusters in the canyon lose contact one by one; wind gaps during storm season make inspection a task only veteran inspectors dare to accept.
+- W02 Scene Location: Single canyon inspection line (tutorial cliff, long-swing wind gap, precision landing tower cluster), towers connected by ring-shaped mechanical anchors, canyon bottom is a churning cloud fall zone.
+- W03 Player Identity and Current Mission Motivation: The player is a wind tower inspector, carrying a grappling hook device to restore signals at four checkpoints along the inspection line, finally reaching the top of the final tower to restart the beacon.
+- W04 Failure Cost and Ending Expression: Failure=falling into mist/clouds or timeout without return, inspection log marked incomplete (C03 failure imagery); Victory=tower top beacon relights, all wind towers return online (C03 victory imagery).
+- W05 Narrative Source: Anchors=old hanging rings on wind tower maintenance bridges; Checkpoints=inspection signal posts (first post automatically online); Gust Zones=seasonal draft winds at canyon mouths; Fall Zone=canyon cumulus clouds. All original.
+- W06 Visual Style and Color/Material: Realistic stylization of canyon wasteland + mechanical wind towers; Main colors = Rock Brown #8A7A66, Tower Steel Blue #4A6F8C, Signal Orange #E4762C, Rope Hemp Gray #B8B2A6, Cloud White #DCE6EA; Materials = weathered steel, cables, rock, and signal lights.
+- W07 Environmental Atmosphere and Sound Language: Canyon wind as base (intensified within gust zones); sound effect language is "grapple shot + rope tension + swing wind howl + landing thud + signal activation", all sound effects delivered per §9 F06 frozen list; mixing priority: Checkpoint activation and timeout alarms > Grapple/Rope > Swing/Landing > Ambient wind.
+- W08 Storytelling Method: Opening video (C01) explains lost-contact wind towers and inspection objectives → Wind Field Event video (C02) carries mechanistic narrative of gust zones → Settlement video (C03) concludes; narrative prompts do not block control or change numerical values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person follow (mouse control); FOV 70 (adjustable 60–80); camera smoothly follows with slight lag during swing (damping 0.1s); camera boundary=inspection line bounding box.
+- F02 Key Operation Camera Changes: Brief pull-back 0.05s at connection instant; FOV +5 at release projectile (sense of speed); slight camera dip at landing; brief camera pull-down at lowest fall point then cut to reset. Settings provide "Camera Shake On/Off" and "Reduce Dynamic Effects".
+- F03 Input and Latency: See I07 (≤100ms P95); hit-stop does not change timing standard.
+- F04 Persistent Environmental Effects: Flowing canyon mist, fluttering tower flags, rust gleam on anchors, breathing signal lights at checkpoints. Purely presentation layer, not involved in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Candidate anchor detected (within 12m) | Anchor highlight outline + HUD distance marker | Short detection cue sound | Beyond detection range or connected |
+| Grapple connection successful (≤8m) | Rope taut + connection sparks (≤0.2s) | Rope tension + hook bite sound | Detach |
+| Anchor request rejected (out of range/angle) | Rope short recoil (does not interrupt swing) | Empty anchor rebound sound | Instant |
+| Rope swinging | Rope tension arc + swing wind howl particles | Swing wind howl (increases with speed) | Detach |
+| Release projectile | Momentum afterimage trail + FOV +5 | Release unhook sound | Landing or falling |
+| Mid-air adjustment | Clothing hem deflection indicates adjustment direction | Adjustment wind shear sound | Landing |
+| Enter gust zone | Dust lines sweep across + increased rope swing amplitude | Intensified gust howl (continuous) | Leave wind zone |
+| Landing | Landing dust + knee bend | Landing thud | Ends in 0.15s |
+| Fall reset | Fade in at checkpoint + signal post lights up | Falling slide sound + reset rise sound | Stops when player controllable |
+| Checkpoint activated | Signal light pillar illuminates + ripple | Signal activation sound | Constantly lit |
+| Reach tower top | Beacon lights up + panoramic zoom out | Victory horn | Enter settlement |
+| Fail | Screen desaturation + rising mist/clouds | Low-pitched failure sound | Enter settlement |
+
+- F06 Key Sound Effect List (10 one_shot tracks, all frozen requirements): Detection cue, rope tension, hook bite, empty anchor rebound, swing wind howl (loopable with fade-in/out slices), release unhook, adjustment wind shear, landing thud, signal activation, victory/failure settlement sounds (one victory horn/one low-pitched failure each); Ambient loop: Canyon wind (persistent, intensified in gust zones; mute on pause, fade out 0.5s at settlement, no popping at seams; always lower volume than checkpoint and alarm sounds). No voiceover required. Haptic events to scheduler log ≤50ms (including source_event_id/monotonic time/amplitude/duration_ms/channel/device_available), verify scheduling and disable behavior when hardware is absent.
+- F07 VFX Information and Occlusion Constraints: Candidate anchor outlines and distance markers, checkpoint signal posts, and gust zone ground markers are informational VFX, must be clearly distinguishable (detection ≠ connection distinguished by color); rope arcs must not occlude crosshair or landing prediction; fall zone mist/clouds must not leak reset position (hidden information not exposed); particles must not occlude HUD.
+- F08 Audio-Visual Sync: Rope tension sound syncs with connection frame; swing wind howl increases in sync with speed per frame; signal activation sound syncs with light pillar frame; gust howl syncs with entry into wind zone frame.
+- F09 Screen Shake: Landing 0.08s small amplitude, fall cut point 0.1s medium amplitude; pause/settlement/restart cancels unfinished shakes and effects; settings can disable (disabling does not affect judgment or numerical values).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Inspection HUD (I06 full items) → Settlement Panel (time/fall count/reason/restart/return) → Pause Panel (continue/restart/return/settings); Key status icons combined with text (detection/connection status, fall count, remaining time); window loss of focus auto-pauses; narrative beat prompts do not block control.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Wind Tower Inspection Order (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Once per session, before first entry into canyon from title
+  - Content and Character Scene: Panoramic view of canyon mouth, a row of wind towers visible only as silhouettes in the wind curtain, signal lights on two tower tops extinguished; inspector secures grapple at cliff edge, camera pans toward the lit end-point tower at the end of the inspection line
+  - Asset Correspondence: Inspector, wind tower cluster, anchors share source design with in-game models/textures
+  - Skippable: Enter/Space or Skip button → directly enter Tutorial Segment; natural completion → enter Tutorial Segment
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Draft Wind Mouth (Event, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Once per session, upon first entry into gust zone (while swinging or airborne)
+  - Content and Character Scene: Camera tracks inspector swinging into wind mouth—dust lines sweep across screen, rope blown into larger arc by wind, clothing hem and flags flutter in same direction; HUD wind direction marker lights up
+  - Asset Correspondence: Inspector, rope, gust zone markers share source with in-game models
+  - Skippable: Esc/Enter to skip → continue inspection directly (wind zone thrust state maintained); natural completion → continue inspection
+  - State Consistency: Swinging, wind field thrust, and timer freeze during playback; resume instantly to pre-freeze state upon completion
+- C03 Tower Top Beacon (Ending, 6 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, after V01 or V02 is established, before settlement panel appears
+  - Content and Character Scene: Victory imagery=end-point tower top beacon relights, light illuminates towers sequentially along inspection line, inspector retracts grapple and gazes into distance; Failure imagery=mist/clouds rise from canyon bottom onto inspection line, signal lights extinguish one by one, log closes
+  - Asset Correspondence: Inspector, end-point tower, signal lights share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Player can mark candidate anchors within 12 meters and connect to valid anchors ≤8 meters (M01), accumulate momentum while swinging and inherit clamped projectile motion upon release (M02), mid-air adjustment (G02), utilize or counter gust zone thrust (G07), activate checkpoints to advance inspection line (M03), reset from nearest checkpoint after falling (M04), and reach tower top to win (V01).
+- N02 Flow and Interface Abilities: Title, three-segment inspection, win/fail settlement (distinguish reasons), pause (including auto-pause on focus loss), settings (vibration/reduce dynamic effects toggle), one-click restart.
+- N03 Presentation Abilities: C01–C03 videos, F04–F09 all event feedback and sound effects (detection/connection outline, rope tension, swing wind howl, wind zone dust lines, landing dust), canyon wind tower atmosphere layer.
+- N04 Input Scope: Keyboard and mouse are complete input methods (WASD/Right-click/Left-click/E/Esc/Enter); Controller/Touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 frozen sound effect list (10 one_shot tracks + 1 ambient loop); no voiceover required.
+- N06 Presentation Layer Freedom: Decorative shapes, color schemes, particle parameters, and timbres not frozen are generation freedom, borne by L04, not evaluated as missing; extended operations such as open-city swinging, double grapple, and rope shortening are not in this round's acceptance denominator (original convergence list scope positively accommodates this).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → Grapple Anchor (ring-shaped mechanical anchor) image-to-3D input and anchor appearance reference.
+- A02 `images/generated_ref_02.png` → Inspector Character image-to-3D input and T-pose reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-session multi-system coupling: Momentum→Flight Landing (E01), Checkpoint→Reset Position (E02), Gust Zone→Swing/Flight (E03) form three reproducible A→B edges (C2); Checkpoint progress retained in-session (P1); Multi-strategy and checkpoint recovery (R2); Concurrent swing, wind field, and timer (B1); AUD10–12 detection/connection distinction, clamping tolerance, and checkpoint allocation are reachability and state boundary fixes, gust zone is an internal rule of the movement system, none change M tier"
+  downgrade_boundary: "Removing E01 Momentum Inheritance and E03 Gust Zone (pure fixed-point swinging without release decision) downgrades to S"
+  upgrade_boundary: "If checkpoint progress or abilities are retained across sessions and determine subsequent inspection line rules, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); object task assets are: wind_inspector, grapple_anchor, checkpoint_flag, tower_top_platform, wind_gust_marker, wind_tower. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 6 items; covering actions: run, swing_pose, release_jump, air_adjust, landing, fall_reset_pose.
+- video/audio/mechanic/UI: 3/14/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

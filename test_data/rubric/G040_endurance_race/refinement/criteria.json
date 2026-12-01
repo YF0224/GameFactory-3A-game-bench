@@ -1,0 +1,427 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G040_endurance_race",
+  "criteria": [
+    {
+      "id": "G040_endurance_race.WB.C2.19.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Two collisions or corner-cutting penalties in one lap are judged as Aggressive.\nTest Action: Complete one lap normally, generating at least 2 valid collision/corner-cutting penalty events in that lap.\nPass Condition: The style settlement for that lap is Aggressive."
+    },
+    {
+      "id": "G040_endurance_race.WB.C2.21.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Safety car leads for one lap then exits.\nTest Action: Legally trigger entry into safety car status, then normally complete one lead lap.\nPass Condition: Safety car enters pits and returns to green, restoring racing rules at the finish line."
+    },
+    {
+      "id": "G040.GF.0016.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Starting lights follow the real countdown.\nTest Action: Start a race and observe the starting lights.\nPass Condition: Red lights illuminate sequentially with the real countdown, turning green at the start.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040.GF.0017.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Lap completion banner automatically retracts.\nTest Action: Continue driving after completing a lap without triggering other notifications.\nPass Condition: The current lap completion banner disappears automatically after a limited display period.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040.GF.0020.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Fuel gauge flashes yellow when fuel is low.\nTest Action: Drive normally until fuel drops below the existing low-fuel threshold.\nPass Condition: The fuel gauge flashes yellow in the low-fuel state.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040.GF.0022.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Corner-cutting penalty banner automatically retracts.\nTest Action: Trigger one real corner-cutting penalty without triggering other notifications.\nPass Condition: The current penalty banner disappears automatically after a limited display period.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040.GF.0025.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_view",
+      "requirement": "Fix Target: Camera switches to the safety car when it is deployed.\nTest Action: Normally trigger one safety car deployment.\nPass Condition: The camera switches to the safety car for 1 second before returning to the chase view.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040.GF.0042.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Prompt service duration before pit stop.\nTest Action: Enter a repairable position but do not confirm service first.\nPass Condition: The actual duration of the current service can be read before confirmation.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040.GF.0046.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Restart entry explains the scope of season reset.\nTest Action: View the season restart entry.\nPass Condition: The explanation that restarting will clear the season can be read before execution.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040.GF.0043.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Explain that the season cannot continue if there is no save file.\nTest Action: View the main menu when there is no season save file.\nPass Condition: The continue season entry clearly states that no usable save file is available.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040_endurance_race.vfx.0019.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "smoke",
+      "requirement": "Effect Target: Display replaceable smoke during skidding, retaining existing body yaw and camera effects\nAcceptance Criteria:\n- Display replaceable smoke during skidding, retaining existing body yaw and camera effects\n- Triggered via delivered native input; save continuous frames before and after and compare with event/read-only state, without directly writing state or calling gameplay functions.\n- Trigger: Start and duration of real skid; End: End of loss-of-control window.\n- Effect binds to real object/position, multiple and concurrent triggers do not mix objects; no residue after pause, restart, stage change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nParticle System Required: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040_endurance_race.vfx.0023.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect Target: Generate sparks at the actual contact point of vehicles during collision, retaining existing sound and camera feedback\nAcceptance Criteria:\n- Generate sparks at the actual contact point of vehicles during collision, retaining existing sound and camera feedback\n- Triggered via delivered native input; save continuous frames before and after and compare with event/read-only state, without directly writing state or calling gameplay functions.\n- Trigger: Real collision event and vehicle position; End: Short-term collision feedback ends and is recycled.\n- Effect binds to real object/position, multiple and concurrent triggers do not mix objects; no residue after pause, restart, stage change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nParticle System Required: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: endurance_car_player (No. 07 White Sail Endurance Race Car)\nDescription: 07 number endurance prototype race car, clean side three-quarter profile, deep teal livery with white sail stripe, enclosed canopy LMP silhouette, four separate wheels with visible axle centers and realistic wheel clearance, no intersecting geometry, single centered vehicle on plain studio background, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"endurance_car_player\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_endurance_car_player_sketch.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_endurance_car_player_sketch.png"
+      ],
+      "asset_id": "G040_endurance_race_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: Surface textures and materials of the imported endurance_car_player (No. 07 White Sail Endurance Race Car) are correct\nDescription: 07 number endurance prototype race car, clean side three-quarter profile, deep teal livery with white sail stripe, enclosed canopy LMP silhouette, four separate wheels with visible axle centers and realistic wheel clearance, no intersecting geometry, single centered vehicle on plain studio background, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- ref_endurance_car_player_sketch.png\nEvaluation Only: Texture/Material: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and position are handled by the import judgment item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_endurance_car_player_sketch.png"
+      ],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_001.v1",
+      "asset_id": "G040_endurance_race_obj_001"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: endurance_car_red_kite (Red Kite Team AI Race Car)\nDescription: Aggressive endurance race car in crimson red with black kite emblem livery, sharp nose and high rear wing, four separate wheels, same body type as player endurance prototype, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"endurance_car_red_kite\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G040_endurance_race_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: Surface textures and materials of the imported endurance_car_red_kite (Red Kite Team AI Race Car) are correct\nDescription: Aggressive endurance race car in crimson red with black kite emblem livery, sharp nose and high rear wing, four separate wheels, same body type as player endurance prototype, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Texture/Material: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and position are handled by the import judgment item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_002.v1",
+      "asset_id": "G040_endurance_race_obj_002"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_003 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: endurance_car_albatross (Albatross Team AI Race Car)\nDescription: Conservative endurance race car in white-grey with wide albatross wing emblem livery, rounded engine cover and modest rear wing, four separate wheels, same body type as player endurance prototype, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"endurance_car_albatross\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G040_endurance_race_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported endurance_car_albatross (Albatross Team AI Race Car)\nDescription: Conservative endurance race car in white-grey with wide albatross wing emblem livery, rounded engine cover and modest rear wing, four separate wheels, same body type as player endurance prototype, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_003.v1",
+      "asset_id": "G040_endurance_race_obj_003"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_004 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: endurance_car_gull (Seagull Team AI Race Car)\nDescription: Balanced endurance race car in slate blue-grey with white gull emblem livery, mid-height rear wing, four separate wheels, same body type as player endurance prototype, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"endurance_car_gull\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G040_endurance_race_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported endurance_car_gull (Seagull Team AI Race Car) are correct.\nDescription: Balanced endurance race car in slate blue-grey with white gull emblem livery, mid-height rear wing, four separate wheels, same body type as player endurance prototype, game-ready PBR, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (default pure grey/pure white/pink materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_004.v1",
+      "asset_id": "G040_endurance_race_obj_004"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_005 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: safety_car_lemon (Race Safety Car)\nDescription: Lemon-yellow race officials safety car per reference image with roof light bar and caution stripes, sturdy sedan silhouette, four separate wheels, game-ready PBR, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"safety_car_lemon\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_safety_car_sketch.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_safety_car_sketch.png"
+      ],
+      "asset_id": "G040_endurance_race_obj_005",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_005.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported safety_car_lemon (Race Safety Car) are correct.\nDescription: Lemon-yellow race officials safety car per reference image with roof light bar and caution stripes, sturdy sedan silhouette, four separate wheels, game-ready PBR, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_safety_car_sketch.png\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (default pure grey/pure white/pink materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_safety_car_sketch.png"
+      ],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_005.v1",
+      "asset_id": "G040_endurance_race_obj_005"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_006 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: pit_building_kit (Coastal Pit Lane Building Kit)\nDescription: Coastal pit lane building kit per reference image: modular pit garages with canvas awnings, tire barrier walls and stack, weathered white-steel panels with teal trim, single modular kit, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"pit_building_kit\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_pit_lane_sketch.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_pit_lane_sketch.png"
+      ],
+      "asset_id": "G040_endurance_race_obj_006",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_006.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported pit_building_kit (Coastal Pit Lane Building Kit) are correct.\nDescription: Coastal pit lane building kit per reference image: modular pit garages with canvas awnings, tire barrier walls and stack, weathered white-steel panels with teal trim, single modular kit, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_pit_lane_sketch.png\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (default pure grey/pure white/pink materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_pit_lane_sketch.png"
+      ],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_006.v1",
+      "asset_id": "G040_endurance_race_obj_006"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_007 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: pit_equipment_set (Pit Stop Equipment Set)\nDescription: Pit stop equipment set: floor jack, fuel rig with hose, spare tire stack on rack and impact wrench on stand, weathered steel and rubber, game-ready PBR, single kit, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"pit_equipment_set\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G040_endurance_race_obj_007",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_007.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported pit_equipment_set (Pit Stop Equipment Set) are correct.\nDescription: Pit stop equipment set: floor jack, fuel rig with hose, spare tire stack on rack and impact wrench on stand, weathered steel and rubber, game-ready PBR, single kit, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (default pure grey/pure white/pink materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_007.v1",
+      "asset_id": "G040_endurance_race_obj_007"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_008.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G040_endurance_race_obj_008 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: start_light_gantry (Start Light Gantry)\nDescription: Start line light gantry with five red lamp housings on a graphite steel frame, blank lamp panels for runtime material control, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"start_light_gantry\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G040_endurance_race_obj_008",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_008.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported start_light_gantry (Start Light Gantry) are correct.\nDescription: Start line light gantry with five red lamp housings on a graphite steel frame, blank lamp panels for runtime material control, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (default pure grey/pure white/pink materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_008.v1",
+      "asset_id": "G040_endurance_race_obj_008"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G040_endurance_race_obj_009 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: podium_stage (podium)\nDescription: Race podium stage with three stepped platforms, sponsor-free blank panels, gold accent trim and confetti-ready top surface, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"podium_stage\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G040_endurance_race_obj_009",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_009.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported podium_stage (Podium Stage)\nDescription: Race podium stage with three stepped platforms, sponsor-free blank panels, gold accent trim and confetti-ready top surface, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G040_endurance_race.import.3d_object.G040_endurance_race_obj_009.v1",
+      "asset_id": "G040_endurance_race_obj_009"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_scene.G040_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Objective: Import G040_scene_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_scene in the engine.\nAsset: G040_scene_001 ()\nDescription: Stage 1 city street circuit, dry sunny afternoon, 2 km closed loop with 12 corner sections, barriers and tire walls, old-town facades and grandstand, white pit lane entry, visual shell only\nTarget Mounting: {\"asset_name\": \"G040_scene_001\", \"layout_constraints\": \"Track 2 km, corner sections 12/lap, long-process checkpoints 4/lap, 2 unpaved short sections and pit lane positions frozen by seed=1040; collision bodies (pit stop trigger/cutting corners/checkpoints) constructed by engine procedural objects, scene graph does not carry collision; weather switches via segment-level state machine\"}\nAsset Requirements: {\"layout_constraints\": \"Track 2 km, corner sections 12/lap, long-process checkpoints 4/lap, 2 unpaved short sections and pit lane positions frozen by seed=1040; collision bodies (pit stop trigger/cutting corners/checkpoints) constructed by engine procedural objects, scene graph does not carry collision; weather switches via segment-level state machine\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_coast_track1_sketch.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_coast_track1_sketch.png"
+      ],
+      "asset_id": "G040_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_scene.G040_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported G040_scene_001 ()\nDescription: Stage 1 city street circuit, dry sunny afternoon, 2 km closed loop with 12 corner sections, barriers and tire walls, old-town facades and grandstand, white pit lane entrance, visual shell only\nAsset Requirements: {\"layout_constraints\": \"track 2 km, 12 corner sections/lap, 4 long-flow checkpoints/lap, the positions of the 2 short unpaved sections and the pit lane are frozen by seed=1040; judging bodies (pit-entry trigger/corner cutting/checkpoints) are built from engine program objects and the scene map does not carry judgment; weather switches via a stage-level state machine\", \"output_format\": \"glb\"}\nReference Image (REF:*_<filename>):\n- ref_scene_coast_track1_sketch.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_coast_track1_sketch.png"
+      ],
+      "import_id": "G040_endurance_race.import.3d_scene.G040_scene_001.v1",
+      "asset_id": "G040_scene_001"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_scene.G040_scene_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Objective: Import G040_scene_002 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_scene in the engine.\nAsset: G040_scene_002 ()\nDescription: Stage 2 coastal boulevard circuit, after-rain overcast with wet reflective asphalt, 2 km closed loop with 12 corner sections, sea-side guardrails, gull flocks, visual shell only\nTarget Mounting: {\"asset_name\": \"G040_scene_002\", \"layout_constraints\": \"Track 2 km, corner sections 12/lap, long-process checkpoints 4/lap, 2 unpaved short sections and pit lane positions frozen by seed=1040; collision bodies constructed by engine procedural objects, scene graph does not carry collision\"}\nAsset Requirements: {\"layout_constraints\": \"Track 2 km, corner sections 12/lap, long-process checkpoints 4/lap, 2 unpaved short sections and pit lane positions frozen by seed=1040; collision bodies constructed by engine procedural objects, scene graph does not carry collision\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_coast_track2_sketch.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_coast_track2_sketch.png"
+      ],
+      "asset_id": "G040_scene_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_scene.G040_scene_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported G040_scene_002 ()\nDescription: Stage 2 coastal boulevard circuit, after-rain overcast with wet reflective asphalt, 2 km closed loop with 12 corner sections, sea-side guardrails, gull flocks, visual shell only\nAsset Requirements: {\"layout_constraints\": \"track 2 km, 12 corner sections/lap, 4 long-flow checkpoints/lap, the positions of the 2 short unpaved sections and the pit lane are frozen by seed=1040; judging bodies are built from engine program objects and the scene map does not carry judgment\", \"output_format\": \"glb\"}\nReference Image (REF:*_<filename>):\n- ref_scene_coast_track2_sketch.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_coast_track2_sketch.png"
+      ],
+      "import_id": "G040_endurance_race.import.3d_scene.G040_scene_002.v1",
+      "asset_id": "G040_scene_002"
+    },
+    {
+      "id": "G040_endurance_race.import.3d_scene.G040_scene_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Objective: Import G040_scene_003 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_scene in the engine.\nAsset: G040_scene_003 ()\nDescription: Stage 3 night harbor circuit, night rain with standing water reflections, 2 km closed loop with 12 corner sections, container cranes silhouettes, dock lights and warehouses, visual shell only\nTarget Mounting: {\"asset_name\": \"G040_scene_003\", \"layout_constraints\": \"Track 2 km, corner sections 12/lap, long-process checkpoints 4/lap, 2 unpaved short sections and pit lane positions frozen by seed=1040; sliding judgment line for waterlogged sections −10 km/h; collision bodies constructed by engine procedural objects, scene graph does not carry collision\"}\nAsset Requirements: {\"layout_constraints\": \"Track 2 km, corner sections 12/lap, long-process checkpoints 4/lap, 2 unpaved short sections and pit lane positions frozen by seed=1040; sliding judgment line for waterlogged sections −10 km/h; collision bodies constructed by engine procedural objects, scene graph does not carry collision\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_coast_track3_sketch.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_coast_track3_sketch.png"
+      ],
+      "asset_id": "G040_scene_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G040_endurance_race.import.3d_scene.G040_scene_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported G040_scene_003 ()\nDescription: Stage 3 night harbor circuit, night rain with standing water reflections, 2 km closed loop with 12 corner sections, container cranes silhouettes, dock lights and warehouses, visual shell only\nAsset Requirements: {\"layout_constraints\": \"track 2 km, 12 corner sections/lap, 4 long-flow checkpoints/lap, the positions of the 2 short unpaved sections and the pit lane are frozen by seed=1040; slip judgment line in flooded sections −10 km/h; judging bodies are built from engine program objects and the scene map does not carry judgment\", \"output_format\": \"glb\"}\nReference Image (REF:*_<filename>):\n- ref_scene_coast_track3_sketch.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_coast_track3_sketch.png"
+      ],
+      "import_id": "G040_endurance_race.import.3d_scene.G040_scene_003.v1",
+      "asset_id": "G040_scene_003"
+    },
+    {
+      "id": "G040_endurance_race.import.cg_video.G040_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Objective: Import G040_cg_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of cg_video in the engine.\nAsset: Race Opening (Race Opening)\nDescription: Morning at Taolan Bay, four original race cars (Dark Cyan No. 07, Kestrel, Albatross, Gray Gull liveries) line up for entry, pit area cleared, quick cuts between old town streets/coastal boulevard/night rain port, lemon yellow safety car takes position, finally stops at the starting light gantry, no UI, no text, no editing.\nTarget Mounting: {\"asset_name\": \"Race Opening\", \"trigger\": \"Once per match, before the first start of Stage 1 in a new game; Esc/Enter to skip → directly enter starting light countdown; natural playback end → enter starting light countdown; no game time advances during playback\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match, before the first start of Stage 1 in a new game; Esc/Enter to skip → directly enter starting light countdown; natural playback end → enter starting light countdown; no game time advances during playback\", \"start_condition\": \"Once per match, before the first start of Stage 1 in a new game; Esc/Enter to skip → directly enter starting light countdown; natural playback end → enter starting light countdown; no game time advances during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"directly enter starting light countdown\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G040_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040_endurance_race.import.audio.G040_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Objective: Import G040_sfx_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of audio in the engine.\nAsset: start_light_beep ()\nDescription: Race start light beep sequence, one short tone per red lamp then a bright green release tone\nTarget Mounting: {\"asset_name\": \"start_light_beep\", \"trigger\": \"Starting lights red lamps lighting up sequentially and green light start (F05)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 0.5, \"loop\": false, \"trigger\": \"Starting lights red lamps lighting up sequentially and green light start (F05)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G040_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G040_endurance_race.import.audio.G040_sfx_010.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Objective: Import G040_sfx_010 into the specified delivery and connect it to actual slots/events, verifying the adaptation of audio in the engine.\nAsset: engine_loop ()\nDescription: Seamless endurance engine loop at mid load suitable for runtime pitch modulation by speed, no manufacturer identity\nTarget Mounting: {\"asset_name\": \"engine_loop\", \"trigger\": \"Loop throughout the race (pitch modulated by speed; fade out when fuel reaches zero)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"ambient_loop\", \"duration_sec\": 8, \"loop\": true, \"trigger\": \"Loop throughout the race (pitch modulated by speed; fade out when fuel reaches zero)\", \"stop_condition\": \"pause_or_scene_exit\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G040_sfx_010",
+      "requires_temporal_evidence": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g40/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g40/vfx.json",
+    "import.json": "test_data/outputs/playtest/g40/import.json"
+  }
+}

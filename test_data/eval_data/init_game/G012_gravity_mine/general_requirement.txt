@@ -1,0 +1,272 @@
+# "Gravity Repair in the Flipped Mine" | Gravity Reversal Platform Mechanism Input Specification
+
+```yaml
+case_id: G012
+base_case_id: G012
+title: Gravity Repair in the Flipped Mine
+category: Platformer / Runner
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1012
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Gravity Repair in the Flipped Mine"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporating zkx review rulings—ground/ceiling dual checkpoint anchors and reset semantics (AUD10), three-section distances and upper/lower contact surface spacing, trap cycle freezing (AUD11), reversal conditions and camera/character rotation standards (AUD12); Added world setting, camera input, performance feedback, cutscene videos, and positive scope list); Running Engine: **Three.js (WebGL)**—Reason for choice: Short-range physical flipping of bi-state gravity, determination of upper/lower walking surfaces, and mine particles are controllable via Three.js scene graph + lightweight proprietary physics implementation, deliverable as browser-based play-on-open, target platform desktop browsers (latest stable versions of Chrome/Edge); Camera: 2.5D side-view fixed horizontal (character rotates, camera does not rotate); Input: Keyboard; Build & Launch: Three.js project built as a static web page (bundled with Vite/ESBuild or single-file HTML), run via local static server or by opening index.html directly.
+- Originality Boundary: Public domain mechanisms of gravity reversal are reusable; all names, characters, scenes, copy, and art in this work are original.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults and must not be disguised as established requirements of this document.
+- This document is for game generation models, aiming to output an actionable side-view gravity reversal platform game; existence of the document does not equal completion of gameplay. fixed_seed=1012 freezes the sequence and phase of traps and supplies in the three sections.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 2.5D side-view gravity-flip platformer, single-player single-session, 3-segment vertical mine. Capabilities included in this test case: Binary gravity flip and walking on upper/lower contact surfaces, directional traps and periodic avoidance, ground/ceiling dual-anchor checkpoints, fall count and defeat, end device interaction, opening/flip event/settlement videos, gravity feel presentation layer.
+- S02 Core Loop in One Sentence: Observe trap cycles and gravity direction → Flip on correct contact surface → Land on opposite safe surface → Pass three segments to reach the end.
+- S03 Flow: Start Screen → Enter Mine (play C01 before first entry) → Segment 1 Tutorial → Segment 2 Long Shaft → Segment 3 Precision → End Device Interaction → Settlement (play C03 before panel) → Restart or Return.
+- S04 Minimum Complete Flow: Start screen, playable mine, settlement screen, restart must all exist with real entries.
+- S05 Failure Recovery Entry: Fall back to the anchor point corresponding to the nearest checkpoint to continue (count retained); 6th fall results in defeat; one-click restart on settlement screen; Esc to pause during gameplay.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; Trigger opening video according to §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Section 1"
+  - outcome: No cross-match state written
+- S07 Section 1 (Tutorial 40 meters)
+  - input: A/D or ←/→ = Move, Space/W = Gravity Reversal, Esc = Pause (Trigger: Player); Trap cycles are driven by seed phase (Trigger: System)
+  - precondition: In Section 1 state
+  - state_change: Process each input according to §6 M01–M03; gravity direction, orientation, and fall count update in real time
+  - feedback: According to §9 F05 (reversal ripple, landing dust, trap red flash)
+  - next_actions: Pass Section 1 → "Section 2"; Fall → M03 Reset; 6th Fall → "Failure Settlement"
+  - outcome: Determined per §7 V01/V02
+- S08 Section 2 (Long Shaft 60 meters)
+  - input: Same as S07 (Trigger: Player/System)
+  - precondition: Section 1 passed
+  - state_change: Directional traps in the long shaft force timing of reversal based on gravity direction; checkpoint anchors record both sides according to AUD10
+  - feedback: Same as S07
+  - next_actions: Pass Section 2 → "Section 3"
+  - outcome: In-session state evolution
+- S09 Section 3 (Precision 50 meters)
+  - input: Same as S07 (Trigger: Player/System)
+  - precondition: Section 2 passed
+  - state_change: Steam groups (two-state active) added for precision avoidance; reach finish device upon passing
+  - feedback: Same as S07
+  - next_actions: Complete interaction with finish device → "Victory Settlement"
+  - outcome: Determined according to §7 V01
+- S10 Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 or V02 established
+  - state_change: Enter corresponding settlement; play settlement video according to §10 C03 before panel appears (once per session, shared dual imagery for win/loss)
+  - feedback: Victory panel displays time taken and fall count; Failure panel notes "Fall Limit Exceeded"
+  - next_actions: Restart (full reset) or return to title
+  - outcome: No cross-match state written
+- S11 Pause
+  - input: Esc (Trigger: Player); Window loss of focus auto-triggers (Trigger: System)
+  - precondition: In gameplay state
+  - state_change: Pause overlay opens, movement, gravity, trap cycles, and timer are all frozen
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Resume returns to gameplay
+  - outcome: State is consistent field-by-field after resumption
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Metric; time uses game simulation seconds (frozen when paused); fall count is a non-negative integer.
+- G02 Values (frozen values in this package): Run speed 4.0 m/s; gravity acceleration after reversal 12 m/s²; no jump key—reversal is the only means of becoming airborne; reversal key cooldown 0.5 seconds and cannot be pressed again while airborne (can only reverse when touching a legal support surface and cooldown has expired, AUD12); 3 checkpoints (start of each section); fall limit 5 times (6th time results in defeat).
+- G03 State Transition Oracle: Initial state "Normal Gravity · Standing on Floor", input sequence [Run for 2 seconds → Press Reversal → Airborne → Land on Ceiling] must produce event stream `flip(dir: normal→inverted)`, `airborne_enter`, `land(surface=ceiling, orientation=inverted)`, character walking orientation flip; any deviation is FAIL.
+- G04 Levels and Contact Surfaces (zkx ruling frozen): Three-section progression distances 40/60/50 meters; distance between upper and lower contact surfaces **6 meters** (both upper and lower surfaces are walkable contact surfaces); structure and trap layout of the three sections are frozen by seed=1012 and phases exported.
+- G05 Trap Cycles (zkx ruling frozen): Hammer 4-second cycle = first 3 seconds retracted, last 1 second dangerous; Steam 3-second cycle = first 2 seconds off, last 1 second spraying; Spikes permanent; effective gravity state determined by M02 decision table; phase fixed by seed and exported with layout_manifest.
+- G06 Pause and Reset Ruling: Esc freezes movement, gravity, and trap timing; window loss of focus automatically pauses. Checkpoint dual anchors (AUD10): Each checkpoint records a pair of safe ground/ceiling anchors; fall reset retains gravity direction and selects the corresponding anchor, velocity resets to zero, actions cleared, flip cooldown ready; anchors must not overlap with traps. Fall and finish interaction in the same frame → defeat takes priority.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: A/D or ←/→ = Move; Space or W = Gravity Reversal; Esc = Pause; Enter = Restart on settlement screen; Finish device interaction is triggered by arrival (no independent key).
+- I02 Input Semantic Boundary: Pressing reversal during cooldown/airborne is invalid and has no side effects; gameplay keys are invalid during pause/settlement; rejected inputs generate no events.
+- I03 Keyboard is the complete input method; menus can be operated using only the keyboard.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; mutually exclusive actions in the same frame take the first one according to the order listed in I01.
+- I05 Focus and Blur: Clicking the canvas captures input focus; window blur automatically pauses.
+- I06 UI Mandatory Display States: Current gravity direction (normal/reversed), orientation, fall count (0–5), current checkpoint number, elapsed time.
+- I07 Input latency target: Key press to visual feedback ≤100 milliseconds (P95, ≥30 samples/category).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: 1 Mechanic character (refer to A02 reference image); several types of traps (Spike Group A, Hammer Group B, Steam Vent Group C); 3 Checkpoint Bases (same mesh instance for ground/ceiling, total 6 anchors); 1 Finish Repair Device; mine background decorations are presentation layer.
+- L02 Arena (code block frozen scope):
+
+```text
+1 Mine × 3 Vertical Sections (metric, along progression direction):
+  Section 1 Tutorial 40m; Section 2 Long Shaft 60m; Section 3 Precision 50m
+Distance between upper and lower contact surfaces 6m, both surfaces are walkable contact surfaces
+Checkpoints: 1 at the start of each section (dual anchors: one on ground, one on ceiling, anchors do not overlap with traps)
+Trap and supply layout, cycle phases frozen by seed=1012 and exported
+```
+
+- L03 Target/Interactive/Scene/UI Objects: Interface elements referenced in §3–§9 (Title/HUD/Settlement/Pause panels, video playback layer) and interactive objects (traps, checkpoints, finish device) exist by category and are accessible at runtime; quantity and attributes follow corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Numerical values and quantities explicitly written in this spec are frozen requirements; decorative shapes, color schemes, particle parameters, and timbres without specified values are generation freedom and must not be evaluated as missing; deliver layout_manifest.json according to zkx ruling (instance IDs, coordinates, colliders, passability relations, trap phase table, seed and hash; diff=0 for restarts with same version and seed; decorative scene.glb does not replace numerical levels and colliders).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Gravity Switching and Contact Surfaces (Main Mechanism)
+  - input: Reversal key (Trigger: Player)
+  - precondition: Touching a legal support surface (ground or ceiling) and 0.5-second cooldown has expired (AUD12)
+  - state_change: Bi-state flip of gravity direction → airborne (gravity acceleration 12 m/s²) → land on the original "opposite" contact surface and update walking orientation (character rotates orientation within 0.2 seconds, camera remains horizontal, AUD12)
+  - observable: Gravity vector state, orientation event, landing event (see G03 oracle)
+  - invalid_case: Pressing reversal while airborne or in cooldown → rejected with no side effects
+  - recovery: Fall follows M03 reset
+- M02 Directional Traps
+  - input: Contact determination (Trigger: System)
+  - precondition: In gameplay state and trap phase running according to G05 cycle
+  - state_change: According to decision table (frozen values in this package)—Spike Group A only effective against "Normal Gravity · Standing on Ground"; Overhead Hammer Group B only effective against "Reversed Gravity · Standing on Ceiling" (danger window is the last 1 second of the 4-second cycle); Lateral Steam Group C effective in both states (Section 3 only, spray window is the last 1 second of the 3-second cycle); contacting traps in wrong state causes fall (counted in M03)
+  - observable: Trap hit event includes gravity direction and trap type fields, cycle phase timestamp
+  - invalid_case: Contact during retracted/off phase does not cause fall
+  - recovery: Return to checkpoint anchor for reset after fall
+- M03 Fall Reset
+  - input: Falling out of safe zone or trap hit (Trigger: System)
+  - precondition: In gameplay state
+  - state_change: Return to the anchor point corresponding to the gravity direction of the nearest checkpoint (retain gravity direction and select corresponding anchor, velocity resets to zero, actions cleared, flip cooldown ready, AUD10), fall count +1; 6th fall results in defeat settlement
+  - observable: reset event (includes checkpoint ID and anchor face), fall_count log
+  - invalid_case: Falls after settlement do not trigger reset
+  - recovery: Defeat follows V02; restart on settlement screen is the final exit
+- M04 Win/Loss and Restart
+  - input: Finish device interaction complete / 6th fall / Settlement screen (Trigger: System judgment/Player)
+  - precondition: In gameplay state or settlement state
+  - state_change: Finish interaction complete → Victory Settlement (display time taken and fall count); 6th fall → Failure Settlement (note reason); gameplay frozen after settlement; same-frame ruling according to G06 (defeat takes priority)
+  - observable: win / lose(reason) events and settlement panel
+  - invalid_case: Subsequent judgments after settlement rejected (once per match)
+  - Recovery: Restart = full reset (gravity returns to normal, counters are cleared, phase is reproduced according to seed)
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: Pass three segments in order and complete end device interaction → Settlement (display time and fall count).
+- V02 Failure Condition: Fall count reaches 6 times (exceeds limit of 5) → Defeat settlement (note "Fall Limit Exceeded"); if same frame as end point, G06 defeat takes priority.
+- V03 Recovery Semantics: Single fall returns to the most recent checkpoint's corresponding gravity direction anchor to continue (count retained, gravity direction retained); one-click restart after defeat.
+- V04 persistent_state: None (full clear on restart; checkpoints only record dual anchor positions).
+- V05 persistent_state Lifecycle: Action-level instant settlement; in-session state (counts/time) retained within session, cleared on restart; no cross-session retention.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—trap cycles and dual anchors ensure a reset exit for any gravity direction; when determined unreachable, settle according to V02 failure semantics rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Reverse Rescue in the Mine—The main gravity core in the center of the deep shaft goes out of control, the upper and lower sides of the mine tunnels flip unpredictably, and the mine is on the verge of collapse.
+- W02 Scene Location: A three-section vertical mine (Teaching Tunnel 40 meters, Long Shaft 60 meters, Precision Maintenance Section 50 meters), walkable on both upper and lower sides, ending at the unstable main gravity core terminal device.
+- W03 Player Identity and Current Task Motivation: The player is a Gravity Mechanic, descending into the mine with a reversal lever; the motivation is to restart the main gravity core before the mine tunnels completely collapse, restoring order to the mine.
+- W04 Cost of Failure and Ending Expression: Failure = Sixth fall, mechanic is swept back to the mine mouth by gravitational turbulence (C03 Failure Imagery); Victory = Main gravity core restarts, mine lights illuminate layer by layer (C03 Victory Imagery).
+- W05 Narrative Source: Gravity Reversal = the two-state toggling of a maintenance wrench (the only means of becoming airborne); Directional Traps = uncontrolled gravity's directional backlash against different contact surfaces (spikes bite the ground, crushing hammers bite the ceiling, steam is hazardous in both states); Dual-Anchor Checkpoints = double-sided safety pins installed by maintenance workers. All original.
+- W06 Visual Style and Color/Material: Deep mine industrial style + warm lighting accents; Main colors = Rock Black #2B2F36, Copper Gold #C9A876, Danger Red #C43B2F, Gravity Cyan #4FC3C9, Light Warm Orange #E8A25C; Materials are wet rock, rusted iron, steam copper pipes.
+- W07 Environmental Atmosphere and Sound Language: Mine hum and dripping water as base; sound effect language is "gravity reversal hum + metal traps + dull landing thuds", all sound effects delivered according to §9 F06 frozen list.
+- W08 Storytelling Method: Opening video (C01) introduces the descent into the mine and the out-of-control core → Reversal event video (C02) carries the process narrative of the gravity mechanic → Settlement video (C03) concludes; narrative prompts do not interrupt control or alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: 2.5D side-view fixed horizontal camera (does not rotate with gravity); forward safe zone ≥ 30% of screen width; camera only translates, does not rotate; camera reset only occurs during explicit scene cuts/resets.
+- F02 Camera Changes for Key Actions: No camera rotation during inversion instant (only character rotates to face direction for 0.2 seconds, AUD12); brief sink of 0.05 seconds upon landing; slight shake for 0.08 seconds upon trap hit (≤ 1.5% of screen height). Settings provide "Camera Shake On/Off" and "Reduce Motion Effects".
+- F03 Input and Latency: See I07 (≤100ms P95); hit-stop does not change timing standard.
+- F04 Persistent Environmental Effects: Mine fog/dust particles, swaying ceiling lights, faint glow from residual heat in steam pipes, dripping water. Purely presentational, not involved in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Gravity Inversion | Character leaves ground + 0.2s rotation to face direction + cyan gravity aura diffusion | Gravity inversion hum | Stops immediately upon landing |
+| Airborne Weightlessness | Character afterimage trail + dust rising | Weightless wind shear sound | Stops immediately upon landing |
+| Landing | Landing dust + brief sink 0.05s | Muffled landing sound | Ends in 0.1s |
+| Trap Hit | Full-screen red flash + 0.08s camera shake | Sharp trap hit sound | Red flash ends in 0.1s |
+| Fall Reset | Character fades in at corresponding anchor + checkpoint base lights up | Fall reset sound | Stops when player regains control |
+| Checkpoint Activated | Base Light Ring Lit | Checkpoint Sound | Constantly Lit |
+| Crushing Hammer Danger Window | Falling shadow warning for crushing hammer | Mechanical warning sound for crushing hammer | Danger window ends |
+| Steam Jet | Steam jet column | Steam jet sound | Jet window ends |
+| End Device Restart | Device lights up + mine lights illuminate layer by layer | Victory uplifting sound | Enter settlement |
+| Defeat | Screen desaturation | Low-pitched failure sound | Enter settlement |
+
+- F06 Key Sound Effect List (8 one_shot tracks, all frozen requirements): Gravity inversion hum, weightless wind shear, muffled landing sound, sharp trap hit sound, fall reset sound, mechanical warning sound for crushing hammer, steam jet sound, victory/defeat settlement sounds (one uplifting for victory, one low-pitched for defeat). Mixing priority: Trap and crushing hammer/steam warnings > Inversion/Landing > Others; Ambient loop: Mine low hum (persistent, muted on pause, fades out over 0.5 seconds during settlement, no popping at seams; always lower than warning sounds). No voiceover requirements. Vibration events to scheduling log ≤50ms (including source_event_id/monotonic time/amplitude/duration_ms/channel/device_available), verify scheduling and disable behavior when hardware is unavailable.
+- F07 VFX Informational and Occlusion Constraints: Dual-anchor checkpoint bases and trap danger phases are informational VFX, must be clearly distinguishable (crushing hammer retracted/danger, steam off/jetting distinguishable); inversion aura does not occlude trap outlines or HUD; red flash ≤0.1 seconds does not occlude subsequent judgment inputs; hidden states (trap next phase) must not be leaked by effects.
+- F08 Audio-Visual Sync: Inversion hum and aura same frame; muffled landing sound and dust same frame; warning sound and danger window start same frame.
+- F09 Screen Shake: Only slight shake for 0.08 seconds upon trap hit; pause/settlement/restart cancels unfinished shakes and effects; settings can disable (disabling does not affect judgment or values).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Mine HUD (all items in I06) → Settlement Panel (Time/Fall Count/Reason/Restart/Return) → Pause Panel (Continue/Restart/Return/Settings); Key status icons combined with text (gravity direction, fall count); Window loss of focus auto-pauses; Narrative beat prompts do not block control.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Deep Shaft Descent (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, before first entry into the mine from the title screen
+  - Content and Character Scene: Mine elevator cage carrying the maintenance worker descends into the shaft, ceiling lights sway above; camera pans over upper and lower contact surfaces, ending on the unstable main gravity core emitting chaotic red light
+  - Asset Correspondence: Maintenance worker, mine tunnels and in-game models/textures share source design
+  - Skippable: Enter/Space or Skip Button → Directly enter Segment 1; Natural completion → Enter Segment 1
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 First Flip (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, upon first successful inversion and landing on the ceiling surface (G03 oracle's first land(surface=ceiling))
+  - Content and Character Scene: Maintenance worker pulls the inversion lever, cyan gravity aura ripples out, camera remains horizontal while character rotates—above becomes below, ceiling tunnel unfolds in view
+  - Asset Correspondence: Maintenance worker, ceiling contact surface and in-game models share source
+  - Skippable: Esc/Enter to skip → Continue playing directly (gravity state remains inverted); Natural completion → Continue playing
+  - State Consistency: Gravity, movement and trap timers freeze during playback, restore to pre-freeze state instantly upon playback end
+- C03 Gravity Core Restart (Ending, 6 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, after V01 or V02 is established, before settlement panel appears
+  - Content and Character Scene: Victory Imagery = Main gravity core restarts, mine lights illuminate layer by layer, maintenance worker retracts lever; Defeat Imagery = Gravitational turbulence kicks up dust, maintenance worker hoisted back to shaft mouth, lights extinguish layer by layer
+  - Asset Correspondence: Maintenance worker, end device, mine and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can invert gravity between upper and lower contact surfaces (M01), avoid three types of directional traps on a cycle (M02), reset and continue running from dual-anchor checkpoints after falling (M03), and restart the end device to win (V01).
+- N02 Flow and Interface Abilities: Title, three mine segments, Victory/Defeat settlement (distinguishing reasons), Pause (including auto-pause on focus loss), Settings (vibration/reduce motion toggles), One-click restart.
+- N03 Presentation Abilities: C01–C03 videos, F04–F09 all event feedback and sound effects (inversion aura/weightless afterimages/landing dust/trap red flash/dual-anchor bases), mine industrial atmosphere layer.
+- N04 Input Scope: Keyboard is the complete input method (A/D/←/→/Space/W/Esc/Enter); Controller/Touch are presentational extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 Frozen Sound Effect List (8 one_shot tracks + 1 ambient loop); No voiceover requirements.
+- N06 Presentational Freedom: Unfrozen decorative styling, color schemes, particle parameters and timbres are generation freedoms, borne by L04, not evaluated as missing; Extended platform mechanics like double jump/crouch slide/grapple hook and infinite maps are not in this round's acceptance denominator (original convergence list scope positively accommodates this).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → Spike trap image-to-3D input and trap appearance reference.
+- A02 `images/generated_ref_02.png` → Maintenance worker character image-to-3D input and T-pose reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (run → invert → land → pass traps); Directional traps still belong to internal rules of the movement system, no cross-system causal chain; Dual-anchor checkpoint is the only recovery path (R1); AUD10–12 dual-anchor/contact surface spacing/cycle freezing are reachability and state boundary fixes, do not change difficulty tier"
+  downgrade_boundary: "Remains S (simpler) after removing directional trap judgment table"
+  upgrade_boundary: "If inversion state changes economic/growth systems outside the trap system, upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); Object task assets are: mine_mechanic, spike_trap, ceiling_hammer, steam_vent, dual_anchor_checkpoint, gravity_core_console. Only one object allowed per item; Combined objects must be split into independent tasks.
+- motion: 4 items; Covering actions: run, gravity_flip, trap_react, fall_reset.
+- video/audio/mechanic/UI: 3/10/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

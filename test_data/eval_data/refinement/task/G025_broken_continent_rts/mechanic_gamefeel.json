@@ -1,0 +1,430 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.09.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Scouting a new cell settles intel only once.",
+    "test_action": "Scout a new cell with the human faction, then leave and return to that cell.",
+    "pass_condition": "2 intel is gained the first time; returning to the same cell gains no more intel.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 18
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.10.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "The Colossus clears a building and gains 80 food.",
+    "test_action": "Normally clear one settleable building with the corresponding Colossus faction.",
+    "pass_condition": "The building has been cleared and food increases by 80.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 19
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.11.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "An occupied node produces field energy per second.",
+    "test_action": "Occupy a node and run in a stable interval with no extra consumption.",
+    "pass_condition": "That node yields 12 field energy per second, and the end-point resources match the ledger.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 20
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.12.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Mechanical scan of a new cell gains data once.",
+    "test_action": "Scan a new cell with the mechanical faction, then scan the same cell again.",
+    "pass_condition": "3 data is gained the first time; repeated scans of the same cell no longer settle.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 21
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.13.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Four human infected bodies fuse into the normal form.",
+    "test_action": "Obtain 4 human infected bodies through normal infection, then perform the fusion.",
+    "pass_condition": "The 4 sources merge into a normal fusion body; no higher-tier fusion body is produced.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 22
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.14.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "The guidance signal shifts the disaster path sideways.",
+    "test_action": "With 200 intel, perform one legal sideways shift on a predicted disaster path.",
+    "pass_condition": "Intel is deducted by 200, and the predicted path shifts 1 segment toward the chosen side.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 23
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.15.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Continuous observation identifies the target type.",
+    "test_action": "Keep continuous observation on one unidentified type for 3 seconds.",
+    "pass_condition": "That type becomes identified and the intel has been shared with this faction.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 24
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.16.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "A predation kill gains the corresponding biomass.",
+    "test_action": "Use the predation faction to normally kill a target with a known max HP.",
+    "pass_condition": "This biomass gain equals 0.1 times that target's max HP.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 25
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.17.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "A severely wounded member automatically leaves the network.",
+    "test_action": "Cause a networked member to drop below 30% HP through real hits.",
+    "pass_condition": "That member has left the network, and its link bonus and shared support have been removed.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 26
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.18.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Trigger drought to lower resource output.",
+    "test_action": "With 400 response energy, trigger drought and observe the effect and recovery.",
+    "pass_condition": "400 response energy is deducted, all factions' resource output drops 50% for 60 seconds then recovers, and the skill cooldown is 90 seconds.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 27
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.19.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Life absorption gains drive force per the formula.",
+    "test_action": "Choose one legal target with available life resource and perform one absorption.",
+    "pass_condition": "Drive force increases by (1−target level/highest level)×current HP before absorption, and the corresponding life resource is deducted.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 28
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.20.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "The attack normalization rule changes the real attack power.",
+    "test_action": "Advance normally to the pre-declared point where the attack normalization rule takes effect and inspect an ordinary unit.",
+    "pass_condition": "While the rule is in effect, the actual ATK of an applicable ordinary unit is 100.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 29
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.21.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "The salvage faction clears a building and gains resources.",
+    "test_action": "Normally clear one settleable building with the salvage faction.",
+    "pass_condition": "The building has been cleared and salvage increases by 60.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 30
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.22.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Root-segment extraction settles both gain and risk.",
+    "test_action": "Choose an extractable root segment, perform extraction, then try to extract the same segment again.",
+    "pass_condition": "500 universal energy is gained and the same segment yields no repeated profit; that segment's expansion interval changes from 45 seconds to 22 seconds for 60 seconds.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 31
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.24.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Re-equipping the same equipment combination keeps the ID.",
+    "test_action": "Equip combination A normally, switch to the unlocked combination B, then switch back to A.",
+    "pass_condition": "A's damage_id is the same both times and differs from B's ID; the end-point equipment is A.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 32
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.35.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Link soldiers are produced through the real production queue.",
+    "test_action": "With sufficient resources, add two link soldiers to the queue in sequence through the production entry.",
+    "pass_condition": "Both requests actually queue and each is produced in 6 seconds at a cost of 40 each; the end point has the corresponding two new units.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 33
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.39.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Lure the observation force with an energy decoy.",
+    "test_action": "With 120 intel and a responsive observation force present, place a decoy on a legal cell.",
+    "pass_condition": "120 intel is deducted and the observation force actually turns toward that signal target.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 34
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.42.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "Complete the victory objective while the global rule is in effect.",
+    "test_action": "Prepare the current objective through normal operations and complete the last step while the rule is already in effect.",
+    "pass_condition": "The end point is that objective settling successfully, and the global rule is still in effect at settlement.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 35
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.47.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "After a mechanical hit, learn the same damage type progressively.",
+    "test_action": "Against a mechanical target that is past the first 3-second protection period and whose resistance is far below the cap, land two consecutive hits with the same damage_id.",
+    "pass_condition": "After the two hits that ID's resistance increases by 3 percentage points each time, and each hit uses its resistance before the hit.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 36
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G025_broken_continent_rts.WB.C2.58.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G025_broken_continent_rts",
+    "repair_goal": "The same seed and size reproduce the map layout.",
+    "test_action": "Start normally with a fixed opening seed and map size, then restart with the same configuration.",
+    "pass_condition": "The two area layouts are identical, and the end-point map corresponds to the layout record.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 37
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0011.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "ui_guidance",
+    "repair_goal": "The disaster warning marks the affected area.",
+    "test_action": "Wait for one real disaster warning.",
+    "pass_condition": "During the warning, area markers corresponding to this disaster are displayed.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 35
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0012.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "ui_guidance",
+    "repair_goal": "A countdown bar is shown before the rule change.",
+    "test_action": "Trigger one rule preview normally.",
+    "pass_condition": "The preview bar counts down over the real 15-second window and retracts when it takes effect.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 36
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0016.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "camera_view",
+    "repair_goal": "The camera pulls back after a strategic victory.",
+    "test_action": "Achieve a strategic victory through normal play.",
+    "pass_condition": "After this victory the camera pulls back to a panoramic view.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 37
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0025.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "camera_shake_stability",
+    "repair_goal": "Pausing terminates event camera shake.",
+    "test_action": "Trigger disaster shake natively and pause during the shake.",
+    "pass_condition": "The shake does start, and after pausing it stops immediately and the baseline pose is restored.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 38
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0037.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "input_feedback",
+    "repair_goal": "Unavailable buttons show a disabled style.",
+    "test_action": "Make an operation unavailable for lack of resources and inspect the button.",
+    "pass_condition": "Before clicking, that button shows a disabled style distinguishable from an available button.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 39
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0034.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "input_feedback",
+    "repair_goal": "Operation rejection uses a recognizable feedback style.",
+    "test_action": "Trigger one real successful operation and one operation rejection each.",
+    "pass_condition": "The rejection feedback style is distinguishable from the success feedback.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 40
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0028.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "ui_state",
+    "repair_goal": "Resource icons are added beside resource values.",
+    "test_action": "Open the resource HUD.",
+    "pass_condition": "An icon corresponding to the resource type is shown beside the resource value.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 41
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G025.GF.0039.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G025_broken_continent_rts",
+    "category": "event_feedback",
+    "repair_goal": "Hit feedback is anchored to the real hit unit.",
+    "test_action": "Select unit A and have a different unit B actually take a hit.",
+    "pass_condition": "This hit feedback appears at B.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 42
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

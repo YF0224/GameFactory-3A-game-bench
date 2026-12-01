@@ -1,0 +1,289 @@
+# "Single-Day Business at the Border Market" | Pricing and Selling Mechanics Input Specification
+
+```yaml
+case_id: G041
+base_case_id: G041
+title: Single-Day Business at the Border Market
+category: Simulation / Management
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1041
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Single-Day Business at the Border Market"; Version: mechanics-v3 (2026-10-11 completeness revision: incorporates yyy feedback — two P0 freezes: ① termination rule＝business cycle cap 5 days, the first business day with "daily settlement profit ≥150" is judged a successful business day and enters victory settlement, and if no day meets the threshold within 5 days it is judged an unmet-threshold failure; ② queue model frozen＝immediate willingness judgment on arrival at the store, queue cap 3, waiting-customer patience 20 seconds, counter 3.0 seconds/person, customer flow timetable and judgment random numbers published by seed and recomputable; added world setting, fixed camera, event feedback table, sound effect frozen list, cutscene videos, customer trace export and reference image binding); Runtime engine: **Three.js (WebGL)** — rationale: single scene, UI-driven, lightweight business loop is better suited to Web delivery; **startup entry frozen: Three.js built as a self-contained static Web page, run in the latest stable desktop Chrome/Edge via a local static server or itch.io-style hosting, canvas 1920×1080, minimum usable 1280×720**; Camera: fixed 45° top-down oblique view (single-screen full stall view, cannot rotate/zoom); Input: mouse (keyboard as menu shortcut assistance); Build startup: after building the Three.js project as a static Web page (Vite/ESBuild bundling or single-file HTML), run it via the entry described above.
+- Originality Boundary: all names, goods, scenes, copy, and art in this work must be original, and must not use the names, characters, or designs of any commercial work.
+- Rule Priority: global values and rules in this document ＞ mechanics chapters ＞ business day instances ＞ free additions by the generator; unspecified values may serve as clearly labeled configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: Single-stall multi-day business simulation slice (business cycle max 5 days). Not multi-stall expansion, hiring management, or dungeon gathering.
+- S02 Core Loop in One Sentence: Restock and Price → Open for Business → Customer Willingness Judgment/Queueing and Waitlisting → Transaction or Churn → End-of-Day Reconciliation → Qualifying Settlement or New Day.
+- S03 Flow: Main Menu → Morning Restock → Set Selling Price → Open for Business (120 seconds) → Close → End-of-Day Reconciliation → Qualifying Victory Settlement / Enter Next Day (max 5 days).
+- S04 Minimum Complete Flow: Restock interface, pricing interface, business scene, queue/waitlist presentation, end-of-day panel, and restart must all exist with real entry points.
+- S05 Failure recovery entry: Daily settlement automatically resets business state to enter a new day; one-click restart from failure settlement; Esc to pause (simulate freeze).
+
+## 2. Complete Core Loop and Stages [S06–S12]
+
+Full loop: Main Menu → Morning Purchasing Screen → Set Each Item's Selling Price → Open for Business → Closing → End-of-Day Reconciliation → Threshold Settlement or capital carried into the next day → Restart/Return to Menu; Esc can pause at any business stage. The six elements for each stage are as follows (referencing corresponding rules in spec §3–§7 of this spec):
+
+- S06 Main Menu
+  - input: system starts, player clicks "Start Business"
+  - precondition: program startup complete (C01 can play before the first game start)
+  - state_change: initialize day 1 business state (capital 400, inventory 0, business days 1, failure count 0)
+  - feedback: Main Menu Interface (F10)
+  - next_actions: click "Start Business"→ S07
+  - outcome: No state side effects
+- S07 Morning Purchasing Screen
+  - input: player clicks the quantity increase/decrease buttons for the four goods (I01)
+  - precondition: Main Menu completed, C01 finished or skipped
+  - state_change: capital deducted at purchase price, inventory accumulated (subject to capacity 40 and capital constraints, G02/I02)
+  - feedback: Funds, inventory, and capacity usage refresh in real time (F10)
+  - next_actions: Click "Next" → S08
+  - outcome: Restocking expenses are recorded in the daily ledger (G06)
+- S08 Set selling prices for each product
+  - input: Player adjusts prices for four products by ±1/±5 (I01)
+  - precondition: Restocking is complete
+  - state_change: Selling prices for four products are written (values outside 1–500 are rejected, I02)
+  - feedback: Display selling price and hint for "Base Price × Suggested Range" (F10)
+  - next_actions: Click "Open for Business" → S09
+  - outcome: Selling prices serve as the initial snapshot for business operations
+- S09 Open for Business (Core gameplay phase, 120 seconds/day)
+  - input: System generates customer flow based on seed; player can change prices during operation (I01)
+  - precondition: Pricing is complete
+  - state_change: Customer arrives → Immediate willingness check (G03, based on current price and inventory) → If passed and queue is not full, join queue / if queue is full, join waitlist (G05); Counter settles 1 customer at the front every 3.0 seconds; Waitlist follows FIFO, customers leave if not queued within 20 seconds; Stockout causes loss
+  - feedback: Queue/waitlist/patience hourglass/transaction gold coins/loss red markers (F05), HUD (I06)
+  - next_actions: 120 seconds elapsed → S10; Esc → Pause
+  - outcome: Accumulate transaction revenue and loss classification counts item by item (G06/G08)
+- S10 Close Shop
+  - input: System (automatically when 120 seconds elapse)
+  - precondition: Business phase ends
+  - state_change: Customers present disperse (not counted as loss), counter stops settling
+  - feedback: Closing shutter sound and dispersal effects (F05)
+  - next_actions: Enter S11
+  - outcome: Daily business data is frozen pending reconciliation
+- S11 Daily Reconciliation
+  - input: System settlement
+  - precondition: Closing is complete
+  - state_change: Daily Income = Sum of individual transactions (tolerance 0); Profit = Income − Daily restocking expenses; Determine Success/Consecutive Losses/Bankruptcy/Time Expired according to G06
+  - feedback: Daily summary panel (Income, Restocking Expenses, Profit, Transaction Count, Loss Classification Counts); Success → Precede C03 Victory Imagery
+  - next_actions: Success → S12 Victory Settlement; Not successful and failure not triggered → Capital carries over to next day S07; Trigger V02 → S12 Failure Settlement
+  - outcome: Update failure count/business days (G06)
+- S12 Settlement and Restart
+  - input: System settlement (or player clicks on settlement panel)
+  - precondition: V01 or V02 condition is met
+  - state_change: Display Victory Settlement (details of successful days) or Failure Settlement (classification of consecutive losses/bankruptcy/time expired)
+  - feedback: C03 Settlement Video (Dual Imagery) + Settlement Panel (F05/F06)
+  - next_actions: Enter to restart → S06; Return to menu → S06
+  - outcome: Determine and settle according to V01/V02
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: Gold coins are integers; customers and inventory are counted by item; time is in game simulation seconds (frozen when paused); business days are integers (max 5).
+- G02 Products and Prices (Frozen values in this package): Four products—Mountain Herbs (Base Price 30), Clay Pots (60), Coarse Blankets (90), Spices (120); Restock Price = Base Price × 0.6 (i.e., 18/36/54/72); Initial funds 400; Each item occupies 1 inventory slot, stall capacity 40 items; Selling price range 1–500, out-of-bounds rejected (I02).
+- G03 Demand Curve (Frozen values in this package): Customer purchase willingness for a product p = clamp(1.25 − 0.75 × Selling Price/Base Price, 0.05, 1.00), determined at the moment of arrival based on current price. Independent oracle examples: Mountain Herbs priced at 30 → p = 0.50; priced at 24 → p = 0.65; priced at 45 → p = 0.125; priced at 60 → p = 0.05 (lower limit). Price changes during operation only affect customers arriving after the change, do not retroactively affect customers already in queue/waitlist.
+- G04 Customer Flow and Pacing (Frozen values in this package): Daily customer flow 20 people, arrival schedule derived from seed=1041 and published with trace—0–60 seconds 6 people, 60–90 seconds peak window 12 people, 90–120 seconds 2 people; Each customer's target product and willingness determination random numbers are derived from the same seed (external oracle can recalculate).
+- G05 Queue and Patience (Frozen values in this package): Queue limit 3 people; Counter settles 1 person/3.0 seconds (by queue order); When queue is full, customers with passed willingness enter "Waitlist Loitering"—waitlist waits for queue entry by FIFO, waitlist patience 20 seconds, timeout without queue entry counts as waitlist loss; Customers with failed willingness turn and leave immediately upon arrival (do not occupy counter); Customers with passed willingness but target product out of stock count as stockout loss.
+- G06 Daily Settlement and Termination Conditions (Frozen values in this package, P0 fix): Profit = Daily Income − Daily Restocking Expenses; **Termination Rules = Business cycle limit 5 days: Any business day with daily settlement profit ≥150 is a "Successful Business Day", triggering V01 Victory Settlement (Settlement panel provides optional "Continue Business" presentation layer and "Restart" entry, benchmark success condition achieved); Consecutive 2 days with negative profit → Business Failure (V02); Funds below minimum restock price (18) → Bankruptcy Failure (V02); No successful day by end of Day 5 settlement → Time Expired Failure (V02)**.
+- G07 Pause and Randomness: Esc pauses and freezes business simulation and timing; Window loses focus automatically pauses; fixed_seed=1041 freezes customer flow schedule, customer target products, and determination random numbers; **Full customer trace must be exportable (ID, arrival time, target product, price at determination, p value, determination random number, queue/waitlist/settlement time, result and loss reason classification)**.
+- G08 Determination and Independent Oracle (Frozen values in this package): Revenue reconciliation oracle—Daily settlement income = Sum of selling prices of individual transactions that day (tolerance 0); Loss classification oracle—Waitlist loss count = Willingness pass count in peak window − Queued transaction count − Queue entry count before business end; Any reconciliation deviation results in FAIL. Inventory cleared after daily settlement (unsold goods treated as loss, simplified accounting), customers disperse, funds and failure counts retained (V03).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: Mouse click = Increase/decrease restock quantity, adjust price ±1/±5, real-time price change during operation, interface buttons; Esc = Pause; Enter on settlement interface = Restart. Keyboard Tab/1–4 for quick product selection aid (non-frozen requirement).
+- I02 Input Semantic Boundaries: Insufficient funds makes restock click invalid and consumes nothing; Selling price below 1 or above 500 is out-of-bounds and rejected; Business input invalid during pause/daily settlement/settlement; Rejected inputs cause no state change.
+- I03 Input Priority: Pause and settlement states block all gameplay inputs; Gameplay keys do not register when panels are open; Multiple inputs in the same frame are settled in the order declared by mechanisms in §6.
+- I04 Focus and Click-Through Rules: Clicking canvas captures input focus; Panel layer blocks click-through; Window loses focus automatically pauses (G07).
+- I05 No controller requirement; Touch is a presentation layer extension, not included in acceptance denominator.
+- I06 UI states that must be displayed: Funds, Inventory (four products listed separately and capacity usage), Current Selling Price, Remaining Business Time, Queue Count (0–3), Standby Count, Daily Transaction Count, Daily Churn Categorized Count (turn away and leave/stockout/standby timeout).
+- I07 Input Latency Target: Click-to-visible interface feedback ≤100 milliseconds (desktop P95, ≥30 samples per input type).
+
+## 5. Scene and Content List [L01–L04]
+
+- L01 Generated Objects: Stall building set 1 (shelves, counter, awning), four product types and shelf display sets, stall owner character 1, several customer NPCs (same structure different colors, original designs), pass signpost 1 (customer path entrance marker), caravan flagpole 1 (W04/C03 settlement flag imagery), border market scene; Decorations are non-frozen requirements.
+- L02 Scene (Frozen Layout): Single-screen border market stall (4 rows of shelves, 1 counter, customer path: Entrance → Browse → Queue → Counter → Exit); Business day duration 120 seconds (automatically closes when time is up); Peak window position frozen by G04.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements referenced in spec §3–§7 (Menu/Restock/Pricing/HUD/Daily Settlement/Settlement Panel) and interactive objects (Restock button, Price adjustment button, Counter settlement spot, Queue slots, Waitlist area) exist by category and are accessible at runtime; Counter settlement rhythm is driven by engine timer, decoration models must not replace timing logic; Quantity and attributes follow corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Pricing and Demand (Core Mechanism)
+  - input: Set selling price in morning + real-time price change during operation (Player)
+  - precondition: In pricing/business phase
+  - state_change: Selling price → Affects p determination for arriving customers (G03, only effective for those arriving after price change)
+  - output: Produce willingness pass/fail according to G03
+  - observable: Pricing events and customer determination trace (ID, price snapshot, p value, random number, result)
+  - invalid_case: Out-of-bounds price rejection has no side effects; Price change invalid during pause/daily settlement
+  - recovery: Price change takes effect immediately, no rollback required
+- M02 Inventory and Stockout
+  - input: Restock click (Player) and transaction deduction (System)
+  - precondition: Sufficient funds and capacity (restock); Transaction established (deduction)
+  - state_change: Restock → Funds − Restock Price, Inventory +1; Transaction → Inventory −1, Funds + Selling Price
+  - output: Record accounts according to G02/G06
+  - observable: Inventory ledger and stockout loss events
+  - invalid_case: Restock rejected when funds insufficient/capacity full; Stockout product selected by customer with passed willingness → Stockout loss (does not occupy counter)
+  - recovery: Inventory cleared and rebuilt after daily settlement (V03)
+- M03 Queue and Waitlist Patience
+  - input: Customer arrival (System, seed-derived) and counter settlement (System, 3.0 seconds/person)
+  - precondition: In business phase
+  - state_change: Arrival → Willingness check → Join queue/waitlist/leave; Counter settles 1 person at front every 3.0 seconds; When queue is empty, vacated spots are filled from waitlist by FIFO
+  - output: Record queue/waitlist/patience according to G05
+  - observable: Queue entry, waitlist, fill-in, settlement, waitlist timeout loss events (including timestamps)
+  - invalid_case: Customers present after closing disperse without being counted as loss; Patience and counter timing freeze during pause
+  - recovery: Waitlist loss is irrecoverable (recorded in loss classification); Reset next day
+- M04 Daily Reconciliation
+  - input: Closing time reached (System)
+  - precondition: Business phase ends
+  - state_change: Income = Sum of items (tolerance 0); Profit = Income − Restocking expenses; Determine Success/Consecutive Losses/Bankruptcy/Time Expired according to G06; Inventory cleared, funds and failure counts carry over
+  - output: Settlement according to G06/G08
+  - observable: Daily settlement panel and item-by-item reconciliation ledger (exportable)
+  - invalid_case: Cannot revert daily actions during settlement; Enter after settlement resets everything
+  - recovery: Entry restored after daily settlement; Failure settlement restart is the final exit (V03)
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success condition: Any business day's daily settlement profit ≥150 → Successful Business Day → Victory Settlement (displays daily income/expenditure/profit/transaction count and business days operated).
+- V02 Failure conditions: Consecutive 2 days with negative profit → Business Failure; Funds <18 → Bankruptcy; No target-reaching day by Day 5 daily settlement → Target Not Met Failure; all three types enter Failure Settlement (categorized display).
+- V03 Recovery semantics: Daily settlement automatically resets business state (inventory cleared, customers dispersed, funds and failure counts retained) to enter a new day; one-click restart from failure settlement performs full reset (seed reproduces customer flow).
+- V04 persistent_state: No cross-session persistence; Funds/failure count/business days retained within session (P1), cleared on restart.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—normal pricing strategies can reach ≥150 (see G08 witness: feasible solution exists for trade-off between low-price high-volume and peak window capacity); Failure paths are all reachable; Restart on settlement interface is the final recovery exit.
+- V05 persistent_state Lifecycle: Current action-level state settled immediately; Current session-level state (funds/failure count/business days) retained within session, cleared on restart; No cross-session state (S Tier: Restart clears all).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Original border world "Grayrock Pass"—trade routes pass through the pass, the pass market is a supply station for beneficiaries; Though the stall is small, pricing and patience determine the caravan's reputation.
+- W02 Scene Location: Grayrock Pass Market single stall—four rows of shelves, wooden counter, beige awning, rock wall and dust behind; Customers arrive from the pass walkway.
+- W03 Player Identity and Current Mission Motivation: The player is a young stall owner of the "Gray Rock Caravan," taking over the family stall for the first season — achieve a successful business day with profit ≥150 within 5 days to prove themselves to the caravan.
+- W04 Failure Cost and Ending Expression: Consecutive losses/Bankruptcy/Time expired = Stall awning retracted, caravan flags lowered (C03 Failure Imagery); Success = Awning lights on, caravan flags raised, gold coins stored (C03 Victory Imagery).
+- W05 Narrative Source: Four products (Mountain Herbs/Clay Pots/Coarse Blankets/Spices) = Local products of mountain dwellers and traveling merchants on both sides of the pass; Customers = Variants of trade route travelers, basket-carrying mountain dwellers, and pack train helpers; All original, no commercial work names used.
+- W06 Visual Style and Color/Material: Warm earth-tone border market style; Main colors = Rock Gray #8A8578, Awning Beige #E8DFC8, Caravan Teal #3E7C6F, Clay Orange #C9743F; Materials are weathered wood frames, coarse pottery, homespun cloth, and rock walls.
+- W07 Environmental Atmosphere and Sound Language: Pass wind and distant pack bells as base; Sound effect language = Transaction gold coins, customer entry/exit, stockout alert, closing shutter, daily settlement abacus (F06 frozen list); Mixing priority: Stockout/Waitlist alert > Transaction > Customer entry/exit > Wind environment.
+- W08 Storytelling Method: C01 Opening explains stall and caravan goals → Process carries business rhythm via queue/waitlist/transaction feedback → C03 Settlement dual imagery concludes; Narrative is only packaging, does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Fixed 45° top-down oblique view, single screen covers entire stall area (shelves/counter/queue/waitlist area/entrance & exit); Camera cannot rotate or zoom; At 1920×1080 HUD does not obscure counter and queue, at 1280×720 remains readable (I06).
+- F02 Key Operation Camera Changes: No camera movement required (fixed position); Corresponding product price tag highlights for 0.5 seconds when adjusting price.
+- F03 Input and Latency: See I07 (≤100ms P95); hit-stop does not change timing standard.
+- F04 Persistent Environmental Effects: Pass dust drifting, awning fabric slight movement, shelf products breathing highlight, distant pack train silhouettes passing; All purely presentation layer.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Customer arrives (willingness passed) | Customer walks to queue/waitlist area | customer_enter | Joins queue or waitlist |
+| Customer arrives (willingness failed) | Customer shakes head and leaves on spot | customer_enter (leave variant) | Exits screen |
+| Stockout loss | Target product red marker flashes 0.8 seconds + customer leaves | stockout_alert | Customer exits screen |
+| Join queue | Queue slot frame lights up | customer_enter (queue variant) | Queue full prompt |
+| Waitlist waiting | Hourglass icon above customer head (remaining patience ring shrinks) | queue_wait_loop (low volume persistent when waitlist ≥1) | Join queue or timeout |
+| Waitlist timeout loss | Shattered hourglass icon + customer leaves | queue_timeout | Customer exits screen |
+| Counter settlement | Counter light focuses on settling customer | counter_process_loop (3-second settlement sound) | Settlement complete |
+| Transaction | Gold coin pop-up animation + fund number rolling | coin_chime | Gold coin animation concludes |
+| Price change during operation | Product price tag highlight + price tag number rolling | price_tick | Highlight ends |
+| Closing | Rolling shutter animation + present customers disperse | door_close | Dispersal complete |
+| Daily reconciliation | Abacus-style item-by-item rolling entries | day_settle | Panel freezes |
+| Success settlement | C03 Victory Imagery precede + Settlement panel | victory_sting | Enter settlement panel |
+| Failure settlement | C03 Failure Imagery precede + Classification settlement panel | defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (9 one_shot + 3 ambient loops, all frozen requirements): customer_enter, coin_chime, stockout_alert, queue_timeout, door_close, day_settle, price_tick, victory_sting, defeat_sting; Ambient loops: market_wind_loop (pass wind and pack bells), market_crowd_loop (crowd background noise during operation, overlays queue_wait_loop hint layer when waitlist ≥1). No voiceover requirements.
+- F07 VFX Information and Occlusion Constraints: Stockout red marker, waitlist hourglass, queue slot frames are informational VFX, must be clearly distinguishable; Gold coins and dispersal particles must not obscure counter and price tags; Non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Synchronization: Coin sound and transaction animation on the same frame; out-of-stock sound and red label on the same frame; closing sound and door panel animation on the same frame; hourglass shattering sound and timeout churn on the same frame.
+- F09 Screen Shake: No shake requirement for this title (fixed camera for management genre); presentation layer is free, no frozen items.
+- F10 Front-end Interface: Title (Start Business/Settings/Exit) → Restock Interface (four product quantities/funds/capacity) → Pricing Interface (four product price tags ±1/±5 with base range hints) → Business HUD (all I06 items) → Pause Panel (Continue/Restart/Return) → Daily Settlement Panel → Final Settlement Panel (Victory/Defeat category details; Enter to restart); key status icons combined with text; window loss of focus triggers auto-pause.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Market Opening (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, after clicking "Start Business" from the title screen for the first time, before the Restock Interface
+  - Content and Character Scene: Morning light at Greyrock Pass, silhouettes of caravan entering the market, awnings unfolding, shelf displays lighting up, stall owner hanging price tags
+  - Asset Correspondence: Stalls, product groups, stall owners share sources with in-game models
+  - Skippable: Esc/Enter to skip → directly enter Restock Interface; natural completion → enter Restock Interface
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Peak Orders (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once when waiting customers appear for the first time in the current game (picture-in-picture, does not interrupt operations), at most once per game
+  - Content and Character Scene: Crowds flooding the pass walkway, shelves emptying quickly, long lines forming at the counter, hourglass icon lighting up
+  - Asset Correspondence: Customers, stalls share sources with in-game models
+  - Skippable: Esc/Enter to skip → immediately return to business view; natural completion → automatically return
+  - State Consistency: Does not interrupt business operations; game timer progresses normally during playback
+- C03 Daily Settlement (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory Imagery = awning lights on, caravan flags raised, coins stored; Defeat Imagery = awning retracted, flags lowered, stall deserted
+  - Asset Correspondence: Stalls, stall owners share sources with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capability: Players can complete restocking and pricing (M01/M02), balance price and throughput during business hours while observing queues/waiting/churn (M03), and achieve a successful business day with first profit ≥150 (V01).
+- N02 Flow and Interface Capability: Main menu, restocking, pricing, business operations, closing, daily settlement, victory/defeat settlement, pause (including auto-pause on focus loss), and one-click restart all have real entry points.
+- N03 Presentation Capability: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, 12 F06 sound effects.
+- N04 Input Scope: Mouse is the complete input method; keyboard is for menu assistance; controller/touch are presentation layer extensions and do not enter the acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (9 one_shot + 3 loop layers); no voiceover requirement.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not the spatial layout of stalls (shelves/counters/flow paths are frozen according to spec L02); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluation must not add deduction items due to missing references for N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_market_stall_sketch.png | Stall building group (shelves/counter/awning) | 3D_object image_to_3d |
+| images/ref_goods_crate_sketch.png | Four types of products and shelf display group | 3D_object image_to_3d |
+| images/ref_scene_market_sketch.png | Greyrock Pass market scene | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (Restock → Price → Operate → Daily Settlement → Target Met/New Day); pricing → demand → transaction → inventory are all within the business system, no cross-system causal chain; multiple concurrent customers but isomorphic rules (B1); funds/failure count carry over days only within the session (P1); queue/waiting/patience are in-session service rules, termination rule (first target met day or 5-day cap) is a scope fix without upgrade"
+  downgrade_boundary: "Still S (simpler) after fixing prices and removing waiting patience mechanism"
+  upgrade_boundary: "If funds/reputation carry over across sessions and change subsequent business rules or unlockables, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: frontier_market_stall_kit, frontier_herb_jars, frontier_clay_pot, frontier_wool_blanket, frontier_spice_sack, stall_vendor_character, market_customer_npc, frontier_signpost, caravan_flag_pole. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 3 items; covering actions: vendor_greet_idle, customer_walk_browse, customer_walk_leave.
+- video/audio/mechanic/UI: 3/12/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

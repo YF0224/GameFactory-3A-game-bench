@@ -1,0 +1,297 @@
+# "Three Days of Waiting in the Post-Disaster Community" | Day-Night Cycle Base Survival Mechanic Input Spec
+
+```yaml
+case_id: G050
+base_case_id: G050
+title: Three Days of Waiting in the Post-Disaster Community
+category: Survival / Sandbox
+tier: L-Regular
+engine: ue5
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1050
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Three Days of Waiting in the Post-Disaster Community"; Version: mechanics-v3 (2026-10-11 completeness revision: added morale and communal meals, intraday recovery, daily phase videos, world setting, presentation feedback, and positive scope list); Runtime engine: **Unreal Engine 5.x** (spec, rubric, and asset task JSONL engine fields kept consistent); Input method: keyboard and mouse.
+- Originality Boundary: All names, residents, bases, scenes, copy, and art in this work must be original, and no names, characters, or event text from any commercial work may be used.
+- Rule Priority: The global values and rules in this document ＞ mechanic chapters ＞ base instances ＞ generator free additions; unspecified values may serve as clearly annotated configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S07]
+
+- S01 Type: Three-day loop base survival management. Capabilities included in this test case: Day/night cycle and task assignment, scavenging risk script, crafting trade-offs, five-level wounded state machine, morale and communal meal, night raid defense, three-ending determination, two-level recovery (day summary and intra-day), opening/two day-transition/ending videos.
+- S02 Core Loop in One Sentence: Daytime defense and preparation → Nighttime outing scavenging → Crafting supplies → Wounded assignment and care → Next day resource settlement → Day 3 rescue ending.
+- S03 Flow: Day 1 (Establishment: repair fortifications, stockpile food, trial division of labor) → Day 2 (Crisis: intensified night raids, outings encounter injuries) → Day 3 (Rescue Judgment: outcome based on survivors/resources/injuries).
+- S04 Minimum Complete Flow: Task assignment panel, scavenging, crafting, care, night raid settlement, ending determination, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: The daily morning autosave can be loaded; at any time during the day one can "return to this day's morning" (G09); one-key restart; Esc pause.
+- S06 Coupling Edges in This Run at a Glance: Scavenging System→Casualty System (going out to bring back resources means also taking on injuries and illness); Fortification System→Night Raid Attrition System (defense strength changes night raid attrition); Morale System→Night Raid Attrition (morale ≥2 exempts the night raid injury item).
+- S07 Cross-Phase Structure and State Retention: A three-day day-night cycle progresses; base resources, fortification strength, resident state (injuries), morale, and inventory all persist across days; the day-end autosave restores everything on load.
+
+## 2. Complete Core Loop and Phases [S06–S10]
+
+Full Cycle: Startup and Day 1 → First Night → Day 2 → Second Night → Day 3 and Ending → Restart/Return. The six elements of each phase are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Day 1
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and base generation per seed=1050 is complete
+  - state_change: Enter the "Day 1 Daytime" state; first entry triggers the opening video per §10 C01
+  - feedback: Day 1 objective prompts (repair fortifications/stockpile food) presented per §9 F10
+  - next_actions: Assign tasks and advance the day-night cycle → "First Night"
+  - outcome: Day 1 snapshot saved (day-morning save)
+- S07 First Night
+  - input: Daytime assignment confirmed (trigger: system takes over; player only views the night raid settlement)
+  - precondition: Daytime 120 seconds ended and assignment locked
+  - state_change: Scavenging settlement (resources ＋ injury script) → night raid settlement (fortification differential) → day-end advance to the second day's morning
+  - feedback: Night raid alarm, settlement panel (§9 F05)
+  - next_actions: Press Enter to advance → "Day 2" (play C02)
+  - outcome: Resources/injuries/morale persist across days
+- S08 Day 2 and Second Night
+  - input: Player daytime assignment (trigger: player); nighttime takeover (trigger: system)
+  - precondition: First night day-end complete
+  - state_change: Second night raid intensity 2, scavengers inevitably suffer raiding injuries (seed script); morale and communal meals available
+  - feedback: Day 2 crisis prompts and communal meal feedback
+  - next_actions: day-end → "Third Day" (play C03)
+  - outcome: Second Day snapshot written to disk
+- S09 Third Day and Ending
+  - input: daytime preparation (triggering party: player); rescue check (triggering party: system)
+  - precondition: second night day-end completed
+  - state_change: on the Third Day morning, judge per G07 ending conditions → produce the "All Evacuated/Hard Evacuation/Community Lost" ending
+  - feedback: ending panel and C04 (end frame varies by ending variant)
+  - next_actions: Restart or Return
+  - outcome: settled per V01/V02
+- S10 Pause and In-Day Recovery
+  - input: Esc pause (triggering party: player); "Return to This Morning" (triggering party: player)
+  - precondition: in any phase of the three days
+  - state_change: pause freezes the day/night countdown and the night raid flow; "Return to This Morning" loads that day's morning save and fully restores
+  - feedback: the recovery panel notes the returned-to day and a status summary
+  - next_actions: continue or restart
+  - outcome: in-day recovery uses checkpoint semantics (G09)
+
+## 3. Numeric Definitions and Global Rules [G01–G09]
+
+- G01 Unified Scale: resources by item, injuries by level (0 healthy/1 injured/2 worsened/3 critical/dead), fortifications by level 0–3, morale by point 0–2; time in game simulation seconds (day 120 seconds, night 90 seconds, frozen on pause).
+- G02 Residents and Base (frozen values for this package): 4 residents (original designs: Old Zhou/A Lan/Xiao Man/Grandma Cheng); the base is a two-story building (4 beds, storage room, workbench, gate fortification slot); residents consume 1 food item per person per day, and on a fasting day injury +1.
+- G03 Scavenging and Risk (frozen values for this package): at night 0–2 people can be sent out; each outing brings back 2 food items ＋ 2 material items (50% adds 1 medicine, determined by the seed sequence); outings carry injury risk — seed script frozen: those sent out on night 2 are always injured by raiders (injury +1); those staying behind bear the night raid risk.
+- G04 Crafting and Trade-offs (frozen values for this package): 2 material items → 1 fortification reinforcement level or 1 bed repair; 1 food ＋ 1 material → dry rations (can be stockpiled from the next day); 1 medicine is consumed by nursing and cannot be crafted; the same material cannot be used for two purposes at the same time (the conflict trade-off table exports events).
+- G05 Injured State Machine (frozen values for this package): healthy→injured→worsened→critical→dead is one-way deterioration (fasting or night raid injury each +1 level); nursing (1 medicine) → revert 1 level; critical without nursing overnight → death (permanently removed and counted in the ending penalty).
+- G06 Night Raid and Defense (frozen values for this package): night raid intensity — night 1 is 1, night 2 is 2, night 3 is 3; fortification level ≥ night raid intensity → no loss; each 1 level lower → 2 food items stolen ＋ 1 random staying resident injury +1 (seed determines the target).
+- G07 Checks and Independent Oracles (frozen values for this package): night raid oracle — fortification 2 vs night raid 2 must cause no loss, fortification 1 vs night raid 2 must lose 2 food items ＋ 1 person injured; injured oracle — critical without overnight nursing must die, using medicine must revert 1 level; ending oracle — Day 3 morning check: alive ≥3 and food ≥2 → "All Evacuated" good ending; alive 2 or (alive ≥3 but food <2) → "Hard Evacuation" ending; alive <2 → "Community Lost" failure ending (≥2 ending branches). Save/load oracle — after a day-end save, loading yields a full state snapshot diff＝0. Any deviation is FAIL. fixed_seed=1050 freezes the night raid target sequence and the scavenging yield rate sequence.
+- G08 Morale and Communal Meal (frozen values for this package): morale 0–2, initial 1; during the day 1 "communal meal" can be performed (consumes 1 food, limited to 1 time per day) → morale +1 (cap 2); fasting day → morale −1 (floor 0); when morale ≥2, the "resident injury +1" item is exempted in night raid settlement (stolen food is still executed per the rules); morale state persists across days and is shown on the HUD.
+- G09 In-Day Recovery and Phase Restart (frozen values for this package): automatic save every morning (day_start snapshot, including resources/injuries/morale/fortifications/inventory); at any moment during day or night, "Return to This Morning" from the pause menu (loads that day's morning save, full restore); after day-end, automatically advance to the next day's morning save; one-click restart clears everything (seed reproduced).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: click resident ＋ task card ＝ assign (prepare/go out/stay/nurse); click workbench ＝ craft; click gate ＝ reinforce; click dining table ＝ communal meal; Esc ＝ pause; Enter on the day-end screen ＝ advance; R on the ending screen ＝ restart.
+- I02 Input Semantic Boundaries: commands are rejected when materials/medicine/food are insufficient; reassignment is not allowed while out at night (assignment lock); repeated communal meals beyond the 1 time per day limit are rejected; input is invalid during pause/settlement.
+- I03 No gamepad requirement; resident injuries, morale, inventory, fortification level, day/night countdown, and night raid forecast must be permanently displayed.
+- I04 Input Priority: pause and settlement states block all gameplay input; multiple inputs in the same frame are settled in the order assign → craft → reinforce → communal meal.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI must display: the injuries and tasks of the 4 residents, morale (number ＋ icon), inventory (food/materials/medicine), fortification level, day/night countdown, night raid forecast, communal meal availability; see the rubric for the HUD comparison.
+- I07 Input Latency Target: Panel click to feedback ≤ 100 milliseconds.
+
+## 5. Base and Content List [L01–L04]
+
+- L01 Generated Objects: 4 Residents (original designs), Two-story Base (beds/storage room/workbench/gate/dining table), Resource Icons (Food/Materials/Medicine), Night Raid and Search & Rescue representations, Task Assignment Panel, HUD.
+- L02 Level: a single base and 3 surrounding scavenging points; the night raid target sequence and scavenging yield rate are frozen by seed=1050.
+- L03 Target/Interactable/Scene/UI Objects: the interface elements referenced in §3–§9 of this spec (assignment panel/HUD/day-end/ending/pause/video playback layer) and the interactables exist per category and can be entered at runtime; counts and attributes follow L01/L02 and the G series.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanic Systems [M01–M07]
+
+- M01 Day/Night Cycle (main mechanic)
+  - input: System timer
+  - precondition: within the three-day flow
+  - state_change: day ＝ defense window (can prepare); night ＝ scavenging window (stay/go-out assignment lock)
+  - observable: day/night switch events and character task assignment records
+  - invalid_case: reassignment after nightfall is rejected (assignment lock)
+  - recovery: G09 in-day recovery
+- M02 Scavenging and Risk
+  - input: go-out command
+  - precondition: a 0–2 person go-out list has been confirmed during the day
+  - state_change: go out → bring back resources but bear injury risk (seed script)
+  - observable: scavenging settlement and injury events
+  - invalid_case: reassignment while out at night is rejected
+  - recovery: nursing or retry the next day
+- M03 Crafting and Resource Trade-offs
+  - input: craft command
+  - precondition: materials/food satisfy the corresponding recipe
+  - state_change: material scarcity → three-way trade-off among items/food/medicine (conflict table)
+  - observable: trade-off decision events and inventory reconciliation
+  - invalid_case: Reject if materials insufficient, no partial consumption
+  - recovery: replenish via next-day scavenging
+- M04 Injured State Machine
+  - input: injury/nursing
+  - precondition: nursing requires medicine ≥1 and a target injury ≥1 level
+  - state_change: healthy→injured→worsened→recovery revert; death → ending penalty
+  - observable: injured state transition events (legal transition assertions)
+  - invalid_case: critical without overnight nursing → death (legal terminal state)
+  - recovery: using medicine reverts 1 level
+- M05 Base Defense
+  - input: night raid event
+  - precondition: night phase begins (night raid intensity by day 1/2/3)
+  - state_change: defensive fortification strength → night raid loss differential (morale ≥2 exempts the injury item, G08)
+  - observable: night raid settlement and fortification differential
+  - invalid_case: fortification ≥ intensity → no loss
+  - recovery: daytime repair after day-end
+- M06 Rescue Ending
+  - input: Day 3 check (system)
+  - precondition: second night day-end completed
+  - state_change: aggregate by survivors/resources/injuries → ending branch
+  - observable: ending trigger events and condition snapshot
+  - invalid_case: all residents dead before Day 3 terminates early and settles as lost
+  - recovery: restart clears everything
+- M07 Morale and Communal Meal
+  - input: communal meal command (daytime)
+  - precondition: food ≥1 and no communal meal yet that day
+  - state_change: food −1 → morale +1 (cap 2); fasting day morale −1; morale ≥2 → that night's raid injury item exempted
+  - observable: `morale_change` events (with reason field) and night raid exemption flags
+  - invalid_case: repeated communal meal or insufficient food is rejected
+  - recovery: rollback with no side effects
+
+Cross-stage consequence table (at least 1 explicit A→B→C chain, early state observable in later stages):
+
+- K01 Phase A (First Day: repair fortifications and stockpile food, inventory and fortification level written to disk) → Phase B (Second Day: night raid losses and outing injuries determined by fortification level and dispatch orders) → Phase C (Third Day: the ending branch is entirely determined by the survivor list, food, and injury totals accumulated over the previous two days); verification method ＝ cross-phase retrospective probes: First Day inventory/fortification snapshot → Second Day night raid/injury log → Third Day ending condition comparison.
+- K02 Phase A (on the First Day assign medicine nursing to A and record it) → Phase B (A recovers and can take the second night outing, B worsens for lack of nursing) → Phase C (the Third Day survivor list and ending branch depend on the nursing assignment record; who got medicine early remains observable in the final list); verification method= nursing assignment log → injury trajectory → survivor list comparison.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Achieve rescue ending on the morning of Day 3 — "Full Evacuation" (Survivors ≥3 and Food ≥2) is optimal; "Difficult Evacuation" (Survivors 2 or insufficient food) also counts as achieved but noted in settlement.
+- V02 Failure Condition: 'Community Fall' ending (Survivors <2); or premature termination if all members die before Day 3.
+- V03 Recovery Semantics: Auto-save every morning can be loaded (returns to full state of that morning); "Return to Morning of Current Day" (G09) available at any time during the day; One-click restart fully clears (seed reproduces night raid and loot sequences).
+- V04 persistent_state: persistent across days (base resources, fortification strength, resident injuries, morale, and inventory are fully retained across days; day-end save; fully cleared on restart).
+- V05 persistent_state lifecycle: current action-level state settles immediately; current run-level state (three-day progress) is retained within the run; cross-day state persists per V04; no cross-run retention (fully cleared on restart).
+- V06 Soft Lock and Unreachable Handling: no permanent soft locks — in-day recovery and save loading provide two ways out; any state can advance to day-end or the ending.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The third day after an inland earthquake in the near future; the "Jihou Lane" community waits for external rescue teams amidst water and power outages; aftershocks and looters threaten the last food reserves.
+- W02 Scene Location: A two-story building base in the Jihou Lane community—featuring beds, a storeroom, a workbench, a gate fortification spot, and a dining table; three surrounding scavenging points (ruined pharmacy/convenience store/workshed).
+- W03 Player Identity and Current Mission: The player is the leader of the community mutual aid group; current mission: Assign residents to preparation, scavenging, and care within a three-day window, holding the community until the rescue judgment on Day 3.
+- W04 Failure Cost and Ending Expression: Community Lost ＝ no one left to rescue when the rescue arrives (lost-ending text); All Evacuated ＝ C04 shows the rescue convoy driving in and everyone boarding; Hard Evacuation shows a departure amid devastation.
+- W05 Narrative Sources: 4 residents have distinct role origins—Old Zhou (fortification craftsmanship), A Lan (night scavenging), Xiao Man (young laborer), Grandma Cheng (nursing experience); Looters = external threats from post-disaster disorder; Dining Table = embodiment of the community's communal meal tradition. All original.
+- W06 Visual Style and Color/Materials: Stylized realistic post-disaster community; Main colors = Dust Gray (#7A7468 series) + Bonfire Warm Orange (#D98A4A series) + Warning Light Red (#C43B3B series); Materials mainly consist of brick ruins, tarpaulins, and wooden crates, with obvious reflections on rainy nights.
+- W07 Environmental Atmosphere and Sound Language: Tension and vigilance in the post-disaster community—constant lingering wind and distant barking; sound language consists of "hammering for reinforcement + footsteps scavenging + night raid alarm + communal meal bowls/chopsticks", all sound effects delivered according to the §9 F06 frozen list.
+- W08 Story Presentation Method: Opening video (C01) explains post-earthquake arrival and mission → Two day-transition videos (C02/C03) carry the rhythm of "Day 2 Crisis" and "Dawn of Day 3" → Ending video (C04) concludes by branch; story serves only as packaging, not changing mechanism values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and Camera: fixed 45° overhead base panorama (three zoom levels: panorama/base/interior), mouse-drag panning (boundary ＝ community outer frame); no follow camera; during night raid settlement the camera pushes in slightly toward the gate by 5%.
+- F02 Key Action Camera Changes: camera shakes slightly for 0.2 seconds at the moment of the night raid alarm; at the moment a resident dies the camera slowly pulls back and darkens for 1 second; no slow motion.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: daytime dust and fluttering drying cloth, firelight and smoke from the fire pile, rotating light cone from the night raid warning lamp, eaves dripping on the rainy night (Third Day); must not block task cards or the HUD.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Task Assignment | Task icon above the resident flies in ＋ card snaps on | Pen-and-paper writing sound | Stops on confirm |
+| Crafting Complete | Workpiece pops out ＋ inventory icon bounces | Hammer strike tail sound | Complete |
+| Fortification Reinforcement | Gate outline brightens one level ＋ reinforcement particles | Reinforcement hammering sound | Complete |
+| Communal Meal | Cooking smoke at the dining table ＋ morale number jumps up ＋ residents sitting around animation | Bowl and chopstick sounds ＋ light laughter | Animation complete |
+| Morale Decrease | Morale icon sinks ＋ number jumps down | Low-spirited cue sound | 0.5s |
+| Outing Settlement | Scavenging point route lights up→residents return carrying items | Footsteps and rummaging sounds | Return complete |
+| Injury Event | Resident flashes red ＋ injury icon +1 | Injured groan | 0.5s |
+| Night Raid Alarm | Warning lamp red light rotates ＋ "Night Raid Incoming" banner | Alarm sound (looped during night raid) | Night raid settlement complete |
+| Night Raid Food Theft | Food icon flies out of the base ＋ inventory number jumps | Scuffling commotion sound | Settlement complete |
+| Resident Death | Portrait grays out ＋ tombstone icon ＋ camera darkens | One bell toll | Settlement complete |
+| Resource Shortage Warning | Inventory icon flashes red ＋ "Food Critical" text | Short warning sound | Clears once replenished |
+| Day-End Advance | Day/night light shift ＋ day-end panel pops up | Day-end page-turn sound | Panel confirmed |
+| Rescue Ending | Rescue convoy lights drive in (three variants by ending) | Siren and crowd sounds | Enter ending panel |
+
+- F06 Key Sound Effect List: pen and paper, hammer strike, bowls and chopsticks, light laughter, low-spirited cue, footsteps, rummaging, groan, alarm (looped), commotion, bell, warning, page turn, siren; ambient sounds: residual wind ＋ distant dog barking (day), low night insects (night), rain (Third Day); looping sound start/end: the alarm starts and ends with the night raid period, ambient sounds switch with day/night, everything is muted on pause; no voice-over required.
+- F07 VFX Informativeness and Occlusion Constraints: task/injury icons above residents' heads and the warning lamp light cone carry status information; the resource shortage warning carries risk information; smoke and dust particles ≤ 40 per frame and must not block task cards or the assignment panel.
+- F08 Audio-Visual Sync: hammer strike sounds are frame-synced with the reinforcement animation; the alarm starts and ends frame-synced with the night raid event; the bell triggers on the death event frame.
+- F09 Screen Shake: small-amplitude 0.2 seconds on the night raid alarm; the settings screen provides "Camera Shake On/Off" (turning it off does not affect judging).
+- F10 Front-End Interface: title (mission briefing/start/settings/exit) → assignment panel (4 resident task cards/nursing intent/outing list) → HUD (injuries, morale, inventory, fortification level, day/night countdown, night raid forecast) → day-end panel (Enter to advance) → ending panel (condition snapshot/restart/return) → pause panel (continue/return to this morning/load save/restart/settings); key states carry icon ＋ text ＋ number (injury tier, morale, warnings), not distinguished by color alone; auto-pause when the window loses focus.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Post-Disaster Arrival (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger timing: before first entering the first day from the title, once per match
+  - Content and character scene: morning light in Jihou Alley after the earthquake; the mutual-aid group leader pushes the door open to inspect the damaged two-story building; four residents gather by the fire and look up at him
+  - Asset correspondence: community, building, and 4 residents share the same source design as the in-game models
+  - Skippable: Esc/Enter to skip → enter the first day directly; plays to the end naturally → the same
+  - State consistency: the day/night timer does not advance during playback; entry state ＝ first-day morning save
+- C02 Dawn of Day 2 (Transition, 8 seconds, 1280×720@24fps)
+  - Trigger timing: when entering the second day after the first night's day-end, once per match
+  - Content and Character Scene: The night rain has just stopped. Residents are taking inventory of their ransacked storage rooms. Shadows of raiders appear in the distance, and warning lights turn on.
+  - Asset correspondence: base, storage room, and residents are consistent with the in-game versions
+  - Skippable: Esc to skip → enter the second day daytime directly; plays to the end naturally → the same
+  - State consistency: the day/night timer is frozen during playback; the entry state matches the first night's settlement result
+- C03 Dawn of Day 3 (Transition, 8 seconds, 1280×720@24fps)
+  - Trigger timing: when entering the third day after the second night's day-end, once per match
+  - Content and Character Scene: Morning in light rain, surviving residents gather before the gate, the leader looks toward the end of the highway leading out of the city
+  - Asset correspondence: base, gate, and residents are consistent with the in-game versions
+  - Skippable: Esc to skip → enter the third day daytime directly; plays to the end naturally → the same
+  - State consistency: the entry state matches the second night's settlement result
+- C04 Rescue Ending (Ending, 12 seconds, 1280×720@24fps, end frame varies by the three ending variants)
+  - Trigger timing: after the Day 3 ending check is met and before the ending panel, once per match
+  - Content and character scene: the rescue convoy lights drive into the community; the end frame is presented per ending — All Evacuated (residents line up and board)/Hard Evacuation (the injured are helped out of the alley)/Community Lost (empty building and extinguished fire pile)
+  - Asset correspondence: community, convoy, and residents are consistent with the in-game versions
+  - Skippable: Esc/Enter to skip → enter the ending panel directly; plays to the end naturally → the same
+  - State consistency: the ending variant matches the actual check branch
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: three-day day/night cycle, task assignment lock, scavenging risk script, crafting trade-offs, five-level injured state machine and nursing, morale and communal meal, night raid defense differential, three-ending check, and two-level day-end and in-day recovery.
+- N02 Flows and Interfaces Included in This Test Case: assignment panel, scavenging/crafting/nursing/communal meal operations, day-end and ending, pause (including auto-pause on focus loss and return to this morning).
+- N03 Presentation Capabilities Included in This Test Case: opening/two day-transition/ending videos (C01–C04), all event feedback and sound effects of §9 F04–F09, and the post-disaster community atmosphere.
+- N04 Input Scope: keyboard ＋ mouse (click panels/Esc/Enter/R); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: the frozen sound effect list in §9 F06 ＋ day/night and rainy-night ambient sounds; no voice-over or background music track requirements.
+- N06 Presentation Layer Freedom: community decorations, color detail, and particle parameters not frozen in §9 are generation freedoms, covered by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (4 residents, two-story base building, gate fortification, rescue convoy, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including complete generation prompts), managed as pending prerequisite dependencies, and the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P3, recovery: R2, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [persistence]
+  rationale: "Long cross-phase dependencies: the two A→B→C chains K01 (preparation→night raid losses→ending branch) and K02 (nursing assignment→recovery/worsening→survivor list), with resources/fortifications/injuries/morale/inventory fully persistent across days ＋ day-end save (P3); coupling of scavenging→injured, fortifications→night raid, morale→night raid losses (C2); multi-level recovery via in-day recovery ＋ save load ＋ restart (R2); turn-based panel decisions with no real-time pressure (B1); the added morale and communal meal are still cross-day state rules, reinforcing L-Regular without raising to Stress"
+  downgrade_boundary: "Downgrades to M if cross-day persistent state is removed (per-day independent settlement, no cross-day injuries/morale)"
+  upgrade_boundary: "Evaluate L-Stress when adding high-density real-time concurrency or a heterogeneous-rule pressure axis (multiple threats settled simultaneously in real time)"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 1 (text-to-3D 0, image-to-3D 1); the object task asset is: gate_barricade. Only one object is allowed per item; composites must be split into separate tasks.
+- motion: 4; covered actions: hammer_work, walk, carry_crate, nurse_idle.
+- video/audio/mechanic/UI: 4/9/1/1 tasks respectively; if any item is 0, it may only be an explicit N/A for this case and must not be silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

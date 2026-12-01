@@ -1,0 +1,190 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G058_pitch_dreams_football",
+  "criteria": [
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.08.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Transfer valuation uses frozen price formula.\nTest Action: Open transfer offer for a normally acquired player.\nPass Condition: Offer = Rarity Base Price (R700/SR1600/SSR3600) + Mean Base Ability × 10 + (Level − 1) × 80 + Star Level × 180, rounded to nearest 10."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.09.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Ten-pull recruitment deducts only 900 points.\nTest Action: Confirm one ten-pull when not in match stage and recruitment points are sufficient.\nPass Condition: This action deducts only 900 recruitment points, actually producing 10 recruitment results."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.10.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Starting players cannot be sold.\nTest Action: Confirm a starting player via lineup entry, attempt to sell that player on the transfer page.\nPass Condition: Sale is rejected, player remains in starting lineup, and no sale income is received."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.16.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Reject recruitment during matches.\nTest Action: After normally entering a match, attempt to trigger recruitment entry or its real shortcut input.\nPass Condition: No recruitment transaction occurs, recruitment points and player inventory remain unchanged."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.18.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Short pass switches ball holder and advances.\nTest Action: In short-passable state, select a legal receiver, execute one successful short pass.\nPass Condition: Ball holder switches to the target, advance increases by 8 percentage points, cooperation actually increases."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.24.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix target: Successfully steal the ball to regain possession.\nTest action: Perform a successful tackle through real defensive input while the opponent has the ball.\nPass condition: Possession belongs to our team, and the actual phase switches to offense."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.25.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix target: Enter goalkeeper save after a foul call.\nTest action: Execute a normal slide tackle, encountering an actual foul branch that awards a free kick or penalty to the opponent.\nPass condition: Enter the corresponding goalkeeper save phase, with the endpoint allowing operation in this phase."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.33.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix target: Establish an 8-player roster and 5 starters for a new game.\nTest action: Open the initial lineup page through the normal new game entry.\nPass condition: There are 8 real player objects, of which 5 are marked as starters."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.34.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix target: Maximum of two substitutions at halftime.\nTest action: Enter halftime normally, complete two legal substitutions, then attempt a third.\nPass condition: The first two update the actual lineup, the third is rejected, and remaining substitution count is 0."
+    },
+    {
+      "id": "G058_pitch_dreams_football.WB.C2.44.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix target: Preserve the original file after reading a corrupted save.\nTest action: Prepare a corrupted save with a clear SHA in an isolated copy, read it from the normal entry, then attempt to save.\nPass condition: Overwrite is refused after read failure, and the original text of the corrupted save remains unchanged."
+    },
+    {
+      "id": "G058.GF.0028.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_shake_stability",
+      "requirement": "Fix target: Camera shakes for 0.15 seconds upon a successful save.\nTest action: Complete a successful save through normal gameplay.\nPass condition: The camera shakes for 0.15 seconds following this save and then resets.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058.GF.0031.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix target: Training buttons are fully operable in a 390-wide window.\nTest action: Set the game viewport width to 390, enter the management page, and click TRAIN.\nPass condition: The training button is fully visible and clickable.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058.GF.0024.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix target: Action probability is displayed as a probability bar.\nTest action: Select an action with probability during a match.\nPass condition: The probability bar represents the true success probability of that action.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058.GF.0037.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix target: Actions with insufficient stamina show as unavailable in advance.\nTest action: Reduce the current player's stamina below the actual cost of an action without clicking it.\nPass condition: The action button shows an unavailable state before operation.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058.GF.0038.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix target: Display a flashing warning when stamina is low.\nTest action: Reduce the current player's stamina to the existing low stamina range.\nPass condition: A flashing warning appears on the corresponding stamina display.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058.GF.0001.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix target: Ball-holding halo follows the real ball-holding player.\nTest action: Complete a possession transfer normally.\nPass condition: The ball-holding status halo moves to the feet of the current actual ball holder.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058_pitch_dreams_football.import.3d_scene.G058_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import target: Import G058_scene_001 into the specified delivery and connect to actual slots/events to verify 3d_scene adaptation in the engine.\nAsset: G058_scene_001 ()\nDescription: Top-down stylized 5v5 community football pitch environment with penalty boxes, center circle, sidelines, bench zone and simple surrounding grass, one coherent game-ready 3D scene, no UI, labels or text\nTarget Mounting: {\"asset_name\": \"G058_scene_001\", \"layout_constraints\": \"Small 5v5 pitch; penalty boxes and center circle remain legible from top-down view\"}\nAsset Requirements: {\"layout_constraints\": \"Small 5v5 pitch; penalty boxes and center circle remain legible from top-down view\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_pitch_topdown.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_pitch_topdown.png"
+      ],
+      "asset_id": "G058_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G058_pitch_dreams_football.import.3d_scene.G058_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported G058_scene_001 ()\nDescription: Top-down stylized 5v5 community football pitch environment with penalty boxes, center circle, sidelines, bench zone and simple surrounding grass, one coherent game-ready 3D scene, no UI, labels or text\nAsset Requirements: {\"layout_constraints\": \"Small 5v5 pitch; penalty boxes and center circle remain legible from top-down view\", \"output_format\": \"glb\"}\nReference Image (REF:*_<filename>):\n- ref_pitch_topdown.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_pitch_topdown.png"
+      ],
+      "import_id": "G058_pitch_dreams_football.import.3d_scene.G058_scene_001.v1",
+      "asset_id": "G058_scene_001"
+    },
+    {
+      "id": "G058_pitch_dreams_football.import.cg_video.G058_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import target: Import G058_cg_001 into the specified delivery and connect to actual slots/events to verify cg_video adaptation in the engine.\nAsset: Season Opening (Season Opening)\nDescription: Top-down view of a small-town community pitch, eleven player silhouettes line up as six rival club flags rise, first whistle blows, bright stylized top-down look, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Season Opening\", \"trigger\": \"First entry into season from main menu (once per game)\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 10, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"First entry into season from main menu (once per game)\", \"start_condition\": \"First entry into season from main menu (once per game)\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_playable_entry_state\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G058_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058_pitch_dreams_football.import.audio.G058_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import target: Import G058_sfx_001 into the specified delivery and connect to actual slots/events to verify audio adaptation in the engine.\nAsset: kickoff_whistle ()\nDescription: Standard football kickoff whistle, clear and dry\nTarget Mounting: {\"asset_name\": \"kickoff_whistle\", \"trigger\": \"G08 Kickoff\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 1.0, \"loop\": false, \"trigger\": \"G08 Kickoff\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G058_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G058_pitch_dreams_football.import.motion.G058_pitch_dreams_football_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import target: Import G058_pitch_dreams_football_mot_001 into the specified delivery and connect to actual slots/events to verify motion adaptation in the engine.\nAsset: pass_and_shoot (pass_and_shoot)\nDescription: Player receives a pass, takes one controlled touch, swings through a shot, and follows through toward the goal.\nTarget Mounting: {\"source_asset\": \"football_match\", \"motion_name\": \"pass_and_shoot\", \"action_name\": \"pass_and_shoot\", \"related_object_tasks\": []}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"pass_and_shoot\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.4, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"shot_input\", \"start_condition\": \"ball is within controllable distance and shot input is pressed\", \"end_condition\": \"ball leaves the foot and follow-through ends\", \"cancel_behavior\": \"cancel_on_tackle\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G058_pitch_dreams_football_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g58/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g58/vfx.json",
+    "import.json": "test_data/outputs/playtest/g58/import.json"
+  }
+}

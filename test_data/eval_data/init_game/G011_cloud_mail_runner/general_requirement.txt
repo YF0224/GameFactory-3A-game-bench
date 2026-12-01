@@ -1,0 +1,272 @@
+# "Auto-Run on the Cloud Mail Route" | Auto-Parkour Mechanism Input Specification
+
+```yaml
+case_id: G011
+base_case_id: G011
+title: Auto-Run on the Cloud Mail Route
+category: Platformer / Runner
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1011
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Auto-Run on the Cloud Mail Route"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed zkx review ruling—conflict correction between continuous obstacle spacing and uninterruptible action duration (AUD10), upper passage relay steps and reachability (AUD11), collection deduplication and collider reset semantics (AUD12); Added world setting, camera input, presentation feedback, cutscene videos, and positive scope list); Running Engine: **Three.js (WebGL)**—Reason for choice: 2.5D side-view auto-parkour horizontal scrolling, jump/slide determination, and cloud particles implemented via Three.js scene graph + orthographic camera for lightweight controllability, browser-ready delivery, target platform desktop browsers (latest stable Chrome/Edge); Camera: 2.5D side-view follow (forward safety zone ≥ 35% screen width); Input: Keyboard; Build Launch: Three.js project built as static web page (Vite/ESBuild bundling or single-file HTML), run via local static server or directly opening index.html. This spec, rubric, and asset task JSONL maintain consistency in mechanic/ui/pipeline task engine fields.
+- Originality Boundary: Public domain mechanisms of auto-parkour are reusable; All names, characters, scenes, copy, and art in this work are original, using no characters, logos, designs, or lines from any commercial works.
+- Rule Priority: Global numerical values and rules in this document > Mechanism chapters > Section instances > Generator free supplements; Unspecified numerical values may serve as explicitly marked configuration defaults, but must not be disguised as established requirements of this document.
+- This document is used for game generation models, aiming to output an operable side-view auto-parkour game; Existence of the document does not equal completed gameplay; Static pages, class names, or demo videos cannot alone prove playability. fixed_seed=1011 freezes the section splicing sequence.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 2.5D side-view auto-advance parkour, single-player single-session, limited segment (500 meters). Capabilities included in this test case: Jump/slide to overcome obstacles, dual routes with high-reward upper layer and safe lower layer, collection with unique ID deduplication, collision-checkpoint reset, finish line settlement, opening/route/settlement videos, parkour feel presentation layer.
+- S02 Core loop in one sentence: Auto-advance → Jump/slide to overcome obstacles → Choose between dual routes for collection → Reach finish line for settlement.
+- S03 Flow: Start Screen → Enter Mail Route (play C01 before first entry) → 500m limited section (optional upper 3m passage) → Reach Finish → Settlement (collection, distance, collisions, total score; play C03 before panel) → Restart or Return.
+- S04 Minimum complete flow: Start screen, playable running, settlement screen, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Automatically return to the nearest checkpoint after a collision to continue (1 second of invincibility only suppresses repeated hits); the 4th collision results in a loss; one-click restart on the settlement screen; press Esc during gameplay to pause.
+
+## 2. Complete Core Loop and Phases [S06–S10]
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; Trigger opening video according to §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Mail Route Run"
+  - outcome: No cross-match state written
+- S07 Mail Route Run
+  - input: Space/W/↑ = Jump, S/↓ = Slide, Esc = Pause (Trigger: Player); Auto-forward and section content driven by seed (Trigger: System)
+  - precondition: In running state and not paused/settling/in video
+  - state_change: Settle each input according to §6 M01–M05; Distance, collection set, collision count, checkpoints update in real-time
+  - feedback: According to §9 F05 (jump/slide trajectories, collection sparks, collision flash-white and reset, checkpoint light beacons)
+  - next_actions: Reach 500m → "Victory Settlement"; 4th collision → "Failure Settlement"
+  - outcome: Determine according to §7 V01/V02, same-frame resolution follows G06
+- S08 Victory Resolution
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 established (reach finish line)
+  - state_change: Enter "Victory Settlement"; Play settlement video per §10 C03 before panel appears (once per game)
+  - feedback: Settlement panel displays collection count, completion distance, collision count, total score (G03 formula)
+  - next_actions: Restart (full reset) or return to title
+  - outcome: No cross-match state written
+- S09 Failure Resolution
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V02 established (4th collision, note collision limit exceeded)
+  - state_change: Enter "Failure Settlement"; Play failure imagery of settlement video according to §10 C03 before panel appears (once per match)
+  - feedback: Failure panel notes "Collision Limit Exceeded"
+  - next_actions: Restart this match
+  - outcome: Full reset
+- S10 Pause
+  - input: Esc (Trigger: Player); Window loss of focus auto-triggers (Trigger: System)
+  - precondition: In running state
+  - state_change: Pause overlay opens, forward movement, timer, and input frozen
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Esc or "Continue" → Return to running
+  - outcome: State after resumption is field-by-field identical to pre-pause
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Distance unit is meters; total score and counts are integers; time uses game simulation seconds (paused/frozen); distance takes the maximum reached progress, floored, and clamped to 0–500 (settlement distance standard).
+- G02 Movement Parameters: Character auto-advances at 8 m/s; jump duration is 0.9 seconds, peak height is 2.2 meters (can clear obstacles lower than 1.6 meters); slide duration is 0.7 seconds, pass-through height is 1.0 meter (can pass under obstacles higher than 1.2 meters); jumps and slides cannot be interrupted before the action ends; the next action can only be initiated after landing/standing up.
+- G03 Settlement Formula: Total Score = Number of Collected Light Pieces × 50 + Completion Distance (meters) × 2 − Number of Collisions × 100. Independent oracle examples: Full collection (40) with zero collisions = 40×50+500×2 = **3000**; 32 collections, 1 collision = 32×50+500×2−100 = **2500**.
+- G04 Obstacle Layout (zkx ruling frozen): Consecutive obstacle groups are instantiated as "High-Low-High", with center spacing of **9 meters**, and collision width along the running direction of 0.8 meters (the original 2.2-meter spacing was shorter than the actual displacement of an uninterruptible 0.9-second jump, so it is abolished); there are 20 obstacles in total across three types (8 high, 8 low, 4 groups of consecutive obstacles × 3 each); the upper channel is a platform section at a height of 3 meters, with a 1.5-meter relay step at the entrance (each vertical rise ≤2.2 meters); the first 50 meters is an obstacle-free tutorial section (light pieces only); the frozen layout must provide at least one valid input trajectory.
+- G05 Fixed Seed Reproduction: The segment splicing sequence is uniquely determined by fixed_seed=1011; for the same version build and same seed, two complete runs have item-by-item diff=0 for segment obstacles/collections/checkpoints; player input differences only change the character trajectory, not the segment content.
+- G06 Collision, Checkpoints, and Same-Frame Ruling: Collision limit is 3 times (4th collision results in loss); checkpoints every 100 meters (0/100/200/300/400 meters, 5 total); after collision, character returns to the most recently passed checkpoint and gains 1 simulation second of invincibility (only suppresses repeated hits, does not reset collision count), collision count is retained; collision reset does not undo collected items or re-score them. Same-frame ruling: Reaching the finish line and the 4th collision in the same frame → Loss takes priority (failure before success). Esc pauses/freezes advancement, timing, and input.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: Space or W/↑ = Jump; S/↓ = Slide; Esc = Pause/Resume; Enter on settlement screen = Restart.
+- I02 Input Semantic Boundaries: Repeated key presses during an ongoing action do not stack (no double jump, no chained slides); gameplay keys are invalid during pause/settlement/video; rejected inputs cause no state changes.
+- I03 Keyboard is the complete input method; menus can be operated using only the keyboard.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; mutually exclusive actions in the same frame take the first one according to the order listed in I01.
+- I05 Focus and Blur: Clicking the canvas captures input focus; window blur automatically pauses.
+- I06 UI Mandatory Display States: Distance (meters), collection count, collision count (0–3), current checkpoint number, real-time total score.
+- I07 Input latency target: Key press to visual feedback ≤100 milliseconds (P95, ≥30 samples/category).
+
+## 5. Segments and Content List [L01–L04]
+
+- L01 Generated Objects: 1 Postman character (original design, refer to A02 reference image); 20 obstacles of three types (8 high, 8 low, 4 groups of consecutive obstacles × 3 each); 40 light pieces (24 in upper channel, 16 in lower, unique IDs); 5 checkpoint beacons (including 0-meter start); 1 finish lighthouse door frame; several relay steps (upper channel entrance); cloud decorations are presentation layer.
+- L02 Segments (code block frozen standard):
+
+```text
+Single 500-meter limited segment, spliced by seed=1011
+First 50 meters: Obstacle-free tutorial section (light pieces only)
+Upper channel: 3-meter high platform section, 1.5-meter relay step at entrance, each vertical rise ≤2.2 meters
+Consecutive obstacle groups: High-Low-High instantiation, center spacing 9 meters, collision width 0.8 meters along running direction
+Checkpoints: 5 total at 0/100/200/300/400 meters
+Frozen layout must provide at least one valid input trajectory (provability of clearance delivered with layout_manifest)
+```
+
+- L03 Target/Interactive/Scene/UI Objects: Interface elements referenced in §3–§9 (Title/HUD/Settlement/Pause panels, video playback layer) and interactive objects (light pieces, checkpoints, finish) exist by category and are accessible at runtime; quantities and attributes follow corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative shapes, color schemes, particle parameters, and timbres without specified values are generation freedom and must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Deliver layout_manifest.json per zkx ruling (instance IDs, coordinates, colliders, passability relations, seed and hash; diff=0 for restarts with same version and seed; decorative scene.glb does not replace numerical levels and colliders).
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Handling Three Types of Obstacles (Core Mechanism)
+  - input: Jump/Slide keys (Trigger: Player)
+  - precondition: In running state and not paused/settling/in video; no unfinished jump/slide action currently
+  - state_change: High obstacles (1.6-meter level) require jumping over; Low obstacles (horizontal bars above 1.2 meters) require sliding under; Consecutive obstacles (High-Low-High, center spacing 9 meters) require a "Jump-Slide-Jump" rhythm chain; incorrect handling → Collision (M04)
+  - observable: Collision events (including obstacle type and coordinates), key press timing logs, successful obstacle clearance events
+  - invalid_case: Repeated key presses during an ongoing action do not stack; inputs during pause/settlement are rejected with no side effects
+  - recovery: Collision triggers M04 reset; restart from settlement screen is the final exit
+- M02 Collectibles and Settlement
+  - input: Route contact with light piece (Trigger: System)
+  - precondition: In running state; the light piece's unique ID has not yet entered this run's collection set
+  - state_change: Contact equals collection, unique ID added to set, count +1; collision reset does not undo collected items or re-score them; finish line settles per G03 formula (distance rounded per G01 standard)
+  - observable: collect event (including unique ID and coordinates) and settlement reconciliation (total score = weighted sum of items, tolerance 0)
+  - invalid_case: Re-contact with already collected ID does not re-score
+  - recovery: Collection set cleared upon restart
+- M03 Fixed Seed Reproduction
+  - input: seed=1011 (start of run) (Trigger: System)
+  - precondition: Start of new run
+  - state_change: Segment splicing sequence determined (obstacle/collection/checkpoint layout)
+  - observable: Same seed dual-run segment sequence diff=0
+  - invalid_case: Segment content must not be rearranged during runtime
+  - recovery: Restart returns to same seed initial state
+- M04 Collision and Checkpoint Reset
+  - input: Incorrect handling leads to hitting obstacle (Trigger: System)
+  - precondition: In running state
+  - state_change: Collision count +1 → Character returns to most recently passed checkpoint and gains 1 simulation second of invincibility (only suppresses repeated hits, does not reset collision count, does not undo collected items); collision count reaches 4 → Loss settlement
+  - observable: crash event (count and checkpoint ID), checkpoint event
+  - invalid_case: Contact with obstacles during invincibility period does not accumulate collisions
+  - recovery: Continue running after reset; loss proceeds to V02
+- M05 Win/Loss and Restart
+  - input: Reach 500-meter finish / 4th collision / Settlement screen (Trigger: System judgment/Player)
+  - precondition: In running state or settlement state
+  - state_change: Reach finish → Victory settlement; 4th collision → Loss settlement (note reason); running frozen after settlement; same-frame ruling per G06 (loss priority)
+  - observable: finish / lose events and settlement panel
+  - invalid_case: Subsequent judgments after settlement rejected (once per match)
+  - recovery: Restart = Full reset (distance/collection/collision/segment reproduced per seed)
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: Reach 500-meter finish line → Settlement (collection count, completion distance, collision count, total score).
+- V02 Failure condition: 4th collision → loss settlement (note "collision limit exceeded"); if in the same frame as the finish line, loss takes precedence per G06.
+- V03 Recovery semantics: Single collision returns to the most recent checkpoint to continue (collision count retained, collections retained); one-click restart after loss/settlement; after restart, segment sequence, collections, and collisions are fully reset according to seed.
+- V04 persistent_state: None (restart fully clears; best score may be displayed but is not an acceptance requirement, no cross-session save required).
+- V05 persistent_state Lifecycle: Action-level instant settlement; in-run state (distance/collection/collision) retained within run, cleared on restart; no cross-run retention.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—frozen layout guarantees at least one valid input trajectory; when judged unreachable, settle per V02 failure semantics rather than waiting indefinitely; restart from settlement screen is the final recovery exit.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The Last Mail of the Cloud Post Route — A storm cloud band is swallowing this sky-suspended post route; this is the final delivery before the end of the Cloud Post Era.
+- W02 Scene Location: 500-meter suspended mail route, with churning sea of clouds below; parallel paths of the upper 3-meter-high storm ridge channel (high collection density) and the lower stable cloud-surface walkway, ending at the cloud-top lighthouse.
+- W03 Player Identity and Current Task Motivation: The player is the last cloud postman, carrying the last batch of urgent mail; the motivation is to safely deliver every light piece (mail route beacon) to the lighthouse before the mail route is swallowed by the storm.
+- W04 Cost of Failure and Ending Expression: Failure = Urgent mail scattered into the sea of clouds after the 4th collision (C03 failure imagery); Victory = Lighthouse lit up, delivery completed (C03 victory imagery).
+- W05 Narrative Source: Light pieces = Mail route beacon pieces (collection targets); High/Low/Consecutive obstacles = Cloud rocks and broken beams swept up by the storm; Checkpoints = Supply lamp stations along the way; Upper channel = Storm ridge of the mail route (high risk, high reward). All original, no use of commercial work names or designs.
+- W06 Visual Style and Color/Material: A bright hand-painted feel cloud sea world; Main Colors = Cloud White #EAF2F8, Letter Gold #E8C559, Storm Gray-Blue #6E8FA3, Lighthouse Orange #E4762C, Light Component Cyan #7FD8E8; Materials are cloud rock, wooden boardwalk, canvas mailbag.
+- W07 Environmental Atmosphere and Sound Language: Wind sound and low cloud hum as base; sound effect language is "jump wind shear + slide friction + collection chime + collision thud + lighthouse bell", all sound effects delivered per §9 F06 frozen list.
+- W08 Story Expression Method: Opening video (C01) explains the last shift mail and lighthouse goal → Route video (C02) carries the process narrative of choosing between upper and lower layers → Settlement video (C03) concludes; narrative prompts do not block control or change values; early failure allows direct entry to failure ending.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: 2.5D side-view follow camera; forward safe zone ≥ 35% of screen width (rear ≥10%); jump/slide does not change FOV; camera only shakes slightly for 0.06 seconds (collision); camera reset only during explicit scene cuts/resets.
+- F02 Key Operation Camera Changes: Collision 0.06s slight shake (amplitude ≤ 1.5% of screen height); collection does not shake screen; victory camera slowly pushes towards lighthouse. Settings provide "Camera Shake On/Off" and "Reduce Motion Effects" (disables shake and intense rotation, retains status indicators; disabling does not affect judgment and values).
+- F03 Input and Latency: See I07 (≤100ms P95); hit-stop does not change timing standard.
+- F04 Persistent Environmental Effects: Flowing sea of clouds, distant cloud pillars, breathing light of checkpoint beacons. Purely presentation layer, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Jump Takeoff | Takeoff dust + jump trail residual (jump_trail) | Jump wind shear sound | 0.9 seconds action end |
+| Slide | Slide dust (slide_dust) | Slide friction sound | 0.7 seconds action end |
+| Collect Light Piece | Collection sparks (collect_spark) + count bounce | Collection chime | Sparks dissipate in 0.2s |
+| Collision | Full-screen short white flash (crash_flash) + 0.06s camera shake | Collision thud | White flash ends in 0.1s |
+| Checkpoint Reset | Checkpoint beacon lights up (checkpoint_beacon) + character fade-in | Checkpoint rising sound | Until player controllable |
+| Invincibility Period | Character semi-transparent flicker | None | Ends in 1 second |
+| Enter Upper Channel | Channel entrance light pillar (C02 trigger point) | Rising wind sound | — |
+| Reach Finish | Finish burst (finish_burst) + Lighthouse lights up | Victory bell sound | Enter settlement |
+| Loss | Urgent mail scattering performance | Low-pitched failure sound | Enter settlement |
+
+- F06 Key Sound Effect List (8 one_shot tracks, all frozen requirements): Jump wind shear, slide friction, collection chime, collision thud, checkpoint rising sound, rising wind sound, victory bell sound, failure low tone. No voiceover requirements (narrative presented via text). Vibration events (jump_takeoff/slide_start/collect_tick/crash_impact/checkpoint_reset/finish) to dispatch log ≤50ms, log contains source_event_id/monotonic_time/amplitude/duration_ms/channel/device_available; verify dispatch and disable behavior when no vibration hardware is present, do not claim physical motor vibration.
+- F07 VFX Information and Occlusion Constraints: Checkpoint beacons and finish lighthouse are informational VFX, must be clearly distinguishable; collision white flash ≤0.1 seconds does not occlude subsequent judgment inputs; non-settlement single full-screen occlusion ≤0.5 seconds; particles do not occlude HUD and obstacle outlines.
+- F08 Audio-Visual Sync: Collection chime and sparks same frame; collision thud and white flash same frame; checkpoint sound and beacon lighting same frame.
+- F09 Screen Shake: Only collision 0.06 seconds slight shake (≤ 1.5% of screen height); pause/settlement/restart cancels unfinished shakes and effects, does not affect collision judgment; settings can disable.
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Parkour HUD (I06 full items) → Settlement Panel (Collection/Distance/Collision/Total Score/Reason/Restart/Return) → Pause Panel (Resume/Restart/Return/Settings); key status icons + text used together; window blur automatically pauses; narrative beat prompts do not block control.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 The Last Shift Mail (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before first entering the mail route from title
+  - Content and Character Scene: Distant view of storm cloud bands approaching the suspended mail route, camera slowly pushes in on the last batch of urgent mail on the postman's backpack; distant cloud-top lighthouse reveals orange light through the wind curtain
+  - Asset Correspondence: Postman, mail route sea of clouds and in-game models/textures share source design
+  - Skippable: Enter/Space or Skip button → Directly enter mail route; Natural completion → Enter mail route
+  - State Consistency: Hash of initial state is identical after skip or natural completion; no game timing advances during playback
+- C02 Storm Ridge (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, upon first reaching the entrance of the upper 3-meter channel (before relay steps)
+  - Content and Character Scene: Camera pulls up as postman steps onto relay steps, revealing the upper storm ridge channel—high-density light pieces arranged in the wind, contrasting with the stable lower walkway
+  - Asset Correspondence: Postman, light pieces, channel steps share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly continue running (channel state maintained); Natural completion → Continue running
+  - State Consistency: Advancement and timing frozen during playback, state restored instantly upon playback end based on pre-freeze state
+- C03 Lighthouse Delivery (Ending, 6 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, after V01 or V02 is established, before settlement panel appears
+  - Content and Character Scene: Victory imagery = Postman rushes through finish door frame, lighthouse bell rings, light pieces merge into lighthouse; Failure imagery = Urgent mail scattered into sea of clouds, postman sits watching the storm beside checkpoint light
+  - Asset Correspondence: Postman, lighthouse, finish door frame share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Player can jump/slide to pass three types of obstacles (M01), choose between upper/lower routes for collection (G04/L02), collect light pieces and settle per formula (M02/G03), reset from checkpoint after collision to continue running (M04), and reach the 500-meter finish to win (V01).
+- N02 Process and Interface Abilities: Title, mail route running, victory/loss settlement (distinguish reasons), pause (including auto-pause on blur), settings (vibration/reduce motion effects toggle), one-click restart.
+- N03 Performance Abilities: C01–C03 videos, F04–F09 all event feedback and sound effects (jump trail/slide dust/collection sparks/collision white flash/checkpoint beacon/finish burst), sea of clouds mail route atmosphere layer.
+- N04 Input Scope: Keyboard is the complete input method (Space/W/↑/S/↓/Esc/Enter); Controller/Touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 frozen sound effect list (8 tracks); no voiceover requirements.
+- N06 Presentation Layer Freedom: Decorative shapes, color schemes, particle parameters, and timbres not frozen are generation freedom, borne by L04, not evaluated as missing; Infinite mode, shop, and online features are not in this round's acceptance denominator (original convergence list scope positively bears this).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → High obstacle module image-to-3D input and obstacle appearance reference.
+- A02 `images/generated_ref_02.png` → Postman character image-to-3D input and T-pose reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (auto-advance → obstacle clearance → collection → finish settlement); handling of three obstacle types and upper/lower route choices are within the movement system, no cross-system causal chains; collision-checkpoint is the only recovery path (R1); AUD10–12 spacing/steps/de-duplication fixes are reachability and state boundary repairs, do not change difficulty tier"
+  downgrade_boundary: "Remains S if there is only a single obstacle type and no checkpoints (simpler)"
+  upgrade_boundary: "Upgrade to M if upper/lower level choices change subsequent section rules or involve cross-session retention collection"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 7 items (text-to-3D: 5, image-to-3D: 2); object task assets are: mail_courier, high_barrier, low_barrier_rail, relay_step, light_pickup, checkpoint_beacon_post, finish_lighthouse_gate. Only one object is allowed per item; composite objects must be split into independent tasks.
+- motion: 4 items; covering actions: run, jump, slide, crash_recover.
+- video/audio/mechanic/UI: 3/8/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

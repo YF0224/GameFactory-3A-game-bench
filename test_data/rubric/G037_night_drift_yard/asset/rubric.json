@@ -1,0 +1,1521 @@
+{
+  "game_id": "G037_night_drift_yard",
+  "assets": {
+    "G037_cg_001": {
+      "assertions": []
+    },
+    "G037_cg_002": {
+      "assertions": []
+    },
+    "G037_cg_003": {
+      "assertions": []
+    },
+    "G037_night_drift_yard_obj_008": {
+      "assertions": []
+    },
+    "G037_night_drift_yard_obj_009": {
+      "assertions": []
+    },
+    "G037_scene_001": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G037_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_001",
+          "asset_name": "countdown_beep",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Clean countdown beep, rising pitch per second with a faster urgent variant for the last 10 seconds",
+          "duration_sec": 0.4,
+          "sample_rate": 48000,
+          "seed": 5371,
+          "trigger": "Countdown 3-2-1 one beep per second; Last 10 seconds switch to urgent mode (F05)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Clean countdown beep, rising pitch per second with a faster urgent variant for the last 10 seconds",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_002",
+          "asset_name": "start_release",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Start release chime with a low swell and rain-muted tail",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5372,
+          "trigger": "Start instant (GO signal)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Start release chime with a low swell and rain-muted tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_003",
+          "asset_name": "combo_up",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Short bright combo-up arpeggio, one note per multiplier step, dry mix above rain",
+          "duration_sec": 0.3,
+          "sample_rate": 48000,
+          "seed": 5373,
+          "trigger": "Combo multiplier increases by +0.5 (same frame as number jump)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Short bright combo-up arpeggio, one note per multiplier step, dry mix above rain",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_004",
+          "asset_name": "drift_break",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Drift break cue with two soft descending notes and a faint tire release tail",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5374,
+          "trigger": "Drift break (θ drops below 15° or throttle released)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Drift break cue with two soft descending notes and a faint tire release tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_005",
+          "asset_name": "collision_crash",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Heavy vehicle collision impact with metal crunch and glass tinkle over rain bed, no distortion",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5375,
+          "trigger": "Collision with wall/cargo box (same frame as sparks)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Heavy vehicle collision impact with metal crunch and glass tinkle over rain bed, no distortion",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_006",
+          "asset_name": "puddle_splash",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Tire puddle splash with water fan whoosh and fine droplet patter",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5376,
+          "trigger": "Entering puddle (same frame as water splash)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Tire puddle splash with water fan whoosh and fine droplet patter",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_007",
+          "asset_name": "handbrake_click",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Handbrake lever click with mechanical ratchet snap and soft rear-tire chirp",
+          "duration_sec": 0.3,
+          "sample_rate": 48000,
+          "seed": 5377,
+          "trigger": "Handbrake pressed (same frame as white smoke)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Handbrake lever click with mechanical ratchet snap and soft rear-tire chirp",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_008",
+          "asset_name": "victory_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Victory sting with warm chords and a proud short fanfare over soft rain tail",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5378,
+          "trigger": "V01 Target met settlement (Victory imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Victory sting with warm chords and a proud short fanfare over soft rain tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_009",
+          "asset_name": "defeat_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Defeat sting with muted low strings and a slow rain-heavy fade",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5379,
+          "trigger": "V02 Target not met settlement (Failure imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Defeat sting with muted low strings and a slow rain-heavy fade",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_010",
+          "asset_name": "rain_night_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless steady night rain on concrete ambience with distant port machinery hum, no voices or music",
+          "duration_sec": 14,
+          "sample_rate": 48000,
+          "seed": 5380,
+          "trigger": "Full-cycle ambient loop (mute on pause, fade out on settlement)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless steady night rain on concrete ambience with distant port machinery hum, no voices or music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_011": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_011",
+          "asset_name": "drift_engine",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless rear-drive coupe engine loop at mid load suitable for runtime pitch modulation by speed and throttle, no manufacturer identity",
+          "duration_sec": 8,
+          "sample_rate": 48000,
+          "seed": 5381,
+          "trigger": "Driving loop throughout (pitch varies with speed)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless rear-drive coupe engine loop at mid load suitable for runtime pitch modulation by speed and throttle, no manufacturer identity",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G037_sfx_012": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G037_night_drift_yard",
+          "task_id": "G037_sfx_012",
+          "asset_name": "tire_skid_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless wet tire skid loop with rubber squeal layers suitable for runtime intensity modulation by slip angle",
+          "duration_sec": 6,
+          "sample_rate": 48000,
+          "seed": 5382,
+          "trigger": "Loop during drift initiation (intensity varies with θ; ends on drift break)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+        "general_requirement_sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless wet tire skid loop with rubber squeal layers suitable for runtime intensity modulation by slip angle",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G037_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G037_scene_001",
+      "game_id": "G037_night_drift_yard",
+      "sources_sha256": "492cf11b832dfa6b3da0cd4cae2ed25c96dae4df6e82ed9c912c2c752dbcfcc3",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "Scene clearly presents as another location, or lacks the enclosed industrial cargo yard spatial characteristics.",
+              "id": "R01",
+              "pass_criterion": "Six views allow identification of a cargo yard space composed of industrial freight facilities with perimeter enclosure relationships.",
+              "requirement": "Scene identity is an enclosed industrial cargo yard.",
+              "sources": [
+                {
+                  "quote": "Enclosed industrial freight yard",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Insufficient view coverage, unable to confirm site identity or perimeter enclosure relationships."
+            },
+            {
+              "fail_criterion": "Scene clearly presents a daytime environment, contrary to the night requirement.",
+              "id": "R02",
+              "pass_criterion": "The relationship between scene lighting/darkness and artificial lighting clearly conveys a night state.",
+              "requirement": "The scene presents a nighttime environment.",
+              "sources": [
+                {
+                  "quote": "at night",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background or lighting conditions cannot distinguish whether the scene is designed as night or merely dim due to rendering exposure."
+            },
+            {
+              "fail_criterion": "Environment is fully visible, but there are no signs of rainfall, only wet ground or stationary puddles.",
+              "id": "R03",
+              "pass_criterion": "Rain streaks or other clear indications of ongoing rainfall are visible in static frames, forming a continuous rain atmosphere.",
+              "requirement": "Scene has visible manifestations of ongoing rainfall.",
+              "sources": [
+                {
+                  "quote": "in steady rain",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rain streaks are unidentifiable due to resolution, background contrast, or occlusion; static frames cannot confirm the temporal continuity of rainfall."
+            },
+            {
+              "fail_criterion": "Main site surface is clearly not concrete, or appears dry and non-reflective.",
+              "id": "R04",
+              "pass_criterion": "Main ground is identifiable as concrete and presents a wet surface with environmental or light reflections.",
+              "requirement": "Site ground is wet, reflective concrete.",
+              "sources": [
+                {
+                  "quote": "wet reflective concrete ground",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The ground is occluded, too dark, or lacks discernible lighting, making it impossible to confirm material and wet reflective characteristics."
+            },
+            {
+              "fail_criterion": "The number of streetlights in the fully visible scene is not 8, or the streetlights clearly lack elevated forms, the warm orange-yellow glow of sodium lamps, and ground light pools.",
+              "id": "R05",
+              "pass_criterion": "Deduplication across six views identifies 8 elevated streetlights with warm orange-yellow sodium lamp lighting, forming discernible light pools on the ground.",
+              "requirement": "Configure 8 elevated sodium lamps to form light pools.",
+              "sources": [
+                {
+                  "quote": "8 tall sodium lamps cutting light pools",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Sodium lamp orange-yellow #F0B24A",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Streetlights are occluded, preventing accurate deduplication and counting, or rendered lighting is insufficient to determine lamp color and light pools."
+            },
+            {
+              "fail_criterion": "Visible perimeter walls lack corrugated iron sheet characteristics, or the walls are not arranged as the site perimeter.",
+              "id": "R06",
+              "pass_criterion": "Perimeter walls have discernible corrugated or profiled iron sheet surfaces and are arranged along the edge of the freight yard.",
+              "requirement": "The freight yard perimeter uses corrugated iron sheet fencing.",
+              "sources": [
+                {
+                  "quote": "corrugated perimeter walls",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "The iron sheet fence serves as a hard boundary.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The wall surface is too distant, too dark, or occluded, making it impossible to judge the corrugated surface and perimeter arrangement."
+            },
+            {
+              "fail_criterion": "There are no freight containers, or containers are displayed independently without participating in spatial organization within the site.",
+              "id": "R07",
+              "pass_criterion": "Freight containers are visibly scattered within the site, with their positions helping to define the drifting activity space.",
+              "requirement": "Scattered freight containers organize the drifting area.",
+              "sources": [
+                {
+                  "quote": "scattered cargo containers and tire bundles shaping a 150 by 100 meter drift area",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Site layout coverage is insufficient to determine container identity or their relationship to the activity space."
+            },
+            {
+              "fail_criterion": "There are no groups of tires within the site, or tires are displayed detached from the site without participating in spatial organization.",
+              "id": "R08",
+              "pass_criterion": "Groups of tires are discernible within the site, with their arrangement helping to define the drifting activity space.",
+              "requirement": "Arrange tire groups to organize the drifting area.",
+              "sources": [
+                {
+                  "quote": "scattered cargo containers and tire bundles shaping a 150 by 100 meter drift area",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Tires are occluded or too small to determine if grouped tires exist and their layout function."
+            },
+            {
+              "fail_criterion": "When the ground is fully visible, the number of discernible puddles is not 3, or the water clearly appears as deep pools rather than shallow depressions.",
+              "id": "R09",
+              "pass_criterion": "Deduplication across views identifies 3 shallow water puddles, where the water surface forms a shallow accumulation relationship with the surrounding ground.",
+              "requirement": "The site contains 3 shallow water puddles.",
+              "sources": [
+                {
+                  "quote": "3 shallow puddles",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Insufficient ground coverage, confusing reflections, or occlusion prevent accurate distinction of puddle count and shallow depression morphology."
+            },
+            {
+              "fail_criterion": "The distant view is fully visible but lacks port cranes, or cranes appear only as near-field subjects without forming distant silhouettes.",
+              "id": "R10",
+              "pass_criterion": "Silhouettes of port cranes with discernible outlines are visible in the distance of the scene.",
+              "requirement": "The distant view includes silhouettes of port cranes.",
+              "sources": [
+                {
+                  "quote": "distant port cranes silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Fixed views do not cover the distant view, or the distance is too dark or occluded to discern crane outlines."
+            },
+            {
+              "fail_criterion": "The scene consists of disjointed object displays, or features lower-half text, collage panels, object lineups, or UI elements.",
+              "id": "R11",
+              "pass_criterion": "The image presents a coherent freight yard environmental space, without lower-half text, collage panels, object lineups, or UI elements.",
+              "requirement": "Deliver a coherent scene visual shell, not an object display or interface collage.",
+              "sources": [
+                {
+                  "quote": "visual shell only",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Scene: 1 unit; must generate a coherent playable space, without lower-half text, collage panels, object lineups, or UI.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The view covers only a local area, making it impossible to judge overall spatial coherence; actual playability is not determined from static images."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Six-view static renders lack reliable metric scales and cannot prove the actual physical dimensions of the site.",
+          "requirement": "The actual size of the drifting area is 150×100 meters.",
+          "sources": [
+            {
+              "quote": "150 by 100 meter drift area",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Puddle appearance and count can be checked, but actual radius or seed-driven position cannot be proven from static images.",
+          "requirement": "Puddle radius is 4 meters; layout of cargo boxes, streetlights, and puddles is frozen by the specified seed.",
+          "sources": [
+            {
+              "quote": "Cargo box obstacle arrangement, positions of 8 streetlights, and 3 puddles (radius 4 meters) are frozen by seed=1037",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Collision, trigger detection, scoring, and the program objects carrying them are not static visual attributes; this scene delivers only a visual shell and does not require game runtime logic.",
+          "requirement": "Wall collision boundaries, colliders, puddle detection volumes, and scoring samplers are implemented by engine program objects; the scene graph does not carry detection logic.",
+          "sources": [
+            {
+              "quote": "Surrounding walls serve as collision boundaries; colliders, puddle detection volumes, and scoring samplers are constructed by engine program objects, and the scene graph does not carry detection logic.",
+              "source": "task_json"
+            },
+            {
+              "quote": "visual shell only",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static renders can only verify the visible manifestation of rain, not its continuous operation or temporal stability of the rain state.",
+          "requirement": "Continuous stable rainfall.",
+          "sources": [
+            {
+              "quote": "in steady rain",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static images cannot prove creation source or originality of all elements; verification requires source and rights records.",
+          "requirement": "The site and art are original, not using names, sites, or brand identifiers from commercial works.",
+          "sources": [
+            {
+              "quote": "All names, sites, vehicles, copy, and art in this work must be original, not using any names, vehicles, tracks, or brand identifiers from commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        "The task JSON seed is 4371, while layout_constraints states the layout is frozen by seed=1037, and general requirement also specifies fixed_seed=1037. The values differ, and responsibilities for generation seed versus layout seed are not clearly distinguished; no visual layout criteria are set based on this, and seed/layout consistency is left for non-image verification."
+      ]
+    },
+    "G037_night_drift_yard_obj_008": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G037_night_drift_yard_obj_008",
+      "game_id": "G037_night_drift_yard",
+      "sources_sha256": "accee0e7a60fa61b4a3b4c4ae372cb03ed3599751d1be621e3d735cfab8e98bc",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The subject appears as obvious thick solid blocks, deep water pools, or significantly undulating water bodies, lacking shallow, decal-like planar morphology.",
+              "id": "R01",
+              "pass_criterion": "The subject is identifiable as a shallow rainwater puddle, appearing as a thin water layer in side view, with an overall decal-like flat morphology.",
+              "requirement": "Puddles should appear as shallow, decal-like planar water bodies.",
+              "sources": [
+                {
+                  "quote": "Shallow rain puddle plane",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "flat decal-like mesh",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The water surface or side is unclear, preventing confirmation of puddle identity and shallow planar morphology."
+            },
+            {
+              "fail_criterion": "Visible outer edges cut off directly, lacking soft attenuation transitions.",
+              "id": "R02",
+              "pass_criterion": "The water surface fades softly toward the outer edge, with discernible attenuation transitions at the boundary.",
+              "requirement": "Puddle edges should fade softly.",
+              "sources": [
+                {
+                  "quote": "soft edge falloff",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Outer edges are clipped, occluded, or blended with the background, making fade effects indiscernible."
+            },
+            {
+              "fail_criterion": "In areas with clear background contrast, the water surface appears as a completely opaque solid surface.",
+              "id": "R03",
+              "pass_criterion": "The water layer itself is discernible, while background or bottom information is visible through the semi-transparent effect of the water surface.",
+              "requirement": "The water surface should exhibit a semi-transparent effect.",
+              "sources": [
+                {
+                  "quote": "translucent dark water surface",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Semi-transparent water surface patch",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Lack of discernible bottom or background contrast prevents distinguishing between semi-transparent and opaque appearances."
+            },
+            {
+              "fail_criterion": "The discernible base color of the water surface is overall bright, violating the dark water surface requirement.",
+              "id": "R04",
+              "pass_criterion": "The water surface body is overall dark-toned, and local light reflections do not alter its dark base tone.",
+              "requirement": "The water surface body should be dark.",
+              "sources": [
+                {
+                  "quote": "dark water surface",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or large-area reflections obscure the base color, making it impossible to judge the inherent brightness of the water surface."
+            },
+            {
+              "fail_criterion": "The water surface is clearly visible but lacks orange light reflections, or reflections are so strong they dominate the entire surface, violating the weak reflection requirement.",
+              "id": "R05",
+              "pass_criterion": "The water surface has a specular reflection feel, with faint orange light reflections visible.",
+              "requirement": "The water surface should present faint orange light reflections.",
+              "sources": [
+                {
+                  "quote": "faint orange lamp reflections",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Puddle mirror",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Rendering does not provide discernible reflection conditions, or the surface is too dark or overexposed to confirm reflection color and intensity."
+            },
+            {
+              "fail_criterion": "Visible modeling mainly exhibits complex, continuously smooth curved surfaces, clearly violating the low-poly planar faceted style.",
+              "id": "R06",
+              "pass_criterion": "Visible modeling uses simplified planes or faceted expressions, overall conforming to low-poly style; this does not infer actual triangle count.",
+              "requirement": "Adopt a low-poly, planar faceted visual style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The water surface is too dark, too small, or obscured by reflections, making geometric surface style indiscernible."
+            },
+            {
+              "fail_criterion": "The outer contour shows obvious messy spikes, stray fragments, or broken boundaries, destroying overall shape clarity.",
+              "id": "R07",
+              "pass_criterion": "The overall shape of the puddle is simple and discernible, with clear outer edge direction; soft fading itself is not considered a contour defect.",
+              "requirement": "Puddles should have clean, clear contours.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The overall contour is clipped, occluded, or indiscernible from the background."
+            },
+            {
+              "fail_criterion": "The water surface features clearly discernible fine textures, small undulations, or other detailed surface engravings.",
+              "id": "R08",
+              "pass_criterion": "The water surface maintains a generalized representation without discernible fine surface details; required reflections and edge fading are not considered violating details.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image clarity or visible surface area is insufficient to determine the presence of fine surface details."
+            },
+            {
+              "fail_criterion": "Multiple independent puddles are presented, or independent props such as streetlights and cargo boxes are combined into scene assets.",
+              "id": "R09",
+              "pass_criterion": "Six views jointly present a single independent puddle object; light reflections on the water surface do not count as extra objects.",
+              "requirement": "This task delivers only one puddle object.",
+              "sources": [
+                {
+                  "quote": "Only one object is allowed per item; combinations must be split into separate tasks.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Clipping or occlusion makes the number of independent objects indeterminable."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static renders lack reliable world unit scales and cannot prove the absolute metric radius of the area; detection volume dimensions also need verification during scene integration.",
+          "requirement": "The puddle corresponds to an area with a 4-meter radius.",
+          "sources": [
+            {
+              "quote": "for a 4 meter radius zone",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Puddle detection volume radius 4 meters (seed frozen), boundary sampling can be verified",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view appearance cannot prove the coordinate axis convention used in asset files; asset transforms or project data need checking.",
+          "requirement": "The asset uses Y-axis up.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Pivot position is not directly shown in ordinary static renders; asset origin or transform data needs checking.",
+          "requirement": "Pivot is located at the center.",
+          "sources": [
+            {
+              "quote": "pivot at center",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six views can only evaluate low-poly appearance, not read triangle count or prove minimization; the original text also provides no numerical threshold.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "This is a scene integration and runtime mechanism requirement, needing trigger volumes, physics parameters, and dynamic event verification; it cannot require the static puddle model to prove this alone.",
+          "requirement": "After scene integration, driving into the puddle changes grip and triggers splashes, and grip restores upon exiting.",
+          "sources": [
+            {
+              "quote": "Grip in puddle 0.7→0.55 (restores upon exit), water splashes",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Static appearance cannot prove art source and original authorization; creation records or source materials need verification.",
+          "requirement": "Art must be original and comply with usage restrictions for commercial work names and brand identifiers.",
+          "sources": [
+            {
+              "quote": "All names, sites, vehicles, copy, and art in this work must be original, not using any names, vehicles, tracks, or brand identifiers from commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G037_night_drift_yard_obj_009": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G037_night_drift_yard_obj_009",
+      "game_id": "G037_night_drift_yard",
+      "sources_sha256": "a9595798e0ff6d7ff353cb1dcde49e0b03e8cfcabb07eb6e7cdfc7e9fff16233",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The subject clearly belongs to another prop category, or lacks a scoreboard frame.",
+              "id": "R01",
+              "pass_criterion": "The subject is identifiable as a scoreboard frame used beside a freight yard track; accompanying track scenes are not required.",
+              "requirement": "The asset has the identity of a freight yard scoreboard frame.",
+              "sources": [
+                {
+                  "quote": "yard scoreboard frame",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "trackside prop",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The subject is out of frame, occluded, or view information is insufficient to identify the prop category and frame."
+            },
+            {
+              "fail_criterion": "The structure clearly relies on wall hanging or external object support, not presenting a self-standing construction.",
+              "id": "R02",
+              "pass_criterion": "Self-supported landing is visible, with the overall structure being independently placed and self-standing.",
+              "requirement": "The scoreboard adopts a self-standing structure.",
+              "sources": [
+                {
+                  "quote": "Freestanding",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The landing support area is not visible, making it impossible to judge if it is a self-standing structure; actual stability is not inferred from images."
+            },
+            {
+              "fail_criterion": "The frame and panel installation areas are clearly visible, but panels are missing.",
+              "id": "R03",
+              "pass_criterion": "Discernible panel components are present on the frame.",
+              "requirement": "The scoreboard includes panels.",
+              "sources": [
+                {
+                  "quote": "blank magnetic panels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The panel area is occluded or indistinguishable from the frame."
+            },
+            {
+              "fail_criterion": "The board surface for displaying runtime numbers already has preset numbers, text, or patterns.",
+              "id": "R04",
+              "pass_criterion": "The board surface for number display remains blank.",
+              "requirement": "The number display surface remains blank.",
+              "sources": [
+                {
+                  "quote": "blank magnetic panels",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "blank surfaces for runtime numbers",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The display surface is not visible, or clarity is insufficient to determine the presence of preset content."
+            },
+            {
+              "fail_criterion": "The relevant structure is fully visible, but there is no chalk holder slot.",
+              "id": "R05",
+              "pass_criterion": "The scoreboard has identifiable slot components for holding chalk.",
+              "requirement": "The scoreboard is equipped with a chalk holder slot.",
+              "sources": [
+                {
+                  "quote": "chalk tray",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The area where the slot might be located is obscured, or its construction cannot be identified."
+            },
+            {
+              "fail_criterion": "When the material can be clearly judged, it does not have the appearance of weathered steel, or the steel parts are completely in a brand-new state.",
+              "id": "R06",
+              "pass_criterion": "Visible parts present the material appearance of weathered steel; weathering effects may be handled in a generalized manner.",
+              "requirement": "The asset contains visual representations of weathered steel.",
+              "sources": [
+                {
+                  "quote": "weathered steel",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, occlusion, or clarity make it impossible to judge the appearance and weathering state of the steel."
+            },
+            {
+              "fail_criterion": "All material parts are clearly visible, but there is no identifiable plastic appearance.",
+              "id": "R07",
+              "pass_criterion": "The asset has parts identifiable as plastic material.",
+              "requirement": "The asset contains visual representations of plastic material.",
+              "sources": [
+                {
+                  "quote": "plastic",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering information is insufficient to distinguish plastic from other materials."
+            },
+            {
+              "fail_criterion": "Multiple independent scoreboards appear, or other independent props are displayed side by side additionally.",
+              "id": "R08",
+              "pass_criterion": "Only one complete scoreboard prop is presented; the frame, panel, and slot are components of this prop.",
+              "requirement": "The delivered content is a single scoreboard object.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Only one object is allowed per item",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Composition cropping or occlusion makes it impossible to confirm the number of complete objects."
+            },
+            {
+              "fail_criterion": "The overall design obviously adopts a complex and delicate modeling language, lacking the simplified form characteristics of low-poly style.",
+              "id": "R09",
+              "pass_criterion": "The overall modeling presents a simplified, blocky low-poly style.",
+              "requirement": "Adopts low-poly design style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The view is too small or the form is obscured, making it impossible to judge the overall modeling style; actual polygon count is not determined by the image."
+            },
+            {
+              "fail_criterion": "Modeling areas that should be faceted obviously use continuous smooth surfaces for expression, without reflecting flat cut faces.",
+              "id": "R10",
+              "pass_criterion": "Visible surfaces express forms with flat, identifiable cut faces.",
+              "requirement": "Surfaces use flat faceting for expression.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Insufficient lighting or resolution makes it impossible to distinguish between flat cut faces and continuous curved surfaces."
+            },
+            {
+              "fail_criterion": "The outer contour is obviously fragmented due to scattered protrusions or redundant decorations, making the main form relationships difficult to identify.",
+              "id": "R11",
+              "pass_criterion": "The outer contour is concise, and the form relationships of the frame and supports are clear.",
+              "requirement": "Maintain a simple and clear contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The object cannot be separated from the background, or the outer contour is obscured or cropped."
+            },
+            {
+              "fail_criterion": "The surface features clearly identifiable fine engraved lines, tiny patterns, or other fine surface details.",
+              "id": "R12",
+              "pass_criterion": "The surface remains generalized and does not contain fine surface details; weathered materials do not rely on dense tiny textures for expression.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Surface clarity is insufficient to determine whether fine details exist."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static rendering can only confirm the panel's appearance and cannot prove that the panel has real magnetic properties or magnetic attraction capability.",
+          "requirement": "The panel has magnetic properties.",
+          "sources": [
+            {
+              "quote": "magnetic panels",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed six-view angles do not directly prove the coordinate axis convention of the model file; model coordinates or export settings need to be checked.",
+          "requirement": "The model uses the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Images cannot prove the actual triangle count, nor can they prove that the polygon count has been minimized; visible low-poly style has been listed separately for inspection.",
+          "requirement": "Minimize triangle count as much as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static rendering can check the blank space on the board surface, but cannot prove the docking purpose for runtime number coverage or display; this does not require the prop to undertake HUD or scoring logic.",
+          "requirement": "Blank surfaces are reserved for runtime numbers.",
+          "sources": [
+            {
+              "quote": "blank surfaces for runtime numbers",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed six-view angles cannot prove the creative source of the art design; creation process or source records need to be verified.",
+          "requirement": "The asset art must be original.",
+          "sources": [
+            {
+              "quote": "All names, venues, vehicles, copy, and art in this work must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G037_night_drift_yard",
+    "source": {
+      "path": "test_data/eval_data/init_game/G037_night_drift_yard/general_requirement.txt",
+      "sha256": "821a925af4234cb6be4452b8c6d4408c099d9c14fd08e45b7b4ab5afb34f13e1"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creative Baseline [W01–W08]\n- W01 World and Era Background: The rainy season in the port city of \"Gray Tide City\"—the independent tuning shop \"Night Gull Workshop\" rents an idle container freight yard every stormy night for closed drift tuning tests; the wet and slippery ground on rainy nights is their natural tuning platform.\n- W02 Scene Location: Gray Tide City Freight Yard No. 7—a 150×100 meter enclosed field, where containers and tire barriers are staggered to outline the drift zone, 8 elevated streetlights cut out pools of light, and 3 puddles reflect the lights; corrugated iron walls serve as hard boundaries.\n- W03 Player Identity and Current Mission Motivation: The player is a tuning driver for Night Gull Workshop, driving a rear-wheel-drive drift coupe to achieve a tuning report of over 5000 points in a 90-second closed test.\n- W04 Cost of Failure and Ending Expression: Failure to meet standards = \"Tuning Failed\"—workshop awning lights go out (C03 Failure Imagery); Meeting standards = workshop lights fully on, new record written on the whiteboard (C03 Victory Imagery).\n- W05 Narrative Source: Drift car = rear-wheel-drive coupe made by Night Gull Workshop; Cargo containers/tire barriers = leftover freight materials from the yard; Streetlights = elevated sodium lamps at the port; Puddles = low-lying areas with poor drainage. All original, no naming from commercial works.\n- W06 Visual Style and Color/Material: Rainy night industrial style; Main colors = Iron Blue #2E3A43, Sodium Lamp Orange-Yellow #F0B24A, Water Film Reflection Cyan #4B7C8C, Warning Orange #E4762C; Materials are wet concrete, rusted containers, puddle mirrors, and tire rubber.\n- W07 Environmental Atmosphere and Sound Language: Continuous rain and distant port machinery hum as the base; Sound effect language = engine, tire friction, water splashes, collisions, combo hints (F06 Freeze List); Mixing priority: Countdown/Settlement > Combo Hints > Collisions > Tires > Engine > Rain Environment.\n- W08 Storytelling Method: C01 Opening explains the rainy night test mission → During the process, combo banners and tire track water mist carry the tuning progression → C03 Settlement dual imagery conclusion; Narrative serves only as packaging and does not change values.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: Rainy night industrial style; Main colors = Iron Blue #2E3A43, Sodium Lamp Orange-Yellow #F0B24A, Water Film Reflection Cyan #4B7C8C, Warning Orange #E4762C; Materials are wet concrete, rusted containers, puddle mirrors, and tire rubber.",
+    "palette_hex": [
+      "#2E3A43",
+      "#F0B24A",
+      "#4B7C8C",
+      "#E4762C"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

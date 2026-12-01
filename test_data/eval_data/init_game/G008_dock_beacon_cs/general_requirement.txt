@@ -1,0 +1,997 @@
+# "Beacon Recapture at Stormy Dock" | Complete Design Document for Team Tactical FPS
+
+```yaml
+case_id: G008
+base_case_id: G008
+title: Beacon Recapture at Stormy Dock
+category: Shooter / Tactical
+tier: L-Regular
+engine: ue5
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 2
+fixed_seed: 1008
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: benchmark/test_case/CS_versus.md   # Source field only (provenance): This spec has fully migrated mechanism content, body does not depend on this file
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## Source, Version, and Tier Description (Migration Statement)
+
+- **Version**: mechanics-v3 (2026-10-11 completeness revision: added world settings W01–W08, presentation feedback F01–F10, cutscene videos C01–C04, positive scope lists N01–N06, and reference image binding A01–A04; froze all original DRAFT_FOR_CALIBRATION values; historical L-Stress positioning and RTS alignment principles migrated to Appendix A, no longer serving as acceptance basis in the body). Running engine: **Unreal Engine 5** — Reason for choice: Turn-based team tactical FPS hit chain, acoustic information, and stormy atmosphere rely on mature FPS templates and high-quality particle/audio systems, target platform Windows 64-bit desktop build; Camera: First-person (sniper scope includes breathing sway); Input: Dual-end keyboard and mouse; Build launch: Directly run after UE5 packages Windows build, or load via private room service.
+- **This file is a complete design document ready for game generation models**: The body is fully migrated from the mechanism source `benchmark/test_case/CS_versus.md` (851 lines, team tactical FPS design draft), requirement coverage is equivalent to the original design document, with no mechanisms, operators, weapons, economy, objectives, synchronization, or validation rules deleted. The mechanism source serves only as a provenance record, not as a substitute for the body; any discrepancies between the two shall be governed by this file and explicitly recorded.
+- **Tier Statement**: The frozen tier for this problem is **L-Regular** (primary complexity source = cross-phase consequences across rounds/sides K01/K02, real-time chains and multi-player concurrency retained as additional complexity sources). The source draft was designed with an L-Stress positioning; historical positioning, RTS alignment principles, and three-problem orthogonality discussions have been fully migrated to Appendix A for source tracing only, not constituting acceptance requirements for this document (if there are tier statements in the body, this YAML header prevails).
+- **Independent Oracle Statement**: Body §2.1 Hit and Damage Formula (Body Part × Material × Penetration × Distance Table), §2.2 EHP, §4.4 Round Economy Value Table, §6.5 TTK Validation Table, and §12.1 Economic Validation constitute independent verifiable oracle examples for all formula-based requirements.
+- **Cross-Phase Consequence Statement**: K01 Buy→Equip→Combat→Round Settlement Economic Inheritance Chain; K02 Side-Swap Inheritance→Final Settlement Chain (see Cross-Phase Consequence Table at the end).
+- **Dual-End Protocol**: Two teams of 3 characters each, two real clients each control 1 operator, the remaining 4 slots are controlled by deterministic AI (consistent with source draft §0.1; the seed card statement "2 real + 2 AI" is inconsistent with 3v3 slots, frozen in package as 2 real + 4 AI, discrepancy explicitly recorded). **Single-machine dual-client simulation is for development diagnosis and evidence pre-check only, and must not generate formal PASS for MULTIPLAYER_SESSION_SUCCESS_RATE / PEER_STATE_CONSISTENCY_DIFF / PROG_COMPETITIVE_BALANCE** — only real dual-end sessions count.
+- Originality boundary: Do not copy maps, characters, UI, art, or audio from any commercial works; factions and operators are original functional classification settings. Existence of the document does not equal gameplay completion.
+- Reference images: This test case binds four reference images (attacker_operator.jpg, defender_operator.jpg, data_core.jpg, ref_scene_dock_sketch.png), binding purposes see §17 Reference Image Binding [A01–A04]; other visual requirements are frozen by original descriptions in this file.
+- Rule priority: Body §10 Complexity Fairness Red Lines and §12 Validation Standards > Mechanism Chapters > Value Tables > Example Estimates; statements conflicting with §12 are governed by §12.
+
+(Below is the fully migrated body; source draft title and version introduction are replaced by this header)
+
+## 0. Tier and Historical Positioning Statement
+
+This problem is an **L-Regular** tier team tactical FPS: primary complexity source is cross-phase consequences across rounds/sides (K01/K02), with real-time event chains and multi-player concurrency as additional complexity sources. See **Appendix A** for alignment principles with the source draft and `RTS_versus.md` and three-problem orthogonality discussion (migration record only, not constituting acceptance requirements).
+
+### 0.1 Delivery Budget (Frozen)
+
+- At least **12 optional tactical operator prototypes**, each with independent reconnaissance, area control, breach, or support mechanisms;
+- One multi-zone map, containing 3 objective points, at least 5 enterable areas, destructible/penetrable materials, and multiple attack/defense routes;
+- Two teams of 3 characters each: two real clients each control one character, remaining characters controlled by deterministic AI;
+- At least 6 cross-system links: Purchase → Equip → Move/Recon → Shoot → Hit/Damage → Death/Spectate → Objective Settlement → Economic Change;
+- At least 4 effective strategies: Hard push, default map control, flank, induce rotation/save economy;
+- At least 5 rounds, with at least one side swap;
+- At least 6 weapon categories, 4 tactical equipment categories, and logic for armor/penetration/ammo and reloading;
+- All key events must have replayable or verifiable evidence; relying solely on "looks like a hit" in screen recordings is not acceptable;
+- A full logical match is recommended to last 10–18 minutes; the benchmark run slice is 6–10 minutes, using fixed bot behavior and accelerated round pacing (see 0.2 for the frozen slice scope).
+
+### 0.2 Slice and Balance Scope (Frozen)
+
+**Core Axis (Unique)**: **Sequential determinism** of the real-time event chain —
+`Input → Movement/Line of Sight → Hit (Body Part × Material × Penetration × Distance) → Damage/Death → Information (Sound/Vision) → Objective State → Round Economy → Side Swap Inheritance`.
+If any link in the chain is missing or the order drifts, the slice fails; all mechanisms required for testing in the slice must fall on this chain. Mechanisms not on the chain are downgraded to existence requirements outside the slice.
+
+**Mechanism-to-Axis Mapping (Traceable source for required test mechanisms to prevent scenarios from degrading into "just pick a runnable segment")**
+
+| Chain Segment | Hosted Mechanisms (Source) |
+|---|---|
+| Input/Movement | Movement speed, accuracy, and sound state (2.5) |
+| Hit | Raycasting, body part multipliers, material penetration, distance falloff (2.1 / 2.4) |
+| Damage | Proportional damage reduction, flat-value shields (2.1 / 2.6) |
+| Death | Downed window, rescue, spectating (5.3 O07 / 8.2) |
+| Information | Acoustic radius, three-state vision, decoys/camouflage (3.4 / 7.2 / 7.3) |
+| Objective | Plant/defuse/interrupt, interface overload (3.2 / 5.3 O09) |
+| Economy | Funding table, decision points, loss streak compensation (4.4 / 4.5) |
+| Round/Side Swap | Round win/loss, side swap inheritance, overtime (3.3 / 4.4) |
+
+**Slice Frozen Scope (The 6–10 minutes from 0.1 are narrowed down to a fixed value here)**
+
+- Slice = **One complete 5-round match** (Rule 3.3), with logic acceleration ×1.5, lasting ≈ 7~8 minutes total;
+- Fixed bot scripts must drive the score to ≥4 rounds (ensuring side swaps and economy inheritance are triggered), and include ≥1 occurrence each of save rounds, half-buy rounds, full-buy rounds, planting, defusing, or interrupting;
+- **Mandatory Operator Group for Slice (8/12)**: O01 Breacher, O02 Scout, O04 Flash Assault, O05 Anchor Engineer, O06 Decoy Specialist, O07 Medical Support, O09 Counter-Electronics Specialist, O12 Command Support — covering all four threat layers in 5.2, with ≥5 rows of the 11-counter matrix closable within the group;
+- The remaining 4 operators (O03 / O08 / O10 / O11) are **existence requirements**: their mechanism fields (charge/CD/counter) must be independently triggerable by fixed commands, with a quota count of 0; they must not silently pass as "not implemented";
+- Each of the 8 chain segments must occur observably ≥1 time within the slice; if any is missing, the slice cannot be marked as complete.
+
+**Slice Resource Quota (Six mutually exclusive categories: Personnel/Objects/Scenery/Actions/Audio/Visuals, counting only entities covered by the slice)**
+
+| Category | Count | Composition |
+|---|---:|---|
+| Personnel | 8 | Mandatory operator group for slice |
+| Objects | 20 | 6 weapons, 4 tactical equipment, 2 armor types, silencer, data core, destructible door, 2 penetration material types, 3 anchor devices |
+| Scenery | 2 | 1 seven-zone map (3.1) + special acoustic handling for flank routes |
+| Actions | 26 | 8 operators × 2 abilities, movement tri-state, reload/deploy/sprint, plant/defuse/pickup, device and decoy behaviors |
+| Audio | 8 | Footsteps, 3 gunshot calibers (light/heavy/sniper), reload, plant/defuse, alarm, decoy sounds |
+| Visuals | 0 | — |
+
+**Total ≈ 64 (Calibration bandwidth ±10; the remaining 4 operators in the roster are not counted)**
+
+**Frozen Balance Constraints (Constraint groups for numerical balance tested in every problem, all traceable to this document)**
+
+1. All five economic decision points in 4.5 hold (save/half-buy/force-buy/full-buy/comeback red line);
+2. TTK values in the full table in 6.5 hold, and TTK increases monotonically with armor tiers; sniper headshots are always one-hit kills, body shots are always two-hit kills;
+3. No single optimal weapon exists across the six weapon niche checks in 6.6;
+4. All five state/information timing checks in 12.2 hold.
+Constraint bandwidth: Any row deviating by ±20% in TTK is judged as a constraint failure.
+
+**Closing Red Lines (Added on top of §10)**
+
+- Cost savings by deleting chain segments are not allowed: deleting any of body part, material, penetration, distance, or information = cutting the axis, not reducing specs;
+- Reconnaissance/decoy/camouflage abilities must be distinguishable from real information sources in log fields (7.3 three-state requirement);
+- Chain segments that do not occur within the slice must not be counted towards completion under the name of "fully implemented".
+
+---
+
+## 1. Generation Goals and Boundaries
+
+Generate a 3v3 round-based team tactical FPS:
+
+- Two real clients each control one operator; the third operator on each team is controlled by deterministic AI;
+- Attackers win by planting the objective or completing data theft; defenders win by eliminating attackers, defusing, or running down the clock;
+- A match consists of at least 5 rounds, with sides swapping after the third round;
+- After a single round ends, dead characters cannot revive in that round and reset in the next round;
+- The buy phase allows purchasing weapons, armor, and tactical equipment;
+- Objectives A/B/C can all serve as the main objective, but only one is active per round;
+- The map must support at least two approach routes and one high-risk flank route;
+- Objectives, bomb/data core, kills, economy, and round results must be visible at runtime.
+
+### 1.1 Delivery Scope Definition (Positive)
+
+This round's acceptance delivers according to the following scope: 3v3 slots (2 real clients + 4 deterministic AIs), one frozen multi-zone map, six weapon categories and four tactical equipment categories, full implementation of the 12-operator roster (triggerable independently by fixed probes, with O03/O08/O10/O11 triggered as existence requirements); matchmaking, accounts, leaderboards, voice chat, anti-cheat, and social systems are free additions for generation and do not enter the acceptance denominator (carried by N06).
+
+---
+
+## 2. Numerical Scope [G01–G06]
+
+### 2.1 Hits and Damage [G01]
+
+Adopt the proportional damage reduction principle from `RTS_versus.md` as the armor basis:
+
+```text
+Actual Damage = Weapon Base Damage × Hit Body Part Multiplier × Penetration Multiplier × 100 / (100 + Armor)
+```
+
+Initial location coefficients:
+
+| Body Part | Multiplier |
+|---|---:|
+| Head | 2.0 |
+| Torso/Abdomen | 1.0 |
+| Limbs | 0.7 |
+
+Rules:
+
+- Hit points must come from real raycasting/ballistics or engine collision results;
+- Directly judging a hit based on "crosshair touching enemy" is not allowed;
+- Penetration materials must have thickness, penetration counts, and damage falloff;
+- Explosive damage falls off with distance and records occlusion;
+- True damage/special skills must explicitly specify which layer of the formula they bypass;
+- All damage events must include shooter, target, weapon, body part, material, distance, and final damage.
+
+### 2.2 Survivability and EHP [G02]
+
+```text
+Base EHP = Health Points × (100 + Armor) / 100
+```
+
+Headshots, explosions, penetration, and shields cannot be simply converted into raw HP; they must be recorded separately in the test report:
+
+- Raw HP;
+- Armor type;
+- Head/body hit windows;
+- Shields or temporary protection;
+- Downed/rescue state;
+- Whether revival is allowed within the round.
+
+### 2.3 Time Scope [G03]
+
+- Single round preparation phase: 20 seconds;
+- Single round action phase: 120 seconds;
+- Plant objective: 5 seconds;
+- Defuse objective: 7 seconds;
+- Countdown after planting: 35 seconds;
+- Logic acceleration must synchronously accelerate round timing, bomb timing, and cooldowns, but must not change the order of hit judgments.
+
+### 2.4 Distance Falloff and Material Penetration [G04]
+
+Expand the "Penetration Multiplier" from 2.1 into a material table and add distance multipliers. Full damage calculation pipeline:
+
+```text
+Final Damage = Base Damage × Distance Multiplier × Penetration Falloff (multiplied per material layer) × Body Part Multiplier × 100 / (100 + Armor)
+```
+
+Distance attenuation bands (map maximum engagement distance approx. 60m):
+
+| Weapon | Full Damage Range | Falloff End Point | End Point Damage |
+|---|---:|---:|---:|
+| Pistol | 0–15m | 40m | 70% |
+| SMG | 0–8m | 30m | 55% |
+| Rifle | 0–25m | 60m | 70% |
+| Shotgun | 0–6m | 20m | 30% (pellet spread exits hitbox beyond this) |
+| Sniper Rifle | 0–40m | 80m | 85% |
+| LMG | 0–20m | 50m | 60% |
+
+Material Penetration Table:
+
+| Material | Equivalent Thickness | Falloff Per Layer | Max Penetration Layers |
+|---|---:|---:|---:|
+| Wood/Drywall | 20 | −15% | 3 |
+| Bulletproof Glass | 15 | −10% | 1 (becomes transparent after being penetrated) |
+| Thin Metal Plate | 30 | −25% | 2 |
+| Thin Concrete Wall | 60 | −40% | 1 |
+
+Weapon-specific penetration limits: Pistol 1 / SMG 1 / Rifle 2 / Shotgun 0 / Sniper Rifle 3 / LMG 2.
+Actual penetrable layers = min(weapon limit, allowed layers for each material on path); penetration falloff occurs before body part and armor calculations.
+
+### 2.5 Movement Speed, Accuracy, and Sound State [G05]
+
+Movement Speed = Operator Base (Table 6.1) + Weapon Modifier (additive):
+
+| Weapon | Speed Modifier |
+|---|---:|
+| Pistol | +0 |
+| SMG | +0.3 |
+| Shotgun | +0.1 |
+| Rifle | −0.2 |
+| Sniper Rifle | −0.3 |
+| LMG | −0.6 (movement speed is 0 when deployed) |
+
+| Movement State | Speed Multiplier | Footstep Sound |
+|---|---:|---|
+| Running | 100% | Yes |
+| Silent Walk | 55% | None |
+| Crouch Move | 50% | None |
+
+Moving Fire Spread Penalty: SMG ×1.1 / Pistol ×1.15 / Rifle ×1.4 / Shotgun (Pellets have natural spread, no additional calculation) / Sniper Rifle ×4 (Effectively prohibits moving sniping) / Undeployed LMG ×2.5. First shot spread while stationary and crouching is ×0.8.
+
+### 2.6 Temporary Buff Stacking Rules [G06]
+
+Shares the same origin as the "Multiplicative Stacking Ban" in `RTS_versus.md`. The TTK verification in 6.5 holds only when buffs do not compound multiplicatively:
+
+- At any given moment, an operator can have **at most one layer of white-value shield** (e.g., Blitz's Rush Shield); later applications overwrite earlier ones;
+- White-value shields absorb damage before HP and **benefit from armor reduction**—shields do not introduce a second damage formula;
+- At any given moment, there is at most one layer of movement speed bonus: sources from medics, skills, and equipment are mutually exclusive, taking the one with the largest absolute value;
+- Damage bonuses are always **additive percentages** (Hunter's Instinct +15% and Backstab +30% sum to +45%); multiplicative compounding is prohibited;
+- Burst states (Reloading, Deploying) only increase white values or modify spread; they do not change the damage formula.
+
+---
+
+## 3. Map, Objective, and Information Rules [L01–L04]
+
+### 3.1 Map Structure [L01]
+
+A fixed mixed indoor/outdoor map:
+
+- Attacker spawn zone;
+- Defender spawn zone;
+- Objective zones A/B/C;
+- Central connection zone;
+- Two main attack routes (left and right);
+- One high-risk flanking route;
+- At least two penetrable cover zones;
+- At least one destructible door/window/thin wall;
+- At least two zones that alter sound propagation or line of sight.
+
+### 3.2 Objective System [L02]
+
+| Objective | Type | Attacker Action | Defender Action |
+|---|---|---|---|
+| A/B/C Objective Sites | 1 randomly activated per round | Install data core and hold | Prevent installation or defuse |
+| Data Core | Portable Target Object | Carry, Place, Install | Kill Carrier, Pick Up, or Remove |
+| Backup Terminal | Low-probability alternative objective | 6-second continuous interaction | Interrupt interaction |
+
+- An objective can have only one true owner;
+- The objective drops to the ground upon the carrier's death;
+- Objective state must be consistent across all clients;
+- Installation, defusal, and interaction can be interrupted by damage or crowd control;
+- After the round ends, objectives and interaction progress must reset; no state from the previous round may leak.
+
+### 3.3 Round Victory Conditions [L03]
+
+Attackers win the round if any of the following conditions are met:
+
+1. Successfully install the objective and defenders fail to defuse it within the countdown;
+2. Eliminate all defenders while the objective is installed or defenders lose all paths to prevent it;
+3. Complete the Backup Terminal interaction.
+
+Defenders win the round if any of the following conditions are met:
+
+1. Round time expires and the objective is not installed;
+2. Defuse an installed objective;
+3. Eliminate all attackers and the objective has not been installed.
+
+Match victory: The first side to achieve 3 round wins wins the match; sides switch after the third round. If the total score is tied, enter overtime rounds, with both sides' economies reset to the frozen value.
+
+### 3.4 Map Timing and Acoustic Radius [L04]
+
+| Route | Running Time (Base 4.0 m/s) |
+|---|---:|
+| Attacker Spawn → A / B / C | 12s / 15s / 12s |
+| Defender Spawn → A / B / C | 9s / 11s / 9s |
+| A ↔ B, B ↔ C (Lateral Support) | 8s / 8s |
+| A ↔ C (Central Connection Zone) | 11s |
+| Flanking Route (No friendly observation points throughout) | 20s |
+
+Acoustic Radius (inaudible beyond radius; 50% attenuation per layer of impenetrable material):
+
+| Sound Source | Radius |
+|---|---:|
+| Running Footsteps | 24m |
+| Silent Walk / Crouch Move | Silent |
+| Reload | 10m |
+| Pistol / SMG (No Suppressor) | 60m |
+| Rifle / Shotgun / LMG | 80m |
+| Sniper Rifle | 120m |
+| Suppressed Weapons (Pistol/SMG compatible, +$200) | 25m |
+| Install / Defuse Objective | 30m |
+
+**Timing Implications** (Hard constraints for round design, all derivable from the table above):
+
+- Post-installation countdown 35s, defusal 7s → Defenders must start defusing no later than when 8s remain (Site Engineer is 5s, i.e., 6s remaining);
+- Lateral support 8s → Credible window for "Fake A, Real B" = Recon confirmation + Rotation ≈ 10~15s; stats for decoy-type operators are designed around this window;
+- Flanking 20s → Flanking decisions must be made as early as possible after the action phase begins; suppressors/silent walk equipment can reduce acoustic risk to zero but cannot shorten the time.
+
+---
+
+## 4. Purchase Economy and Equipment [E01–E06]
+
+### 4.1 Resources [E01]
+
+| Resource | Owner | Source | Usage |
+|---|---|---|---|
+| Round Funds | Individual | Round outcome, kills, install/defuse, loss streak compensation | Weapons, armor, tactical gear |
+| Team Intel | Team | Recon, objective interaction, successful defense | Purchase one-time team recon support |
+| Health/Armor | Individual | Reset at round start | Survival and damage absorption |
+| Ammo/Charge | Individual | Purchase or round resupply | Shooting and skills |
+
+### 4.2 Purchase Phase [E02]
+
+- Enter purchase phase at the start of each round;
+- At least 6 weapon categories: Pistols, SMGs, Rifles, Shotguns, Sniper Rifles, LMGs;
+- At least 4 tactical gear categories: Smoke, Flashbang, Frag Grenade, Recon Device;
+- At least 2 armor categories: Light Armor, Heavy Armor;
+- Each operator can carry at most 1 primary weapon, 1 secondary weapon, 2 tactical gears, and 1 special equipment;
+- Purchases, drops, pickups, ammo changes, and economic balance must be observable;
+- Equipment retention/loss after death is handled by fixed rules and must not change randomly;
+- There must be at least three meaningful economic decisions: Force Buy, Save, and Half-Buy.
+
+### 4.3 Economic Red Lines [E03]
+
+- Win streaks must not make it mathematically impossible for opponents to purchase indefinitely;
+- No single weapon can be optimal at all distances, against all armor types, and on all targets;
+- Sniper and explosive damage must incur costs in sound, visibility, price, or fire rate;
+- Economic rewards must be tied to round events, not automatically distributed based solely on game time;
+- All initial amounts, rewards, and prices are frozen values (Frozen on 2026-10-11; original DRAFT_FOR_CALIBRATION draft markers removed).
+
+### 4.4 Round Economic Values Table [E04]
+
+| Event | Funds |
+|---|---:|
+| Initial Funds | $4,000 |
+| Round Victory (Objective Explosion / Backup Terminal) | +$3,250 |
+| Round Victory (Elimination) | +$3,000 |
+| Round Victory (Defense Timeout) | +$2,700 |
+| Kill | +$300 (Killer) |
+| Install Objective | +$300 (Team) + $500 (Installer) |
+| Defuse Objective | +$800 (Defuser) |
+| Loss Streak Compensation | $1,400 + $500 × (Loss Streak Count − 1), Cap $3,400 |
+| Side Switch | Funds retained, loss streak count reset |
+| Overtime Round | Both sides reset to frozen value $4,000 |
+
+Price List:
+
+| Item | Price |
+|---|---:|
+| SMG | $1,200 |
+| Shotgun | $1,800 |
+| Rifle | $2,700 |
+| LMG | $3,500 |
+| Sniper Rifle | $4,750 |
+| Light Armor (Armor +25) | $650 |
+| Heavy Armor (Armor +50) | $1,400 |
+| Smoke / Frag Grenade | $300 |
+| Flashbang | $200 |
+| Recon Device | $400 |
+| Suppressor | $200 |
+
+### 4.5 Economic Decision Points [E05]
+
+| Decision | Mathematical Basis | Verification |
+|---|---|---|
+| Save | Loser's single-round income $1,400 < Half-buy price $1,850 | ✓ Saving in the first round of a loss streak is the only solution |
+| Half-Buy | SMG + Light Armor + Gear ≈ $1,850~$2,250; Two-loss streak cumulative $1,900~$3,300 | ✓ Half-buy round is valid |
+| Force Buy | Three-loss streak cumulative $2,400~$3,400 ≈ Base Rifle price $2,700 | ✓ All-in round is valid |
+| Full Buy | Rifle + Heavy Armor + Gear ≈ $4,600; Single win $3,000~$3,250 covers ~70% | ✓ One win allows full buy |
+| Comeback Red Line | Loss streak compensation cap $3,400 + Single win $3,000 = $6,400 ≥ $4,600 | ✓ No mathematically insurmountable deficit exists |
+
+### 4.6 Team Intel Values [E06]
+
+| Source | Intel |
+|---|---:|
+| Recon Device marks 1 moving enemy | +10 |
+| Complete / Interrupt one objective interaction | +20 |
+| Defender Round Victory (Successful Defense) | +30 |
+
+| Cost (all Command Support O12) | Cost |
+|---|---:|
+| Team-wide Alert | 40 |
+| Airdrop Supply | 100 |
+
+Initial Team Intelligence 100 (see Table 6.1). Intelligence cannot be transferred or converted into funds.
+
+---
+
+## 5. 12 Heterogeneous Tactical Operator Prototypes [O01–O12]
+
+> The 12 prototypes correspond to the heterogeneous faction pressure in `RTS_versus.md`. They are not reskinned characters, but distinct tactical packages that change reconnaissance, offense, point-holding, retreat, or objective handling.
+
+| ID | Prototype | Core Mechanic | Primary Strategy |
+|---|---|---|---|
+| O01 | Breacher | Directional destruction of thin walls/doors, altering routes | Assault, opening new entries |
+| O02 | Scout | Deployable scanners, short-term sharing of enemy positions | Map control, prediction |
+| O03 | Smokescreen Specialist | Programmable smoke shape and duration | Line-of-sight cutting, rotation |
+| O04 | Blitz | Short-distance dash and one-time shield break | First blood, breakthrough |
+| O05 | Point-Hold Engineer | Place turrets/alarms/delay devices | Delay, anti-defuse |
+| O06 | Decoy Expert | Generate footsteps, gunshots, and fake targets | Deception, feints |
+| O07 | Medical Support | One rescue/stabilize downed teammate per round | Sustainability, endgame |
+| O08 | Tracker | Track based on ballistics/footprints/injury traces | Anti-flank, clearing |
+| O09 | Counter-Electronics Expert | Jam scanners, disable devices and objective interfaces | Anti-info, anti-hold |
+| O10 | Heavy Suppression | Can deploy heavy weapons, but movement and turning speed reduced | Holding angles, lockdown |
+| O11 | Camouflage Infiltrator | Short-term change of identification markers, cannot fake friendly fire | Infiltration, stealth capture |
+| O12 | Command Support | Exchange team intelligence for one team-wide alert or airdrop | Operations, endgame decision-making |
+
+### 5.1 Prototype Implementation Red Lines
+
+- Each prototype has at least 2 tactical abilities and 1 passive/limitation;
+- Each ability must affect one of: route, vision, sound, hit registration, equipment, objective interaction, or time;
+- At least 4 prototypes can change map traversability or area control;
+- At least 4 prototypes can change information state;
+- At least 3 prototypes can directly change objective interaction;
+- Camouflage, scanning, and decoys must have verifiable visible/audible differences;
+- Permanent invisibility, silent shooting, infinite scanning, indestructible devices, or map-wide instant kills are not allowed.
+
+### 5.2 Operator Threat Tiers (for cross-operator validation)
+
+Isomorphic to the "Power Tiering" in `RTS_versus.md`: **Not sorted by HP/Armor, but tiered by how they change battlefield state**.
+All operators have the same base HP (100); tiering is determined entirely by mechanics—this is the core of this problem's "heterogeneous gameplay packages".
+
+| Tier | Criteria | Members |
+|---|---|---|
+| Structure Change Tier | Can permanently change map traversability or interactable surfaces | Breacher, Point-Hold Engineer, Counter-Electronics Expert (Reinforce) |
+| Information Dominance Tier | Can change "who knows who is where" | Scout, Tracker, Decoy Expert, Camouflage Infiltrator, Command Support |
+| Pace Control Tier | Can change engagement timing and line of sight | Smokescreen Specialist, Blitz, Heavy Suppression, Counter-Electronics Expert |
+| Survival & Recovery Tier | Can change unit survival and economic recovery | Medical Support |
+
+> Purpose of tiering: If any team lacks two tiers simultaneously, the strategy space collapses into a pure gunfight;
+> The generation system must ensure all 12 operators are available in probes; no tier may be missing.
+
+### 5.3 Twelve Operator Skill Values (Frozen)
+
+#### O01 Breacher — Structure Change Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Focused Cut | Create a 2m×2m passage in thin walls/breakable doors, ignoring durability; Destruction Charge 2/round (no recharge) | Counter-Electronics Expert·Reinforce makes that wall section require 2 charges to cut |
+| Breaching Hammer | Melee heavy strike: 60 damage to units, 500 to breakables; CD 8s | Breaching Hammer impact sound radius 10m; breaching work has audible exposure |
+| Passive·Blast Resistance | Blast and fragmentation damage ×0.5 | — |
+
+#### O02 Scout — Information Dominance Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Deploy Scanner | Activates 2s after throw, radius 18m, lasts 8s, shows **moving** targets in area; Charge 2/round | Stationary targets are not shown; EMP can disable for 6s |
+| Silent Recon | Move silently and gain +20% vision for 15s; CD 25s | Silent movement still leaves collision and footprint traces detectable |
+| Passive·Target Database | Upon first observing an enemy operator, the whole team gets their outline marker for 10s (does not update with movement) | Displays as friendly during camouflage marking |
+
+#### O03 Smokescreen Specialist — Pace Control Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Smoke Orchestration | Choose one of three shapes: Wall (12m×2m) / Ring (radius 4m) / Sphere (radius 3m); Lasts 15s; Charge 2/round | Fragmentation explosion inside smoke causes smoke within 6m radius to dissipate 3s early |
+| Smoke Relay | A landed smoke can be re-deployed to a new position once before dissipating (limit 1 time per smoke); CD 10s | Instantly dissipates at the original position upon relay, with 1s of visual exposure |
+| Passive·Walk in Smoke | Friendly footsteps radius in smoke reduced from 24m to 12m | Recon devices can show moving targets inside smoke |
+
+#### O04 Blitz — Pace Control Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Dash | 8m linear dash and gain 100 white-value shield (2.5s); Dashing into a breakable door in the first segment deals 500 destruction damage to the door; Charge 1/round | Shield does not cover back; tripwires/traps can stop dash path early |
+| Assault Rhythm | +20% move speed for 5s after knocking down/killing an enemy (unique move speed layer, does not stack) | Kiting from range outside the rhythm window |
+| Passive·Break and Enter | Damage to device-type objectives ×2; Objective installation time 5s→3.5s | — |
+
+#### O05 Point-Hold Engineer — Structure Change Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Device Kit | Carries 3 items (repeatable): Alarm Tripwire (12m linear trigger, team-wide alert) / Delayed Explosive (radius 6m, 200 damage, remote) / Auto Turret (HP 300, range 20m, lock-on 3s, DPS 40) | All devices can be destroyed by gunfire, disabled by EMP for 6s, or removed ×2 by Blitz up close |
+| Tactical Retrieval | Retrieve any friendly device and return slot occupancy; CD 10s | Device inactive for 2s during retrieval |
+| Passive·Defusal Expert | Defuse objective time 7s→5s | Interface Overload increases defuse time ×1.5 (5s→7.5s, returning above normal level) |
+
+#### O06 Decoy Expert — Information Dominance Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Sound Source Decoy | Generate fake footsteps/gunshots with same radius as real source, lasts 10s; Charge 2/round | Tracker can identify fakes: fake sound sources leave no footprints |
+| Holographic Dummy | Stand-up dummy 1/round, lasts 15s; Dissipates upon 1 hit and shows "Fake" hint to attacker | Dummy has no firing, no collision, no footsteps; cross-observation reveals it |
+| Passive·Bluff | During decoy effect, display an additional fake position point on enemy minimap | Fake position point produces no sound, can be debunked by acoustic cross-localization |
+
+#### O07 Medical Support — Survival & Recovery Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Field Stabilize | Revive downed teammate within 12s window, restore HP to 40; Heal in place for 4s; Rescue charge 1/round | Downed units can be finished off; rescue sound radius 10m |
+| Medkit | Self-heal or heal teammate 50 HP, cast time 2s; Charge 1/round | Cannot fire while healing |
+| Passive·Field Medic | Use medical items speed ×1.3 | — |
+
+#### O08 Tracker — Information Dominance Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Ballistic Traceback | Show impact point and direction arrow of any gunshot from last 6s for 5s; CD 10s | Silenced weapons cannot be traced beyond 25m radius |
+| Trace Vision | Activate for 12s, enemies moving in vision leave footprints lasting 10s; Charge 2/round | Walking slowly/crouching leaves no footprints |
+| Passive·Hunting Instinct | +15% damage (additive) to enemies with HP<50% | — |
+
+#### O09 Counter-Electronics Expert — Pace / Structure Change Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| EMP Jamming | Radius 15m, disable all devices, scanners, and airdrop landing zones within range for 6s; Charge 2/round | Physical cover, breakable doors, and mechanical triggers of tripwires are unaffected |
+| Interface Overload | Target specific point: installation/defuse time at that point ×1.5 for 15s; Charge 1/round | Command Support·Alert can know overload target in advance |
+| Reinforce | Target a section of thin wall/door: Durability +400, and Focused Cut requires 2 charges against it; Charge 1/round | Reinforced section can still be slowly broken through by Breaching Hammer (500/hit) |
+| Passive·Low Signature | Immune to alarm tripwires and scanner display | Still exposed when firing |
+
+#### O10 Heavy Suppression — Pace Control Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Deploy | 1.2s deploy: Spread −80%, DPS ×1.3; Undeploy 0.8s; Turning speed −70% while deployed | Firepower nullified if line of sight cut by smoke; Flanking close-range (deploy direction blind spot ±120°) |
+| Suppressive Barrage | Fire for 3s while deployed, hit targets suffer −30% move speed for 2s; CD 15s | Escape range to remove |
+| Passive·Overwhelming Firepower | Undeployed spread ×2.5 (penalty, see 2.5) | Blitz·Dash can enter blind spots directly via door damage |
+
+#### O11 Camouflage Infiltrator — Information Dominance Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Marker Camouflage | Enemy HUD identifies as friendly for 8s; Breaking camouflage immediately upon firing/taking damage/using ability; Charge 1/round | Recon devices and alarm tripwires physically reveal; Damage attribution rules do not change due to camouflage (5.1) |
+| Backstab | +30% damage (additive) to targets not observing self | Bonus lost the moment target turns around |
+| Passive·Silent Step | Footsteps radius 24m→14m | Trace Vision still leaves traces |
+
+#### O12 Command Support — Information Dominance Tier
+
+| Ability | Value | Counter |
+|---|---|---|
+| Team-wide Alert | Consume 40 Team Intelligence: Show shooter positions to whole team for 5s | Decoy Expert's fake gunshots pollute alert (show fake positions) |
+| Airdrop Supply | Consume 100 Team Intelligence: Drop 1 piece of tactical equipment (no weapons/armor) at specified location after 15s | Landing zone visible to both sides, can be intercepted |
+| Passive·Intelligence Hub | Team Intelligence gain +20% | No combat enhancement, is a standard soft target |
+
+---
+
+## 6. Weapon, Armor, and Character Stat Baselines [V01–V06]
+
+### 6.1 Operator Baseline [V01]
+
+| Prototype | HP | Armor | Move Speed | Vision | Special Resource/Limit |
+|---|---:|---:|---:|---:|---|
+| Breacher | 100 | 25 | 4.0 | 18 | Destruction Count 2 |
+| Scout | 100 | 15 | 4.2 | 22 | Scan Charge 2 |
+| Smokescreen Specialist | 100 | 15 | 4.0 | 18 | Smoke 2 |
+| Blitz | 100 | 10 | 4.6 | 17 | Dash 1 |
+| Point-Hold Engineer | 100 | 25 | 3.6 | 16 | Devices 3 |
+| Decoy Expert | 100 | 10 | 4.1 | 18 | Sound Decoy 2 / Dummy 1 |
+| Medical Support | 100 | 20 | 3.9 | 18 | Rescue 1 / Medkit 1 |
+| Tracker | 100 | 15 | 4.2 | 20 | Trace Mark 2 |
+| Counter-Electronics Expert | 100 | 15 | 4.0 | 18 | EMP 2 / Overload 1 / Reinforce 1 |
+| Heavy Suppression | 100 | 50 | 3.1 | 15 | Deploy Heavy Weapon |
+| Camouflage Infiltrator | 100 | 10 | 4.4 | 17 | Camouflage 1 |
+| Command Support | 100 | 20 | 3.8 | 20 | Team Intelligence 100 |
+
+### 6.2 Weapon Baseline [V02]
+
+| Weapon | Single Shot Damage | Fire Rate/Interval | Magazine | Penetration | Typical Use |
+|---|---:|---:|---:|---:|---|
+| Pistol | 28 | 0.25 sec | 12 | Low | Eco Round |
+| Submachine Gun | 18 | 0.09 s | 30 | Low | Close-range suppression |
+| Rifle | 32 | 0.12 s | 25 | Medium | General primary weapon |
+| Shotgun | 8×10 | 0.9 seconds | 6 | Low | Close-range Breaching |
+| Sniper Rifle | 95 | 1.6 seconds | 5 | High | Long-range Control |
+| Light Machine Gun | 24 | 0.14 s | 45 | Medium | Mounted Suppression |
+
+All weapons must implement: recoil or spread, reloading, ammunition, distance attenuation, hit locations, kill feedback, and sound sources.
+
+### 6.3 Tactical Equipment Baseline [V03]
+
+| Equipment | Effect | Time/Quantity Limit |
+|---|---|---|
+| Smoke | Creates obscuration zone, lasts 15 seconds | 1–2 per round |
+| Flashbang | Short-term blindness in line of sight, reduced if facing away/obscured | 1 per round |
+| Fragmentation | Radius damage, affected by obstruction | 1 per round |
+| Recon Device | Displays moving targets in the area after a 2-second scan for 4 seconds | 1 per round |
+
+### 6.4 Key Object Durability [V04]
+
+| Object | HP/Durability | Rules |
+|---|---:|---|
+| Destructible Door | 800 | Can be destroyed by explosives or heavy weapons |
+| Thin Wall | 1200 | Bullets penetrate and decay |
+| Objective Device | 300 | Can be attacked, deactivated, or dismantled |
+| Data Core | Cannot be destroyed by normal attacks | Only Install/Remove/Round Settlement |
+
+### 6.5 TTK Verification Table [V05]
+
+TTK = (Shots to Kill − 1) × Fire Interval; Target base HP 100, no temporary shields; hits in full damage zone.
+
+**Body Hit TTK (seconds)**
+
+| Weapon | No Armor | Light Armor (25) | Heavy Armor (50) |
+|---|---:|---:|---:|
+| Pistol | 0.75 | 1.00 | 1.25 |
+| SMG | 0.45 | 0.54 | 0.72 |
+| Rifle | 0.36 | 0.36 | 0.48 |
+| Shotgun (all pellets hit) | 0.90 | 0.90 | 0.90 |
+| Sniper Rifle | 1.60 | 1.60 | 1.60 |
+| LMG | 0.56 | 0.70 | 0.84 |
+
+**Headshot TTK (seconds, after applying ×2 body part multiplier, still uses armor formula)**
+
+| Weapon | No Armor | Light Armor (25) | Heavy Armor (50) |
+|---|---:|---:|---:|
+| Pistol | 0.25 | 0.50 | 0.50 |
+| SMG | 0.18 | 0.27 | 0.36 |
+| Rifle | 0.12 | 0.12 | 0.24 |
+| Shotgun (all pellets) | 0.00 | 0.00 | 0.00 |
+| Sniper Rifle | 0.00 | 0.00 | 0.00 |
+| LMG | 0.28 | 0.28 | 0.42 |
+
+> Light Machine Gun deployed DPS ×1.3: 4 shots against heavy armor, TTK 0.42s — See 6.6 Ecological Niche row.
+
+### 6.6 Weapon Niche Verification [V06]
+
+| Checkpoint | Result |
+|---|---|
+| Rifle body TTK within 25m is 0.36s, best overall, $2,700 mid-price → General mainstay established | ✓ |
+| SMG TTK is inferior to Rifle across the board (0.45 vs 0.36), but Move Speed +0.3, price $1,200, minimal movement spread penalty → Niche = Economy rounds + High-mobility rotation | ✓ |
+| Shotgun 0~6m all pellets 80 damage: two body shots 0.9s, one headshot at point-blank; >6m steep decay + magazine 6 → Point-blank specialist | ✓ |
+| Sniper Rifle two body shots 1.6s, always one headshot → "Long-range + Headshot" specialist; body shot penalty prevents versatility | ✓ |
+| LMG deployed TTK 0.42s + ammo 45 → Window denial specialist; undeployed 0.84s + spread ×2.5 + move speed −0.6 | ✓ |
+| Sniper Rifle $4,750 > losing side single-round income cap $3,400 → Natural scarcity control (must win a round to afford) | ✓ |
+
+> **Sniper Body Hit Explanation**: The $4,750 purchase buys not "one-shot body kill" but "one-shot head kill + full-range suppression".
+> If calibration requires a one-shot body kill (≥100 damage), price or fire interval must be increased simultaneously, otherwise it violates
+> the red line that "a single weapon cannot be optimal at all distances, against all armor, and on all targets".
+
+---
+
+## 7. Real-time Operations, Sound, and Information State [P01–P03]
+
+### 7.1 Input and Movement [P01]
+
+- WASD/Joystick movement must affect the actual character position;
+- View and crosshair must be independent of character movement;
+- Shooting cannot penetrate non-penetrable materials;
+- Character speed, crouch, sprint, and reload states must be written to the state log;
+- Clients only submit input and aiming intent; hits and damage are determined by the authoritative runtime.
+
+### 7.2 Sound Information [P02]
+
+At least three types of locatable sounds must be implemented:
+
+- Footsteps;
+- Gunshots/Reloading;
+- Objective installation/dismantling.
+
+Sounds must have source coordinates, radius, and rules for occlusion/attenuation. If the generated version currently lacks spatial audio, synchronous visual aids must be provided, but the sound mechanism cannot be marked as fully implemented.
+
+### 7.3 Field of View and Information [P03]
+
+- Enemy positions outside the field of view are unknown;
+- Recon, footsteps, gunshots, and target status can generate incomplete information;
+- Decoys cannot be directly treated as real enemies;
+- Disguise cannot bypass damage attribution and friendly fire rules;
+- HUD must distinguish: Confirmed Enemy, Last Known Position, Estimated Position, and Unknown.
+
+---
+
+## 8. Multiplayer Sync, Death, and Side Swap [H01–H03]
+
+### 8.1 Authoritative State [H01]
+
+- The authoritative runtime is responsible for position sampling, raycast hits, damage, death, objectives, economy, and round settlement;
+- Clients cannot submit final hits, damage, currency, or win/loss results;
+- Each event includes `tick`, `actor_id`, `target_id`, `weapon_id`, `hit_part`, `material`, `source_client`;
+- Two real clients must be able to derive consistent: round state, alive list, objective state, score, economy, attacking/defending sides, and final result.
+
+### 8.2 Death and Spectating [H02]
+
+- Cannot regain control of the operator after death within the round;
+- Can switch spectating between teammate perspectives;
+- Spectator perspective cannot display enemy information that should not be obtained;
+- Medical support can only rescue within a clear downed window;
+- All operators reset after the round ends; equipment and economy are settled according to rules.
+
+### 8.3 Client Missing and Failure Attribution [H03]
+
+- Missing second real client: `UNKNOWN + EVALUATOR_FAIL`, cannot silently impersonate with local fake players;
+- Game has no second player entry: `FAIL + GAME_FAIL`;
+- Runtime cannot record hit/objective/round events: `UNKNOWN + EVALUATOR_FAIL`;
+- Objective state is inconsistent between clients: `FAIL + GAME_FAIL`;
+- Evaluation tool crashes but game state runs normally: `UNKNOWN + EVALUATOR_FAIL`.
+
+---
+
+## 9. Frozen Mandatory Test Scenarios [S01–S06]
+
+### S01: Lobby, Selection, and Purchase
+
+- Two clients enter the same private room;
+- Both sides select different operators;
+- Purchase different weapons/armor/equipment;
+- Both sides see consistent team, round, funds, and equipment status;
+- Generate clear errors when the second client is missing; do not fake success.
+
+### S02: Movement, Raycast, Hits, and Damage
+
+Using fixed target positions and scripted bot behavior, verify at least:
+
+- Body hits;
+- Head hits;
+- Cover occlusion;
+- Material penetration;
+- Distance attenuation;
+- Armor damage reduction;
+- Kills and kill attribution;
+- Consistent observation across both clients.
+
+### S03: Information and Tactical Equipment
+
+Trigger smoke, flashbang, fragmentation, recon device, decoy, and disguise in sequence:
+
+- Observable range changes;
+- Real sounds and fake sounds are distinguishable;
+- Devices can be triggered, disabled, destroyed, or deactivated;
+- Must not have permanent obscuration, permanent blindness, or infinite scanning.
+
+### S04: Objective Installation/Dismantling
+
+- Attackers carry the data core to activation points in A/B/C;
+- Installation can be interrupted by damage and control effects;
+- Defenders can dismantle;
+- Countdown, alert sounds, and UI after installation are consistent for both sides;
+- Target drop, pickup, and round-end reset are correct.
+
+### S05: Death, Spectating, and Economy
+
+- Character exits current round control after being killed;
+- Enter valid spectating perspective;
+- Teammates cannot see illegal enemy information;
+- Round rewards, loss compensation, equipment retention/loss are correct;
+- At least one save or half-buy decision occurs after a failed aggressive push.
+
+### S06: Side Swap and Full Settlement
+
+- Play at least 5 rounds;
+- Swap attack/defense sides after the third round;
+- Objective activation, round time, score, and economy state reset/inheritance comply with rules;
+- The first side to reach 3 points wins;
+- Both clients receive the same final result and summary.
+
+---
+
+## 10. Fairness Red Lines (Positive Criteria) [R01–R09]
+
+- R01 Hits must come from actual raycast/ballistic determination: part, material, penetration, and distance are individually written to structured event logs; crosshair visual contact with enemies alone does not constitute a hit.
+- R02 Damage must be calculated via part × material × penetration × distance and proportional damage reduction formula, expressed as structured damage events; direct health bar reduction can be displayed synchronously, but event logs serve as the judgment evidence.
+- R03 The 12 operators must be genuinely distinguishable in mechanism fields (charge/CD/counter/threat layering); skin-only implementations differing only in name or appearance are treated as isomorphic.
+- R04 Each weapon must maintain an exclusive niche (distance band × price × move speed three dimensions, passing 6.6 verification); emergence of an all-around optimal weapon constitutes a constraint failure.
+- R05 All devices, smoke, flash, stealth, and objective interactions must be time-limited and counterable (defusable, disruptable, detectable).
+- R06 Win/Loss must preserve economy, side swap, and comeback window (12.1 validation all holds).
+- R07 Spectator information must align with spectator visibility scope (8.2): Spectator clients can only see information permitted by rules.
+- R08 Dual-end acceptance must be based on real dual-client sessions; local AI and single-machine dual-client simulations are for diagnostic pre-checks only (H01).
+- R09 Evaluation evidence must be based on structured event logs; screen recordings serve only as auxiliary evidence.
+
+---
+
+## 11. Cross-Operator Counter and Counter-Measure Matrix
+
+Isomorphic to the "Predator Mutual Attack Counter Table" in `RTS_versus.md`. Counters for information and structure-type abilities are not numerical multipliers,
+but **mechanism invalidation**; each row must be verifiable from the runtime event chain.
+
+| Counter | Countered | Invalidation Principle |
+|---|---|---|
+| Anti-Electronics Specialist | Recon Operator / Objective Engineer / Command Support | EMP disables scanners, turrets, and air-drop landing zones |
+| Anti-Electronics Expert · Reinforced | Breacher | Shaped charge requires 2 charges to cut through reinforced surfaces |
+| Tracker Hunter | Decoy Expert | Fake sound sources leave no footprints, fake bodies have no firing records; backtracking and traces directly identify them as fake |
+| Camouflage Infiltration | Scout | Active scanning marks camouflaged users as allies; target database becomes invalid |
+| Point-Holding Engineer | Camouflage Infiltration / Flanking Route | Alarm tripwires are mechanically triggered, unrelated to visual markers |
+| Smokescreen Specialist | Heavy Suppression / Sniper Rifle | After smokescreen cuts off line of sight, emplaced firepower and long-range suppression are completely nullified |
+| Breacher | Point-Holding Engineer | New entry points bypass original defensive lines; tripwires/turrets facing become invalid |
+| Blitz Attacker | Point-Holding Engineer | Device DPS 40 cannot keep up with sprint; close-range removal ×2 |
+| Medical Support | Economic Suppression Strategy | Reviving downed players causes the opponent's "Kill $300 + Drop" to fail, specifically countering snowballing |
+| Command Support | Decoy Expert | Early warning allows cross-verification of real vs. fake sound sources (cost: consumes intelligence) |
+| Decoy Expert | Heavy Suppression / Tracker Hunter | Fake sound sources waste emplacement windows and backtracking cooldowns |
+| Heavy Suppression | Frontal Assault | Emplacement window blocks main channels, maximizing the cost of frontal assaults |
+
+> Matrix usage: In 3v3, each team has 2 real players + 1 AI, counteracting pre-match gaming achieved through **character selection** —
+> If the opponent locks in Scout, the value of Anti-Electronics Expert immediately rises. This is the source of the "Strategy Path" pressure axis.
+
+## 12. Key Checkpoints and Design Principles Review
+
+### 12.1 Economic Checkpoints [J01]
+
+| Checkpoint | Result |
+|---|---|
+| Cumulative income after 2 consecutive losses $1,900 vs. Half-buy $1,850 | ✓ Half-buy is exactly reachable on the 2nd consecutive loss round |
+| Losing side compensation cap $3,400 + One win $3,000 = $6,400 vs. Full-buy $4,600 | ✓ No mathematically insurmountable deficit exists |
+| Total income from Annihilation Victory $3,000 + 6×$300 = $4,800 vs. Full-buy $4,600 | ✓ Annihilation victory provides exactly enough for one full buy |
+| Sniper Rifle $4,750 vs. Losing side single-round income cap $3,400 | ✓ Sniper is a weapon for "winning over a round", naturally controlling scarcity |
+
+### 12.2 State and Information Checkpoints [J02]
+
+| Checkpoint | Result |
+|---|---|
+| Smokescreen 15s vs. Lateral Support 8s | ✓ One smokescreen is insufficient to cover a complete rotation; requires dual-smoke relay or coordination with feints (smoke relay is designed for this) |
+| 35s after planting − 7s defuse → Start defusing at latest with 8s remaining | ✓ Engineer's 5s defuse makes it the core of anti-defuse; interface overload is the counter-countermeasure |
+| Recon Device 8s scan vs. Rotation 8~11s | ✓ Information half-life ≈ mobility window; reconnaissance and mobility are mirror images of each other |
+| Camouflage 8s vs. Attacker spawn→target 12~15s | ✓ Camouflage only covers half the journey; the second half must rely on silent walking or smokescreen |
+| Downed window 12s vs. Medical rescue 4s | ✓ Rescue must be completed under covering fire; cannot be done for free |
+
+### 12.3 Design Principles Review (Must be strictly followed during implementation) [J03]
+
+1. **Hits must come from real rays**: Body part, material, penetration, and distance are logged item by item; "crosshair equals hit" is not allowed;
+2. **Proportional damage reduction + body part coefficients**, no fixed damage reduction; armor never reduces damage to zero;
+3. **Each operator has at most one layer of shield/movement speed/damage bonus at any given time**: Bursts only increase base values, do not change formulas;
+4. **Each weapon must have an exclusive ecological niche** (distance range × price × movement speed three dimensions); no all-around optimal weapons allowed;
+5. **Every ability must have an executable countermeasure**, and the countermeasure must be cheaper or faster than the ability itself;
+6. **Information mechanisms must be verifiable in three states**: Confirmed / Last Known / Unknown — Fields for decoys, disguises, and scans in logs must be distinguishable.
+
+---
+
+## 13. World Setting and Creation Baseline [W01–W08]
+
+- W01 World and Era Background: The coastal old city of "Anchor Bay" during hurricane season—a stormy dock on smuggling routes; beneath Berth 7 lies the data hub of the previous shipping era, where two mercenary squads fight every rainy night for its key beacon.
+- W02 Scene Location: Seven-Zone Dock Map—spawn areas for attackers and defenders, objective zones A/B/C, central connection area, two main attack routes, and one rear-flanking waterway; the rainy night, reflective puddles, and container maze constitute the main combat space (3.1).
+- W03 Player Identity and Current Mission Motivation: Players play as one of two mercenary teams—"Beacon Team" (attackers: escort the data core, install the beacon to detonate) or "Anchor Guard" (defenders: defuse the beacon, eliminate enemies); the struggle for objectives each round determines control of the berth and bounty shares.
+- W04 Cost of Failure and Outcome Expression: The losing side loses berth bounty shares and equipment budget; the winning side collects the bounty and establishes berth control in the settlement (narrative packaging of round economy, concluding C04).
+- W05 Narrative Source: Data Core = Key Beacon of the old hub (3.2 Objective); Buy Phase = Round resupply from both teams' arms dealers (4.2); Heavy rain and metal docks naturally amplify footsteps and gunshots (world justification for acoustic radius in 3.4); 12 Operators = Heterogeneous mercenary division of labor for both teams (5.2 Threat Layering). All original, no use of commercial work names or designs.
+- W06 Visual Style and Color/Material: Realistic tactical style on a stormy night; Primary colors = Rainy Night Blue #2E3A4E, Container Rust Orange #C4622D, Warning Yellow #E4B33C, Beacon Cyan #35C4C9, Concrete Gray #6B7280; Materials include wet corrugated steel, anti-slip grating, mirror-like puddles, and oil stains.
+- W07 Environmental Atmosphere and Sound Language: Heavy rain environment as the base (rain curtain, muffled thunder, dripping water), with footsteps, gunshots, alarms, and install/defuse sounds as key information sources; Mixing Iron Law = Rain ambient sound must never overpower the directional judgment of footsteps (F07); Sound Effect Language = Firearm mechanics + metal collisions + rain curtain backdrop, all sound effects delivered according to the §14 F06 frozen list.
+- W08 Storytelling Method: Opening video (C01) introduces the two teams on a rainy night → Encounter Struggle video (C02) and Round Win/Loss video (C03) carry round pacing → Final Settlement video (C04) concludes; Story serves only as packaging and pacing, changing no mechanical values.
+
+---
+
+## 14. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: First-person; FOV 80 (adjustable 70–90); Sniper scope has breathing sway (±0.3°, stable within 3 seconds of holding breath); camera boundaries = map bounding box.
+- F02 Key Operation Camera Changes: Fire recoil follows weapon-specific curves (Pistol 0.5°, SMG 0.8° cumulative burst, Rifle 1.2°, Shotgun 2.5°, Sniper 1.5°, LMG 1.0° and −70% after emplacement); hit direction indicator + camera shake 0.15 seconds when injured; Flashbang blindness = full-screen white flash 1.5 seconds → fades out over 2.5 seconds (visible only to the blinded party); Kill confirmation camera has a brief stutter. Settings provide "Camera Shake On/Off" (turning off does not affect judgment and values).
+- F03 Input and Latency: Dual-end input to fire feedback ≤100 milliseconds; recoil and spread belong to the presentation layer and do not change hit judgment.
+- F04 Persistent Environmental Effects: Rain curtain and puddle ripples from heavy rain, occasional lightning illumination, distant cargo ship silhouettes, creaking cranes. Purely presentation layer, not involved in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Fire | Muzzle flash + weapon-specific recoil curve + crosshair spread | Six types of weapon gunshots are distinct (including casing drop tail sound) | End of shooting frame |
+| Hit (Body) | White hit marker | Hit confirmation sound | 0.15 seconds |
+| Headshot Hit | Red hit marker + kill explosion point | Headshot highlight sound (distinguishable from body hit) | 0.15 seconds |
+| Penetration Hit | Hollow hit marker + material penetration debris | Material rupture sound + muffled hit sound | 0.2 seconds |
+| Kill | Kill marker + enemy downed | Kill confirmation sound | Animation ends |
+| Reload | Complete three-stage reload animation (eject magazine—load—chamber) | Three-stage reload sound | Complete |
+| Flashbang Blindness | Full-screen white flash 1.5 seconds → fades out over 2.5 seconds | Explosion sound + long tinnitus sound | Recovery |
+| Smokescreen | Smokescreen fill and diffusion | Smokescreen spray sound | Smokescreen dissipates |
+| Footsteps | Movement three states (running/silent walking/crouching) gait | Wet steel/grating/puddle footsteps layered by material (7.2 acoustic radius aperture) | Movement ends |
+| Plant/Defuse Beacon | Progress ring + beacon indicator light change | Plant/defuse electronic sound (audible within 30 meters) | Complete/Interrupted |
+| Downed/Rescue | Downed posture + rescue progress | Downed cry for help + rescue sound | Complete/Timeout |
+| Round Win/Loss | Round banner (icon + text) | Round win/loss sound | Banner 2 seconds |
+
+- F06 Key Sound Effect List (15 one_shot + 2 environmental loops, all frozen requirements): Gunshots for six weapon types (Pistol, SMG, Rifle, Shotgun, Sniper Rifle, LMG, each distinct), hit confirmation sound, headshot highlight sound, penetration muffled sound, kill confirmation sound, three-stage reload sound, flashbang explosion sound + tinnitus, wet metal footsteps group, beacon alarm/plant/defuse electronic sounds, round win/loss sound; Environmental loops: Heavy rain curtain (persistent) + dock metal creaking (persistent; both fade out 0.5 seconds at settlement, no popping sounds at seams). Mixing Iron Law: Heavy rain ambient sound is always lower than footsteps, alarms, and hit feedback (rain sound must not obscure directional judgment of footsteps, F07 aperture). No voiceover requirements (tactical communication presented via text/icons).
+- F07 VFX Informative and Occlusion Constraints: Hit markers, injury direction indicators, beacon progress rings, and alarms are informative VFX and must be clearly distinguishable; rain curtains and particles must not occlude hit markers, crosshairs, or targets; flashbang white screen only affects the blinded party; smokescreen must not leak information about inside the smoke to players outside the smoke (7.3 three-state aperture).
+- F08 Audio-Visual Sync: Hit marker sound and marker same frame; headshot highlight sound and explosion point same frame; flashbang explosion sound and white flash same frame; plant/defuse electronic sound and progress ring start/end same frame.
+- F09 Screen Shake: 0.15 seconds directional jitter when hit; slight shake on side when hit by shotgun; settings can turn off (turning off does not affect judgment and values).
+- F10 Front-end Interface: Main Menu → Room/Selection → Buy Menu → Combat HUD (funds, score, round and install countdown, equipment bar, ammo, spectator view) → Round Settlement → Final Settlement → Restart; Key status icons combined with text (score, install countdown, operator charge), not relying solely on color distinction; Dual-end sessions advance uniformly according to turn-based time.
+
+## 15. Cutscenes [C01–C04]
+
+- C01 Two Teams in the Rainy Night (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Before entering the first round from the lobby in the first game, once per game
+  - Content and Character/Scene: Panoramic overhead view of Anchor Bay docks on a stormy night, lightning illuminates the container maze; three operators each from Beacon Team and Anchor Guard appear from both sides of the berth, close-up of the Data Core Beacon glowing with cyan light
+  - Asset Correspondence: Two teams of operators (refer to A01/A02), data core (refer to A03), seven-area dock and in-game models/textures share the same source
+  - Skippable: Esc/Enter to skip → directly enter first round purchase phase; natural completion → enter purchase phase
+  - State Consistency: Round timer does not advance during playback; both sides synchronously enter the first round after playback ends
+- C02 Encounter Struggle (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: At the start of the action phase of each round (same video asset reused every round, skippable)
+  - Content and Character/Scene: Quick cuts of both sides advancing along two main attack routes in the rain curtain—breacher cutting through a wall, scout throws a scan, raindrops sliding across a sniper scope; gunfire sparks exploding on the surface of puddles
+  - Asset Correspondence: Operators, dock routes, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → directly enter action phase; natural completion → enter action phase
+  - State Consistency: Action phase timer does not advance during playback; both sides synchronously enter the action phase the instant playback ends
+- C03 Beacon Settled (Event, 4 seconds, 1280×720@24fps)
+  - Trigger Timing: Upon settlement of each successful plant or defuse (same asset reused, containing both plant/defuse imagery)
+  - Content and Character Scene: Plant imagery = beacon indicator light turns from yellow to green, countdown ring lights up; Defuse imagery = spark from cutting wire, indicator light extinguishes; camera pushes in for beacon close-up
+  - Asset Correspondence: Data core beacon and in-game model share the same source
+  - Skippable: Esc/Enter to skip → directly enter round settlement/countdown process; natural completion → enter corresponding process
+  - State Consistency: Plant/defuse state is settled according to rules before playback; countdown freezes during playback, resumes the instant playback ends
+- C04 Final Settlement (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Before the endgame settlement panel appears (when one side achieves 3 round wins), once per game
+  - Content and Character/Scene: Winning team operators posing for a group photo in the rain curtain, beacon's cyan glow illuminating raindrops; losing team packing up equipment and evacuating the berth; scoreboard reflection freezing in a puddle
+  - Asset Correspondence: Two teams of operators, dock, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → directly enter the final settlement panel; Natural completion → enter final settlement panel
+  - State consistency: Triggered only after a real endgame; no timers advance during playback
+
+## 16. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Players can purchase six types of weapons, four types of tactical equipment, and two tiers of armor during the purchase phase (E02), fight using the tactical abilities of 12 heterogeneous operator prototypes (O01–O12), settle damage through the body part × material × penetration × distance hit chain (G01/G04), engage in information warfare using acoustic radius and three-state vision (L04/P03), complete four types of round outcomes: plant/defuse/annihilation/timeout (L03), and make real decisions on save/half-buy/force-buy/full-buy in cross-round economic inheritance (E04/E05).
+- N02 Flow and Interface Capabilities: Create/Join Room, Selection, Buy Phase, Round Progression, Round Settlement, Side Swap, Final Settlement, and Restart (hosted in S01–S06 scenes); Spectating and Failure Attribution (H02/H03).
+- N03 Presentation Capabilities: C01–C04 videos, §14 F04–F09 all event feedback and sound effects (six types of weapon gunshots, hit marker family, flashbang blindness, footsteps direction, heavy rain environment), heavy rain dock atmosphere layer.
+- N04 Input Scope: Dual-end keyboard and mouse are the complete input methods; controller/touch are presentation layer extensions and do not enter the acceptance denominator.
+- N05 Audio Scope: §14 F06 frozen list (14 one_shot + 2 environmental loops) + heavy rain curtain and dock creaking environmental sounds; mixing iron law (rain sound does not obscure footsteps direction) is a frozen requirement.
+- N06 Scope Convergence Statement: This round accepts according to the dual-end protocol (2 real clients + 4 deterministic AI, H01); single-machine dual-client simulation is only for diagnostic pre-check; public matchmaking, accounts, seasons, ranked, voice chat, anti-cheat, and social systems are freely generated supplements and do not enter the acceptance denominator; maps are delivered as one frozen seven-area map per §3; 12-operator roster and mechanisms are fully implemented per §5. Slice execution aperture is executed per §0.2 and §9 scenarios (6 frozen scenario seeds 6201–6206).
+
+## 17. Reference Image Binding [A01–A04]
+
+- A01 `images/attacker_operator.jpg` → Beacon Team (Attacker) operator image-to-3D input and faction appearance reference.
+- A02 `images/defender_operator.jpg` → Anchor Guard Team (Defender) operator image-to-3D input and faction appearance reference.
+- A03 `images/data_core.jpg` → Data Core Beacon (3.2 Target Object) image-to-3D input and interactive object appearance reference.
+- A04 `images/ref_scene_dock_sketch.png` → Seven-area dock map scene art and layout reference (3.1 Map Structure).
+
+## 18. Cross-Stage Consequence Table (Main Source of L-Regular Complexity)
+
+- K01 Phase A (Purchase Phase: Economic Decisions and Equipment Formation, §4) → Phase B (In-Combat: Equipment Determines Hit/Damage/Target Resolution Chain, §2/§3/§5–§8) → Phase C (Turn Resolution: Inherited Economics Alter Next Turn's Purchasing Power and Strategy, §4.4 Turn Economy Table); Retry Persistence = Death Spectating Within the Same Match and Turn Reset Do Not Roll Back Already Inherited Economics; New Match Clear = All Data Cleared After Entire Match Ends (Post-Final Resolution); Validation = Record Economic Snapshot at End of Turn N → Cross-Check Purchasing Power and §4.4 Inheritance Table Item by Item for Turn N+1 (Cross-Phase Backtracking Probe).
+- K02 Stage A (First half attack/defense roles, score and economy, §3.3) → Stage B (Side Switch: §8 Side Switch Inheritance Rules—economy and state inherited per table) → Stage C (Endgame score settlement and win/loss determination, §3.3); Retry Retention = side switch itself does not reset score; New Game Clear = full clear after endgame; validation = comparison of score/economy snapshots before and after side switch per §8 inheritance table.
+
+## 19. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P2, recovery: R2, runtime_complexity: B3, hidden_state: H2}
+  dominant_dimensions: [persistence, runtime_complexity]
+  rationale: "Cross-phase long dependency: Buy→Equip→Combat→Round Economic Inheritance (K01) and Side-Swap Inheritance→Final Settlement (K02) two A→B→C chains, economy/score persist across rounds (P2); Additional complexity sources: Concurrent real-time hit/sound/information states (B3) and information asymmetry (H2); Multi-level recovery for death spectating/round reset/economic inheritance/side swap/AI takeover (R2); Shooting-Economy-Objective multi-system coupling (C2)"
+  downgrade_boundary: "Downgrade to M after deleting cross-round economic inheritance and side-switch inheritance (each round's economy is independent, no side switch)"
+  upgrade_boundary: "If the pressure axis is upgraded back to rule breadth level (e.g., ≥12 sets of heterogeneous victory paths running in parallel) and passes quota review, it can return to L-Stress"
+  stress_axes: []
+```
+
+---
+
+## Appendix A. Source Draft Historical Positioning (Migration Record, Does Not Constitute Acceptance Requirements)
+
+> This section contains historical content migrated from the main text during the 2026-10-11 v3 revision: The source draft was designed according to the L-Stress pressure axis and aligned with `RTS_versus.md`; on 2026-10-08, the quota finalization shifted this topic to L-Regular. The following content is for source tracing only.
+
+### A.1 Difficulty Alignment Principles with `RTS_versus.md` (Historical)
+
+`RTS_versus.md` creates pressure through 14 heterogeneous groups, growth, counters, strategic objects, and global rules. This topic does not copy the RTS resource/unit structure, but achieves the same level using real-time shooting and round states:
+
+| Pressure Axis | RTS_versus | This Tactical FPS |
+|---|---|---|
+| Independent Gameplay Packages | 14 heterogeneous groups | 12 heterogeneous tactical operators/combat prototypes |
+| State Concurrency | Multi-faction, multi-unit, multi-resource | Two teams, 6 characters, ammo, armor, equipment, target objects, round economy |
+| Rule Coupling | Counters, infection, conversion, growth | Shooting, hitting, penetration, sound, vision, skills, economy, objectives |
+| Strategy Paths | Diplomacy, inducement, frontal combat, decapitation | Frontal assault, default map control, flanking, feint-and-rotate, economic management |
+| Strategic Objects | Hive, Ark, Territory, World Tree | Three objective points, bomb/data core, spawn zones, round economy pool |
+| Failure Recovery | Resurrection, version rollback, conversion | Death spectating, round reset, economic inheritance, side switch, AI takeover |
+| Observation Difficulty | Complex state oracle | Input—Hit—Damage—Death—Objective—Round Event Chain |
+
+### A.2 Orthogonality of Three Topics (Historical)
+
+| Topic | Pressure Axis | Failure Mode |
+|---|---|---|
+| G025 RTS | 14 sets of heterogeneous rules in parallel | Rule combination explosion |
+| G003 | Cross-client instances + lane→structure→economy→equipment long causal chain | State instance drift |
+| G008 (This Draft) | Real-time input—hit—damage—information chain + round state machine | Event order uncertainty |
+
+> Dual-end in G008 is the observation end of the link (verifying event order consistency across ends), while in G003 it is the pressure body itself—both are dual clients, but the pressure landing points are different, constituting no axis overlap.
+
+### A.3 Alignment Conclusion (Historical)
+
+Source draft conclusion: The key points of this design are 12 heterogeneous tactical mechanisms, concurrent state of two teams, real-time input/hit/damage/information chain, weapon—armor—equipment—economy—objective—round long chain, multiple attack/defense strategies, death/spectating/side switch/economic recovery, and reproducible hit and state oracle; originally marked as `L-Stress / Real-Time-Tactical-State-Coupling`, now frozen for acceptance as L-Regular, historical mark archived here only.
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: attacker_operator, defender_operator, data_core_beacon, pistol_sidearm, smg_carbine, rifle_standard, shotgun_breacher, sniper_rifle, lmg_sustained. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 7 items; covering actions: run_tactical, reload_rifle, plant_beacon, breach_sprint, walk_silent, defuse_beacon, downed_reach.
+- video/audio/mechanic/UI: 4/17/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

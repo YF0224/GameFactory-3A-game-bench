@@ -1,0 +1,283 @@
+# "Identity Trial at the Post-Disaster Pass" ｜ Hidden Identity Reasoning Mechanic Input Spec
+
+```yaml
+case_id: G054
+base_case_id: G054
+title: Identity Trial at the Post-Disaster Pass
+category: RPG / Narrative / Social
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1054
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Identity Trial at the Post-Disaster Pass"; Version: mechanics-v3 (2026-10-11 completeness revision: added court testimony and contradiction comparison, pass reputation and passage verdict, world setting, presentation feedback, videos, and positive scope list); Runtime Engine: **Unity 2022.3 (URP render pipeline)** (the engine fields in the spec, rubric, and asset task JSONL are kept consistent); Input Method: keyboard and mouse.
+- Originality Boundary: All names, characters, cards, pass scenes, copy, and art in this work must be original; do not use any names, characters, or lines from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Match instances > Generator free supplements; unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S07]
+
+- S01 Type: Hidden identity social deduction with 1 real player match (remaining 5 seats are local AI). Capabilities included in this test case: Identity pool and masking, court session testimony and contradiction comparison, 24 cards of seven action/response types, 5-second response window, instant voting, dying rescue, three-condition faction victory, border pass reputation and passage judgment expression, opening/evidence/trial videos.
+- S02 Core loop in one sentence: Turn action → Response window → State settlement → Suspicion game → Voting → Faction victory.
+- S03 Flow: Court Session (testimony release) → Opening Probe (Rounds 1–2) → Mid-game Deduction (Rounds 3–5) → Endgame Voting (Rounds 6–8) → Faction Victory Determination and Passage Judgment.
+- S04 Minimum complete flow: Identity hint, hand cards, playing cards, response window, voting panel, elimination reveal, results, restart must all exist with real entry points.
+- S05 Failure Recovery Entry: when the match ends, "Retrial" (one-click restart＝an entirely new match, the seed reproduces identity assignment and card order); no in-match saves; Esc pauses.
+- S06 In-Match Coupling Edges Overview: identity information system→decision system (inspection/comparison results change accusation and vote targets); response window system→state settlement system (dodge/rebut/first aid change action settlement).
+- S07 Testimony and Trial Layer Overview: court testimony is issued by seating order and supports comparison; pass reputation records the quality of the player's accusations; the passage verdict is expressed according to faction victory or defeat and does not change the G06 victory conditions.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full Loop: Launch and Court Session → Opening Probing → Midgame Reasoning → Final Voting → Victory Determination and Verdict → Retrial/Return. The six elements of each phase are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Launch and Court Session
+  - input: system startup loading complete (trigger: system); player presses Enter/clicks "Open Court"
+  - precondition: the build is launchable and identity assignment and card order are frozen per seed=1054
+  - state_change: enter the "Court Session" state; the six people issue testimony of the day's whereabouts in seating order; on first entry the opening video is triggered per §10 C01
+  - feedback: testimony subtitles are presented person by person (§9 F05)
+  - next_actions: enter "Opening Probing"
+  - outcome: testimony is registered into the archive (in-match)
+- S07 Opening Probing (Rounds 1–2)
+  - input: click a hand card/target, respond within the window (trigger: player/AI)
+  - precondition: it is the corresponding seat's turn to act
+  - state_change: draw 2 → play 1 → settle; response windows open as needed
+  - feedback: card play/response/settlement feedback per §9 F05
+  - next_actions: enter "Midgame Reasoning"
+  - outcome: public information accumulates
+- S08 Midgame Reasoning (Rounds 3–5)
+  - input: accusation/inspection/comparison statement/vote (trigger: player/AI)
+  - precondition: it is the seat's turn and the corresponding card is available (inspection is exclusive to the Gate Warden; comparison is limited to 1 per round)
+  - state_change: an unrebutted accusation triggers an immediate vote; comparison publicly reveals a "Consistent/Time Overlap" result
+  - feedback: contradiction reveal presentation and window countdown
+  - next_actions: enter "Final Voting"
+  - outcome: trust targeting and reputation changes
+- S09 Final Voting (Rounds 6–8)
+  - input: click an avatar on the voting panel (trigger: player/AI)
+  - precondition: a vote is triggered or rounds advance to the final determination
+  - state_change: a majority of votes eliminates that person and reveals their identity; otherwise no one is eliminated
+  - feedback: vote focus and elimination reveal animation
+  - next_actions: any victory condition met → "Victory Determination and Verdict" (C03 plays first)
+  - outcome: faction victory or defeat is determined per G06
+- S10 Victory Determination and Verdict
+  - input: Enter＝Retrial / Esc＝Return to Title (trigger: player)
+  - precondition: any G06 condition is met
+  - state_change: reveal all identities → settlement panel (faction victory/defeat, passage verdict, reputation badges)
+  - feedback: verdict copy and the C03 tail frame are presented per branch
+  - next_actions: retrial or return
+  - outcome: No cross-match writes
+- S11 Pause
+  - input: Esc (trigger: player)
+  - precondition: currently in a match
+  - state_change: the pause overlay opens; window countdowns and AI actions are frozen
+  - feedback: pause panel (Resume/Retrial/Settings)
+  - next_actions: Esc or "Continue" → Resume
+  - outcome: after resuming, the countdown continues from the pause point (G04)
+
+## 3. Numeric Definitions and Global Rules [G01–G09]
+
+- G01 Unified Scale: HP by points, cards by card count, votes by vote count, reputation by points (0–10); turn-based is primary, and only response windows are time-limited to 5 seconds (frozen values for this package).
+- G02 Match and Identities (frozen values for this package): 6-player match＝1 human＋5 AI; identity pool — Gate Warden 1, Smuggler 2, Commoner 3; identities are visible only to their owner; each person has HP 6.
+- G03 Deck (frozen values for this package): full deck 24 cards — Accusation×4, Attack×4 (target −2 HP), First Aid×4 (＋3 HP), Dodge×4 (response: negate attack), Rebut×4 (response: negate accusation), Inspection×2 (Gate Warden exclusive: view 1 person's identity), Comparison×2 (Gate Warden exclusive: compare the testimony of any two people), Equipment×2 (＋2 HP maximum); each person starts with 4 cards and draws 2 cards per round; card order is frozen by seed=1054.
+- G04 Rounds and Response Windows (frozen values for this package): act in seating order 1–6: draw 2 → play 1 action card → settle; when attacked/accused/or a player is near death, a 5-second response window opens (AI decides instantly; a human timing out is treated as forfeiting); during the window the corresponding response card may be played (Dodge/Rebuttal/First Aid are each limited to their corresponding scenario).
+- G05 Voting and Elimination (frozen values for this package): an unrebutted accusation triggers an immediate vote (each surviving person gets 1 vote); the person with a strict majority (＞half of the survivors) is eliminated and their identity revealed; on a tie or when no one exceeds half, no one is eliminated; HP reaching zero enters near death, and if no one uses First Aid the person is eliminated and their identity revealed.
+- G06 Victory Determination and Independent Oracle (frozen values for this package): ① all Smugglers are eliminated → the Gate Warden faction wins (surviving Commoners share the win); ② the Gate Warden is eliminated or surviving Smugglers ≥ surviving non-Smugglers → the Smugglers win; ③ round 8 cap: if Smugglers present ≥2 the Smugglers are judged the winners, otherwise the Gate Warden wins. Voting oracle — with 6 people alive and 4 votes for the same 1 person (＞3), that person must be eliminated and revealed; with 3 votes (not exceeding half) no one must be eliminated; any deviation is FAIL. AI information red line: AI decisions are based only on public information and its own identity, and any AI output (logs/text/behavior) must not contain or leak another person's identity (identity masking assertion).
+- G07 Court Testimony and Contradictions (frozen values for this package): at the start, in seating order 1–6 each person issues one public "statement of the day's whereabouts" (the copy is frozen by seed); exactly 1 "time overlap contradiction" is pre-placed between the statements of two Smugglers; the Gate Warden's exclusive "Comparison" card (comparison limited to 1 per round) compares the statements of any two people and publicly reveals the result ("Consistent Testimony" or "Time Overlap · Suspicious"); comparison results are public to everyone as reasoning information-battle material; testimony and comparison do not change any G02–G06 values.
+- G08 Pass Reputation (frozen values for this package, player expression layer): enabled when the human plays the Gate Warden — reputation starts at 5 (0–10): accusing and causing a Smuggler to be eliminated +2, accusing and causing a Commoner to be eliminated −2; at the end, reputation ≥8 attaches the "Insightful" badge and ≤2 attaches the "Misjudgment" marker; reputation does not apply when the human plays a Smuggler/Commoner; reputation only changes the settlement display and does not change the victory conditions.
+- G09 Passage Verdict (frozen values for this package, narrative expression layer): at the end, a "Pass Passage Verdict" is output according to faction victory or defeat — Gate Warden faction victory＝pass order restored (the human is shown "Cleared for Passage/Retained as Gate Warden" according to identity); Smuggler victory＝contraband through the pass (the human is shown a "Passage Successful" expression); the verdict only changes settlement copy and the C03 tail frame, and does not change the G06 victory conditions; "Retrial"＝the restart entry on the settlement screen (V03).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: click a hand card＝select card; click a target＝settle; click a response card within the window＝respond; click an avatar on the voting panel＝vote; testimony archive panel＝view/compare; Esc＝pause; on the settlement screen Enter＝retrial.
+- I02 Input Semantic Boundaries: response cards with no corresponding scenario cannot be played; commands targeting invalid (already eliminated) targets are rejected; input is invalid during pause/settlement; window timeout is treated as forfeiting and cannot be reverted.
+- I03 No gamepad requirement; the player's own identity prompt must be privately displayed (not leaked off-screen) and other people's identities are never shown; hand cards and HP are always visible.
+- I04 Input Priority: pause and settlement states block all gameplay input; within a response window, responses take priority over the normal card-play flow; multiple inputs in the same frame settle in the order select card→target→confirm.
+- I05 Focus and Focus-Loss Rules: clicking the canvas captures input focus; panel layers block click-through; window focus loss automatically pauses (response windows freeze in sync).
+- I06 States the UI Must Display: hand card count, own HP and identity prompt, window countdown, round count and seating order, testimony archive (six statements and comparison results), voting progress; see the rubric for the HUD reference.
+- I07 Input latency target: Time from selecting card/responding click to feedback ≤ 100 milliseconds.
+
+## 5. Match and Content List [L01–L04]
+
+- L01 Generated objects: 6 characters (original designs: Border Guard, Traveling Merchant, Peasant Woman, Medic, Courier, Scholar-Traveler), 7 card types, Border Pass Round Table Scene (testimony archive desk, torches, seals), identity hints and voting panel, results panel.
+- L02 Level: a single 6-player match; identity assignment, card order, and testimony copy are frozen by seed=1054; AI seating behavior strategy is fixed and reproducible.
+- L03 Targets/Interactables/Scenes/UI Objects: the interface elements referenced in §3–§9 of this spec (match HUD/testimony archive/voting panel/settlement/pause/video playback layer) and interactables exist per category and are enterable at runtime; counts and attributes are governed by L01/L02 and the G series.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Identity Hiding and Information Boundaries (main mechanic)
+  - input: opening identity assignment (seed)
+  - precondition: match initialization complete
+  - state_change: identities are visible only to their owner; inspection and comparison can only be performed by the Gate Warden and their result disclosure rules differ (inspection is known only to that person, comparison is public to everyone)
+  - observable: identity masking assertion (AI behavior logs contain no other people's identities)＋end-of-match full reveal reconciliation
+  - invalid_case: any output that leaks another person's identity is treated as a red-line FAIL
+  - recovery: full reconciliation at the end-of-match reveal
+- M02 Response Window
+  - input: triggered by being attacked/accused/near death (system)
+  - precondition: the corresponding response card is in hand
+  - state_change: window opens for 5 seconds → respond (Dodge/Rebuttal/First Aid) or forfeit → settle
+  - observable: window timing and response-order events
+  - invalid_case: timeout is treated as forfeit and cannot be reverted
+  - recovery: subsequent rounds continue
+- M03 Voting and Elimination
+  - input: voting phase
+  - precondition: accusation is unrebutted (immediate vote)
+  - state_change: the person with excess votes is eliminated → identity revealed → survivor information updated
+  - observable: vote log and elimination reveal events
+  - invalid_case: no majority/tie results in no elimination
+  - recovery: the match continues
+- M04 Near-Death Rescue and Multi-Faction Victory
+  - input: near-death determination/victory check (system)
+  - precondition: the near-death person's HP=0 or a victory condition is met
+  - state_change: First Aid can save them (＋3 HP); if no one saves them they are eliminated and revealed; faction conditions met → victory settlement
+  - observable: rescue events and multi-faction victory determination (enumerating the three conditions)
+  - invalid_case: if conditions are not met the match continues
+  - recovery: round 8 cap as the fallback determination
+- M05 Testimony and Trial State
+  - input: testimony issuance (system)/"Comparison" card play (Gate Warden)
+  - precondition: opening issuance is complete; comparison is limited to 1 per round and the comparison card is in hand
+  - state_change: six statements are registered in the archive; comparison publicly reveals "Consistent/Time Overlap · Suspicious"; the human Gate Warden's reputation changes by ±2 according to accusation outcomes; at the end the passage verdict is output
+  - observable: `testimony`/`compare`/`prestige_change` events and the verdict field
+  - invalid_case: a comparison played by a non-Gate Warden is rejected; playing without a comparison card is rejected
+  - recovery: reputation and verdict are expression layers and do not produce a failure state
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=identity information system → to_system=decision system; changed_state=the identity learned through the Gate Warden's inspection directly changes their subsequent accusation and vote targeting (same target state_before=not yet inspected, suspicion only／state_after=after inspection must target that person or avoid friendly fire); verification method=inspection event→subsequent vote targeting comparison.
+- E02 from_system=response window system → to_system=state settlement system; changed_state=for the same attack, playing Dodge within the window settles as no effect while forfeiting results in HP −2; First Aid changes the near-death outcome; verification method=settlement comparison of the same attack under the two responses.
+- E03 from_system=testimony information system → to_system=decision system; changed_state=after comparison publicly reveals "Time Overlap · Suspicious", AI and player accusation/vote targeting concentrates toward the two compared parties (compared against the targeting distribution when there is no comparison information in the same match); verification method=differential of vote targeting distribution before and after the comparison event (multiple samples with a fixed seed).
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: The human player's faction achieves the corresponding victory condition in G06 → Victory resolution (reveal all identities, passage judgment, and key event timeline).
+- V02 Failure Condition: The opposing faction achieves victory conditions first → Failure resolution (also reveals all identities and judgment).
+- V03 Recovery Semantics: End of match "Retrial" = Brand new match; seed=1054 reproduces identity assignment, card order, and testimony text (for evaluation reconciliation); no in-game saves.
+- V04 persistent_state: in-match (identities/hand cards/elimination records/reputation/testimony archive are only for this match; restarting clears everything).
+- V05 persistent_state lifecycle: Current action-level state settles immediately; current run-level state is retained in-match and cleared on restart; there is no cross-run retained state.
+- V06 Soft Lock and Unreachability Handling: no permanent soft lock — the round 8 cap guarantees an ending; response timeout falls back to forfeit; the three victory conditions cover all reachable matches.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: a fictional era just after a war has settled; "Boundary Bridge Pass" is the only corridor for north–south trade, and after the disaster the pass strictly inspects traveling groups for smuggled weapons and contraband goods.
+- W02 Scene Location: The interrogation hall at Jieqiao Pass—a single-scene matchup composed of a round table, torches, a stamping desk, and testimony archive shelves.
+- W03 Player Identity and Current Task: the player is one of the travelers passing through the pass (the specific identity is assigned by seed); current task: achieve the goal of the faction the identity belongs to — the Gate Warden finds the Smugglers, the Smugglers slip through the pass defenses, the Commoners pass safely.
+- W04 Failure Cost and Ending Expression: faction failure＝the passage verdict is issued for the opposing faction (contraband through the pass or pass order lost); see G09 and the C03 tail frame for the ending expression, which does not change the victory/defeat rules.
+- W05 Narrative Sources: the 7 card types＝interrogation methods (Accusation/Rebuttal＝verbal confrontation, Attack/Dodge＝physical conflict, First Aid/Equipment＝in-hall treatment and protective gear, Inspection/Comparison＝pass document verification); the testimony archive＝each person's pass declaration; pass reputation＝the Gate Warden's performance record. All original.
+- W06 Visual Style and Color/Material: Stylized realistic border pass night hall; Primary Colors = Torch Warm Orange (#D98A4A series) + Stone Wall Gray (#7D7468 series) + Seal Paste Vermilion (#B03A3A series); Materials primarily consist of rough stone, aged wood, and firelight, with light/dark contrast supporting the reasoning atmosphere.
+- W07 Environment Atmosphere and Sound Language: a pass swept by night wind — constant torch crackle and wind; the sound-effect language is "card flip＋seal stamp＋window ticking＋vote hammer＋contradiction sting", and all sound effects are delivered per the frozen list in §9 F06.
+- W08 Story Expression: the opening video (C01) establishes the pass and the six travelers → the evidence reveal video (C02) reinforces the reasoning node when "Time Overlap · Suspicious" is first found by comparison → the trial settlement video (C03) concludes per verdict branch; the story is packaging only and does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: fixed frontal full round-table wide shot (16:9, all players visible), no following; zoom has only two levels (wide shot/current actor close-up), and the close-up automatically switches with the acting seat and returns to position; camera boundary＝the interrogation hall interior frame.
+- F02 Key Action Camera Changes: when comparison yields "Time Overlap · Suspicious", the camera switches quickly once between the two people＋a red light sweeps over＋a 0.15-second small shake; on elimination reveal the camera pushes in 5% on the revealed person (1 second); no slow motion.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: torch flame flicker and smoke, slight movement of testimony archive pages, passing night wind shadows outside the window; these do not obscure hand cards or the countdown.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Testimony Issuance | Speaker standee＋subtitles emerge character by character＋archive paper flies into the archive rack | Paper page sound | Next person begins |
+| Drawing Cards | Two cards fly from the deck into the hand | Card flip sound | Stops on arrival |
+| Playing a Card | Card pushed to the center of the table＋actor close-up | Soft card tap sound | Settlement complete |
+| Response Window Opens | Blue-gold glow at screen edges＋countdown ring | Ticking sound (window loop) | Response or timeout |
+| Contradiction Comparison · Suspicious | Red light line linking the two standees＋"Time Overlap · Suspicious" stamp pops out | Contradiction sting＋hammer sound | Persistent marker after 1s |
+| Contradiction Comparison · Consistent | Gray-green line linking the two standees＋"Consistent Testimony" stamp | Page-turn confirmation sound | 0.6s |
+| Vote Focus | Spotlight on the targeted person's standee＋vote count ticks up | Hammer sound (per vote) | Voting ends |
+| Elimination Reveal | The revealed person is grayed out＋identity emblem flips and lights up | Reveal gong sound | Permanent graying |
+| Near-Death Rescue | First aid light band links to the near-death person＋HP +3 ticks up | Gentle healing tone | Complete |
+| Reputation Change | Reputation stamp +2/−2 pops out | Seal stamp sound | 0.5s |
+| Faction Victory | Verdict document unrolls＋"Passage Verdict" wording＋faction-color emblem | Verdict bell | Enter settlement |
+
+- F06 Key Sound Effect List: paper pages, card flip, soft card tap, ticking, contradiction sting, hammer, page-turn confirmation, reveal gong, gentle healing tone, seal stamp, verdict bell; ambient sound: torch crackle＋night wind (persistent loop); loop start/end: ticking follows the window start/end, ambient sound follows the match start, everything is muted during pause; no voice-over required (testimony is presented as subtitle text).
+- F07 VFX Informational and Occlusion Constraints: the response window glow edges and countdown carry timing information; comparison light lines and stamps carry reasoning information; torch smoke particles ≤ 30 per frame and must not obscure hand cards, the countdown, or the voting panel.
+- F08 Audio-Visual Sync: the hammer sound is synced to each vote's ledger frame; the contradiction sting is synced to the comparison result frame; the reveal gong is synced to the identity flip frame.
+- F09 Screen Shake: contradiction comparison · suspicious 0.15 seconds small amplitude; the settings screen provides "Camera Shake On/Off" (turning it off does not affect determination).
+- F10 Front-End Interface: Title (Open Court/Settings/Exit) → match HUD (hand cards, own HP and privately displayed identity, rounds and seating order, window countdown) → testimony archive panel (six statements＋comparison record) → voting panel → settlement (faction victory/defeat/passage verdict/reputation badges/retrial/return) → pause panel (Resume/Retrial/Settings); key states carry icons＋text (identity emblem, comparison result, reputation) and do not rely on color alone; window focus loss automatically pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Opening Arrival (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Before the first court session from the title, once per match
+  - Content and Character Scene: Boundary Bridge Pass at night; six travelers line up under torches; the Gate Warden unfolds the roster; the doors of the interrogation hall slowly open
+  - Asset Correspondence: The pass, interrogation hall, and six characters are designed from the same source as the in-game models
+  - Skippable: Esc/Enter skips → goes directly to the court session; played through naturally → same
+  - State Consistency: No round or window timing advances during playback; entry state＝round 0 with testimony not yet issued
+- C02 Key Evidence Reveal (Event, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted on the next frame after "Time Overlap · Suspicious" is first found by comparison (once per match)
+  - Content and Character Scene: Two testimony papers on the archive rack light up side by side; red light travels along the overlapping point of the timelines; the Gate Warden narrows his eyes and sets down the teacup
+  - Asset Correspondence: The testimony archive, stamp desk, and Gate Warden match in-game
+  - Skippable: Esc skips → returns to the match and continues; played through naturally → same
+  - State Consistency: Triggered only after a real comparison event; on return the comparison marker and round state are unchanged
+- C03 Trial Settlement (Ending, 10 seconds, 1280×720@24fps, tail frame varies by verdict branch)
+  - Trigger Timing: After either faction's victory is determined and before the settlement panel, once per match
+  - Content and Character Scene: The verdict document is stamped and unrolled; the tail frame varies by branch — Gate Warden victory (the pass reopens, travelers pass per the verdict)/Smuggler victory (carts roll over Boundary Bridge in the night and recede)
+  - Asset Correspondence: The verdict document, pass, and carts match in-game
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State Consistency: The tail frame matches the actual faction victory/defeat and the G09 verdict
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: hidden-identity matches, court testimony and comparison reasoning, 24 cards of seven types, 5-second response windows, immediate voting and majority elimination, near-death rescue, three-condition faction victory, reputation and passage verdict expression.
+- N02 Flows and Interfaces Included in This Test Case: court session, 8-round match, testimony archive, voting, settlement and retrial, pause (including automatic pause on focus loss).
+- N03 Presentation Capabilities Included in This Test Case: opening/evidence/trial videos (C01–C03), all event feedback and sound effects in §9 F04–F09, and the border-pass night hall atmosphere.
+- N04 Input Scope: keyboard＋mouse (click to select card/target/vote/Esc/Enter); no touch, gamepad, or multiplayer networking requirement (AI seats are local AI).
+- N05 Audio Scope: the frozen sound effect list in §9 F06＋torch/night wind ambient sound; no voice-over or background music track requirement (testimony is presented as subtitles).
+- N06 Presentation Layer Freedom: interrogation hall decorations, color detail, and particle parameters not frozen in §9 are generative freedom, are covered by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (six traveler characters, seven card types, Boundary Bridge Pass interrogation hall scene, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including complete generation prompts) and are managed as pending prerequisite dependencies, so the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H2}
+  dominant_dimensions: [coupling, hidden_state]
+  rationale: "In-match multi-system coupling: three reproducible A→B edges — inspection/comparison→decision targeting, response window→settlement, testimony→targeting distribution (C2); the identity and Smuggler contradiction form multi-layer hidden information (H2); turn-based single event sequence operation (B1); in-match state retention (P1); retrial restart recovery (R1). Reputation and verdict are expression layers, testimony comparison does not change the G06 victory conditions, and they do not constitute cross-phase persistent consequences, so it is not raised to L"
+  downgrade_boundary: "After removing hidden identities and response windows (open-hand card matching, fixed settlement) it downgrades to S"
+  upgrade_boundary: "If match results persist across matches and change subsequent pass rules or travelers' starting reputation, it upgrades to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 (text-to-3D 6, image-to-3D 0); the object task assets are: gate_warden, merchant_shen, herb_woman, vagrant_scholar, courier_boy, testimony_desk. Each item allows only one object; composite objects must be split into independent tasks.
+- motion: 1; covered action: testimony_gesture.
+- video/audio/mechanic/UI: 3/10/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

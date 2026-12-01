@@ -1,0 +1,235 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G030_polar_night_td.WB.C2.17.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G030_polar_night_td",
+    "repair_goal": "After connecting to the power grid, the mining machine really produces ore.",
+    "test_action": "During the day, build generators, utility pole chains, and mining machines within legal connection distance, keeping power supply sufficient.",
+    "pass_condition": "The mining machine is in a real powered state and produces 10 ore every 10 seconds, and the end-point ore matches the output record.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 38
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G030_polar_night_td.WB.C2.11.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G030_polar_night_td",
+    "repair_goal": "A line-crusher approaches and gnaws down a utility pole.",
+    "test_action": "Normally enter an offensive wave containing line-crushers and keep one reachable pole as a target.",
+    "pass_condition": "The line-crusher actually approaches the pole and destroys it on the 3rd gnaw with 7 points of gnaw damage per second.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 39
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G030_polar_night_td.WB.C2.12.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G030_polar_night_td",
+    "repair_goal": "After pausing, the day/night timer continues from where it was.",
+    "test_action": "Press Esc at night to pause, wait a while, then choose resume.",
+    "pass_condition": "It returns to the same night stage and the countdown continues from the paused value.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 40
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G030_polar_night_td.WB.C2.16.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G030_polar_night_td",
+    "repair_goal": "The map strictly uses 24×16 cell boundaries.",
+    "test_action": "Start a match, inspect the four map edges, and try to issue a build order outside the boundary.",
+    "pass_condition": "The map has only 24 columns and 16 rows, and out-of-bounds positions cannot spawn buildings.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 41
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G030_polar_night_td.WB.C2.19.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G030_polar_night_td",
+    "repair_goal": "Dragging changes the real load priority.",
+    "test_action": "Press Tab to open the priority panel and drag one tower ahead of another.",
+    "pass_condition": "The end-point panel order and the actual priority list both update with this drag.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 42
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G030_polar_night_td.WB.C2.27.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G030_polar_night_td",
+    "repair_goal": "Build input has no effect while paused.",
+    "test_action": "Pause with sufficient resources and a legal empty cell, try one build, then resume.",
+    "pass_condition": "There is no new building and no build cost deducted; after resuming, operations work normally.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 43
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G030_polar_night_td.WB.C2.41.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G030_polar_night_td",
+    "repair_goal": "Pole damage and its record persist to the next day.",
+    "test_action": "On the second night let a line-crusher destroy a pole, then survive normally to the third day.",
+    "pass_condition": "On the third day that pole is still damaged, and the repair record can be traced back to the same pole's destruction event on the second night.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 44
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0019.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "camera_shake_stability",
+    "repair_goal": "The camera shakes for 0.25 seconds when the core is hit.",
+    "test_action": "Let the core take one real hit and record the camera.",
+    "pass_condition": "The camera shakes 0.25 seconds with this hit and then resets.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 43
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0001.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "ui_state",
+    "repair_goal": "The power-grid load bar is always displayed.",
+    "test_action": "Observe the power-grid HUD during normal play and change the real load.",
+    "pass_condition": "The always-on load bar changes with the actual load.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 44
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0012.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "event_feedback",
+    "repair_goal": "Unpowered buildings show an unpowered icon.",
+    "test_action": "Cut power to a powered building and then restore it.",
+    "pass_condition": "That building's unpowered icon appears with this outage and disappears with the restoration.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 45
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0013.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "event_feedback",
+    "repair_goal": "The load bar flashes red when overloaded.",
+    "test_action": "Make the power grid genuinely overloaded and then restore balance.",
+    "pass_condition": "The load bar flashes red during the overload and stops after balance.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 46
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0041.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "ui_guidance",
+    "repair_goal": "Preview range before building.",
+    "test_action": "Select a building with a range and move the build preview before placing it.",
+    "pass_condition": "Before placement you can see a range matching the building's actual range.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 47
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0040.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "ui_guidance",
+    "repair_goal": "The actual cost is shown when selecting a build.",
+    "test_action": "Select a building type but do not place it yet.",
+    "pass_condition": "Before resources are deducted you can read that building's actual cost.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 48
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0038.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "camera_view",
+    "repair_goal": "The F key actually centers the camera on the core.",
+    "test_action": "Move the camera away first, then press the native F key.",
+    "pass_condition": "The camera actually moves to a position centered on the core.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 49
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G030.GF.0043.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G030_polar_night_td",
+    "category": "event_feedback",
+    "repair_goal": "The pole-destroyed prompt identifies the corresponding object.",
+    "test_action": "Have an enemy destroy a utility pole through normal attacks.",
+    "pass_condition": "This destruction prompt clearly marks the pole actually destroyed.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 50
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

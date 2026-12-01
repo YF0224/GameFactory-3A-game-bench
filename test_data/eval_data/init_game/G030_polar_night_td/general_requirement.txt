@@ -1,0 +1,317 @@
+# "Energy Defense of the Polar Night Settlement" | Power Grid Day-Night Tower Defense Long-Flow Mechanism Input Specification
+
+```yaml
+case_id: G030
+base_case_id: G030
+title: Energy Defense of the Polar Night Settlement
+category: Tower Defense
+tier: L-Regular
+engine: ue5
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1030
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Energy Defense of the Polar Night Settlement"; Version: mechanics-v3 (2026-10-11 Integrity Revision: absorbed ydg feedback—Night 3 overload trigger rules (Third Night Extreme Cold Supply -30% + Core Nighttime Consumption 5), Mining Machine ROI formula (10 ore/10s, First Day Net +50), Power Grid Values (Utility Pole Radius 4/Connection ≤2), Utility Pole Durability 20 destroyed in 3 bites, Night 90s full duration, damage persists across day and repaired in day, K01 three persistent probes, ending chosen by Core HP, T6 sound effects frozen, T8 removed fallback major items; added world setting, camera input, presentation feedback, cutscene videos, and positive scope list); Running Engine: **Unreal Engine 5**—Reason for choice: Polar night/daylight lighting switch and Lumen global illumination, volumetric fog post-processing fit, 24×16 map panning camera overhead manageable under UE5 large scene management; Camera: Oblique top-down approx 50° (WASD/edge-panning + zoom); Input: Keyboard & Mouse; Build Launch: Open project in UE5, build Package Windows then run directly.
+- Originality Boundary: All names, settlements, defense towers, enemies, copy, and art in this work must be original, not using names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapters > Settlement Instances > Generator Free Supplements; unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S07]
+
+- S01 Type: Day-night cycle tower defense driven by power supply network.
+- S02 Core Loop in One Sentence: Daytime construction and energy supply → Nighttime offensive defense → Line destruction → Emergency repair/load trade-offs → Next day expansion.
+- S03 Flow: Day 1 (Day build grid → Night single entrance) → Day 2 (Day expand → Night double entrance + line destruction) → Day 3 (Day restructure → Night full offensive + extreme cold load crisis) → Hold through third night for result.
+- S04 Minimum Complete Flow: Construction, power supply display, priority adjustment, nighttime defense, line repair, daytime save, result, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: After core destruction, revert to most recent daytime save or full restart; Esc to pause.
+- S06 Current Game Coupling Edge Overview: Power supply system → Defense system (power outage stops towers); Load system → Tower shutdown order system (overload shuts down towers by priority).
+- S07 Cross-Phase Structure and State Persistence: Three-day day→night cycle progression; power grid topology, buildings, resources, priority lists persist across day/night; auto-save at start of each day, failure allows revert.
+
+## 2. Complete Core Loop and Phases [S08–S14]
+
+Complete Loop: Main Menu → Start Match → Day Construction Phase ⇄ Night Offensive Phase (three-day cycle, victory judged after third night ends) → Victory Settlement; Esc to pause in any gameplay phase; Core HP reaches zero immediately enters Failure Settlement (revert/restart). Six elements per phase as follows (referencing corresponding rules in this spec §3–§7):
+
+- S08 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main menu interface
+  - next_actions: Player clicks "Start" → S09
+  - outcome: No state side effects
+- S09 Start Match
+  - input: Player clicks "Start"
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Initial Ore 300, Stove Core HP 500, Day=1, Phase=Day; Auto-save at start of each day (first save = start of Day 1)
+  - feedback: HUD displays initial values and day/night countdown (see §4 I06)
+  - next_actions: Enter S10 Day Construction Phase
+  - outcome: No cross-match state (see §7 V05)
+- S10 Day Construction Phase (120s per day)
+  - input: Player builds/selects/repairs/adjusts priority (per §4 I01/I02 key bindings); Day countdown reaches zero (system)
+  - precondition: Current phase is Day (building/gathering available, no offensive)
+  - state_change: Building takes effect immediately and triggers power recalculation; repair takes 5s; save already written at start of day
+  - feedback: Power grid connection flow, load bar and ore amount HUD (see §9 F05)
+  - next_actions: Day 120s reaches zero → S11 Night Offensive Phase; After third night ends → S13; Esc → S12
+  - outcome: Topology/buildings/ore/priority persist across day/night (see §7 V05)
+- S11 Night Offensive Phase (90s per night)
+  - input: System offensive scheduling (seed=1030 script, one enemy per wave spawns every 1.0s); Towers auto-engage; Player can only repair (R) and adjust priority (Tab), build commands rejected
+  - precondition: Day countdown reaches zero
+  - state_change: Enemies attack from script entry points; Predators rush the core, Shredders prioritize biting utility poles (−7 HP per second, destroyed after 3 bites); contact with core deals −20 HP per hit; downstream power cuts off after a utility pole is destroyed; overload disconnects towers by priority; enemies that have not died by the end of the 90-second night retreat in place and disappear
+  - feedback: Power outage icons, tripping sparks, entry markers, and load bar red flashing (see §9 F05)
+  - next_actions: Survive full 90 seconds → Next Day S10 (if Day=3 ends → S13); Core HP reaches zero → S14; Esc → S12
+  - outcome: Night defense judged; damaged utility poles persist across days
+- S12 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase of S10/S11
+  - state_change: Freeze enemies, towers, offensive scheduling, repair progress, and day/night countdown
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Continue" → Return to original phase; "Restart" → S09; "Return to Menu" → S08
+  - outcome: Upon resuming, all timing continues from freeze point, no side effects
+- S13 Victory Settlement
+  - input: System settlement
+  - precondition: Survive full 90 seconds of the third night and core is not destroyed (see §7 V01)
+  - state_change: Display victory settlement (remaining Core HP, total minerals, power outage duration); ending chosen based on Core HP (≥60% → Sunrise·Town Survives; <60% → Sunrise·Embers Migrate South, see §8 F05)
+  - feedback: Corresponding ending CG and full-screen effects (see §9 F05 and §10 C04/C05)
+  - next_actions: Enter to Restart → S09; Return to Menu → S08
+  - outcome: Judged and settled per §7 V01/V03
+- S14 Failure Settlement (Rollback Selection)
+  - input: System settlement
+  - precondition: Core HP reaches zero (instant failure judgment at any time, see §7 V02)
+  - state_change: Display failure settlement (noting night number and source of destruction) and rollback selection interface
+  - feedback: Failure lines (see §9 F05 and W08 voice nodes)
+  - next_actions: Rollback to most recent daytime save → Start of that day's daytime state (S10); Full Restart → S09; Return to Menu → S08
+  - outcome: Judge and recover per §7 V02/V03
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: HP/Damage in points, resources in ore, distance in grids, time in game simulation seconds (pause freezes); building range determined by Euclidean distance between grid centers ≤ range.
+- G02 Settlement and Entrances (frozen values for this package): map 24×16 tiles; central Furnace Core HP 500 (does not participate in grid power supply; only during the third night's extreme cold does it act as a load consuming 5, see G05); four-direction entrances 1 each (east/south/west/north); initial ore 300.
+- G03 Buildings and Grid (Frozen Values for this Package): Generator (cost 100, supply 10); Utility Pole (cost 20, extends grid; **Utility Pole connection radius 4 tiles**—connection possible only if distance between utility pole and generator/utility pole is ≤4 tiles); Arrow Tower (cost 80, consumes 5 power, ATK 12, range 4, interval 1 second, defaults to attacking the enemy closest to the core within range); Slow Tower (cost 60, consumes 3 power, range 2, area slow 50%); Mining Machine (cost 70, consumes 4 power, produces 10 minerals/10 seconds during daytime). **Building grid connection range = distance to generator or utility pole ≤2 tiles**; buildings must be connected to a generator via a chain of utility poles to receive power; unconnected buildings lose power and stop working. Damage is calculated instantly (effective on hit frame, projectile trajectory is visual only).
+- G04 Load and Priority (Frozen Values for this Package): If total power consumption > total power supply, overload occurs; towers are disconnected from lowest to highest priority in the player's priority list until balanced (disconnected towers stop working); priority interface allows drag-and-drop sorting (adjustable via Tab during day/night; building is unavailable at night).
+- G05 Day/Night and Offensive Waves (frozen values for this package): day 120 seconds (building/gathering, no offensive wave), night 90 seconds (during the offensive wave only repair and priority adjustment are available, building is unavailable); when the night's 90 seconds run out, enemies that have not died retreat in place and disappear, and the night is judged as defended (surviving the full 90 seconds means the night watch succeeds). Night 1 east entrance 10 predators (HP 40, move speed 1 tile/second); Night 2 east＋south entrances 18 enemies＝12 predators (HP 60, move speed 1 tile/second)＋6 Wire-chewers (HP 15, move speed 1.5 tiles/second, prioritize biting utility poles); Night 3 four entrances 30 enemies＝22 predators (HP 80, move speed 1 tile/second)＋8 Wire-chewers (HP 15); enemies of the same wave spawn 1 every 1.0 second; **third night extreme cold: all generators' power supply 10→7 (−30%), and the Furnace Core consumes 5 power that night** (the load crisis is formed by the structural pressure of reduced supply from extreme cold plus core consumption); each enemy contact with the core −20; **utility pole durability 20 — a Wire-chewer in contact with a utility pole bites once every 1 second, −7 durability each time, and the 3rd bite destroys that utility pole** (20→13→6→−1), then the Wire-chewer continues moving toward the core; the offensive script (night number/entrance/enemy count/path) is frozen by seed=1030, and **enemy travel path tiles cannot be built on**.
+- G06 Repair and Save (Frozen Values for this Package): Select damaged utility pole and press R to repair, costs 10 minerals/pole, takes 5 seconds; **damage persists across days**, repairable during day/night (same cost); auto-save at start of each day (topology/buildings/resources/priority); Core destroyed → Rollback selection interface (rollback to most recent daytime save = start of that day's daytime state, or full restart).
+- G07 Judgment and Independent Oracles (Frozen Values for this Package): Power Supply Oracle—removing or damaging a relay utility pole must cause all downstream towers to lose power and stop (power status event), restores within 1 second after reconnection; Load Oracle—when supply is 10 and consumption is 13, must disconnect the lowest priority Slow Tower (consumes 3) first according to priority, stopping disconnection after balance; Extreme Cold Oracle—on the third night, generator supply displays 7 in the load bar and core consumption of 5 is included in total consumption; **Mining ROI Oracle—Mining Machine costs 70, produces 10 minerals/10 seconds during 120-second day, i.e., 120 minerals per day, net profit first day 120−70＝+50 (breaks even on first day)**; Utility Pole Bite Oracle—Shredder bites same utility pole 3 times (−7 per second) then pole is destroyed and downstream loses power; any deviation is FAIL.
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard/Mouse: Click tile + Building button = Build; Click building = Select; Select damaged utility pole + R = Repair (10 minerals/pole, 5 seconds); Tab = Priority Interface (drag to sort, available day/night); Esc = Pause; Enter = Confirm on settlement/rollback interfaces.
+- I02 Input Semantic Boundaries: Nighttime building commands are rejected (only repair and priority adjustment allowed); insufficient minerals for building/repair are rejected without consumption; building on path tiles or occupied tiles is rejected; input is invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI States That Must Be Displayed: Grid connections, power status, load bar, mineral amount, day/night countdown, entry markers must be permanently displayed (frozen requirement); hovering over buildable tiles displays range circle and validity (green/red, see §9 F05).
+- I07 Input latency target: Click-to-visual feedback ≤100 ms (desktop standard, P95, ≥30 samples/category).
+
+## 5. Settlement and Content List [L01–L04]
+
+- L01 Generated Objects: 1 Hearth Core, five types of buildings, utility poles, 2 enemy types (Predator/Wire Shredder, original designs), 4 entrances, power grid connections and load HUD, day/night countdown.
+- L02 Level: Single Polar Night Settlement map (24×16); offensive script (night number/entry/enemy count) and movement paths frozen with seed=1030; building is prohibited on enemy path tiles.
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements cited in this spec §3–§7 (menus/HUD/settlement panels/rollback interfaces) and interactables exist by category and are accessible at runtime; quantities and attributes correspond to respective G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly written in this spec are frozen requirements; visual layer aspects without specified values (decorative models, color schemes, particles) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing items counted as FAIL, adjudicated by T6; AUDIO_QUALITY applies).
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Power Grid and Connectivity (Core Mechanic)
+  - input: Build/Repair/Destroy (System)
+  - precondition: Building connection range (distance to generator or utility pole ≤2 tiles) and utility pole connection radius (≤4 tiles) satisfied; minerals ≥ cost; target tile is buildable (not a path tile, not occupied)
+  - state_change: Grid topology change → Recalculate power status for all towers (disconnected towers stop working)
+  - output: Calculate power supply and attacks per §3 G03
+  - observable: Grid connectivity assertion events, tower power status events
+  - invalid_case: Insufficient minerals/path tiles/occupied tiles building rejected per §4 I02 with no side effects; nighttime building rejected
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Load and Priority
+  - input: Overload (System) / Player reorder (Tab, available day/night)
+  - precondition: Total consumption > Total supply (including third night extreme cold supply 7 and core consumption 5)
+  - state_change: Disconnect towers from lowest to highest priority in the list until balanced
+  - output: Calculate power outage order per §3 G04
+  - observable: Load curve and tower disconnection order events
+  - invalid_case: No towers disconnected when not overloaded; if priority list is empty, disconnect from oldest to newest by build order
+  - recovery: Execute per §7 V03/V04
+- M03 Line Destruction and Repair
+  - input: Shredder bites utility pole (System) / R Repair (Player)
+  - precondition: Bite = Shredder reaches utility pole tile; Repair = Utility pole is in damaged state and minerals ≥10
+  - state_change: Utility pole durability 20, each bite −7, destroyed on 3rd bite → downstream power cut; restores after 5 seconds of repair (available day/night, damage persists across days)
+  - output: Calculate bite/repair consumption and recovery window per §3 G05/G06
+  - observable: Bite/destruction/repair events and recovery window, damage persistence across days event
+  - invalid_case: Repair rejected without consumption if minerals insufficient; repair command invalid on undamaged utility poles
+  - recovery: Execute per §7 V03/V04
+- M04 Day/Night Building Window
+  - input: System timer
+  - precondition: Day/night countdown progresses (freeze on pause)
+  - state_change: Day = Building/Mining phase (no offensives); Night = Offensive phase (building rejected, repair and priority available); enemies that have not died by end of 90-second night retreat
+  - output: Calculate day/night switch per §3 G05
+  - observable: Day/night switch events and building validity assertions
+  - invalid_case: Nighttime building commands rejected with no side effects
+  - recovery: Execute per §7 V03/V04
+- M05 Multi-Entry Offensives
+  - input: Night scheduling (seed=1030 script)
+  - precondition: Night phase starts
+  - state_change: Attacks from different entries on different nights (Night 1 East, Night 2 East+South, Night 3 Four Entries); one enemy from same wave spawns every 1.0 seconds
+  - output: Calculate offensive and core damage per §3 G05
+  - observable: Entry markers and offensive wave events (including night number, entry, enemy count, and enemy type composition)
+  - invalid_case: No enemies spawn during day phase; offensive scheduling freezes during pause
+  - recovery: Execute per §7 V03/V04
+
+Cross-stage consequence table (at least 1 explicit A→B→C chain, early state observable in later stages):
+
+- K01 Phase A (Build generator + utility pole chain and 2 Arrow Towers on first day, commit grid topology) → Phase B (First night East entry offensive blocked by Arrow Towers supported by existing grid, buildings and minerals persist across night) → Phase C (Available firepower for third night full offensive determined by grid topology and expansion over previous three days, final defense success depends on early grid); Verification method = Three persistent assertions: ① Utility poles and towers built on first day remain at original coordinates on third night; ② Damaged utility poles unrepaired on second night remain damaged on third day; ③ Priority list set on second day disconnects towers in that order during overload on third night.
+- K02 Phase A (Set load priority and redundant lines on second day) → Phase B (Shredders destroy utility poles on second night causing power outage and overload disconnection, commit event log) → Phase C (Repair and expansion decisions on third day must be based on second night's destruction and disconnection records—damage persists across days; third night extreme cold load crisis handling relies on this record); Verification method = Second night destruction/disconnection log → Third day repair list → Third night load balance event comparison.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Survive the full 90 seconds of the third night (undead enemies retreat) and the core is not destroyed → Victory settlement (display remaining Core HP, total minerals, blackout duration); ending chosen based on Core HP (≥60% → Sunrise·Town Survives; <60% → Sunrise·Embers Migrate South).
+- V02 Failure Condition: Core HP reaches zero → Failure settlement (note night number and source of destruction, immediate judgment of failure at any time).
+- V03 Recovery Semantics: Core destroyed → Rollback interface (rollback to most recent daytime save = state at start of that day, or full restart); daytime saves are automatic; restart fully resets.
+- V04 Softlock and Unreachable Handling: No permanent softlocks—key objectives can be achieved through normal operations, or trigger V02 failure path to enter settlement; Rollback/Restart is the final recovery outlet; when judged unreachable, settle per V02 failure semantics rather than waiting indefinitely.
+- V05 persistent_state Lifecycle: Current action-level state settles instantly; grid topology, buildings, resources, priority list **persist across day/night** (P-level cross-phase); daytime auto-save supports rollback (historical state matches start of that day's daytime after rollback); full restart clears all; no cross-session retention.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The 72 hours of polar night descent—North Furnace Town, the northernmost settlement in the North, relies on a Stove Core to maintain all heat, the grid is the settlement's only defense; predators follow heat sources, Wire-chewers specifically bite power lines.
+- W02 Scene Location: 24×16 tile polar night settlement map—Central Stove Core, four-way entrances (East/South/West/North), buildable areas and enemy pathing tiles, offensive scripts frozen by seed.
+- W03 Player Identity and Current Task Motivation: The player is the Energy Officer of North Furnace Town; Elder Qian hands you the grid keys—construct and expand the grid during the day, prioritize maintaining power at night, survive three nights of extreme cold.
+- W04 Failure Cost and Ending Expression: Furnace extinguished = Town loses heat (failure dialogue); Survive third night = Sunrise arrives—ending chosen based on remaining Core HP: ≥60% Sunrise·Town Survives, <60% Sunrise·Embers Migrate South (C04/C05 bear L-level narrative consequences).
+- W05 Narrative Source: Stove Core = North Furnace Town's Ark of Fire, Generator = Settlement Boiler, Utility Pole = Frozen Earth Wooden Pole Line, Arrow Tower/Slow Tower = Sentry Crossbow Rack and Ice Condensation Grid, Mining Machine = Frozen Ore Drill, Predator = Heat-following Frost Wolf Pack, Wire-chewer = Cable-eating Rodent Pack. Character: Elder Qian. All original, no commercial work names used.
+- W06 Visual Style and Color Materials: Polar Night Industrial Style; Main Colors = Polar Night Blue #2C3E5D, Stove Orange #E0653A, Aurora Cyan #6FD9C7, Snowfield White #EDF2F5; Materials are frozen earth, wooden poles with copper wires, iron sheet boilers, and ice crystals.
+- W07 Environmental Atmosphere and Sound Language: Blizzard and stove low hum as base; Sound effect language = Grid hum/Biting alarm/Welding repair/Day-night bell/Tripping spark (F06 frozen list); Mixing priority: Core alarm and overload > Biting/Repair > Combat hit > Day-night bell > Blizzard background noise.
+- W08 Story Expression Method: Opening video (C01) explains the 72 hours of polar night → Process videos (C02 East Gate Disturbance, C03 Cold Wave) and Second Night Wire-chewer/Failure Stove Extinguished dialogue nodes (each node ≤2 sentences, skippable, game pauses when story interface is open) → Ending video (C04/C05) concludes based on Core HP; Narrative is only packaging, does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Isometric top-down approx. 50°; WASD, arrow keys, or mouse edge panning (panning must be supported for 24×16 map); 3 levels of zoom via scroll wheel; camera does not go out of map bounds; F key returns to core.
+- F02 Key Action Camera Changes: Core hit causes 0.25 seconds medium amplitude shake; other events do not shake; can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤100ms desktop P95); Frame stalls do not change timing standards.
+- F04 Permanent Environmental Effects: Blizzard particles, aurora band, furnace halo breathing, frozen soil rime. Purely visual, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Building Placement | Building landing bounce 0.2 seconds + snow dust | build_place | Placement complete |
+| Grid Power Supply | Flowing light effect on connections when powered | generator_hum | Persistent (during power supply) |
+| Tower Power Outage | Connections turn gray + power outage icon above tower, stops rotating | wire_spark | During outage |
+| Overload Disconnection | Load bar red flash + "tripping" sparks from disconnected tower | overload_alarm | After balance |
+| Utility Pole Bitten | Continuous electric sparks on pole + durability bar | shredder_bite | Biting/Destruction |
+| Utility Pole Destroyed | Pole breaks and falls | pole_break | Fall complete |
+| Repair Utility Pole | Welding sparks and 5-second progress ring | repair_weld | Repair complete |
+| Tower Firing | Projectile trail + enemy hit flash white 0.08 seconds + damage floating text | tower_shot / predator_hit | Instant per shot |
+| Enemy Death | Frost beast falls and dissipates | predator_growl variant | Dissipation complete |
+| Core Hit | Sparks splash + 0.25 seconds medium amplitude shake + red flash | core_hit | Flash ends |
+| Mining Operation | Mining machine drill cycle + mineral amount jump | mine_cycle | During mining |
+| Day/Night Switch | Lighting 3-second gradient + aurora band appears | day_start / night_start | Gradient complete |
+| Third Night Cold Wave | Frost on screen edges + load bar changes | night_start variant | Cold wave prompt ends |
+| Priority Adjustment | Panel drag-and-drop sorting takes effect instantly | tab_switch | Panel operation |
+| Victory/Defeat Settlement | Full-screen effects (dual endings see C04/C05) | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (16 one_shot + 1 ambient loop, all frozen requirements): generator_hum, wire_spark, overload_alarm, pole_break, repair_weld, tower_shot, predator_growl, shredder_bite, predator_hit, core_hit, night_start, day_start, tab_switch, build_place, mine_cycle, victory_sting, defeat_sting; Ambient loop: blizzard_ambience (blizzard and furnace low hum background noise; constant day/night, muted on pause, fades out 0.5 seconds on settlement). Voiceover: Town Elder Qian 7 lines (W08 nodes, each ≤2 sentences).
+- F07 VFX Informational and Occlusion Constraints: Grid connections, power/outage icons, load bar, entry markers, utility pole durability bars are informational VFX, must be clearly distinguishable; particles must not occlude core and HUD key targets; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Tripping sound and sparks same frame; biting sound and electric sparks same frame; welding spark sound and progress ring same frame; day/night clock and lighting gradient same frame; core hit sound and spark shake same frame.
+- F09 Screen Shake: Core hit 0.25 seconds medium amplitude; pause/settlement cancels unfinished shake and effects; can be disabled in settings (camera shake on/off; damage numbers on/off).
+- F10 Frontend Interface: Title (Start/Settings/Exit) → Day Building HUD (grid connections/load bar/minerals/day-night countdown/entry markers, see I06) → Priority Panel (Tab, available day/night) → Pause Panel (Continue/Restart/Return/Settings) → Settlement/Rollback Panel (Victory dual endings; Failure: Rollback selection interface); Key status icons + text used together; window loss of focus auto-pauses.
+
+## 10. Cutscenes [C01–C05]
+
+- C01 Polar Night Falls (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, before first entering match from title (first day daytime building phase)
+  - Content and Character Scene: Beilu Town panorama—sun sinks below horizon, blizzard rises, furnace core lights up town center lights, grid lights up sequentially, Town Elder Qian closes the circuit breaker
+  - Asset Correspondence: Furnace core, generator, settlement and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter first day daytime building phase; Natural completion → Enter first day daytime building phase
+  - State Consistency: Initial state is consistent after skipping or natural completion; No game timer advances during playback; Opening CG can be skipped again on restart
+- C02 East Gate Disturbance (Transition, 5 seconds, 1280×720@24fps)
+  - Trigger timing: At the start of the first night's offensive phase, once per game
+  - Content and Character Scene: Green eye points of predator groups emerge in the blizzard outside the East Gate Sentry, grid sentinel lights flash warning
+  - Asset correspondence: The Predator shares the same source as the in-game model
+  - Skippable: Press Esc/Enter to skip → directly enter the first night's offensive; let it play out naturally → enter the first night's offensive
+  - State Consistency: No game timer advances during playback
+- C03 Cold Wave (Event, 6 seconds, 1280×720@24fps)
+  - Trigger timing: At the start of the third night's offensive phase, once per game
+  - Content and Character Scene: Cold wave front sweeps across the settlement, generator casing frosts over rotation speed slows, load bar numbers drop—Narrative explains third night power supply −30% and core extra power consumption 5
+  - Asset correspondence: The generator and hearth core share the same source as the in-game models
+  - Skippable: Press Esc/Enter to skip → directly enter the third night's offensive; let it play out naturally → enter the third night's offensive
+  - State Consistency: No game timer advances during playback
+- C04 Sunrise · Town Survives (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger timing: When V01 is established and Core HP ≥60%, before the settlement panel appears, once per game
+  - Content and character scenes: Sunrise on the horizon, aurora fading, townspeople pushing open wooden doors, stable hearth firelight, smoke rising from chimneys
+  - Asset correspondence: The hearth core and settlement share the same source as the in-game models
+  - Skippable: Press Esc/Enter to skip → directly enter victory settlement; let it play out naturally → enter victory settlement
+  - State consistency: Triggers only after true V01 and Core HP ≥60%; no game timer advances during playback
+- C05 Sunrise · Embers Migrate South (Ending, 8 seconds, 1280×720@24fps)
+  - Trigger timing: When V01 is established and Core HP <60%, before the settlement panel appears, once per game
+  - Content and character scenes: Sunrise but the hearth has only a faint glow, townspeople packing luggage and ledgers, convoys driving toward the southern horizon
+  - Asset correspondence: The hearth core and settlement share the same source as the in-game models
+  - Skippable: Press Esc/Enter to skip → directly enter victory settlement; let it play out naturally → enter victory settlement
+  - State consistency: Triggers only after true V01 and Core HP <60%; no game timer advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities: Players can build power grids and five types of buildings during the day (M01), manage load shedding by priority (M02), repair gnawed power poles (M03), defend against three nights of offensives with existing firepower at night (M04/M05), and revert to daytime saves after failure (V03).
+- N02 Flow and interface capabilities: Main menu, daytime construction phase, nighttime offensive phase, priority panel, repair actions, day/night settlement, revert interface, pause (including auto-pause on loss of focus), and restart all have real entry points.
+- N03 Presentation capabilities: C01–C05 videos, F04 persistent environment, all rows of F05 event feedback table, F06 17 sound effects and 7 voice lines, F09 vibration and settings toggle.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio scope: F06 freeze sound effect list (16 one_shot + 1 ambient loop); voice lines are W08 node dialogues (≤2 sentences per node).
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not gameplay layout (settlement layout, power grid paths, etc., are based on the frozen values in this spec); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluators must not add deduction items for N conditions due to lack of reference images.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_hearth_core.png | Hearth Core | 3D_object image_to_3d |
+| images/ref_generator.png | Generator | 3D_object image_to_3d |
+| images/ref_frost_predator.png | Frost Predator | 3D_object image_to_3d |
+| images/ref_scene_settlement.png | Polar Night Settlement Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C3, persistence: P3, recovery: R3, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [persistence, coupling]
+  rationale: "Cross-stage long dependencies: K01 (Day 1 power grid → Night 1 defense → Night 3 firepower) and K02 (priority setting → Night 2 tower destruction → Night 3 extreme cold load handling) are two A→B→C chains, with topology/building/resource/priority persistence across day/night + daytime saves (P3); power supply → defense → mining → expansion → load forms a system loop (C3); after reverting, it must match the historical state at the start of that day (R3); real-time tower defense offense/defense (B2); offensive scripts are visible (H0)"
+  downgrade_boundary: "Downgrade to M if power connectivity and cross-day/night persistence are removed (independent reconstruction each night, no load)"
+  upgrade_boundary: "Upgrade to L-Stress if adding multiplayer synchronization or combined state stress axis with ≥3 systems mutually influencing"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: hearth_core, generator, frost_predator, power_pole, arrow_tower, slow_tower, mining_rig, wire_shredder, repair_station. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 1 item; covers action: generator_repair.
+- video/audio/mechanic/UI: 5/25/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,307 @@
+# "Warehouse Robot Organizes Old Theater" | Sokoban Puzzle Mechanism Input Specification
+
+```yaml
+case_id: G016
+base_case_id: G016
+title: Warehouse Robot Organizes Old Theater
+category: Puzzle / Investigation
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1016
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Warehouse Robot Organizes Old Theater"; Version: mechanics-v3 (2026-10-11 Completeness Revision: Added world setting, camera/input, presentation feedback, video and positive scope list); Running Engine: **Three.js (WebGL)** (Engine field in mechanic/ui/pipeline tasks in this spec, rubric and asset task JSONL remains consistent, engine uniquely frozen); Input Method: Keyboard.
+- Originality Boundary: Public domain rule mechanisms of Sokoban are reusable; All names, characters, scenes, copy and art in this work must be original, not using any commercial work's level sets, characters, emblems, designs or lines.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults and must not be disguised as established requirements of this document.
+- This document is for game generation models, aiming to output a playable top-down grid Sokoban puzzle game; Document existence does not equal gameplay completion, static pages, class names or demo videos cannot alone prove playability. No key task objective shall be permanently deleted due to random failure (this problem has no random gameplay content).
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 2D top-down grid-based Sokoban puzzle, single-player single-screen. Capabilities included in this test case: three levels with static boards, push and coverage detection, undo and reset, dead-end hints, move budget, opening and summary videos, stage theme presentation layer.
+- S02 Core Loop One-Liner: Observe layout → Plan push sequence → Execute → Target coverage detection → Complete level or reset.
+- S03 Flow: Title Screen → Level Selection (3 levels fully open, no unlock threshold) → Play → Level Completion Settlement (Steps, Undo Count) → Next Level or Restart; Can return to title from any interface.
+- S04 Minimum Complete Flow: Title, Level Selection, Gameplay, Level Completion Summary, Failure Prompt, Reset, and Restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Can undo (Z) or full level reset (R) at any time during play; Failure settlement interface provides "Retry Level".
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full Cycle: Start and Title → Level Selection → Play → Level Completion Settlement → Next Level or Restart → Return to Title/Retry. Six elements per stage are as follows (referencing corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources loaded (rubric D3 assertion)
+  - state_change: Game enters "Title" state; triggers opening video per §10 C01 on first entry
+  - feedback: Title screen presents per §9 F10 (Start/Exit buttons, engine version number)
+  - next_actions: Enter "Level Selection"
+  - outcome: No cross-session state writing (see §8 V04)
+- S07 Level Selection
+  - input: Arrow Keys + Enter (Trigger: Player)
+  - precondition: Title or Settlement interface has provided level selection entry
+  - state_change: Enter "Level Selection" state, all three levels selectable
+  - feedback: Level cards display historical completion marks for this level (in-session, session-only)
+  - next_actions: Load selected level → "Play"
+  - outcome: Load static layout per §6 M06, all states set to initial values for that level
+- S08 Play
+  - input: Arrow Keys/WASD move, Z undo, R reset, Esc pause (Trigger: Player)
+  - precondition: Level load complete and not in pause/settlement state
+  - state_change: Resolve each input per §6 M01–M05; Steps, coverage count, undo_count update in real time
+  - feedback: Present push, cover, illegal, undo, reset feedback per §9 F05/F06
+  - next_actions: Coverage count == target points → "Level Completion Settlement"; Steps exhausted → "Failure Settlement"
+  - outcome: Judge per §8 V01/V02, priority per §3 G07
+- S09 Level Completion Settlement
+  - input: Enter = Next Level / R = Restart Level / Esc = Return to Selection (Trigger: Player)
+  - precondition: V01 holds (coverage count == target points)
+  - state_change: Enter "Level Completion Settlement" state; Chessboard freezes; Trigger settlement video per §10 C02 upon completing third level
+  - feedback: Settlement panel displays steps, undo_count, time taken
+  - next_actions: Next Level (if not all completed) / Final Settlement (if three levels completed) / Restart
+  - outcome: No cross-session state writing (see §8 V04)
+- S10 Failure Settlement
+  - input: Enter = Retry Level / Esc = Return to Selection (Trigger: Player)
+  - precondition: V02 holds (step budget exhausted and coverage not achieved)
+  - state_change: Enter "Failure Settlement" state; Chessboard freezes
+  - feedback: Failure panel notes reason "Step Budget Exhausted" and provides retry entry
+  - next_actions: Retry Level (full reload per initial layout)
+  - outcome: Level state cleared, no cross-session side effects
+- S11 Pause
+  - input: Esc (trigger: player)
+  - precondition: In gameplay state
+  - state_change: Pause overlay opens, input and chessboard logic freeze
+  - feedback: Pause panel (Continue/Reset Level/Return to Selection/Settings)
+  - next_actions: Esc or "Continue" → Return to gameplay
+  - outcome: The state after resuming is cell-by-cell identical to the state before pausing (§3 G05)
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: The board uses grid coordinates (column, row), with the origin (0,0) at the top-left; Cell types = Wall / Floor / Target; State variables = Player coordinates, coordinates of each box, coverage count (number of boxes on targets), steps used, undo_count. Targets are identified by a "golden ring + 'Target' text label" (not relying solely on color, see F10).
+- G02 Step Budget: L1=40 steps, L2=60 steps, L3=90 steps; Each valid move or valid box push counts as 1 step; Rejected inputs, undos, resets, and menu navigation do not count as steps.
+- G03 Difficulty: Single tier "Standard"; No difficulty selection provided.
+- G04 Random Seed: fixed_seed=1016. The layouts of the three levels are static data, containing no procedural generation; This seed is only used to ensure that any internal random streams within the same version build (e.g., presentation-layer particles) do not affect board rule results.
+- G05 Pause and Simulated Time: Esc pauses, freezing input and board logic; No game state advances during pause, resolution, menus, or video playback; UI transitions must not trigger grid logic; Window loss of focus automatically pauses.
+- G06 State Transition Oracle (Independently Verifiable): Given an initial board and an input sequence, the final board is uniquely determined. Example: In a local board state where the player is at (2,1), a box is at (2,2), (2,3) is a target, and the space to its right is empty; After input [Right], it must produce the event stream `move(player,2,1→2,2)`, `push(box,2,2→2,3)`, `cover(2,3)=true`, `steps+1`, with the player at (2,2), the box at (2,3), and coverage count +1; Any deviation is FAIL.
+- G07 Priority and Statistics (Frozen Values for this Package): When the same valid step causes both "coverage count == number of targets" and "step budget exactly exhausted" to be true simultaneously, victory takes precedence over defeat (objective completed first). undo_count = total number of successfully undone valid steps in this level; Rejected inputs are not included in undo_count; Undoing itself does not consume steps nor increase step count; Level completion resolution must display both steps used and undo_count.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: Arrow keys or WASD = Move one grid cell (push if facing an adjacent box); Z = Undo one step; R = Reset entire level (with confirmation); Esc = Pause/Close panel; Enter = Confirm.
+- I02 Input Semantic Boundaries: Moving into a wall, pushing a box blocked by a wall/another box, and gameplay keys while busy or with a panel open are all rejected and do not consume steps or cause state changes; Rejected inputs must not be counted as a step and must not be included in undo_count.
+- I03 Keyboard is the complete input method; menus can be operated using only the keyboard.
+- I04 Input Priority: Pause and resolution states block all gameplay inputs; Gameplay keys do not queue up when a panel is open; Multiple inputs in the same frame are resolved in the order declared by each mechanism in §6 (first movement, then undo, then reset).
+- I05 Focus and Loss-of-Focus Rules: Clicking the canvas captures input focus; Panel layers block click-through; Window loss of focus automatically pauses (independent of G06).
+- I06 UI Must-Display States: Current level number, step budget remaining/used, coverage count/number of targets, undo_count; See rubric for HUD comparison.
+- I07 Input Latency Target: Key press to corresponding visual feedback (movement animation or rejection feedback) ≤ 100 milliseconds (WebGL/HTML5 environment target ≤ 150 milliseconds); Latency anomalies must make the current frame rate visible in settings.
+
+## 5. Levels and Content List [L01–L02]
+
+- L01 Generated Objects: Guardian Robot "First Act" 1 (Player), 2/3/4 storage boxes per level, same number of targets as boxes, several wall and floor cells; The boards of the three levels are themed variants of Stage, Backstage, and Auditorium respectively (different color schemes and decorations, but identical logic grids); Procedural geometry or original textures are acceptable; Skeletal animation is not a frozen requirement (the robot can use rigid sliding + turning representation).
+- L02 Static Layouts for Three Levels (`#` Wall, `.` Floor, `*` Target, `$` Box, `@` Robot; all are solvable layouts, coordinates are (column, row)):
+
+Level 1 (Theme: Stage; Step Budget 40, Boxes 2):
+
+```text
+########
+#..*...#
+#.$..*.#
+#.@$...#
+#......#
+########
+```
+
+Level 2 (Theme: Backstage; Step Budget 60, Boxes 3):
+
+```text
+########
+#......#
+#.*$...#
+#..@...#
+#...$*.#
+#.$..*.#
+########
+```
+
+Level 3 (Theme: Auditorium; Step Budget 90, Boxes 4; includes triggerable deadlock paths):
+
+```text
+########
+#......#
+#.$.*..#
+#..@...#
+#*.$...#
+#...$.*#
+#.*..$.#
+########
+```
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements referenced in this spec §3–§9 (Title/Level Select/HUD/Resolution/Failure/Pause panels, Video Playback Layer) and interactables exist by category and are accessible at runtime; Quantities and attributes are subject to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly written in this spec are frozen requirements; Decorative shapes and color scheme details outside of §9 F04 are generation freedom and must not be evaluated as missing; Implementation default values must be clearly marked and comply with core mechanics.
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Push Limitation (Core Mechanic)
+  - input: Movement keys (Arrow keys/WASD)
+  - precondition: In gameplay state (not paused/resolving/panel open); Target cell is within board bounds
+  - state_change: If target cell is empty floor or target → Player moves one cell; If target cell is a box and the box's landing cell (one more cell in the same direction) is empty floor or target → Player and box each advance one cell; Boxes can only be pushed, not pulled; If target cell is a wall, or box landing cell is a wall/another box → Entire action rejected with no side effects
+  - observable: Each step produces a board snapshot and event `move` / `push` / `reject` (including direction and coordinates); Valid steps increment steps+1; Rejected events are not accompanied by steps+1
+  - invalid_case: Facing a wall, pushing a box into a wall, pushing a box into another box → reject, coordinates unchanged, steps unchanged
+  - recovery: Z undoes the most recent valid step (see M02) or R resets the entire level
+- M02 Undo Stack (Transactional Rollback)
+  - input：Z
+  - precondition: At least one unrolled-back valid step exists; In gameplay state
+  - state_change: Roll back the most recent valid step—Player coordinates, all box coordinates, coverage count, and steps are synchronously rolled back within the same transaction; undo_count+1; Can continuously rewind to the start of the level; Z is invalid and does not count when at the start (no steps to roll back)
+  - observable: `undo` event and board snapshot after rollback; State after rollback is cell-by-cell identical to the state before the undone step was executed (diff=0)
+  - invalid_case: Z when no steps to roll back → No event side effects, undo_count unchanged
+  - recovery: Undo chain stops at the start of the level; R reset can be used at any time
+- M03 Deadlock Detection and Hint
+  - input: System checks after each push
+  - precondition: A valid `push` has just occurred
+  - state_change: If a box is pushed into a "corner cell" (a cell where both orthogonal sides relative to its movement direction are walls/bounds) and that cell is not a target, mark that box as unsolvable; Does not force failure, player can undo or reset
+  - observable: `deadlock` event (including box coordinates) and visual hint (red highlight on the box + one-time text hint "Box stuck in deadlock")
+  - invalid_case: Box entering a target corner cell does not trigger deadlock; Normal wall adjacency (single side) does not false positive
+  - recovery: Z undoing that step removes the mark
+- M04 Target Coverage Detection
+  - input: System detects after each push
+  - precondition: A valid `push` (or undo restoration) has occurred
+  - state_change: Coverage count = number of boxes on targets; If count == number of targets → Level completion resolution (priority according to G07)
+  - observable: `cover`/`uncover` events, HUD coverage count, `win` event
+  - invalid_case: Partial coverage does not count as victory; Box pushed off a target generates `uncover`
+  - recovery: No failure state; Board freezes after coverage
+- M05 Guardian Robot (Player Character) Movement
+  - input: Movement keys
+  - precondition: Same judgment entry point as M01
+  - state_change: Moves cell by cell, cannot pass through walls or boxes; Movement logic uses the same judgment as M01
+  - observable: Movement events and coordinate stream
+  - invalid_case: Out-of-bounds/wall-passing/box-passing inputs rejected
+  - recovery: Same as M01
+- M06 Level Switching
+  - input: Level completion resolution screen (Next Level) / Level Select screen
+  - precondition: V01 holds or player actively enters from Level Select
+  - state_change: Load corresponding static layout, reset player/boxes/steps/coverage count/undo_count to initial values for that level
+  - observable: `level_loaded` event and level number display
+  - invalid_case: Illegal level number requests rejected
+  - recovery: Retry loading or return to title
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All target points in the current level are covered by boxes (coverage count == target points) → Level Completion Summary, displaying moves used and undo_count.
+- V02 Failure Condition: Move budget exhausted and coverage not achieved → Failure Summary (distinct from active reset); no HP, no time limit; if coverage is achieved simultaneously, victory is determined according to G07.
+- V03 Recovery Semantics: Z Undo can revert to the start of the level (M02); R Level Reset returns to the initial layout of the current level (including resetting undo_count to zero); after Failure Summary, the current level can be retried; all recovery does not require loading save files.
+- V04 persistent_state: None (Full clear on restart; No cross-level unlocks, no collectibles, no cross-level state).
+- V05 persistent_state Lifecycle: Current action-level state resolves immediately; Current session-level state (steps/coverage/undo_count) persists within the session, clears on restart; No cross-session persistent state.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—deadlocks only provide hints without causing failure, key objectives can be achieved through normal operations or R reset; When judged unreachable, resolve according to V02 failure semantics rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Near-future small town "Twilight Chun Town"; The old "Twilight Chun Theater", abandoned for thirty years, will reopen tomorrow night; The only entity in town capable of completing preparations overnight is the theater's leftover storage organization robot.
+- W02 Scene Location: Inside Mochun Theater—Level 1 is the Main Stage Area (curtains and spotlights), Level 2 is the Backstage Storage Area (prop racks and cables), and Level 3 is the Audience Hall (seats and boxes).
+- W03 Player Identity and Current Task: Player controls the organization robot "First Act"; Current task: Push all prop boxes back to stage markers before dawn so that opening lighting tests can proceed as usual.
+- W04 Failure Cost and Ending Expression: Failure = Unable to complete preparations before dawn (step budget exhausted), opening forced to postpone; Ending expression see §10 C02—Theater lights up again upon completing three levels, opening held as scheduled.
+- W05 Narrative Source: Prop boxes = Scenery boxes left over from past theater performances (hence quantity increases by area); Targets = Storage positions marked out in gold by stage lighting technicians; Robot "First Act" = Organization machine left behind by the theater's old mechanic before retirement. All characters and objects are original, using no names or designs from commercial theater/robot works.
+- W06 Visual Style and Color/Material: 2D hand-painted stylized top-down view; Primary colors = Warm wood tone (#C89B6D series) + Stage deep red (#8E2F3C series) + Target gold (#F2C14E); Materials are primarily matte wood, velvet curtains, and worn metal; The three levels are distinguished by theme color variants (stage leans toward red/gold, backstage leans toward gray/wood, auditorium leans toward blue/velvet).
+- W07 Environmental Atmosphere and Sound Language: Quiet nighttime theater—Constant low hum ambient sound, dust light beams (F04); Sound effect language is "wooden sliding sound + mechanical servo sound + lighting cue sound", all sound effects delivered according to the §9 F06 frozen list.
+- W08 Storytelling Method: Opening video (C01) explains task → Level theme variants carry process narrative → Resolution video (C02) and resolution panel conclude; Story serves only as packaging and pacing, changing no mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Fixed orthographic top-down view (90°), entire board fully visible within default window (1280×720), no following, no panning; Camera boundary = Board bounding rectangle plus 8% margin.
+- F02 Key Operation Camera Changes: Upon level completion, camera slightly zooms in 5% towards the last covered target of that level (completed within 2 seconds and held until resolution); Upon failure, camera slightly dips and darkens for 0.5 seconds; No shake-type camera changes.
+- F03 Input and Latency: See I07; Feedback latency for Z/R matches I07 targets.
+- F04 Constant Environmental Effects: Stage area spotlight beams + floating dust particles (low density, not obscuring grid lines); Backstage area hanging cable slight sway; Auditorium seat dust. Constant effects are purely presentation layer, not involved in judgment.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Push Success | Box slides 0.15s + small dust particles under box | Wooden sliding sound (starts/stops synchronized with animation) | Stops immediately upon reaching position |
+| Target Covered | Target golden ring lights up 0.3s + box gets gold outline | "Ding" confirmation sound | Covered state remains lit until change |
+| Illegal move | Robot shakes in place 0.3s＋target cell red frame flashes 1 time | Short negative tone | Ends at 0.3s |
+| Undo | Box and robot reverse playback 0.15s | Rewind sound (reverse sliding sensation) | Stops immediately upon reaching position |
+| Reset Confirmation | Curtain fades to black 0.5s | Curtain friction sound | Layout reload complete |
+| Level Complete | All scene light groups turn on + confetti particles | Rising cue sound + applause (once, non-looping) | Fades out upon entering resolution |
+| Failure | Lights dim + HUD grays out | Low-pitched cue sound | Stops upon entering failure panel |
+| Deadlock Hint | Red highlight on box + text label once | Warning sound once | After 2s hint, only outline remains |
+
+- F06 Key Sound Effect List: Wooden sliding, confirmation "Ding", negative sound, rewind sound, curtain sound, victory sound, applause, failure sound, warning sound; Ambient sound: Theater low hum (constant loop, muted during pause); Loop sound start/end: Ambient low hum starts with level load, fades out 0.5s with resolution/return to title; No voiceover requirements (dialogue presented as text).
+- F07 VFX Information and Occlusion Constraints: Target golden rings and deadlock red highlights carry gameplay information (distinguishable solvable state); Dust and confetti particles appear only in gaps between cells, single-frame particle count ≤ 40, must not obscure grid lines or HUD.
+- F08 Audio-Visual Sync: Sliding/rewind sounds start/end in the same frame as corresponding animations; Cover confirmation sound triggers on the cover event frame; Victory sound triggers on the win event frame.
+- F09 Screen Shake: Only a small shake for 0.2 seconds at the moment of level completion; Settings interface provides "Camera Shake On/Off" (turning off does not affect judgment).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Level Select (Three level cards + completion marks) → HUD (Level number, step budget remaining/used, coverage count/number of targets, undo_count) → Level Completion Resolution (Steps/undo_count/time taken/Next Level/Restart/Return) → Failure Resolution (Retry Level/Return to Level Select); Key states include icons + text (Target golden ring + "Target" label, Deadlock red frame + "Deadlock" label), not relying solely on color distinction; Esc pause panel contains Continue/Reset Level/Return to Level Select/Settings; Window loss of focus automatically pauses (consistent with F10 and I05).
+
+## 10. Cutscene Videos [C01–C02]
+
+- C01 Opening Preparations (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, before first entry to level select from title
+  - Content and Character Scene: Interior lights of Twilight Chun Theater at night light up sequentially, robot "First Act" pushes a prop box across the stage, spotlight falls on a golden target
+  - Asset Correspondence: Robot, prop box, theater stage share source design with in-game models/textures (generated from the same set of shape descriptions)
+  - Skippable: Esc/Enter to skip → Directly enter level select; Natural completion → Enter level select
+  - State Consistency: No game timer advances during playback; Session starts from "All three levels incomplete" state
+- C02 Theater Relighting (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, before the third level completion resolution panel appears
+  - Content and Character Scene: Light groups in Stage, Backstage, and Auditorium areas light up fully in sequence, opening banner drops, "First Act" stops in the center of the stage under spotlight and bows
+  - Asset Correspondence: Robot and three theater areas share source with in-game scenes
+  - Skippable: Esc/Enter to skip → Directly enter final resolution panel; Natural completion → Enter final resolution panel
+  - State Consistency: Triggers only upon truly completing all three levels, consistent with actual game progress
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in this Test Case: Three-level static box-pushing puzzles, push/coverage/deadlock judgment, transactional undo (undo_count statistics), full level reset, step budget and failure resolution.
+- N02 Processes and Interfaces Included in this Test Case: Title, Level Select, Gameplay, Level Completion Resolution, Failure Resolution, Pause (including auto-pause on loss of focus), Retry and Restart.
+- N03 Presentation Capabilities Included in this Test Case: Opening and Resolution videos (C01/C02), all event feedback and sound effects from §9 F04–F09, three stage-themed level variants.
+- N04 Input Scope: Keyboard (WASD/Arrow Keys/Z/R/Esc/Enter); No touch, controller, or multiplayer requirements (presentation layer may extend separately, but not included in acceptance denominator).
+- N05 Audio Scope: §9 F06 frozen sound effect list + Theater ambient sound; No voiceover or background music track requirements (dialogue presented as text).
+- N06 Presentation Layer Freedom: Decorative styling, color details, and particle parameters not frozen in §9 are generation freedoms, handled by L04, not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; Planned reference images (Robot "First Act", prop boxes, theater stage scenes, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including full generation prompts), managed as pending prerequisite dependencies, ensuring formal task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B0, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single-main closed loop (Observe → Plan → Execute → Detect → Pass/Reset); Pushing only changes the coverage state of this system, with no cross-system causal chains; Undo and Reset are the only recovery paths; newly added day/night performances, videos, and VFX are presentation-layer elements and do not change the difficulty tier."
+  downgrade_boundary: "Remains S (simpler) after removing the undo stack and dead-end hints; S is already the lower bound of this plan."
+  upgrade_boundary: "If cross-level persistent items/rule rewriting or dual-box linkage mechanisms (A→B state transfer) are introduced, upgrade to M."
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 3 (text-to-3D: 1, image-to-3D: 2); object task assets are: sorting_robot, prop_crate, goal_marker. Only one object is allowed per item; composite objects must be split into independent tasks.
+- motion: 1; covered action: sort_and_place.
+- video/audio/mechanic/UI: 2/6/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, and cannot be silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

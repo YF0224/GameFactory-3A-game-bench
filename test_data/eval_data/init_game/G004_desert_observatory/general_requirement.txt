@@ -1,0 +1,327 @@
+# "The Out-of-Control Observer Unit at the Desert Observatory" | Multi-Stage Boss Battle Mechanism Input Specification
+
+```yaml
+case_id: G004
+base_case_id: G004
+title: The Out-of-Control Observer Unit at the Desert Observatory
+category: Action / Competitive Combat
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1004
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work title: "The Out-of-Control Observer Unit at the Desert Observatory"; Version: mechanics-v3 (2026-10-11 integrity revision: added world settings, camera input, presentation feedback, cutscene videos, and positive scope list; fixed overlapping stage numbers and templated prerequisites in old version); Running engine: **Unity 2022.3 (URP Render Pipeline)** — Reason for selection: Controllable overhead for multi-stage forms of the large observer unit, high-density VFX (part collapse/danger zone rendering/weak point highlighting), and hit-feel post-processing under URP particle and post-processing pipelines; mature implementation of multi-stage boss state machines; target platform Windows desktop build; Camera: Third-person shoulder-following (mouse controls camera orientation); Input: Keyboard and mouse; Build launch: Open project in Unity 2022.3 LTS then Build And Run, or launch the delivered build package exe directly. The mechanic/ui/pipeline task engine fields in this spec, rubric, and asset task JSONL remain consistent.
+- Originality boundary: Public domain mechanisms such as multi-stage boss battles and weak point rotation are reusable; all names, characters, scenes, copy, and art in this work are original, using no characters, logos, designs, or lines from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults and must not be disguised as established requirements of this document.
+- This document is for game generation models, aiming to output a playable third-person single-arena three-stage boss battle game; the existence of the document does not equal gameplay completion; static pages, class names, or demo videos alone cannot prove playability. fixed_seed=1004 controls the random stream for danger zone scheduling (beam base angle, fragment drop points, sector selection) and presentation-layer random streams.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D third-person single-area boss battle, 1 observatory round hall × 1 out-of-control observatory machine (three phases). Capabilities included in this test case: Three-phase forms and phase transitions, weak point rotation and difference between weak point/armor hits, five types of arena dangers and pillar evasion, in-phase checkpoint respawns, light attacks and invincible dodges, 360-second time limit for win/loss, opening/phase transition/core exposure/result videos, hit feel performance layer.
+- S02 Core Loop in One Sentence: Observe danger warnings and weak point opening/closing → Move to evade → Attack exposed weak points to advance phases → Defeat the out-of-control core.
+- S03 Flow: Title screen → Enter round hall (play C01 before first entry) → P1 Intact Form Battle → Phase Transition (play C02) → P2 Disassembled Form Battle → Phase Transition (play C03) → P3 Out-of-Control Core Battle → Victory/Defeat Result (play C04 before panel) → Restart or Return to Title.
+- S04 Minimum Complete Flow: Title screen, playable boss battle, victory result, defeat result (distinguishing between checkpoint exhaustion and timeout reasons), restart all exist and have real entry points.
+- S05 Failure recovery entry: In-stage checkpoints (death returns to start of current stage, see M04); one-click full restart from settlement interface; Esc pauses during gameplay (continue or return to title). Key trade-off: The 4.0-second output window for weak point exposure often overlaps with the danger zone warning period, forcing players to choose between "greeding for weak point damage" and "evacuating the danger zone early", directly changing the number of hits taken and stage progression speed.
+- S06 Quick Overview of This Session's System Coupling Edges: Phase System → Danger Zone System (E01), Phase System → Checkpoint System (E02), Weak Point System → Damage Resolution System (E03), see §6 "System Coupling Edges" for details.
+
+## 2. Complete Core Loop and Stages [S07–S13]
+
+- S07 Launch and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; Trigger opening video according to §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "P1 Complete Form Battle"
+  - outcome: No cross-match state written
+- S08 P1 Complete Form Battle
+  - input: WASD movement, LMB light attack, Space dodge, Esc pause (triggered by: Player); danger zones and observer unit scheduled by system
+  - precondition: In round hall battle state, observer unit in P1 (HP 2000→1200 range)
+  - state_change: Settle each input per §6 M01–M06; player and observer unit HP, danger zones, and weak point phases update in real time
+  - feedback: Hit and danger feedback per §9 F05 (weak point crit numbers/armor deflection/danger zone warning + alert sound)
+  - next_actions: Observer unit HP first crosses ≤1200 → "P1→P2 Stage Transition" (S09); Player HP0 → "Checkpoint/Failure" (M04)
+  - outcome: Determined per §7 V01/V02
+- S09 P1→P2 Stage Transition
+  - input: Observer unit HP crosses threshold 1200 (triggered by: System)
+  - precondition: This damage causes HP to cross from above the threshold to ≤1200 (respawn rollback to stage start value does not constitute a crossing)
+  - state_change: First play Armor Disintegration video per §10 C02 (once per match, skippable), followed by a 2.0-second transition sequence—drone invulnerable, clear active warnings and active hazard zones, pause hazard scheduling; restore P2 hazard group after sequence ends; checkpoint snapshot updates to P2 start point (E02)
+  - feedback: Camera shake 0.5s + part collapse + low-frequency rumble (F05)
+  - next_actions: Enter "P2 Disassembled Form Battle"
+  - outcome: Unidirectional stage progression P1→P2
+- S10 P2 Disassembled Form Battle
+  - input: Same as S08 (triggered by: Player); system schedules P2 danger group (ring impact/fragment projection)
+  - precondition: Observer unit in P2 (HP 1200→600 range, body can shift around the base)
+  - state_change: Settle per §6 M01–M06; observer unit DEF and weak point parts alternate per §3 G02 table
+  - feedback: Same as S08; danger zone rendering per P2 group
+  - next_actions: Observer unit HP first crosses ≤600 → "P2→P3 Stage Transition" (S11); Player HP0 → "Checkpoint/Failure"
+  - outcome: Determined per §7 V01/V02
+- S11 P2→P3 Stage Transition and Out-of-Control Core Battle
+  - input: Observer unit HP crosses threshold 600 (triggered by: System)
+  - precondition: This damage causes HP to cross from above the threshold to ≤600 (respawn rollback does not constitute a crossing)
+  - state_change: First play Core Manifestation video per §10 C03 (once per round, skippable), followed by 2.0-second transition presentation (same criteria as S09); checkpoint snapshot updates to P3 start; enter "P3 Out-of-Control Core Battle" — levitating core crystal is the only weak point part (DEF 0)
+  - feedback: Same as S08; alarm lights fully red (F05)
+  - next_actions: Core HP reaches zero → "Victory Settlement"; Player HP0/timeout → "Checkpoint/Failure"
+  - outcome: Determined per §7 V01/V02
+- S12 Victory/Failure Settlement
+  - input: Enter=Restart / Esc=Return to Title (trigger: player)
+  - precondition: V01 (Core HP reaches zero) or V02 (Respawns exhausted death / 360s timeout) is met
+  - state_change: Enter corresponding settlement state; play settlement video per §10 C04 before panel appears (once per round, shared dual imagery for win/loss); battle frozen
+  - feedback: Victory panel displays time taken, hits taken, respawn consumption; Failure panel notes "Checkpoints Exhausted" or "Timeout"
+  - next_actions: Restart (full reset) or return to title
+  - outcome: No cross-match state written
+- S13 Pause
+  - input: Esc (trigger: player)
+  - precondition: In round hall battle state
+  - state_change: Pause overlay opens, observer unit AI, danger zone scheduling, weak point timer, 360s countdown all frozen
+  - feedback: Pause panel (Continue/Restart/Return to Title/Settings)
+  - next_actions: Esc or "Continue" → Return to battle
+  - outcome: State after resuming is field-by-field identical to before pausing; window focus loss automatically pauses
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified scale: HP and damage are integers; distance unit is meters, round hall uses XZ plane metric, origin = base center; time uses game simulation seconds (frozen on pause); hits taken is a non-negative integer count.
+- G02 Player and Observer Unit values: Player HP 120, ATK 40, DEF 10, Move Speed 5.0; Observer Unit total HP 2000, Push Attack ATK 30, body fixed at base center (from P2 onwards can slowly shift around base center with 4m radius, rate 1.0). Three-stage parameters:
+
+| Stage | HP Range | Observer Unit DEF | Weak Point Part |
+|---|---|---|---|
+| P1 Complete Form | 2000→1200 | 10 | Top Observation Mirror Disk |
+| P2 Disassembled Form | 1200→600 | 25 | Torso Turning Pivot |
+| P3 Out-of-Control Core | 600→0 | 0 | Floating Core Crystal |
+
+- G03 Damage Formula (Deterministic): Player Hit Damage = max(1, round(ATK × 1.0 × 100 / (100 + Current Phase DEF))); Weak Point Hit Damage = round(Player Hit Damage × 1.5) (frozen value in this package); Observer Pushback against Player = round(30 × 100 / (100 + Player DEF 10)). Independent oracle examples: P1 Normal Hit 40×100/110=36.36→**36**; P1 Weak Point 36×1.5=**54**; P2 Normal 40×100/125=**32**; P2 Weak Point 32×1.5=**48**; P3 Normal 40×100/100=**40**; P3 Weak Point 40×1.5=**60**; Pushback against Player 30×100/110=27.27→**27**. Hazard Zone damage is a fixed value (20/25/30) and does not follow this formula.
+- G04 Weak Point Rotation: Cycle 12 seconds = Exposed 4.0 seconds + Closed 8.0 seconds; only hits during the exposed period enjoy the ×1.5 bonus, while hits during the closed period are calculated as normal damage (hitting armor); rotation timing is independent of phase transitions (judgment is frozen during phase transition animations, and the phase continues after the animation); weak point rotation exists in all three phases, with weak point locations specified in table G02.
+- G05 Arena Danger Parameters (one group per phase, entire group replaced during phase transition):
+
+| Hazard | Phase | Warning→Active | Trigger Rhythm | Active Judgment | Single Hit Damage |
+|---|---|---|---|---|---|
+| Rotating Beam | P1 | Warning Bar 1.2s → Active 0.8s | Once every 6 seconds, sweeping a 90° sector (width 3 meters) | Re-judged every 0.4 seconds during active period upon contact | 20 |
+| Ring Shockwave | P2 | Ring Warning 1.0s → Active 0.5s | Once every 8 seconds (body radius 6 meters) | Contact during active period | 25 |
+| Fragment Projectile | P2 | Impact Point Warning Circle 1.5s → Active 0.5s | 2 impact points every 10 seconds (warning circle radius 2 meters) | Contact during active period | 20 |
+| Sector Burst | P3 | Sector Warning 1.5s → Active 0.5s | Once every 10 seconds (3 adjacent sectors out of 8 equal divisions) | Contact during active period | 30 |
+| Close-Range Pushback | P1–P3 | Warning 0.5s → Active 0.3s | Triggered when player enters within 3.5 meters of the body | Hit on active frame | 27 (uses G03 formula) |
+
+Contact during the warning period causes no damage; pillars can block rotating beams and line of sight (forming evasion routes) but do not block other hazard judgments; all hazards (including pushback) must have identifiable ground rendering or preparatory actions, with distinguishable wind-up: the location of the hazard zone and initiation timing must be identifiable solely from visual cues, and warning sounds must be configured according to §9 F05.
+- G06 Player Light Attack and Dodge: Light attack interval 0.8 seconds, judgment radius 2.2 meters, coefficient 1.0 (target must be within a 120° frontal sector); dodge displacement 4 meters, duration 0.3 seconds, cooldown 1.5 seconds, with a 300ms invincibility window before displacement (damage=0 for hit events within this window).
+- G07 Time Limit, Respawn, Randomness, and Same-Frame Adjudication: Single match time limit 360 seconds (frozen value in this package), timeout results in defeat; timer resets to 360 seconds after each checkpoint respawn. Global respawn opportunities total 5 times (frozen value in this package); exhaustion leads to failure upon death. fixed_seed=1004 controls the random stream for hazard zone scheduling and presentation layer randomness; event streams are reproducible with the same seed and operation sequence; damage uses a deterministic formula with no probability checks. Same-frame adjudication: If the final hit judgment frame and the 360s zeroing occur in the same frame → the hit is settled first, then timeout is judged; if Player HP reaches zero and Core HP reaches zero in the same frame → defeat takes priority (failure before success).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: WASD=Move relative to camera direction; Mouse=Camera orientation; Left Click=Light Attack; Space=Dodge (along current movement direction or backward); Esc=Pause/Resume; Enter on Settlement Screen=Restart.
+- I02 Input Semantic Boundaries: Pressing Space again during dodge cooldown has no effect; rapid clicking during light attack interval does not trigger early attacks; attack inputs during phase transition animations and video playback are cached or rejected and produce no damage judgment; gameplay keys do not register when panels are open.
+- I03 Keyboard+Mouse is the complete input method; clicking the canvas captures mouse focus.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; same-frame multi-input order = Pause > Dodge > Light Attack.
+- I05 Focus and Loss of Focus: Clicking the canvas captures input focus; window loss of focus automatically pauses (consistent with G07 freeze definition).
+- I06 UI Mandatory States: Player HP, Respawn opportunities (5 times, icon + number), 360s countdown, Observatory Machine HP and current phase (P1/P2/P3 text + progress bar), Weak point status (exposed/closed, icon + text), Checkpoint exhaustion prompt.
+- I07 Input Latency Target: Key press to visual feedback ≤ 100 milliseconds (frame stutter belongs to the presentation layer and does not alter the I07 timing definition).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: Silent Technician (Player, Humanoid) x1, Out-of-Control Observatory Machine x1 (Three-phase forms, each phase's appearance is distinguishable and distinct: P1 Complete Form per A02 reference image, P2 Disassembled Form per A03 reference image, P3 Floating Core Crystal is an independently generated piece), Observatory Circular Hall Scene x1, Pillars x6, Hazard Zone Renderers (warning strips/warning circles/sector faces), HUD and Settlement Interface Components.
+- L02 Arena (Code Block Freeze):
+
+```text
+Circular Main Hall diameter 40 meters, origin=Observation Base Center
+Central Observation Base (Observer activity area radius 4 meters)
+Outer ring walkway width 4 meters for maneuvering
+6 pillars evenly distributed along the inner ring (radius 12 meters, angles 0/60/120/180/240/300°, can block rotating beams and line of sight)
+Player spawn point (0, 0, 16); flat ground, boundaries on all sides cannot be crossed
+```
+
+- L03 Target Objects/Interactables/Scene/UI Objects: Interface elements referenced in §3–§9 (Title/Battle HUD/Victory/Defeat/Pause Panels, Video Playback Layer) and interactables exist by category and are accessible at runtime; quantities and attributes are subject to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles, color details, particle parameters, and timbre choices outside of §9 F04 are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics.
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Phase Transition (Main Mechanism)
+  - input: Observer HP crosses threshold 1200 / 600 (Trigger: System)
+  - precondition: The current phase has not previously completed this threshold transition, and the current damage causes HP to cross from above the threshold to ≤ threshold (checkpoint respawn rolling back to phase start value does not constitute a crossing)
+  - state_change: Unidirectional progression P1→P2→P3; first play the corresponding transition video according to §10 C02/C03 (once per threshold per match, skippable), followed by a 2.0-second transition animation: Observer becomes invulnerable, clears all ongoing warnings and active hazard zones, pauses hazard zone scheduling, and updates Observer DEF and weak point locations according to table G02; after the animation ends, scheduling resumes according to the new phase's hazard group; checkpoint snapshot updates to the new phase start point (E02)
+  - observable: phase_switch event (including pre/post phase numbers and threshold HP snapshots), hazard group clear and restore events, transition video start/end events
+  - invalid_case: Repeated crossing of the same threshold is rejected (once per threshold); player damage is not settled during transition animation (invulnerability); respawn rollback does not trigger transition
+  - recovery: Checkpoint respawn returns to the current phase start (phase maintained, M04); restart returns to P1
+- M02 Weak Point Rotation
+  - input: System scheduling (12-second cycle, G04) (Trigger: System)
+  - precondition: In circular hall combat state and not in phase transition animation/video/pause
+  - state_change: Weak point location rotates between Exposed (4.0s) and Closed (8.0s); hits during exposed period are settled at ×1.5, hits during closed period are settled as normal damage; weak point judgment is frozen during phase transition animation, phase retained
+  - observable: weakpoint_exposed / weakpoint_closed events; per-hit events carry weakpoint boolean field and damage differential (P1 example: 36 and 54)
+  - invalid_case: No rotation or judgment during transition animation/pause; meaningless if off-screen
+  - recovery: No failure state; phase resets on restart
+- M03 Attack Telegraphing and Arena Hazards
+  - input: System scheduling (Table G05) (Trigger: System)
+  - precondition: In circular hall combat state and not in phase transition animation/pause
+  - state_change: Hazard zone warning rendering (duration see Table G05) → Hazard zone becomes active after warning expires → Contact deducts HP by fixed value (except pushback, which uses G03 formula)
+  - observable: hazard_warning / hazard_active / hazard_hit events (including hazard type, warning and active timestamps, damage value)
+  - invalid_case: Contact during warning period causes no damage; beam segments blocked by pillars are not judged; scheduling cleared during phase transition
+  - recovery: Hazard zones dissipate automatically upon expiration; all hazard zones cleared upon respawn
+- M04 In-Phase Checkpoints
+  - input: Player HP=0 (Trigger: System Judgment)
+  - precondition: Remaining respawn opportunities ≥1
+  - state_change: Consume 1 respawn opportunity → Return to current phase start to retry (Observer HP returns to phase start value 2000/1200/600, Player HP full 120, all hazard zones cleared, timer reset to 360 seconds, previously played transition videos are not replayed); exhaustion of respawn opportunities leads to death → Failure settlement (checkpoint exhausted)
+  - observable: checkpoint_respawn event (including phase number, snapshot HP, remaining opportunities) and state rollback assertion
+  - invalid_case: HP=0 after settlement does not trigger checkpoint
+  - recovery: One-click full restart on settlement screen is the final recovery path
+- M05 Player Light Attack and Dodge
+  - input: Left Click / Space (Trigger: Player)
+  - precondition: Light attack requires attack interval 0.8s to have ended and Observer (or its weak point) to be within 2.2 meters in the frontal 120° sector; dodge requires cooldown 1.5s to have ended
+  - state_change: Settle light attack and dodge according to G06; damage=0 for hits within invincibility window; hazard zones and attack rhythm reset upon timeout or respawn
+  - observable: Per-hit events (damage value, weakpoint field), dodge events, and damage=0 logs
+  - invalid_case: Rapid clicking during interval does not trigger early attacks; Space during cooldown is invalid and causes no displacement; hits outside range/sector are judged as whiffs (no damage, play whiff animation per F05)
+  - recovery: No failure state; resets after restart
+- M06 Win/Loss and Restart
+  - input: P3 Core HP=0 / Death after respawn exhaustion / 360 seconds timeout (Trigger: System Judgment)
+  - precondition: In round hall battle state
+  - state_change: Core HP reaches zero → Victory settlement (display time taken, hits taken, respawns consumed); checkpoint exhaustion or timeout → Failure settlement (state reason); battle freezes after settlement; same-frame conflicts adjudicated per G07
+  - observable: win / lose(reason) events and settlement interface
+  - invalid_case: Subsequent judgments after settlement rejected (once per match)
+  - recovery: Restart = Full reset (phase returns to P1, respawn opportunities 5, timer 360s, hit count zeroed)
+
+System Coupling Edges (Required for M tier; each is gameplay essential and reproducible):
+
+- E01 from_system=Phase System → to_system=Arena Hazard System; changed_state=After Observer HP crosses threshold triggering phase_switch, the hazard group is entirely replaced from the current phase group to the next phase group (P1 Beam Group → P2 Shockwave+Projectile Group → P3 Sector Group), and ongoing warnings and active hazard zones are immediately cleared; Verification Method=First observe beam warning in progress during P1 (state_before: phase=P1, beam warning rendering, Observer HP=1210), use weak point hit 54 to reduce HP to 1156 crossing the threshold (state_after: phase_switch event=P2, that beam warning is cleared, first hazard event after transition animation ends is Ring Shockwave scheduling), verify by comparing event stream and hazard group snapshots.
+- E02 from_system=Phase System → to_system=Checkpoint System; changed_state=Checkpoint snapshot target phase and start HP synchronize update upon phase progression (P1 start 2000 → P2 start 1200 → P3 start 600), thereafter death respawn returns to new phase start rather than old phase; Verification Method=Advance to P2 then take damage in hazard zone until HP=0 triggering death, assert checkpoint_respawn event snapshot is 1200 and Observer is immediately in P2 behavior group after respawn (state_before=death at phase P2, state_after=rollback still belongs to P2 and HP=1200).
+- E03 from_system=Weak Point System → to_system=Damage Settlement System; changed_state=Weak point exposed state changes damage rules for the same input (P1 example: Normal 36 → Weak Point 54); Verification Method=Execute 1 fixed-situation light attack in both weak point exposed and closed states, assert per-hit event damage differential is exactly ×1.5 and no bonus during closed period.
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: Reduce P3 Out-of-Control Core HP to 0 → Victory settlement (play C04 before panel), displaying time taken, hits taken, and respawn consumption.
+- V02 Failure Conditions: HP=0 again after 5 respawn chances are exhausted → Failure settlement (checkpoint exhausted); 360-second timeout within a single life → Failure settlement (timeout); If victory and failure occur in the same frame, failure takes precedence according to G07.
+- V03 Recovery Semantics: In-phase checkpoints—death returns to current phase start to retry (snapshot content see M04); start point updates upon phase progression (E02); One-click full restart from settlement interface (full reset of phase, respawn chances, timer, and hit count).
+- V04 persistent_state: Retained within match (current phase, phase start snapshot, remaining respawn opportunities, hit count, timer); fully cleared on restart; no cross-match growth, no unlocks.
+- V05 persistent_state Lifecycle: Current action-level state settled immediately; current match-level state (HP/Phase/Opportunities/Timer) retained within match, cleared on restart; no cross-match retained state.
+- V06 Softlock and Unreachable Handling: No permanent softlocks—key objectives can be achieved through normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is the final recovery path; when unreachable is determined, settle per V02 failure semantics rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The seventieth year after the Great Drought Catastrophe. In the center of the wasteland sand sea stands the old civilization's "Eye of the Sand Sea" Observatory—once a sacred stargazing site, now with energy circuits in disrepair and defense protocols out of control, treating all who approach as parts to be recycled.
+- W02 Scene Location: Observatory circular main hall, diameter 40 meters; dome leaking light, broken brass mirrors, outer ring walkway and six pillars forming combat space; outside the hall is a perpetual sandstorm.
+- W03 Player Identity and Current Mission Motivation: The player is a "Silent Technician" dispatched by the Oasis Settlement—the energy pulses from the rogue observatory drone are draining the settlement's water wells. The player must personally breach its three-stage form and shut down the core to secure a peaceful rainy season for the settlement.
+- W04 Failure Cost and Ending Expression: Failure=Technician recovered by defense system, settlement water well completely dried up; Victory=Core shutdown, sandstorm subsiding; ending expression see §10 C04 (shared dual imagery for victory/defeat).
+- W05 Narrative Source: The observatory drone's three forms represent escalating loss of control in the defense protocol (P1 Intact Form → P2 Disassembled Form → P3 Rogue Core); Environmental Hazards = pressure relief mechanisms releasing excess energy from the drone (rotating beams/ring shockwaves/debris projection/sector bursts); Weakness Rotation = armor plates overheating and opening/closing (exposure window = heat dissipation vents). All original; no commercial work names or designs used.
+- W06 Visual Style and Color/Material Palette: Realistic wasteland sci-fi; Primary Colors = Sand Gold #C9A96B, Rusted Copper #8A5A3C, Warning Orange #E4762C, Observatory Cyan #4FC3C9, Sandstorm Gray #7A6F5F; Materials include weathered concrete, brass mirror surfaces, brushed steel, and accumulated drifting sand.
+- W07 Environmental Atmosphere and Sound Language: A circular hall with dust slowly settling through light leaking from the dome—ambient low hum of sandstorms and mechanical operation sounds of the observatory drone; Sound design language is "metal impacts + mechanical servos + wind/sand bed," with all sound effects delivered according to the §9 F06 freeze list.
+- W08 Storytelling Method: Opening video (C01) establishes the Eye of the Sand Sea and the Technician's purpose → Phase transition videos (C02/C03) convey the narrative of escalating defense protocol failure → Settlement video (C04) concludes; story serves only as packaging and pacing, altering no mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Third-person over-the-shoulder follow; FOV 65 (adjustable 55–75); mouse controls camera orientation, camera smoothly follows (damping 0.12s); boundary=circular hall circumscribed circle +8% margin.
+- F02 Key Action Camera Changes: Weak point hit camera micro-shake 0.1s + short freeze frame; phase transition camera shake 0.5s + slight dip; victory camera slowly pulls back 2s; settings provide "Camera Shake On/Off" (disabling does not affect judgment and values).
+- F03 Input and Latency: See I07 (≤100ms); freeze frames do not change I07 timing standard.
+- F04 Ambient Persistent Effects: Dome light-leak dust particles, Observer rotating parts (mirror disk/pivot slow rotation), wall base warning light strips (phase color). Persistent effects are purely presentational and do not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Weak Point Hit (Exposed Period) | Crit Damage Number (×1.5 large gold text floating up) + Freeze Frame 80–120ms + Weak Point Part White Flash | Weak Point Highlight Sound (Crisp rising metal penetration sound) | Number floats up for 0.4s then disappears, resumes after freeze frame ends |
+| Armor Hit (Closed Period) | Deflect sparks + Slight blade deflection effect | Dull metal deflect sound | Sparks dissipate in 0.2s |
+| Whiff | Blade wind trail | Whiff wind sound (no hit sound) | Action ends |
+| Phase Transition | Camera shake 0.5s + Observer part collapse kicking up dust + Warning light strips change to phase color | Low-frequency rumble + Mechanical fracture | 2.0s animation ends |
+| Hazard Zone Warning | Ground red circle/warning bar/sector/impact point circle rendering (type-specific shape) | Warning Sound (Unique timbre per hazard type) | Active start or warning cleared by switch |
+| Rotating Beam Sweep | Cyan-white beam sector + Ground dust swirling | Beam whoosh sound | Sweep ends |
+| Player Hit | Screen edge red glow 0.3s + Hit direction indicator | Dull hit sound | Red glow fades out |
+| Dodge | Rolling dust trail | Rolling rustle sound | Displacement ends |
+| Checkpoint Respawn | Checkpoint light pillar + Screen brightens from dark 0.5s | Respawn rising sound | Stops when player gains control |
+| Victory | Settlement light effect + Sandstorm sound subsiding | Victory sound once | Enter panel |
+| Failure | Screen desaturation + Wind and sand sound intensifies | Low-pitched failure sound | Enter panel |
+
+- F06 Key Sound Effect List (11 one_shot + 2 ambient loops, all frozen requirements): Weak Point Highlight Sound, Armor Deflect Sound, Whiff Wind Sound, Phase Transition Rumble (including mechanical fracture), Hazard Warning Sound, Beam Whoosh, Player Hit Dull Sound, Rolling Rustle, Respawn Rising Sound, Victory Sound, Failure Sound; Ambient Loops: Sandstorm Wind/Sand (Persistent) + Observer Mechanical Operation Hum (Persistent; both mute on pause, fade out 0.5s on settlement, no popping at seams). Mixing Priority: Hazard Warning Sound > Phase Transition Rumble > Weak Point Highlight Sound > Hit/Other Gameplay Sounds > Ambient Loop (Ambient sounds never obscure gameplay and warning sounds). Voiceover Scope: Opening and Settlement Narration two segments (see §10 and asset dialogue task), other dialogue presented as text.
+- F07 VFX Informational and Occlusion Constraints: Hazard Zone Warnings (Red Circle/Warning Bar/Sector/Impact Point Circle) and Weak Point Exposure Highlight are informational VFX, must be clearly distinguishable, shapes correspond one-to-one with hazard types; Hazard Warnings must not be obscured by decorative particles; Crit Numbers and Spark single-frame particles ≤50, must not obscure HUD, Player, and Weak Point parts; Weak Point Closed state must not be mistakenly displayed as Exposed by effects (Hidden state must not be leaked by effects).
+- F08 Audio-Visual Sync: Weak Point Highlight Sound and Crit Number start/end on same frame; Warning Sound and Warning Rendering start on same frame, switch on active frame; Rumble and Phase Transition Animation start on same frame; Sound effects play normally during freeze frames.
+- F09 Screen Shake: Minor shake 0.1s on weak point hit, moderate shake 0.5s on phase transition, minor shake 0.15s on hazard hit; toggleable setting (disabling does not affect hit detection or numerical values).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Combat HUD (all I06 items) → Victory Settlement (Time Taken/Hits Taken/Respawn Cost/Restart/Return) → Defeat Settlement (Reason/Restart/Return) → Pause Panel (Continue/Restart/Return/Settings); Key status icons combined with text (Phase P1/P2/P3, Weak Point Exposed/Closed, Respawn Opportunities), not relying solely on color differentiation; Window loss of focus triggers auto-pause (consistent with I05).
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Eye of the Sand Sea (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before entering the Round Hall from the title screen for the first time
+  - Content and Character/Scene: Silhouette of the observatory approaches from afar through a sandstorm; the cyan lens light of the rogue observatory drone sweeps across the dunes; the Silent Technician, cloaked, pushes open the main hall doors; a pillar of skylight leaks from the dome; the drone's lens disk slowly turns toward the newcomer
+  - Asset Correspondence: Silent Technician, Observatory Machine P1 form, Round Hall and in-game models/textures share source design
+  - Skippable: Esc/Enter to skip → Directly enter P1 full-form battle; Natural completion → Enter P1 full-form battle
+  - State Consistency: No game timer advances during playback; This run starts from P1 initial state
+- C02 Armor Disintegration (Transition, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, when Observatory Machine HP first crosses from above 1200 to ≤1200 (start of P1→P2 phase transition)
+  - Content and Character/Scene: Outer armor plates of the observatory drone break off one by one amidst camera shake, kicking up dust; torso rotation pivot exposed and locked; warning light strips change from cyan to orange; dust from falling debris spreads over the outer ring walkway
+  - Asset Correspondence: Observatory Machine P1/P2 forms, Round Hall and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter 2.0s transition performance and resume as P2; Natural completion → Enter 2.0s transition performance
+  - State Consistency: Triggers only after actual threshold crossing; During playback, Observatory Machine is invulnerable, hazard scheduling is paused, countdown is frozen; Respawn rollback does not replay
+- C03 Core Manifestation (Transition, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, when Observatory Machine HP first crosses from above 600 to ≤600 (start of P2→P3 phase transition)
+  - Content and Character Scene: Remaining armor fragments are thrown off in a circle by a magnetic field, the floating core crystal is exposed and glows with overload, alarm lights turn fully red; The core's cyan light casts a rotating sweeping shadow on the main hall floor
+  - Asset Correspondence: Observatory Machine P2/P3 forms, floating core crystal and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter 2.0s transition performance and resume as P3; Natural completion → Enter 2.0s transition performance
+  - State Consistency: Triggers only after actual threshold crossing; During playback, scope is same as C02
+- C04 Silence Achieved (Ending, 10 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, when V01 or V02 is established, before the corresponding settlement panel appears
+  - Content and Character/Scene: Win Imagery—core crystal extinguishes, sandstorm sound fades, morning light shines through dome breach illuminating the main hall, Silent Technician sheathes blade and stands beside the pedestal; Loss Imagery—alarm lights extinguish one by one, drifting sand covers the fallen Technician, observatory drone lens light reactivates scanning the empty hall
+  - Asset Correspondence: Silent Technician, Observatory Machine, Round Hall and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02, consistent with actual game progress; No game timer advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: Three-phase boss battle with phase transitions, weak point rotation and damage difference between weak points/armor (×1.5), five types of field hazards and pillar occlusion avoidance, in-phase checkpoint respawn (5 times), 360-second time limit, light attack and 300ms invincible dodge, victory/defeat settlement and one-click restart.
+- N02 Process and interface capabilities included in this test case: Title, Round Hall combat, victory settlement, defeat settlement (distinguishing reasons), pause (including auto-pause on focus loss), settings (vibration toggle), restart.
+- N03 Presentation capabilities included in this test case: C01–C04 videos, all event feedback and sound effects from §9 F04–F09, Wasteland Observatory theme presentation layer.
+- N04 Input Scope: Keyboard and mouse are the complete input methods (WASD/Mouse/LMB/Space/Esc/Enter); Controller/touch are presentation layer extensions and do not enter the acceptance denominator.
+- N05 Audio Scope: §9 F06 Frozen Sound Effect List (11 one_shot + 2 ambient loops) + Sandstorm and mechanical operation ambient sounds + Two segments of opening/settlement narration; Other dialogue is presented as text.
+- N06 Presentation Layer Freedom: Decorative styling, color details, particle parameters, and timbre choices not frozen in §9 are generation freedoms, borne by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A04]
+
+- A01 `images/player.jpg` → Silent Technician (Player Character) image-to-3D input and T-pose reference.
+- A02 `images/machine_p1.jpg` → Observatory Machine P1 full form image-to-3D input and phase appearance reference.
+- A03 `images/machine_p2.jpg` → Observatory Machine P2 dismantled form image-to-3D input and phase appearance reference (P3 floating core crystal is generated independently by text task, see asset task).
+- A04 `images/observatory_hall.jpg` → Circular main hall scene art and layout reference (40m diameter, six pillars, outer ring walkway).
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H1}
+  dominant_dimensions: [coupling]
+  rationale: "Hit weak point → Observatory Machine HP → Phase progression → Hazard group replacement and checkpoint snapshot update, constituting at least two cross-system state transfers (C2); Three-phase behavior groups, hazard zone scheduling, and weak point rotation timing run concurrently (B2); Death retains phase progression, only returning to the start of the current phase (R2); Persistent state is limited to in-run checkpoint snapshots (P1); Hazard zones have warnings but scheduling sequence is determined by seed (H1). New video/feel/VFX are presentation layer or feedback enhancements for existing mechanisms, not changing difficulty tier"
+  downgrade_boundary: "Removing the two state transfer edges of phase→hazard group and phase→checkpoint (hazard groups are identical across phases, death returns to P1 start) downgrades to S"
+  upgrade_boundary: "If phase progression results are saved across runs and determine the next run's rules or ending, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 10 items (text-to-3D 7, image-to-3D 3); Object task assets are: silent_technician, observatory_machine_p1, observatory_machine_p2, floating_core_crystal, hall_pillar, core_pedestal, armor_debris_plate, broken_mirror_panel, checkpoint_beacon, water_well_talisman. Only one object allowed per item; Combined objects must be split into independent tasks.
+- motion: 5 items; Covered actions: run_cycle, melee_swing, dodge_roll, hit_react, downed_fall.
+- video/audio/mechanic/UI: 4/15/1/1 tasks respectively; If any item is 0, it must be explicitly N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

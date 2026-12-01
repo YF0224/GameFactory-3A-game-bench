@@ -1,0 +1,265 @@
+# "Time Clone Experiment in the Clockwork Workshop" | Recording Playback Mechanism Input Specification
+
+```yaml
+case_id: G019
+base_case_id: G019
+title: The Clockwork Workshop's Time Clone Experiment
+category: Puzzle / Investigation
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1019
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "The Clockwork Workshop's Time Clone Experiment"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added recording content/clone semantics/failure and reset rules, world settings, performance feedback, video and positive scope list); Runtime Engine: **Godot 4.x (Windows Desktop Build)** (spec, rubric, and asset task JSONL engine fields remain consistent); Input Method: Keyboard and Mouse.
+- Originality Boundary: Time rewind is a public domain mechanism; all names, scenes, copy, and art in this work must be original, without using any names, characters, or designs from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Experimental Room Examples > Generator Free Supplements; Unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: 3D Single-player Record-and-Playback Cooperative Puzzle Solving. Capabilities included in this test case: Three-room frozen layout, ≤15 second action recording, Time-shadow clone playback, Three types of synchronization mechanisms (double pressure plates/timing switches/garrison power supply), Room-level reset, Timeout failure, Opening/First Cooperation/Settlement videos.
+- S02 Core loop in one sentence: Record player actions → Generate clone via playback → Player and clone cooperate in the same field → Synchronously trigger mechanisms → Room completed.
+- S03 Process: Room 1 Single Clone Basics (Double Pressure Plates Stepped Simultaneously) → Room 2 Dual Mechanism Timing (Interval Synchronization) → Room 3 Round-trip Relay (Clone Garrisons to Allow Player Passage) → Settlement.
+- S04 Minimum Complete Process: Start Screen, Record/Playback Operations, Three-Room Target Judgment, Settlement, Room-level Reset, and Restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Soft locks must not exist (Red Line: Room-level reset recovery is available at any time); Timeout results in failure and allows restart; Esc pauses.
+- S06 Current Session Coupling Edge Overview: The player's recording sequence determines the clone's playback behavior (Recording System → Playback System); Synchronous triggering by the clone and the player determines mechanism opening/closing (Clone Behavior → Mechanism System).
+
+## 2. Complete Core Loop and Phases [S06–S10]
+
+Complete Loop: Launch and Start Screen → Room 1 Dual Pressure Plates → Room 2 Sequential Switches → Room 3 Round-Trip Relay → Settlement → Restart/Return. The six elements for each stage are as follows (referencing corresponding rules in spec §3–§7 and §9):
+
+- S06 Launch and Start Screen
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and scene load complete
+  - state_change: Enter "Start Screen" state; trigger opening video per §10 C01 on first entry
+  - feedback: Interface presented according to §9 F10 (Three-Room Task Briefing)
+  - next_actions: Enter "Room 1"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Room 1 Single Clone Basics
+  - input: WASD for movement, F for record, G to spawn clone, R for reset, Esc to pause (Trigger: Player)
+  - precondition: Start screen completed (Room 1 unlocked by default)
+  - state_change: Load Room 1 frozen layout; Recording archive and clone initial state are empty
+  - feedback: Recording timeline, clone gear, and afterimage effects presented according to §9 F05
+  - next_actions: Both pressure plates bear weight simultaneously to open the door and reach the exit → "Room 2 Unlocked"
+  - outcome: Room 1 completion mark retained within the session (V04)
+- S08 Room 2 Dual Mechanism Timing
+  - input: Same as S07 (Trigger: Player)
+  - precondition: Room 1 exit achieved
+  - state_change: Load Room 2 frozen layout; Sequential switches A/B available
+  - feedback: Synchronization interval hint (HUD timing difference)
+  - next_actions: A/B trigger interval ≤0.5 seconds for synchronized door opening and reaching the exit → "Room 3 Unlocked"
+  - outcome: Room 2 completion mark retained within the session
+- S09 Room 3 Round-Trip Relay
+  - input: Same as S07 (Trigger: Player)
+  - precondition: Room 2 exit achieved
+  - state_change: Load Room 3 frozen layout; Hold switch + lift platform available
+  - feedback: Hold power supply indicator and lift platform operation effects
+  - next_actions: Clone holds switch for power supply, player rides lift platform to reach exit → "Settlement" (Play C03 first)
+  - outcome: Settle per V01
+- S10 Settlement
+  - input: Enter = Restart / Esc = Return to Start Screen (triggered by: Player)
+  - precondition: All three room exits achieved (V01)
+  - state_change: Enter "Settlement" state; scene frozen
+  - feedback: Settlement panel displays time used, number of resets, total recording duration
+  - next_actions: Restart (full clear) or Return
+  - outcome: No cross-match writes
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Time in milliseconds; Distance in meters; Room numbers and archives as integers.
+- G02 Recording and Clones (Frozen Values in this Package): Player actions are automatically recorded from the moment recording starts, with a single recording limit of **15 seconds**; Clone limit is **1**; Playback precisely reenacts the recording sequence from the moment the clone is spawned; The player can move freely during clone playback.
+- G03 Synchronized Mechanisms (Frozen Values in this Package): Room 1 dual pressure plates require simultaneous weight bearing (Player + Clone) → Door opens; Room 2 sequential switches A/B trigger interval ≤**0.5 seconds** judged as synchronized; Room 3 clone holds switch to continuously power the lift platform for player passage. Weight bearing and interval judgments are deterministic rules.
+- G04 Playback Reproduction and Oracle: Recording-Playback diff=0—After the player records the sequence "move straight 3 meters → turn left → step on pressure plate", the clone's playback action event stream has a frame-by-frame diff=0 compared to the recording; Timing Oracle Example: A triggers at t＝5.000 seconds, B triggers at t＝5.300 seconds → Interval 0.300 seconds ≤0.5 → Judged as synchronized door opening; Any deviation results in FAIL.
+- G05 Timeout, Reset, and Randomization (Frozen Values for This Package): Each room has a time limit of **120 seconds** (timeout results in failure, allowing restart); R for room-level reset (clears that room's recording archives and mechanisms); fixed_seed=1019 freezes the layout of the three rooms; Esc pauses and freezes playback and timing; Window loss of focus automatically pauses.
+- G06 Clone Semantics and Recording Content (Frozen Values in this Package): Recording Content = Player movement input stream (WASD displacement) and millisecond timestamp sequence of mechanism contact events; Camera view and UI inputs are not recorded; Clone is a semi-transparent "Time Shadow" playback entity—does not block nor is it blocked (no pushing against player, crate-style obstacles, or mechanism colliders, can pass through), but can trigger pressure plates/sequential switches/hold switches; When player and clone contact the same mechanism in the same frame, timestamps are recorded serially with "Player First, Clone Second"; Playback is a deterministic reenactment (deterministic replay, diff=0).
+- G07 Recording Failure, Playback Failure, and Reset (Frozen Values for This Package): Pressing F again during recording = Stop and save; Recording automatically stops and saves at 15 seconds; Archives with duration <0.5 seconds are considered empty archives, generating via G is invalid and prompts "Archive is empty"; Pressing R during playback = Room-level reset (instantly clears clones and archives, resets mechanisms to initial); Playback itself has no failure state (clones cannot be harmed or cleared, only overwritten by R or regeneration); Pausing freezes recording and playback timers, resuming continues from the pause point.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard/Mouse: WASD = Move; F = Start/Stop Recording; G = Spawn Clone Playback; E = Interact (Pressure plates trigger automatically without key press); R = Room-level Reset; Esc = Pause; Enter on Settlement Screen = Restart.
+- I02 Input Semantic Boundary: Pressing G during recording stops recording first then spawns; Pressing G when a clone already exists respawns (overwriting the old clone); Pressing G with no recording or empty archive is invalid; Inputs during pause/settlement are invalid.
+- I03 Mouse optional (third-person view horizontal rotation), all operations can be completed via keyboard.
+- I04 Input Priority: Pause and Settlement states block all gameplay inputs; Gameplay keys do not register when panels are open; Multiple inputs in the same frame are resolved in the order: Stop Recording → Spawn Clone.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 UI Must-Display States: Room number, remaining time limit, recording timeline (shows recorded duration/15-second limit during recording, shows playback progress during playback), clone status (present/playback/holding), synchronization interval hint; See rubric for HUD comparison.
+- I07 Input Latency Target: Movement key to visual feedback ≤ 80 milliseconds; Record/Spawn key feedback ≤ 100 milliseconds.
+
+## 5. Experimental Rooms and Content List [L01–L04]
+
+- L01 Generated Objects: 1 Clockmaker Player (Humanoid), 1 Time Shadow Clone (Same model as player with semi-transparent material), several types of pressure plates and sequential switches, 1 lift platform, 3 doors; Workshop decorations are presentation layer.
+- L02 Experimental Rooms: Three single-screen experimental rooms (approx. 16×12 meters), layout frozen by seed=1019; Room 1 has dual pressure plates, Room 2 has sequential switches A/B, Room 3 has hold switch + lift platform.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements referenced in this spec §3–§9 (Start Screen/HUD/Settlement/Pause/Video Playback Layer) and interactive objects exist by category and are accessible at runtime; Quantities and attributes follow L01/L02 and G series standards.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Action Recording
+  - input: F Start/Stop
+  - precondition: In-room gameplay state and not currently in playback generation process
+  - state_change: Player movement/mechanism contact sequence recorded with millisecond timestamps (≤15 seconds, per G06 content scope); Automatically stops upon reaching limit
+  - observable: `record_start`/`record_stop` events and recording archive (action sequence log)
+  - invalid_case: Duration <0.5 seconds → Empty archive (Pressing G to spawn is invalid and prompts message)
+  - recovery: R Room-level reset clears archive
+- M02 Clone Playback (Core Mechanism)
+  - input: G Spawn
+  - precondition: Non-empty recording archive exists
+  - state_change: Clone precisely reenacts recording sequence (diff=0); Clone is a Time Shadow playback entity (G06: does not block/is not blocked, can trigger mechanisms); Remains in final pose after playback ends
+  - observable: Playback action event stream and recording archive have frame-by-frame diff=0 (Assertion)
+  - invalid_case: Pressing G with empty archive is invalid; Respawning when a clone exists overwrites the old clone
+  - recovery: R Reset or respawn to overwrite
+- M03 Synchronized Mechanisms
+  - input: Player/Clone stepping on pressure plates and sequential switches (System)
+  - precondition: Object contacts mechanism trigger volume (Clone passing through also triggers)
+  - state_change: Dual pressure plates bear weight simultaneously → Door opens; Sequential interval ≤0.5 seconds → Judged as synchronized; Hold switch powers lift platform
+  - observable: Mechanism trigger events (including trigger ID and both timestamps, interval)
+  - invalid_case: Weight/Interval requirements not met keeps closed
+  - recovery: Leave/Timeout resets, can re-trigger
+- M04 Loop Reset
+  - input: R / Timeout (System)
+  - precondition: In room
+  - state_change: Room-level reset clears recording archive, clone, and mechanism states return to initial; Camera returns to spawn point
+  - observable: `room_reset` event (Clears difference assertion)
+  - invalid_case: Reset does not affect other room completion marks
+  - recovery: One-click restart after timeout failure
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Recording System → to_system=Clone Playback System; changed_state=Player recording sequence determines clone frame-by-frame behavior (Prerequisite for cooperation); Verification method=Probe records fixed sequence then generates playback, comparing state_before (recording event stream) and state_after (playback event stream) for diff=0.
+- E02 from_system=Clone Behavior → to_system=Mechanism System; changed_state=Time interval between clone stepping and player triggering / simultaneous weight bearing determines mechanism opening/closing; Verification method=Compare mechanism state_before/after with clone present/absent states.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All mechanisms in the three rooms are triggered according to rules and the exit of each room is reached → Settlement (displays time used and number of resets).
+- V02 Failure Condition: Any room exceeds 120 seconds → Judged as failure settlement; Soft-lock unreachable states are a defect red line (recorded as FAIL, not player failure).
+- V03 Recovery Semantics: R for room-level reset (clears recordings/clones/mechanisms); One-click restart after failure judgment; Empty archives/invalid generation produce no side effects.
+- V04 persistent_state: None (Full clear on restart; In-room recording archives retained only within session, cleared on room-level reset).
+- V05 persistent_state Lifecycle: Current action-level state settled immediately; Current session-level state (room completion marks) retained within session, cleared on restart; No cross-session persistent state.
+- V06 Soft Lock and Unreachable Handling: No permanent soft locks—R Room-level reset is the ultimate recovery path; Empty archive prompt does not block flow.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Fictional era driven by clockwork and gears; "Chenshu Fang" under the old city clock tower is the main mechanism workshop of the Great Clock; Tonight, the main mechanism stopped at the hour strike, and it must be repaired before dawn.
+- W02 Scene Location: Three experimental rooms inside Chenshu Workshop—Basic Room, Timing Room, Guard Room—all decorated with brass gear walls and hanging pendulums.
+- W03 Player Identity and Current Task: Player is the clockmaker apprentice "A Shu"; Current Task: Use the "Time Shadow Device" left by the master to record own actions, generate a Time Shadow clone, and complete mechanism repairs requiring two-person cooperation alone.
+- W04 Failure Cost and Ending Expression: Timeout = Too late to wind up before dawn, Great Clock stops for a day (Settlement text); Completion shows C03 presenting the Great Clock running again, with bells ringing across the city.
+- W05 Narrative Source: Time Shadow Device = Master's unfinished invention (hence the clone is a semi-transparent Time Shadow); Dual pressure plates/Sequential switches/Hold switches = Processes requiring two-person cooperation in mechanism maintenance; Lift platform = Gear counterweight lift maintenance platform. All original.
+- W06 Visual Style and Color/Material: Stylized steampunk clockwork style; Primary colors = Brass Gold (#B08D4F series) + Dark Walnut (#5A4632 series) + Time Shadow Cyan Blue (#57B8C9 semi-transparent); Materials mainly brass, walnut, frosted glass.
+- W07 Environmental Atmosphere and Sound Language: Ticking and low hum of gears in the late-night workshop—Constant clockwork ambient sound; Sound effect language is "Clockwork winding + Gear clicking + Time Shadow humming", all sound effects delivered per §9 F06 frozen list.
+- W08 Story Expression Method: Opening video (C01) explains stoppage and device → First cooperation video (C02) as ability acquisition node → Settlement video (C03) concludes; Story is only packaging, does not change mechanism values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person oblique rear follow (Distance 4 meters, Height 2.2 meters), mouse horizontal rotation (±180°), pitch disabled; Camera follow smooth interpolation 0.1 seconds; Camera boundary = Room wall camera colliders (No wall clipping); After R Room-level reset, camera returns to room spawn point frozen at initial angle.
+- F02 Key Operation Camera Changes: Camera slightly zooms in 5% (0.5 seconds) at the moment of clone spawn then returns; Camera slightly shakes 0.15 seconds at the moment of synchronized door opening; No slow motion.
+- F03 Input and latency: See I07.
+- F04 Constant Environmental Effects: Pendulum swings slowly, gear walls rotate slowly, Time Shadow Device standby glimmer; Does not obscure mechanism judgment areas.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Start Recording | Player edge lights up with outline + HUD timeline starts | Winding click sound | Extinguishes upon stop |
+| Stop Recording | Outline extinguishes + Timeline freezes | Spring return sound | Stops upon freeze |
+| Spawn Clone | Gear expands halo + Time Shadow fades in (0.4s) + Afterimage trail | Time Shadow hum | Constant glimmer after fade-in completes |
+| During Playback | Clone semi-transparent + Moving afterimage (fades out over 0.3s) | Low-frequency playback hum (loops during playback) | Stops upon playback end |
+| Clone Triggers Mechanism | Mechanism lights up with "Time Shadow Cyan" ring | Gear click | Stops upon mechanism state change |
+| Sync Success | Light shines through door gap + HUD interval number freezes green | Harmonic confirmation sound | Upon door opening completion |
+| Sync Failure | Interval number flashes red | Short denial sound | Ends in 0.4s |
+| Hold Power Supply | Power line light flow connects to lift platform | Current hum (loops during power supply) | Stops upon leaving hold position |
+| Room Complete | Door opens + Room light group turns on | Rising prompt sound | Fades out upon entering next room |
+| Timeout Failure | Lights suddenly dim + HUD turns gray | Deep bell sound | Stops upon entering failure panel |
+| Empty Archive Spawn | Device flashes red + "Archive Empty" text | Short denial sound | Ends in 0.4s |
+
+- F06 Key Sound Effect List: Winding click, spring return, time shadow hum, playback hum, gear click, confirmation sound, denial sound, current hum, rising prompt sound, deep bell sound; Ambient sound: Clockwork ticking + Gear low hum (Constant loop, muted on pause); Loop sound start/end: Ambient sound starts with room load, fades out 0.5s with settlement; Playback hum/current hum loops only during corresponding states; No voice acting required.
+- F07 VFX Information and Occlusion Constraints: Clone cyan-blue semi-transparency and outline convey "Time Shadow Identity" information; Power line light flow conveys hold status information; Afterimages and gear particles ≤ 30 per frame, do not obscure pressure plate and switch judgment areas.
+- F08 Audio-Visual Sync: Clone spawn sound and fade-in animation start/end on same frame; Mechanism click syncs with trigger event frame; Confirmation sound triggers on synchronization judgment frame.
+- F09 Screen Shake: Synchronized door opening 0.15 seconds small amplitude; Settings interface provides "Camera Shake On/Off" (Disabling does not affect judgment).
+- F10 Front-end Interface: Start Screen (Task Briefing/Start/Settings/Exit) → HUD (Room number, remaining time limit, recording timeline, clone status icon, synchronization interval hint) → Settlement (Time used/Reset count/Total recording duration/Restart/Return) → Failure Panel (Retry this room? Not applicable—Failure triggers full room restart) → Pause Panel (Continue/Room-level Reset/Return/Settings); Key states attached with icons + text (Clone status, Sync result), not relying solely on color distinction; Window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Clockwork Workshop Opening (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, before entering Room 1 from the Start Screen for the first time
+  - Content and Character Scene: Chenshu Fang under the night sky clock tower, Great Clock hands stopped, apprentice "A Shu" takes out the Time Shadow Device from a drawer, gear walls rotate slowly
+  - Asset Correspondence: Workshop, Time Shadow Device, gear walls share source design with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter Room 1; Natural completion → Enter Room 1
+  - State Consistency: No game timer advances during playback; Entry state = All three rooms incomplete
+- C02 First Time Clone Cooperation (Event, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted in the next frame after the first dual pressure plate simultaneous weight-bearing door opening event (Once per session)
+  - Content and Character Scene: Time Shadow Clone and Player step on dual pressure plates simultaneously, door rises, device dial lights up with "Cooperation Established" scale
+  - Asset Correspondence: Player, Clone, Pressure Plates, Door consistent with in-game assets
+  - Skippable: Press Esc to skip → return to Room 1 and continue; natural playback completion → return to Room 1 and continue
+  - State consistency: Triggered only after the real synchronized door opening; mechanism state remains unchanged upon return
+- C03 Grand Clock Resumes Ticking (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger timing: After achieving the exit condition in Room 3 and before the settlement panel, once per run
+  - Content and character scene: The hands of the grand clock at Chenshu Workshop resume turning, bells toll across the city, and "A Shu" pushes open the workshop door to welcome the morning light
+  - Asset correspondence: The grand clock, workshop, and in-game scenes share the same source
+  - Skippable: Esc/Enter Skip → Directly enter settlement panel; Natural completion → Enter settlement panel
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: ≤15 second action recording, deterministic playback of time-echo clones, three types of synchronized mechanisms (dual pressure plates/sequential switches/stationary power supply), room-level reset, timeout failure judgment, and restart.
+- N02 Processes and interfaces included in this test case: Start screen, three-room progression, settlement and failure judgment, pause (including auto-pause on focus loss), and empty save file prompt.
+- N03 Presentation capabilities included in this test case: Opening/first collaboration/settlement videos (C01–C03), all event feedback and sound effects for §9 F04–F09, and clock workshop atmosphere.
+- N04 Input scope: Keyboard + Mouse (WASD/F/G/E/R/Esc/Enter); no touch, controller, or multiplayer requirements.
+- N05 Audio scope: §9 F06 frozen sound effect list + clockwork ambient sounds; no voiceover or background music track requirements.
+- N06 Presentation layer freedom: Unfrozen workshop decorations, color scheme details, and particle parameters in §9 are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; planned reference images (Clockmaker Apprentice, Time-Echo Device, Gear Wall, Laboratory Room Scene, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including complete generation prompts) as pending prerequisite dependency management; official task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-game multi-system coupling: Recording→Playback, Clone→Mechanism form two reproducible A→B edges (C2); recording archives retained within the room (P1); multiple recording schemes and room-level reset recovery (R2); parallel actions of original and clone (B1); completion of clone semantics and failure rules remains within in-game rules and does not change the tier"
+  downgrade_boundary: "Downgrade to S if recording-playback (clone fixed script) is removed"
+  upgrade_boundary: "Upgrade to L-Regular if recording archives or clone results are retained across rooms and alter subsequent room rules"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 2 items (text-to-3D 0, image-to-3D 2); object task assets are: apprentice_clockmaker, chrono_echo_device. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 3 items; covering actions: idle, walk, plate_press.
+- video/audio/mechanic/UI: 3/8/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

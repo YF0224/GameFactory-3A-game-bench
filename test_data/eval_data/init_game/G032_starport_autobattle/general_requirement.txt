@@ -1,0 +1,304 @@
+# "Starport Reserve Team's Auto-Formation" | Auto-Formation Rotation Mechanism Input Specification
+
+```yaml
+case_id: G032
+base_case_id: G032
+title: Starport Reserve Team's Auto-Formation
+category: Roguelite / Card / Auto-battler
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1032
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Auto-Formation of the Starport Reserve Team"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporated ydg feedback and upgraded M according to finalized plan b, retaining all mechanics—HP deduction formula 2 + number of surviving enemy units and V01 fail condition scope, 8 slots on the bench and +2 rounds for deployment cap, 2 gold refund on sale, starting with 5 gold in Round 1, frozen auto-battle parameters (targeting/same-frame resolution/damage floor 1/time limit 30 seconds and HP deduction on draw), triple-combine to 2-star ×1.8, frozen opponent lineup table for 8 rounds, Scout Bee skipping to back row; restored economic feedback loop including interest/losing streak compensation/win bonus; supplemented world setting, camera input, performance feedback, cutscene videos, and positive range list); Runtime Engine: **Godot 4.x (Windows Desktop Build)**—Rationale: Turn-based preparation interface + concurrent auto-battle logic have controllable overhead in Godot, enabling instant play via browser delivery; Camera: Fixed 3/4 top-down view (zooms in 10% over 0.5 seconds at battle start, zooms out during resolution); Input: Mouse-and-keyboard drag-and-drop; Build Launch: Open the project in Godot 4.x and build the Windows desktop package.
+- Originality Boundary: All names, units, scenes, copy, and art in this work must be original, not using names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Match instances > Generator free supplements; unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: Turn-based auto-battle formation (fixed opponent script matches).
+- S02 Core loop in one sentence: Prepare phase recruit/refresh/deploy → Battle phase auto-combat → Settle gold → Next round.
+- S03 Flow: Preparation Phase (30 seconds) ⇄ Battle Phase (Auto, time limit 30 seconds) alternate, total **8 rounds**; if either side's HP reaches zero in any round, end game early.
+- S04 Minimum complete flow: Recruit/Refresh/Sell interface, Deployment board and Preparation bench, Auto-battle, Round settlement, Endgame settlement, Restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Own HP reaches zero → Failure resolution one-click restart (full match reset); Esc pauses preparation phase.
+
+## 2. Complete Core Loop and Phases [S06–S13]
+
+Full Cycle: Main Menu → Start Match → Preparation Phase ⇄ Auto-Battle Phase → Round Resolution (8 round cycle) → Final Resolution; Preparation Phase can be paused with Esc; either side's HP reaching zero immediately enters corresponding resolution. Six elements for each stage are as follows (referencing corresponding rules in this spec §3–§7):
+
+- S06 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main menu interface
+  - next_actions: Player clicks "Start" → S07
+  - outcome: No state side effects
+- S07 Start Match
+  - input: Player clicks "Start"
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Gold 5 (Round 1 start), Own HP 20, Opponent HP 20, Round Number 1, Bench 8 slots cleared
+  - feedback: HUD displays initial values (see §4 I06)
+  - next_actions: Enter S08 Preparation Phase
+  - outcome: No cross-match state (see §7 V05)
+- S08 Preparation Phase (30 seconds per round)
+  - input: Player recruit/refresh/sell/drag to deploy/swap positions (per §4 I01/I02 key bindings); 30-second countdown reaches zero (system)
+  - precondition: Round number determined and not exceeding 8; deployed count ≤ limit (round number + 2, max 8)
+  - state_change: Recruit/refresh/sell resolved immediately; synthesis and bonds recalculated immediately with lineup
+  - feedback: Shop, bench, and bond hints; countdown display
+  - next_actions: Countdown reaches zero → S09 Auto-Battle Phase; Esc → S11
+  - outcome: Lineup/Gold/Bench persist across rounds
+- S09 Auto-Battle Phase (Time limit: 30 seconds)
+  - input: System combat scheduling (according to §3 G02/G05 rules); player cannot operate
+  - precondition: Preparation phase ends
+  - state_change: Units on both sides automatically engage based on position, range, and attack interval; Scout Bees jump to the enemy backline at the start of battle; continues until one side is wiped out or the 30-second time limit expires
+  - feedback: Combat visuals and effects (see §9 F05)
+  - next_actions: One side wiped out or time limit reached → S10 Round Settlement
+  - outcome: Deterministic logging of combat event stream
+- S10 Round Settlement
+  - input: System settlement
+  - precondition: Battle ends (wipeout or timeout determination)
+  - state_change: Losing side loses HP equal to 2 + number of opponent's surviving units; round settlement income = base income 5 + interest (10% of current gold, rounded down, cap 5) + losing streak compensation (extra +n gold for the nth consecutive loss round, cap 3) + victory bonus (+1 gold for winning the round); round number +1
+  - feedback: Victory/defeat banner and floating gold text (see §9 F05)
+  - next_actions: Round number ≤ 8 → Return to S08; one side's HP reaches zero → S12/S13
+  - outcome: Progress advances; state retained
+- S11 Pause
+  - input: Player presses Esc
+  - precondition: In S08 Preparation Phase
+  - state_change: Freeze countdown and shop
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Continue" → Return to preparation phase; "Restart" → S07; "Return to Menu" → S06
+  - outcome: No side effects after resuming
+- S12 Victory Settlement
+  - input: System settlement
+  - precondition: Opponent's HP reaches zero (any round) or at the end of 8 rounds, own HP > 0 and ≥ opponent's HP (see §7 V01)
+  - state_change: Display victory settlement (remaining HP and gold)
+  - feedback: Victory full-screen effects (see §9 F05)
+  - next_actions: Enter to restart → S07; Return to menu → S06
+  - outcome: Judged and settled per §7 V01/V03
+- S13 Defeat Settlement
+  - input: System settlement
+  - precondition: Own HP reaches zero (see §7 V02)
+  - state_change: Display defeat settlement
+  - feedback: Defeat feedback
+  - next_actions: Enter for one-click restart → S07; Return to menu → S06
+  - outcome: Judged and settled per §7 V02/V03 (full reset)
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Gold/HP/Damage are integers; Board is 6×4 grids (each side has a 3×4 deployment zone) + Bench with 8 slots; Deployment limit = Round number + 2 (max 8).
+- G02 Unit Pool and Combat Rules (Frozen values for this package): Frontline—Patrol Soldier (Recruit cost 3 gold, HP 200, Atk 20, Armor 10, Attack Interval 1.0s, Move Speed 2 grids/s), Armored Sentry (3 gold, HP 300, Atk 15, Armor 20, Interval 1.0s, Move Speed 2); Backline—Sniper (3 gold, HP 100, Atk 40, Armor 0, Range 4, Interval 1.2s, Move Speed 1.5), Medical Drone (3 gold, HP 80, Atk 0, Armor 0, Heal 15, Range 3, Interval 1.5s, Move Speed 1.5); Special—Armor Breaker (3 gold, HP 150, Atk 30, Armor 0, Hits ignore armor, Interval 1.0s, Move Speed 2), Scout Bee (3 gold, HP 60, Atk 10, Armor 0, Interval 0.8s, Move Speed 3; **immediately jumps to the nearest empty slot in the enemy deployment zone's backline at the start of battle**). Damage = Atk − Armor, **minimum 1 point** (Armor Breaker ignores armor); Healing +15. Targeting = Nearest enemy unit within attack range (range calculated by Euclidean distance between grid centers ≤ range; melee range 1); if equidistant, choose the unit with the smaller ID; multiple actions at the same time are resolved in ascending order of unit ID.
+- G03 Bonds and Synthesis (Frozen values for this package): Only one bond—Deploy 2 frontline units in the same row → "Sentry" bond grants all frontline units +10% HP (recalculated instantly with lineup changes). Synthesis: 3 identical one-star units (**anywhere on the field or bench**) automatically synthesize into a two-star unit (HP and Atk ×1.8, occupies 1 slot; this problem only goes up to two stars).
+- G04 Rotational Economy (Frozen values for this package, Scheme b restores all economic mechanisms): Start of Round 1 with 5 gold; Income per round settlement = Base **5 gold** + **Interest** (10% of current gold, rounded down, cap 5) + **Losing Streak Compensation** (extra +n gold for the nth consecutive loss round, cap 3) + **Victory Bonus** (+1 gold for winning the round); Recruit costs 3 gold/unit, Refresh Shop costs 2 gold/time, Sell returns 2 gold/unit. Economic oracle examples: Start 5 → Recruit 1 Patrol Soldier (−3) remaining 2 → Refresh (−2) remaining 0 → Round settlement (if gold stored is 20, interest is 2; if 2nd consecutive loss round, compensation +2; if win, +1); any deviation is FAIL.
+- G05 HP, Time Limit, and Reproducibility (Frozen values for this package): Both sides start with 20 HP; Losing side loses **2 + number of opponent's surviving units** HP per round (surviving units counted at end of battle; within 8 rounds, both sides' HP can reach zero—e.g., 3 consecutive losses with opponent having ≥5 surviving units results in ≥11 damage in a single round); **Failure Criteria**—Opponent's HP reaches zero (any round) means victory, or at the end of 8 rounds, own HP > 0 and ≥ opponent's HP means victory, own HP < opponent's HP means defeat, own HP reaching zero means immediate defeat. **Battle time limit 30 seconds**: Timeout determined by total remaining HP of both sides (higher wins; tie means draw, both sides lose 2 + opponent's surviving units HP). fixed_seed=1032 freezes shop refresh sequence; **Auto-battle determinism**—Same seed, same lineup, same position, double-run combat event stream diff=0.
+- G06 Opponent Lineup Table (Frozen values for this package, increasing difficulty; Positioning = Frontline units placed in Row 1 of opponent's deployment zone, Backline units in Row 2, all centered from left to right):
+  - Round 1: Patrol Soldier ×2
+  - Round 2: Patrol Soldier ×3
+  - Round 3: Patrol Soldier ×2 + Sniper ×1
+  - Round 4: Armored Sentry ×2 + Sniper ×1
+  - Round 5: Armored Sentry ×2 + Sniper ×1 + Medical Drone ×1
+  - Round 6: Armored Sentry ×2 + Sniper ×2 + Medical Drone ×1
+  - Round 7: Armored Sentry ×2 + Sniper ×2 + Medical Drone ×1 + Armor Breaker ×1
+  - Round 8: Armored Sentry ×2 (1 of which is two-star) ＋ Sniper ×2 ＋ Medical Drone ×1 ＋ Armor Breaker ×1
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard/Mouse: Click shop unit = Recruit; R = Refresh Shop; Drag unit = Deploy/Swap/Remove (Deployment Zone ⇄ Bench); Click own unit + Sell button = Sell (returns 2 gold); Automatically enter battle when preparation phase ends; Esc = Pause; Enter on settlement screen = Restart.
+- I02 Input Semantic Boundaries: Insufficient gold makes recruit/refresh invalid; Cannot deploy further when deployment count reaches limit (Round number + 2, max 8); Recruit invalid if bench is full (8 slots) and cannot place unit; No operation during battle phase; Input invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI Must-Display States: Gold, HP of both sides, Round number, Preparation phase countdown and Battle remaining time (according to §3 G01/G05 scale); Bench occupancy and deployment limit (Round number + 2); Sentry bond activation status; Losing streak count and interest preview.
+- I07 Input latency target: Drag-to-placement feedback ≤150 ms (WebGL standard, P95, ≥30 samples/category).
+
+## 5. Match and Content List [L01–L04]
+
+- L01 Generated Objects: Six unit types (original designs, distinguishable one-star and two-star forms), Shop with 5 slots, Board 6×4, Bench with 8 slots, HP bars for both sides; Starport scene decorations are not frozen requirements.
+- L02 Match: 8 rounds with fixed opponent lineups (see §3 G06); Shop refresh sequence frozen by seed=1032.
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements referenced in this spec §3–§7 (Menu/HUD/Settlement Panel/Shop/Sell) and interactables exist by category and are accessible at runtime; Quantity and attributes correspond to respective G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; visual layer without given values (decorative shapes, color schemes, particles) is generation freedom, must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing counts as FAIL, adjudicated by T6).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Phase Rotation (Core Mechanism)
+  - input: Preparation phase 30-second countdown (System)
+  - precondition: Round number ≤ 8; Deployment count within limit
+  - state_change: Preparation Phase → Auto-Battle Phase (Time limit 30 seconds) → Round Settlement → Next Preparation Phase, progressing by round count and endgame determination according to G05
+  - output: Settle rounds and endgame according to §3 G05
+  - observable: phase events (prepare/battle/settle) and round number log
+  - invalid_case: No next round if round number > 8; Gameplay input invalid during battle phase
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Rotational Economy
+  - input: Recruit/Refresh/Sell (Player); Round Settlement (System)
+  - precondition: Gold ≥ corresponding cost (Recruit 3/Refresh 2); Sell target is own unit
+  - state_change: Start with 5 gold; Round settlement income = Base 5 + Interest (10% of stored gold, rounded down, cap 5) + Losing Streak Compensation (nth consecutive loss round +n, cap 3) + Victory Bonus (+1); Recruit −3, Refresh −2, Sell +2
+  - output: Calculate per §3 G04
+  - observable: Gold transaction reconciliation (see G04 oracle)
+  - invalid_case: Insufficient gold rejects recruit/refresh without deduction
+  - recovery: Execute per §7 V03/V04
+- M03 Synthesis and Bonds
+  - input: Lineup changes (Recruit/Deploy/Swap/Sell)
+  - precondition: 3 identical one-star units exist anywhere on field or bench (Synthesis); 2 frontline units deployed in the same row (Sentry)
+  - state_change: Automatically synthesize into two-star (HP/Atk ×1.8, occupies 1 slot); Sentry bond grants all frontline units +10% HP, recalculated instantly
+  - output: Settle attribute differences according to §3 G03
+  - observable: Synthesis/Bond events and attribute difference snapshots
+  - invalid_case: No synthesis if fewer than 3 identical units; Bond disappears instantly upon removal; No adjacency requirement
+  - recovery: Execute per §7 V03/V04
+- M04 Auto-Battle
+  - input: Battle phase starts (System)
+  - precondition: Preparation phase ends
+  - state_change: Units on both sides automatically engage based on position, range, interval, and targeting rules; Scout Bees jump to enemy backline at start; continues until one side is wiped out or 30-second time limit (timeout determined by remaining total HP, draw causes both sides to lose HP)
+  - output: Settle damage and determination according to §3 G02/G05
+  - observable: Deterministic combat event stream (same seed double-run diff=0), time limit and timeout determination events
+  - invalid_case: No engagement outside range; Minimum damage 1 point; Healing does not cause damage
+  - recovery: Execute per §7 V03/V04
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Opponent HP reaches zero in any round, or own HP > 0 and ≥ opponent at the end of 8 rounds → Victory Settlement (display remaining HP and gold).
+- V02 Failure Condition: Own HP reaches zero (deduct 2 + number of opponent surviving units per lost round, achievable via consecutive losses) results in immediate defeat in any round, or own HP < opponent at the end of 8 rounds → Failure Settlement.
+- V03 Recovery Semantics: One-click restart from settlement interface; lineup, gold, HP, bench, and shop sequence are fully reset according to seed.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives achievable via normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is final recovery outlet; judge unreachable cases as V02 failure semantics for settlement rather than infinite waiting.
+- V05 persistent_state Lifecycle: Current action-level state settles instantly; Current match-level state (lineup/gold/HP/rounds/bench) persists across rounds within a match, cleared on restart; No cross-match persistence (full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The starport "Dengbo Port" in the Orbital Era holds an annual Reserve Team Rotation Tournament—reserve squads from each defense zone rotate and compete on the same deck with automatic formations, and the winner takes over the outer ring shipping lane defense line.
+- W02 Scene Location: Starport Reserve Deck—a 6×4 chessboard (3×4 deployment zone per side), 8 bench slots and a shop bar below, edge cargo containers, and shipping lane portholes.
+- W03 Player Identity and Current Task Motivation: The player is a Reserve Squad Commander; leading a newly recruited squad through an 8-round rotational tournament—using recruitment, synthesis, and the Sentry bond to refine a hastily assembled team into a formal establishment.
+- W04 Failure Cost and Ending Expression: the reserve team being eliminated = roster dissolved, reserve badges revoked (C03 failure imagery); making the cut through 8 rounds = formal roster flag ceremony, shipping lane defense handover (C03 victory imagery).
+- W05 Narrative Source: Six unit types = Reserve establishments at the Starport Dock (Patrol Soldier/Armored Sentry/Sniper/Medical Drone/Armor Breaker/Scout Bee are all original Star Service Mechs and Drones); Sentry Bond = Side-by-side drill in the same row; Opponent Script = Fixed rotational tournament matchup table. All original, no commercial work names used.
+- W06 Visual Style and Color/Material: Starport industrial style; Main colors = Starport Titanium #8A97A8, Shipping Lane Blue #2C4A6E, Energy Cyan #3ED3C2, Alert Orange #E4762C; Materials include porthole glass, non-slip deck, and metal mech paint.
+- W07 Environmental Atmosphere and Sound Language: Space station hum as base; Sound effect language = Recruitment light particles/Synthesis light pillar/Bond connection lines/Baton arcs/Healing beams/Round banners (F06 frozen list); Mixing priority: Round victory/defeat banners > Synthesis/Bonds > Combat hits > Shop operations > Space station ambient noise.
+- W08 Storytelling Method: Opening video (C01) explains the rotational tournament and reserve squad situation → Process video (C02 First Synthesis) carries the squad growth narrative → Settlement video (C03) concludes with dual imagery; Narrative is purely packaging and does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: 3/4 top-down fixed camera; Zoom in 10% at start of battle (0.5 seconds), zoom out during settlement.
+- F02 Key Operation Camera Changes: Small shake for 0.1 seconds during synthesis; Can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤150ms WebGL P95); Dragging unit shows shadow on lift, highlights valid grids, snaps into place; Recruit button shakes if insufficient gold.
+- F04 Persistent Environmental Effects: Starflow in portholes, breathing deck indicator lights, slow-moving cargo crane arms. Purely visual layer, does not participate in determination.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Recruit | Light particles flow into bench | recruit | Placement complete |
+| Shop Refresh | Slot flip | shop_refresh | Flip complete |
+| Drag Placement | Placement snap ring | unit_place | Snap complete |
+| Three-in-One Synthesis | Light pillar + Star badge + 0.1s small shake | merge_star | Transformation complete |
+| Sentry Bond Activation | Flashing connection lines between related units | bond_active | Persistent during activation |
+| Battle Start | Camera zoom in 10% | battle_start | Zoom complete |
+| Patrol Soldier/Armored Sentry Attack | Baton arc/Shield bash shockwave + Hit flash white | baton_hit / shield_bash | Instant per hit |
+| Sniper Attack | Sniper trajectory light | rail_shot | Instant per hit |
+| Medical Drone | Healing beam | heal_beam | Instant per hit |
+| Armor Breaker Attack | Armor shards + "Armor Break" text | armor_break | Instant per hit |
+| Scout Bee Attack | Dart trail (jumps to enemy backline at start) | bee_sting | Instant per hit |
+| Unit Death | Small explosion | unit_down | Explosion ends |
+| Round Victory/Defeat | Victory/Defeat banner | round_win / round_lose | Banner retracts |
+| Gold Income | Floating text | income | Floating text ends |
+| Preparation Phase Countdown | Ticking hint in last 5 seconds | prep_tick | Zero starts battle |
+| Endgame Settlement | Full-screen effects (dual imagery see C03) | round_win / round_lose | Enter settlement panel |
+
+- F06 Key Sound Effect List (17 one_shot tracks + 1 ambient loop, all frozen requirements): recruit, shop_refresh, unit_place, merge_star, bond_active, battle_start, baton_hit, shield_bash, rail_shot, heal_beam, armor_break, bee_sting, unit_down, round_win, round_lose, income, prep_tick; Ambient loop: starport_ambience (Space station hum and porthole wind noise; mute on pause, fade out 0.5s on settlement). No voiceover requirements.
+- F07 VFX Information and Occlusion Constraints: Deployment limit hint, bond connection lines, synthesis ready hint, HP bars are informational VFX, must be clearly discernible; Particles do not occlude board and shop; Non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Synthesis sound and light pillar same frame; Bond sound and connection lines same frame; Hit sound and arc/trajectory light same frame; Banner sound and banner same frame.
+- F09 Screen Shake: Only small shake for 0.1s during synthesis; Cancel unfinished shakes and effects during pause/settlement; Can be disabled in settings (Camera shake On/Off; Damage numbers On/Off).
+- F10 Frontend Interface: Title (Start/Settings/Exit) → Preparation Phase HUD (Gold/HP of both sides/Round number/Countdown/Bench occupancy and limit/Bond status/Losing streak count and interest preview, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Endgame Settlement Panel (Remaining HP and gold; Enter to restart); Key state icons combined with text; Window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Rotational Tournament Opening (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before first entry from title to match (Round 1 Preparation Phase)
+  - Content and Character Scene: Panoramic view of Starport Light Dock—Reserve deck lights turn on, stand broadcast starts, squadron flags in each defense zone rise one by one, Commander presses reserve badge onto command console
+  - Asset Correspondence: Units and deck share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter Round 1 Preparation Phase; Natural completion → Enter Round 1 Preparation Phase
+  - State Consistency: Initial state is consistent after skipping or natural completion; No game timer advances during playback; Opening CG can be skipped again on restart
+- C02 First Synthesis (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, when the first three-in-one synthesis occurs
+  - Content and Character Scene: Three identical mechs walk into light pillar and merge into one, star badge lights up, whole squad salutes—the moment the reserve squad first becomes an established force
+  - Asset Correspondence: Synthesized unit shares source with in-game model
+  - Skippable: Esc/Enter to skip → Directly continue preparation phase operations; Natural completion → Continue preparation phase
+  - State Consistency: Preparation phase countdown and any game timers do not advance during playback
+- C03 Qualification or Disbandment (Ending, 8 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, when V01/V02 conditions are met, before endgame settlement panel appears
+  - Content and Character Scenes: Victory imagery = formal commissioning flag ceremony, navigation defense line portholes lighting up; Defeat imagery = reserve badge retrieval, deck lights gradually dimming
+  - Asset Correspondence: Units and deck share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Players can recruit/refresh/sell to form a lineup (M02), drag to deploy and swap positions (preparation bench has 8 slots, max rounds +2), combine three into one to create two-star units and activate Sentry bonds (M03), spectate auto-battles and advance through an 8-round rotation tournament (M01/M04/V01).
+- N02 Flow and Interface Capabilities: Main menu, preparation phase, auto-battle, round settlement, endgame settlement, pause (including auto-pause on focus loss) all have real entry points.
+- N03 Presentation Capabilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, F06 18 sound effects, F09 vibration and settings toggle.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (17 one_shot + 1 ambient loop); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principles: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not gameplay layout (chessboard, positioning, etc. are based on the frozen values in this spec); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluators must not add deduction items for missing references in N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_armored_sentry_tpose.png | Armored Sentry | 3D_object image_to_3d |
+| images/ref_medic_drone.png | Medic Drone | 3D_object image_to_3d |
+| images/ref_scene_starport_deck.png | Starport Deck Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-game multi-system coupling: battle outcome → economic income (interest/losing streak compensation/victory bonus) → recruitment refresh → lineup → bonds/synthesis → battle, forming a reproducible battle → economy → lineup feedback loop (C2); lineup/gold/HP/preparation bench persist across rounds within a match (P1), cleared on restart; multiple units engage concurrently in auto-battle with heterogeneous rules for six types (B2); opponent lineup and shop sequence are visible (H0). According to ydg review, finalize plan b upgrade to M, retain all mechanisms (original S tier self-reported C1/B1 corrected to C2/B2)"
+  downgrade_boundary: "Fix income and remove interest/losing streak compensation/victory bonus (cutting the battle → economy edge), leaving only the Sentry bond, returns to the upper edge of S"
+  upgrade_boundary: "If the full bond library is expanded plus out-of-game growth or cross-match commission retention, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); object task assets are: patrol_soldier, armored_sentry, sniper, armor_breaker, medic_drone, scout_bee. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 20 items; covering actions: idle, walk, attack, hit_react, death, idle, walk, attack, hit_react, death, idle, walk, attack, hit_react, death, idle, walk, attack, hit_react, death.
+- video/audio/mechanic/UI: 3/18/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,294 @@
+# "Dual Service in the Airship Kitchen" | Input Specification for Dual-Client Process Collaboration Mechanics
+
+```yaml
+case_id: G043
+base_case_id: G043
+title: Dual Service in the Airship Kitchen
+category: Simulation / Management
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 2
+fixed_seed: 1043
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Dual Service in the Airship Kitchen"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporated yyy feedback—P0 freeze on kitchen spatial layout and interaction distance, per-person item hold limit and item ownership, handling of drop/discard/wrong recipe, handover failure semantics, same-frame concurrency resolution order, immediate failure upon ≥6 failed orders (without waiting 300 seconds); freeze on multiplayer semantics including host authority, create/join, dual-client pause, input buffering, and safe disconnection termination; added world setting, dual-client camera, event feedback table, frozen sound effect list, binding of cutscene videos and reference images. **This test case must be accepted using two real clients; single-process fake clients are for development diagnostics only**); Runtime Engine: **Godot 4.x (Windows Desktop Export)**—Reason for selection: Balanced cost in Godot for dual-player real-time interaction, workstation mutual exclusion, item animations, and network synchronization (ENet multiplayer); Target Build: Windows 64-bit desktop package ×2 (same LAN or local dual-process dual-window); Camera: Independent local 45° top-down oblique view per client (follows own chef, scroll wheel zoom 5–8 meters); Input: Keyboard (WASD/E/Q/Esc per client); Build Launch: Open project in Godot 4.x, export Windows desktop executable, then run two instances (one as host, one as client).
+- Originality Boundary: All names, dishes, kitchen, characters, copy, and art in this work must be original; do not use names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanics Chapter > Kitchen Instance > Generator's free additions; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Cooperative kitchen simulation with dual-end process division of labor. Not single-player restaurant management, not turn-based menu management, not narrative AVG.
+- S02 Core Loop One-Sentence Summary: Take Order → Divide Labor for Prep/Cooking/Plating → Deliver → Failure Handling (Timeout/Blockage) → Period Settlement.
+- S03 Process: Room (Create/Join/Ready) → Synchronized Start → Smooth Opening Phase (0–90 seconds) → Peak Concurrency Phase (90–180 seconds) → Chaos Emergency Phase (180–300 seconds) → Period Settlement (or immediate loss settlement if failed orders ≥6).
+- S04 Minimum complete flow: Room creation/joining, preparation and synchronized start, order board, five types of stations, serving hatch, order queue HUD, settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Timed-out orders are automatically removed (no soft lock); immediate failure settlement upon ≥6 failed orders; safe termination on one-side disconnection does not count as PASS; Esc on either side pauses both sides; one-click restart upon phase failure.
+- S06 Overview of Current Game Coupling Boundaries: Workstation Mutual Exclusion System → Process Handover System (single occupancy forces the other side to wait and hand over semi-finished products); Order Timeout System → Settlement Rating System (failed orders count towards penalty and trigger immediate failure).
+
+## 2. Complete Core Loop and Stages [S07–S13]
+
+Complete Loop: Main Menu/Room → Dual-Client Preparation → Synchronized Start → Three Business Phases (Stable/Peak/Chaos) → Phase Settlement (or immediate failure upon ≥6 failed orders) → Restart/Return. The six elements for each phase are as follows (referencing corresponding rules in spec §3–§7):
+
+- S07 Main Menu and Room
+  - input: Host clicks "Create Kitchen" (generates room code); Client enters room code and clicks "Join"; Both sides click "Ready"
+  - precondition: Both instances launched; Host is the authoritative side (G05)
+  - state_change: Room established → Both sides enter ready state; Both sides ready → Synchronized start
+  - feedback: Room panel (room code/player list/ready markers, F10)
+  - next_actions: Synchronized start → S08
+  - outcome: Does not advance any business timer
+- S08 Synchronized Start
+  - input: System (3-2-1 countdown after both sides are ready)
+  - precondition: Both sides in room are ready
+  - state_change: Both sides simultaneously enter the Stable Opening Phase; Order dispatch timer starts (derived from seed=1043)
+  - feedback: Countdown numbers + command sound (F05)
+  - next_actions: Countdown reaches zero → S09
+  - outcome: The 300-second phase timer starts counting from this moment
+- S09 Stable Opening Phase (0–90 seconds)
+  - input: Each side moves and interacts with workstations independently (I01)
+  - precondition: Synchronized start completed
+  - state_change: Dispatch 1 order every 30 seconds (total 3 orders), patience 60 seconds; Single workstation occupancy, process chain progression (M01–M03)
+  - feedback: Order cards and patience bars, process progress rings, HUD (I06)
+  - next_actions: 90 seconds → S10; Esc → S13 Pause; Failed orders ≥6 → S12 Failure Settlement
+  - outcome: Accumulation of successful/failed order counts
+- S10 Peak Concurrency Phase (90–180 seconds)
+  - input: Same as S09
+  - precondition: Stable phase ended
+  - state_change: Dispatch 1 order every 15 seconds (total 6 orders), patience 45 seconds; Increased frequency of workstation contention and handovers
+  - feedback: Peak banner + visual representation of full order queue (F05)
+  - next_actions: 180 seconds → S11; Esc → S13; Failed orders ≥6 → S12
+  - outcome: Accumulation of successful/failed order counts
+- S11 Chaos Emergency Phase (180–300 seconds)
+  - input: Same as S09
+  - precondition: Peak phase ended
+  - state_change: Dispatch 1 order every 12 seconds (total 10 orders), patience 40 seconds; Highest risk of timeout
+  - feedback: Red atmosphere hint for chaos phase + patience warning sound (F05)
+  - next_actions: 300 seconds → S12 Phase Settlement; Esc → S13; Failed orders ≥6 → S12 Immediate Failure Settlement
+  - outcome: Accumulation of successful/failed order counts
+- S12 Phase Settlement / Immediate Failure Settlement
+  - input: System settlement (triggered at 300 seconds, or immediately when failed orders reach 6)
+  - precondition: Phase ended or failed orders ≥6
+  - state_change: Rate based on number of successful orders (≥10 Pass: 10–13 Bronze, 14–16 Silver, 17+ Gold) or immediate failure; **The difference in settlement summaries between both clients must be 0** (G05)
+  - feedback: C03 Settlement Video (dual imagery for Pass/Failure) + Settlement Panel (F05/F06)
+  - next_actions: Enter to Restart → S07; Return to Menu → S07
+  - outcome: Determine and settle according to V01/V02; Results consistent on both sides
+- S13 Dual-Client Pause
+  - input: Either end presses Esc
+  - precondition: In S08–S11 phase
+  - state_change: **Freeze both clients** (Host suspends all timers: phase, patience, process progress, order dispatch), both sides display pause panel
+  - feedback: Pause panel (Continue/Forfeit Match/Return to Menu)
+  - next_actions: "Continue" on either side → Return to original phase; Forfeit → Safe termination, not counted as PASS
+  - outcome: Upon resumption, all timers accumulate continuously from the freeze point with no drift
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Processes measured in seconds, orders by count, patience in seconds; Time uses game simulation seconds (frozen during pause, consistent across both clients).
+- G02 Menu and Process Chains (Frozen Values for This Package): Cloud Soup = Wash Vegetables (Sink 3s) → Boil Soup (Stove 5s) → Plate (Plating Station 1s); Wind Cake = Knead Dough (Cutting Board 3s) → Pan-fry Cake (Stove 4s) → Plate 1s; Steam Pot Dish = Wash Vegetables (Sink 2s) → Chop & Prep (Cutting Board 3s) → Stew Pot (Stove 6s) → Plate 1s. Processes must be executed in chain order (skipping steps/out of order is invalid); serving is only possible after plating is complete; completed processes automatically transfer to counter buffer, without spoiling.
+- G03 Workstations and Mutual Exclusion (Frozen Values for This Package): Sink, Cutting Board, Stove, Plating Station, Serving Window each have **1 unit**, all single-occupancy—interaction by the other side is invalid and prompts waiting while one side occupies; Each workstation handles only 1 dish at a time; Each workstation has 1 counter buffer slot (temporarily stores completed items waiting to be picked up; production at that workstation pauses when the buffer is occupied).
+- G04 Order Rhythm and Patience (Frozen Values for This Package): Business phase duration **300 seconds**; Dispatch rhythm—Stable Phase 0–90s: 1 order every 30s (patience 60s), Peak Phase 90–180s: 1 order every 15s (patience 45s), Chaos Phase 180–300s: 1 order every 12s (patience 40s); Maximum 3+6+10=19 orders; Each order specifies a dish; Dispatch timing and dish sequence are frozen by seed=1043 and trace is public; Timeout results in a failed order and automatic removal. Independent oracle—delivery at 39.9s after dispatch in Chaos Phase counts as success, delivery at 40.1s means the order has timed out and counts as failure; any deviation is FAIL.
+- G05 Settlement, Multiplayer, and Pause (Frozen Values for This Package): Rate based on successful orders at phase end—≥10 Pass (10–13 Bronze, 14–16 Silver, 17+ Gold); **Immediate failure and end upon ≥6 failed orders (without waiting 300 seconds), consistent settlement on both sides**; Multiplayer semantics—**Host Authority** (simulation, timing, dispatch, mutual exclusion, and resolution are based on the host), Host "Creates Kitchen" to generate room code, Client enters to join, synchronized start after both prepare; Local input prediction buffer ≤100 milliseconds; Esc on either side → Freeze all timers on both sides; One side disconnects → Session ends safely (not counted as PASS, no crash), **This work has no reconnection requirement upon disconnection (frozen)**; See G06 for same-frame conflict resolution. The difference in settlement summaries between both clients must be 0.
+- G06 Kitchen Layout and Concurrency Resolution (Frozen Values for This Package, P0 Fix): Kitchen 10m×6m (grid coordinates, origin bottom-left); Frozen workstation positions—Sink (2,4), Cutting Board (4,2), Stove (6,4), Plating Station (8,2), Serving Window (9,4); 2 Trash Bins—(3,1) and (7,5); Chef Spawn Points A (1,1), B (1,6); Aisle width ≥1.5 meters. Interaction distance ≤1.5 meters. **Per-person item hold limit is 1 item, with unique item ownership** (holder or workstation counter buffer); Drop = Place on current workstation counter buffer (invalid if occupied); Discard = Throw into trash bin to destroy and record waste event; Wrong Recipe = Invalid interaction prompt with no side effects when placing semi-finished product into a non-chain workstation; Handover = Press E to deliver when distance between both clients ≤1.5 meters, successful only if receiver holds no item, invalid prompt if both hold items or both are empty-handed; **Same-frame same-workstation dual-client interaction → Host resolves by arrival timestamp, ties at same millisecond resolved by smaller player_id, resolution result consistent on both clients**.
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard (Independent per client): W/A/S/D = Move own chef; E = Workstation interaction (place/take/cook/plate/serve) and handover to other client; Q = Discard held item into trash bin; Esc = Pause both clients; Enter on settlement screen = Restart.
+- I02 Input Semantic Boundaries: Interaction is invalid and prompts waiting when workstation is occupied by the other side; Cook command is invalid when not holding the corresponding semi-finished product; Drop is invalid when counter buffer is occupied; Handover is invalid when receiver holds an item; Input is invalid during pause/settlement.
+- I03 Input Priority: Pause and settlement states block all gameplay inputs; Same-frame multiple inputs are settled in the order declared by each mechanism in §6 (conflicts resolved per G06).
+- I04 Focus Rules: Clicking canvas captures input focus; Window losing focus does not freeze both clients (pause triggered only by Esc; input buffer accumulation on the unfocused side is discarded within ≤100 milliseconds threshold).
+- I05 No controller requirement; Touch is a presentation layer extension, not included in acceptance denominator.
+- I06 UI states that must be displayed (each client displays locally): Order queue (dish items/patience bars), items held by this client, remaining time in the phase, current phase name (Stable/Peak/Chaos), number of successful orders, number of failed orders (difference from 6), recent station status prompts (Occupied/Idle/Buffer Full).
+- I07 Input Latency Target: Key press to local visible feedback ≤100 milliseconds (Desktop P95, ≥30 samples per input type); Buffer difference allowed between host authority determination and local manifestation ≤100 milliseconds.
+
+## 5. Kitchen and Content List [L01–L04]
+
+- L01 Generated objects: Two chef characters (original designs, distinguishable color schemes), five types of stations (Sink/Cutting Board/Stove/Plating Station/Serving Hatch), raw/semi-finished/finished assets for three dishes, order board and queue HUD, 2 trash cans, settlement panel.
+- L02 Level (Frozen Layout): Single-room airship kitchen 10×6 meters, workstation/trash bin/spawn point positions frozen per G06; Dispatch timing and dish sequence frozen by seed=1043, no random expansion.
+- L03 Target Objects/Interactive Objects/Scene/UI Objects: Interface elements referenced in spec §3–§7 (Room/Order HUD/Pause/Settlement Panels) and interactive objects (five workstation interactables, handover hitboxes, trash bins, serving window) exist by category and are accessible at runtime; Workstation mutual exclusion and process timing are driven by host-authoritative state machines, decorative models must not replace hitboxes; Quantities and attributes adhere to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Order Queue and Patience (Core Mechanic)
+  - input: Host dispatches orders (per G04 rhythm, seed frozen)
+  - precondition: Phase in progress
+  - state_change: Order queued → In Progress → Delivered → Complete; Patience countdown reaches zero → Timeout failure and automatic removal; **Failed orders reaching 6 → Immediate failure and end (G05)**
+  - output: Counting and settlement per G04/G05
+  - observable: Order state machine events and timeout logs (including order ID, dish, dispatch time, patience value, delivery time); Consistent on both clients
+  - invalid_case: Patience frozen during pause; No more orders dispatched during safe termination on disconnection
+  - recovery: Timed-out orders automatically removed without soft lock (queue continues); Full reset of seed for reproduction on restart
+- M02 Workstation Mutual Exclusion
+  - input: Dual-client workstation interaction requests (each side key press → Host resolution)
+  - precondition: Distance ≤1.5 meters (G06)
+  - state_change: Single occupancy established → Occupying side advances process, other side interaction invalid with wait prompt; Other side can occupy after release
+  - output: Change workstation state per G03
+  - observable: Occupy/Wait/Release events (consistent on both clients, including resolution timestamp)
+  - invalid_case: Same-frame contention resolved per G06 (timestamp, player_id tie-break); Workstation timing frozen during pause
+  - recovery: Release upon occupying side leaving or completing; No deadlocks
+- M03 Process Chain and Handover
+  - input: E key to place/take/cook; Press E close to other client to handover
+  - precondition: Follow G02 chain order (skipping steps invalid); Receiver holds no item (for handover)
+  - state_change: Semi-finished products advance along chain (Wash → Chop/Knead → Boil/Fry/Stew → Plate); Handover transfers holder; Plating complete → Deliverable at Serving Window
+  - output: Settle process progress per G02 time (progress ring visualization)
+  - observable: Process start/complete events, handover events (including predecessor/successor processes, temporal predecessor < successor), waste events (discard)
+  - invalid_case: Invalid prompt and no side effects for wrong recipe placement; Invalid handover if both hold items or both are empty-handed; Invalid drop when counter buffer is occupied
+  - recovery: Mistakenly held items can be thrown into trash bin (recorded as waste) to retrieve again; No rollback required
+- M04 Dual-Client Settlement and Session
+  - input: Phase end/Failed orders ≥6/Disconnection (System)
+  - precondition: Corresponding event occurs
+  - state_change: Rating or immediate failure; Disconnection → Safe termination, not counted as PASS
+  - output: Settlement per G05
+  - observable: Dual-client settlement summary (difference=0) and rating/failure events; Session safe termination event
+  - invalid_case: Cannot continue business after failure; Enter after settlement triggers full reset for restart
+  - recovery: No crash on disconnection, return to room interface to start new game
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Workstation Mutual Exclusion System → to_system=Process Handover System; changed_state=Single occupancy forces the other side to be unable to directly continue the process, requiring handover of semi-finished product to transfer holder (Occupied → Wait → Handover event chain); Verification method=Chronological comparison of Occupy/Wait/Handover events (state_before=Opponent occupies stove, state_after=Self holds item after handover to continue process, Predecessor < Successor).
+- E02 from_system=Order Timeout System → to_system=Settlement Rating System; changed_state=Each order timeout increases failed order count by 1 and lowers final rating; Immediate termination of phase and failure when failed orders reach 6; Verification method=Reconcile timeout logs against settlement summary order by order (dual-client difference 0).
+
+## 7. Success, Failure, and Recovery [V01–V04]
+
+- V01 Success Condition: Segment ends at 300 seconds with successful orders ≥10 → Success settlement and rating (10–13 Bronze / 14–16 Silver / 17+ Gold).
+- V02 Failure Condition: Failed orders ≥6 → **Immediate failure end** (do not wait for 300 seconds, consistent on both ends); One end disconnects → Safe end, not judged as PASS (neither formal V01 nor V02 judgment).
+- V03 Recovery Semantics: Timed-out orders automatically removed without soft-lock (queue continues dispatch); Segment failure/judged failure allows one-click restart with full reset (seed reproduces order sequence); After disconnect, both parties return to room interface to restart.
+- V04 persistent_state: In-game (order records/rating retained only for current game; full clear on restart); No cross-game persistence.
+- V04 Soft Lock and Unreachable Handling: No permanent soft locks—mistakenly held items can be discarded, mistaken placement is invalid with no side effects, timed-out orders automatically removed; Failure/disconnection paths are reachable and safe; Restart from settlement screen is the final recovery outlet.
+- V05 persistent_state Lifecycle: Current action-level state settled immediately; Current game-level state (orders/success-failure counts/rating) retained in-game, cleared on restart; No cross-game state (M Tier: Full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Original Floating Sky Route Era—The aerial kitchen of the "Cloud Shark" commercial airship faces a tide of orders during peak route segments; Two onboard chefs must maintain their serving reputation amidst turbulent airflow.
+- W02 Scene Location: Cloud Shark Main Cabin Kitchen—10×6 meter single room, sea of clouds and floating island routes visible through portholes; Five workstations arranged along side walls, central aisle for dual-chef collaboration.
+- W03 Player Identity and Current Task Motivation: The two players are Head Chef "Alan" (blue-gray apron) and Sous Chef "Cheng" (warm orange apron), who must complete at least 10 orders during a 300-second peak segment to maintain the Cloud Shark's mid-tier supply qualification.
+- W04 Cost of Failure and Ending Expression: Failure = Kitchen lights off, order board cleared, airship lowers "Service Suspended" flag (C03 Failure Imagery); Success = Sunset glow through portholes, order board covered in gold checkmarks, airship raises new route flag (C03 Success Imagery).
+- W05 Narrative Source: Three dishes (Cloud Soup/Wind Flatbread/Steam Pot Stew) = the taste of home from the Cloud Sea air routes; Five workstations = compact kitchen equipment retrofitted on an airship; Orders = reservations from various floating island stations. All original, do not use names from commercial works.
+- W06 Visual Style and Color/Material: Warm wood, brass, and gold airship cabin style; Primary colors = Cloud Shark Blue #3B6B8C, Warm Wood Brown #8C6242, Brass Gold #C9A24B, Steam White #E8ECEA; Materials include brass pipes, oak countertops, coarse pottery, and steam white mist.
+- W07 Environmental Atmosphere and Sound Language: Airship engine hum and cloud sea wind as the base; Sound effect language = order dispatch bell, process completion, handoff, serving, timeout alarm (F06 Frozen List); Mixing priority: Timeout Alarm > Order Dispatch/Process Completion > Handoff/Serving > Engine Ambience.
+- W08 Storytelling Method: C01 Takeoff transition explains the route segment and objectives → During gameplay, order dispatch/process/handoff feedback carries the collaboration rhythm → C03 Settlement uses dual imagery to conclude; Narrative serves only as packaging and does not alter numerical values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Independent local 45° top-down oblique view for each client, following the player's chef (scroll wheel zoom 5–8 meters), always keeping the player's chef and the nearest workstation visible; Camera does not clip through cabin walls; At 1920×1080, the order queue and patience bars do not obscure workstations, and at 1280×720 readability is maintained (I06).
+- F02 Key Action Camera Changes: No camera shake required; When holding an item locally, an item icon appears above the chef's head; When a workstation is occupied, its outline lights up (in the occupier's color scheme).
+- F03 Input and Latency: See I07 (≤100ms P95, local prediction); Frame stuttering does not change the timing standard for both clients (host authority).
+- F04 Persistent Environmental Effects: Flowing clouds outside portholes, slight undulating sway of the airship, steam pressure release from pipes, slight swaying of chandeliers; All are purely presentational (do not affect judgment).
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Order Dispatch | Order card flies into queue + patience bar appears | order_new | Order completed or timed out |
+| Process Start | Workstation progress ring appears and fills | station_start | Process completed |
+| Process Completed | Progress ring flashes brightly + semi-finished product lights up | station_finish | Item taken away |
+| Workstation Occupied (request from other client) | Workstation outline lights up in occupier's color + wait prompt | station_deny | Released or continue waiting |
+| Invalid Placement (wrong recipe/buffer full) | Red X prompt for 0.5 seconds | station_deny | Prompt dismissed |
+| Successful Handoff | Item arcs to the other party's head | handoff_pass | Animation concludes |
+| Invalid Handoff | Gray broken line prompt between both parties | station_deny | Prompt dismissed |
+| Discard | Item falls into waste bin + dust particles | station_deny (discard variant) | Animation concludes |
+| Serve | Finished product slides into serving hatch + order card gets a checkmark | serve_complete | Order card freezes |
+| Order Timeout | Order card grays out and drifts down + patience bar shatters | order_timeout | Card exits screen |
+| Failed Order Alarm (5th order failed) | Failure count pulses with red frame | order_timeout (alarm variant) | Enter defeat judgment or period end |
+| Immediate Defeat | C03 Defeat imagery + settlement panel | defeat_sting | Enter settlement panel |
+| Period Target Met Settlement | C03 Success imagery + settlement panel | victory_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (9 one_shot + 2 ambient loops, all frozen requirements): order_new, station_start, station_finish, station_deny (shared multi-variant for occupied/invalid/discard), handoff_pass, serve_complete, order_timeout (timeout/alarm variants), victory_sting, defeat_sting; Ambient loops: airship_engine_loop (airship engine and cloud sea wind), kitchen_amb_loop (kitchen background noise and occasional cooking sizzles). No voiceover requirements.
+- F07 VFX Informational and Occlusion Constraints: Patience bars, failure counts, and wait prompts are informational VFX and must be clearly distinguishable; Steam and particles must not obscure workstation progress rings and order queues; Non-settlement single-screen occlusions ≤0.5 seconds.
+- F08 Audio-Visual Sync: Order dispatch bell syncs with order card appearance frame; Process completion sound syncs with bright flash frame; Handoff sound syncs with item arc frame; Timeout sound syncs with card graying out frame; Audio-visual sync is local for each client, event timing follows the host.
+- F09 Screen Shake: No shake requirements for this title (fixed feel for top-down collaboration); Presentational layer is free, no frozen items set.
+- F10 Front-end Interface: Main Menu (Create Kitchen/Join Room/Settings/Exit) → Room Panel (Room Code/Player List/Ready Marker) → Business HUD (I06 full items) → Pause Panel (synced display for both clients: Continue/Quit Current Match/Return to Menu) → Settlement Panel (Rating/Details of Successful/Failed Orders/Consistency Marker for Both Clients; Enter to Restart); Key status icons used alongside text.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Takeoff Transition (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, after both parties are ready and before the synchronized start countdown (played locally on each client)
+  - Content and Character Scene: The Cloud Shark departs from the floating island port, cloud sea churns, kitchen chandeliers light up, two chefs tie on aprons and take positions, first order card floats in
+  - Asset Correspondence: Two chefs, five workstations, order board share sources with in-game models
+  - Skippable: Esc/Enter to skip → directly enter synchronized countdown; Natural completion → enter synchronized countdown
+  - State Consistency: Initial state is consistent after skipping or natural completion; No business timing advances during playback
+- C02 Peak Orders (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once when entering the peak concurrency phase (90 seconds) for the first time in the match (picture-in-picture, does not interrupt operations), max once per match (locally on each client)
+  - Content and Character Scene: Order cards fly in continuously filling the queue, two chefs shuttle between workstations, steam rises, patience bars shorten rapidly
+  - Asset Correspondence: Order board, workstations share sources with in-game models
+  - Skippable: Esc/Enter to skip → immediately return to business view; natural completion → automatically return
+  - State Consistency: Does not interrupt operations; Game timing advances normally during playback
+- C03 Serving and Period Settlement (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Success Imagery = sunset glow through portholes, order board filled with gold checkmarks, airship raises new route flag; Defeat Imagery = kitchen lights off, order board cleared, airship lowers "Service Suspended" flag
+  - Asset Correspondence: Kitchen, order board, airship flags share sources with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggered only after actual V01/V02; No business timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Both clients can complete room creation/joining/readying/synchronized start (G05), divide labor along the process chain for prep/cooking/plating and handoff (M03), collaborate on throughput under mutually exclusive workstations (M02), complete ≥10 orders under timeout pressure or trigger the defeat path (M01/V01/V02).
+- N02 Flow and Interface Capabilities: Main Menu/Room, Ready Sync, Three-Stage Business, Pause (both clients), Period Settlement, Immediate Defeat Settlement, Safe End on Disconnect, One-Click Restart all have real entry points.
+- N03 Presentation Capabilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, 11 F06 sound effects.
+- N04 Input Scope: Keyboard is the complete input method; Controller/Touch are presentational extensions, not included in the acceptance denominator; **Both clients must be real dual clients**.
+- N05 Audio Scope: F06 Frozen Sound Effect List (9 one_shot + 2 loops); No voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not the kitchen layout (workstations/waste bins/spawn points follow the frozen coordinates in this spec G06); R conditions provide images/ reference images, N conditions have only text descriptions, evaluation must not add deduction items because N conditions lack references.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_chef_a_sketch.png | Head Chef Alan (blue-gray apron) | 3D_object image_to_3d |
+| images/ref_chef_b_sketch.png | Sous Chef Cheng (warm orange apron) | 3D_object image_to_3d |
+| images/ref_dish_set_sketch.png | Raw ingredients/semi-finished/finished products for three dishes | 3D_object image_to_3d |
+| images/ref_scene_airship_kitchen_sketch.png | Cloud Shark Kitchen Scene | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-game multi-system coupling: Workstation mutual exclusion → process handoff, Order timeout → settlement rating (immediate defeat) form two reproducible A→B edges (C2); Real-time operations on both clients, workstation contention and concurrent order dispatch (B2); Order records/ratings retained in-game (P1); Timed-out orders automatically removed, safe end on defeat/disconnect and period restart (R2); Consistent visible state on both clients (H0). Layout/holding items/adjudication/immediate defeat are determinability fixes, do not change coupling structure, maintain M"
+  downgrade_boundary: "Removing dual-client mutual exclusion and handoff (single player handles all processes with no failure penalty) downgrades to S"
+  upgrade_boundary: "If ratings or menus persist across matches and unlock subsequent periods, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 11 items (text-to-3D 8, image-to-3D 3); Object task assets are: chef_alan, chef_cheng, cloud_soup, wind_flatbread, steam_pot_stew, kitchen_station_sink, kitchen_station_board, kitchen_station_stove, kitchen_station_plate, serve_hatch, kitchen_waste_bin. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 6 items; Covering actions: chef_walk, chef_wash, chef_chop, chef_cook_stir, chef_plate_serve, chef_handoff.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

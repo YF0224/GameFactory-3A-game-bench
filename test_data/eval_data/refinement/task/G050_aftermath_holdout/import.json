@@ -1,0 +1,282 @@
+[
+  {
+    "import_id": "G050_aftermath_holdout.import.3d_object.G050_aftermath_holdout_obj_001.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_aftermath_holdout_obj_001",
+    "asset_kind": "3d_object",
+    "asset_name": "gate_barricade",
+    "name_zh": "Access Control Fortification Slot",
+    "description": "Reinforced community gate barricade: sandbag line, timber brace frame and a hanging storm lamp, stylized semi-realistic, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail",
+    "spec_ref": "L01,G06",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "asset_name": "gate_barricade",
+      "role": "structure"
+    },
+    "asset_requirements": {
+      "rig": "none",
+      "animation_strategy": "procedural",
+      "poly_policy": "low_poly_priority"
+    },
+    "reference_images": [
+      "test_data/eval_data/init_game/G050_aftermath_holdout/3D_object/ref_images/ref_gate_barricade.png"
+    ],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/3d_object/G050_aftermath_holdout_obj_001",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_aftermath_holdout_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine."
+  },
+  {
+    "import_id": "G050_aftermath_holdout.import.3d_scene.G050_scene_001.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_scene_001",
+    "asset_kind": "3d_scene",
+    "asset_name": "G050_scene_001",
+    "description": "Earthquake-damaged small community courtyard at dusk: two-story brick shelter with tarped roof, campfire, sandbag gate, ration shelves and a communal dining table, dust-grey palette with firelight, stylized semi-realistic, game-ready 3D scene",
+    "spec_ref": "L02",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "asset_name": "G050_scene_001",
+      "layout_constraints": "Two-level base (beds/storage room/workbench/access control/dining table); night raid sequences scheduled by the engine per seed=1050"
+    },
+    "asset_requirements": {
+      "layout_constraints": "Two-level base (beds/storage room/workbench/access control/dining table); night raid sequences scheduled by the engine per seed=1050",
+      "output_format": "glb"
+    },
+    "reference_images": [
+      "test_data/eval_data/init_game/G050_aftermath_holdout/3D_scene/ref_images/ref_courtyard_base.png"
+    ],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/3d_scene/G050_scene_001",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_scene_001 into the specified delivery and connect to actual slots/events, verifying 3d_scene adaptation in the engine."
+  },
+  {
+    "import_id": "G050_aftermath_holdout.import.cg_video.G050_cg_001.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_cg_001",
+    "asset_kind": "cg_video",
+    "asset_name": "Post-Disaster Arrival",
+    "name_zh": "Post-Disaster Arrival",
+    "description": "Dawn over an earthquake-cracked community lane, a group leader steps out of a damaged two-story shelter, four residents look up from a campfire, cinematic, original design, no text",
+    "spec_ref": "C01",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "asset_name": "Post-Disaster Arrival",
+      "trigger": "Before the first entry into the first day (1 time per match)"
+    },
+    "asset_requirements": {
+      "cg_type": "Opening",
+      "duration_sec": 10,
+      "resolution": "1280x720",
+      "fps": 24,
+      "trigger": "Before the first entry into the first day (1 time per match)",
+      "start_condition": "Before the first entry into the first day (1 time per match)",
+      "end_condition": "natural playback end or skip input",
+      "skippable": true,
+      "skip_behavior": "skip_to_declared_next_state",
+      "next_state": "declared_playable_entry_state"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/cg_video/G050_cg_001",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_cg_001 into the specified delivery and connect to actual slots/events, verifying cg_video adaptation in the engine."
+  },
+  {
+    "import_id": "G050_aftermath_holdout.import.audio.G050_sfx_001.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_sfx_001",
+    "asset_kind": "audio",
+    "asset_name": "assign_paper",
+    "description": "Pencil scratch on paper as a task is assigned",
+    "spec_ref": "F06",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "asset_name": "assign_paper",
+      "trigger": "M01 Task Assignment"
+    },
+    "asset_requirements": {
+      "audio_type": "sound_effect",
+      "sound_category": "one_shot",
+      "duration_sec": 1.0,
+      "loop": false,
+      "trigger": "M01 Task Assignment",
+      "stop_condition": "natural_end",
+      "ducking": "none"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/audio/G050_sfx_001",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_sfx_001 into the specified delivery and connect to actual slots/events, verifying audio adaptation in the engine."
+  },
+  {
+    "import_id": "G050_aftermath_holdout.import.motion.G050_mot_001.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_mot_001",
+    "asset_kind": "motion",
+    "asset_name": "hammer_work",
+    "name_zh": "zhou_hammer",
+    "description": "An old craftsman hammers a brace plank with steady swings",
+    "spec_ref": "F05,L01",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "source_asset": "elder_zhou",
+      "motion_name": "hammer_work",
+      "action_name": "zhou_hammer",
+      "related_object_tasks": []
+    },
+    "asset_requirements": {
+      "task_type": "humanoid",
+      "action_name": "zhou_hammer",
+      "loop": true,
+      "clip_type": "loop",
+      "duration_sec": 5.0,
+      "in_place": true,
+      "stationary": true,
+      "root_motion_mode": "in_place_xz",
+      "trigger": "gameplay_event:hammer_work",
+      "start_condition": "source asset is active and the declared input/event is valid",
+      "end_condition": "clip reaches its final frame and the declared gameplay state is committed",
+      "cancel_behavior": "cancel on damage, state change, or explicit interrupt unless the spec forbids interruption"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/motion/G050_mot_001",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_mot_001 into the specified delivery and connect to actual slots/events, verifying motion adaptation in the engine."
+  },
+  {
+    "import_id": "G050_aftermath_holdout.import.motion.G050_mot_002.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_mot_002",
+    "asset_kind": "motion",
+    "asset_name": "walk",
+    "name_zh": "lan_walk",
+    "description": "A lean scout walks forward briskly",
+    "spec_ref": "F05,L01",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "source_asset": "alan_lan",
+      "motion_name": "walk",
+      "action_name": "lan_walk",
+      "related_object_tasks": []
+    },
+    "asset_requirements": {
+      "task_type": "humanoid",
+      "action_name": "lan_walk",
+      "loop": true,
+      "clip_type": "loop",
+      "duration_sec": 4.0,
+      "in_place": true,
+      "stationary": false,
+      "root_motion_mode": "in_place_xz",
+      "trigger": "movement_input_or_ai_move_state",
+      "start_condition": "source asset is active and the declared input/event is valid",
+      "end_condition": "clip reaches its final frame and the declared gameplay state is committed",
+      "cancel_behavior": "cancel on damage, state change, or explicit interrupt unless the spec forbids interruption"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/motion/G050_mot_002",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_mot_002 into the specified delivery and connect to actual slots/events, verifying motion adaptation in the engine."
+  },
+  {
+    "import_id": "G050_aftermath_holdout.import.motion.G050_mot_003.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_mot_003",
+    "asset_kind": "motion",
+    "asset_name": "carry_crate",
+    "name_zh": "man_carry",
+    "description": "A young laborer lifts and walks with a supply crate",
+    "spec_ref": "F05,L01",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "source_asset": "xiao_man",
+      "motion_name": "carry_crate",
+      "action_name": "man_carry",
+      "related_object_tasks": []
+    },
+    "asset_requirements": {
+      "task_type": "humanoid",
+      "action_name": "man_carry",
+      "loop": true,
+      "clip_type": "loop",
+      "duration_sec": 4.0,
+      "in_place": true,
+      "stationary": false,
+      "root_motion_mode": "in_place_xz",
+      "trigger": "gameplay_event:carry_crate",
+      "start_condition": "source asset is active and the declared input/event is valid",
+      "end_condition": "clip reaches its final frame and the declared gameplay state is committed",
+      "cancel_behavior": "cancel on damage, state change, or explicit interrupt unless the spec forbids interruption"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/motion/G050_mot_003",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_mot_003 into the specified delivery and connect to actual slots/events, verifying motion adaptation in the engine."
+  },
+  {
+    "import_id": "G050_aftermath_holdout.import.motion.G050_mot_004.v1",
+    "game_id": "G050_aftermath_holdout",
+    "task_id": "G050_mot_004",
+    "asset_kind": "motion",
+    "asset_name": "nurse_idle",
+    "name_zh": "cheng_idle",
+    "description": "An elderly woman sits by a cot, checking a bandage roll",
+    "spec_ref": "F05,L01",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G050_aftermath_holdout/project/Aftermath.uproject"
+    },
+    "target": {
+      "source_asset": "granny_cheng",
+      "motion_name": "nurse_idle",
+      "action_name": "cheng_idle",
+      "related_object_tasks": []
+    },
+    "asset_requirements": {
+      "task_type": "humanoid",
+      "action_name": "cheng_idle",
+      "loop": true,
+      "clip_type": "loop",
+      "duration_sec": 4.0,
+      "in_place": true,
+      "stationary": true,
+      "root_motion_mode": "in_place_xz",
+      "trigger": "spawn_or_state_enter",
+      "start_condition": "source asset is active and the declared input/event is valid",
+      "end_condition": "clip reaches its final frame and the declared gameplay state is committed",
+      "cancel_behavior": "cancel on damage, state change, or explicit interrupt unless the spec forbids interruption"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G050_aftermath_holdout/assets/motion/G050_mot_004",
+    "general_requirement": "test_data/eval_data/init_game/G050_aftermath_holdout/general_requirement.txt",
+    "import_goal": "Import G050_mot_004 into the specified delivery and connect to actual slots/events, verifying motion adaptation in the engine."
+  }
+]

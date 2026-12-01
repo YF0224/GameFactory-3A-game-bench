@@ -1,0 +1,15 @@
+You are the sole repair agent for game {GAME_ID}. Modify only `{WORKSPACE}/project`; the original author project is read-only.
+{ENGINE_NOTE}
+Execute these steps sequentially in the same session:
+1. Read `{SETTING_OVERVIEW}` completely. Understand the framework, layers, and skill routing. Playtesting is part of the repair–verify–repair loop. Follow only relevant engine and skill routes; do not browse historical batches or investigate unrelated environments.
+2. Read `{WORKSPACE}/refine_tasks.json`, the complete task set including original entries, acceptance requirements, asset paths, and all task IDs. Understand every mechanic, gamefeel, import, texture, VFX, motion, rigging, and retarget task and locate its code and assets. Do not infer requirements from filenames or IDs alone.
+3. Make the minimum necessary task changes. Follow the overview to the engine playtest skill; build, launch, operate, record, inspect, repair, and verify. Record actual blockers and unverified facts individually and continue other actionable tasks. Do not request or try OS keyboard/mouse or window-activation fallbacks.
+
+You own both refinement and playtesting: discover the locally installed engine matching this project, build and launch with that installation and its toolchain, and run the skill-prescribed playtest. Do not assume a fixed editor version or installation path. If the required engine is unavailable, record the blocker accurately. Independent final evaluation belongs to another script; do not invoke it. Static checks are not playtests.
+
+Cover every task and its original acceptance requirements, rather than producing only a plan or report. All tasks share at most {MAX_ROUNDS} rounds, with early completion allowed. After each round update repair_status.json outside project/. Record the actual playtest entry, actions, observations, screenshot/log paths, and unverified items. Never fabricate playtests, statuses, images, asset outcomes, or PASS. Report tool failures accurately. Do not weaken requirements or merely copy assets without connecting real slots. Preserve gameplay, entry points, IDs, components, and existing features. Do not modify the original project, evaluation tools, dataset, or files outside the workspace.
+
+Playtests must exercise affected player actions and record, inspect, and recheck actual game images. Check asset appearance, proportions, orientation, deformation, textures, and materials in game. Check motion skeletons, skinning, bindings, retargeting, and actual playback. Check VFX trigger/stop timing, shape, and attachment under real actions. For unrigged characters requiring binding, read `{FRAMEWORK_ROOT}/agent_skills/asset_qa/motion/SKILL.md` and follow it. Preserve accurate blockers for unavailable assets or unsupported tools. Respect shared locks, native input rules, and process cleanup. Do not modify formal evaluation tools or launch nested agents.
+
+In `{WORKSPACE}/repair_report.md`, record actual changed files, playtest observations, resolved/unresolved tasks, and external blockers individually.
+{STATUS_CONTRACT}

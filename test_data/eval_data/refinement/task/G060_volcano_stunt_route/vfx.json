@@ -1,0 +1,366 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G060_volcano_stunt_route",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/VolcanoRoute.uproject",
+      "run_name": "gamefactory_G060_volcano_stunt_route_20261019_002152",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G060_volcano_stunt_route/gamefactory_G060_volcano_stunt_route_20261019_002152/pipeline/G060_volcano_stunt_route_whitebox"
+    },
+    "original_source_content_sha256": "1670c4ac562c34cf43304f8fe0e10cca92041f0b82fea35656e7585d502a9aa4",
+    "source_content_sha256": "95d1ef69ebfa1069c687ff805bfa9cfbe77ed114213839b0e1c2bd8204a8955d",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G060_volcano_stunt_route/input.json",
+    "review_source_manifest_sha256": "341746b579f46ff686004d59755691f70904032488c4b9dfb1caf58acb5f7c02",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G060_volcano_stunt_route/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G060_volcano_stunt_route/rubric_whitebox/rubric.json",
+      "sha256": "300b15b3f084878c7dc4ae29f8f485e0bf537e5a0da82d61ec7f6a028c8793b3",
+      "contract_id": "G060_volcano_stunt_route.whitebox.endpoints-v2-candidate.c6949a484099f77f8ade2673625ede7689b2a9259a347d0b8b61318b90d5dd6c"
+    },
+    "gamefeel_id": "G060_volcano_stunt_route.WB.G.03",
+    "gamefeel_name": "from_system=Road Surface System → to_system=Sliding and Risk System; Road Surface and Terrain (frozen values in this package)",
+    "requirement_ids": [
+      "G08"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "mixed",
+        "evidence": [
+          {
+            "line_end": 85,
+            "line_start": 85,
+            "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoMechanic.cpp",
+            "quote": "Section==1?TEXT(\"  / SLIPPERY\"):TEXT(\"\")"
+          },
+          {
+            "line_end": 79,
+            "line_start": 79,
+            "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoWorld.cpp",
+            "quote": "M->Section==1?FColor(105,95,80):FColor::White,false,.3f"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G08",
+          "Section two ash surface and landing state"
+        ],
+        "priority": "P1",
+        "reason": "The ash-surface landing slippery text and gray trail are implemented; the frozen trail retention and 45-second fade are still missing, and the current debug line lifetime is only 0.3 seconds. The friction formula is not re-evaluated here.",
+        "repair_goal": "Change the ash trail from the existing 0.3 seconds to the required fade within 45 seconds, keeping the slippery prompt",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0001",
+        "verification_steps": [
+          "Advance normally to section two, glide, jump, and land, and observe the slippery prompt and the ash trail being produced.",
+          "After passing, use the mouse to look back at the trail and observe whether it fades within 45 seconds rather than disappearing immediately."
+        ],
+        "requirement": "Stage 2 volcanic ash ground (friction ×0.85, slides farther, HUD displays \"Slippery Ground\" upon landing slip and leaves ash trails)",
+        "requirement_ids": [
+          "G08"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Keep the slippery prompt and make the ash trail persist per the requirement and fade within 45 seconds."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0001"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G060_volcano_stunt_route/review.json",
+    "scope_notes": [
+      "static_only: only review_task.json's designated initial_game_gen frozen delivery was reviewed, with 8 G assertions and 54 frozen sub-items in total; it was not swapped for a later repair project.",
+      "All evidence.path values are relative to the repository root (the directory containing README.md); line numbers start at 1, and citations come from the frozen game source or the original requirements. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen G bindings, mechanic/UI/media contracts, asset slots, configuration, native game source, and related entry scripts were read. Contracts and asset-slot declarations are used only for locating and are not treated as proof of implementation.",
+      "The project configuration points /Engine/Maps/Entry at the native VolcanoMode; game logic is generated by native classes and procedural geometry. The manifest's binary_engine_assets is empty; the public A3Game harness/plugin is not used as grounds for gameplay logic being complete.",
+      "G.s0023–G.s0035 are checked against their explicit placeholder-sound acceptance scope for sound role, event connection, and lifecycle; the F05 overall picture presentation is reviewed separately under G.s0022.",
+      "The single-slot LastEvent overwrite, deduplication of same-name events, and single-audio-component truncation root causes affect multiple frozen sub-items; keeping each conclusion does not mean duplicate implementations are recommended.",
+      "Pure system-coupling declarations, mechanic verification methods, count/attribute references, and no-gamepad/no-voice-over scope statements are marked NOT_GAMEFEEL, with their dependencies retained.",
+      "IMPLEMENTED_STATIC only proves a static implementation chain exists; it does not mean runtime success, keys actually working, readability, audio quality, latency, sync, or feel pass. verification_steps are all pending native-operation acceptance.",
+      "No files were modified this round, and no engine, build, tests, recording, network access, or other models were run; no repair, evaluation restoration, queue, or score operations were executed, and no implementation judgment was based on historical logs, screenshots, or scores."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G060_volcano_stunt_route.vfx.0001.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0001",
+    "parent_gamefeel_id": "G060_volcano_stunt_route.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 5,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 2,
+        "IMPLEMENTED_STATIC": 1,
+        "PARTIAL_IMPLEMENTATION": 2
+      },
+      "requirement_ids": [
+        "E03",
+        "G08"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Change the ash trail from the existing 0.3 seconds to the required fade within 45 seconds, keeping the slippery prompt",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "trail"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 101,
+    "source_subcheck_review": {
+      "category": "mixed",
+      "evidence": [
+        {
+          "line_end": 85,
+          "line_start": 85,
+          "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoMechanic.cpp",
+          "quote": "Section==1?TEXT(\"  / SLIPPERY\"):TEXT(\"\")"
+        },
+        {
+          "line_end": 79,
+          "line_start": 79,
+          "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoWorld.cpp",
+          "quote": "M->Section==1?FColor(105,95,80):FColor::White,false,.3f"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G08",
+        "Section two ash surface and landing state"
+      ],
+      "priority": "P1",
+      "reason": "The ash-surface landing slippery text and gray trail are implemented; the frozen trail retention and 45-second fade are still missing, and the current debug line lifetime is only 0.3 seconds. The friction formula is not re-evaluated here.",
+      "repair_goal": "Keep the slippery prompt and make the ash trail persist per the requirement and fade within 45 seconds.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0001",
+      "verification_steps": [
+        "Advance normally to section two, glide, jump, and land, and observe the slippery prompt and the ash trail being produced.",
+        "After passing, use the mouse to look back at the trail and observe whether it fades within 45 seconds rather than disappearing immediately."
+      ],
+      "requirement": "Stage 2 volcanic ash ground (friction ×0.85, slides farther, HUD displays \"Slippery Ground\" upon landing slip and leaves ash trails)",
+      "requirement_ids": [
+        "G08"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Change the ash trail from the existing 0.3 seconds to the required fade within 45 seconds, keeping the slippery prompt",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real ash-ground gliding trail; end: fades out within 45 seconds and is recycled.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G060_volcano_stunt_route.vfx.0001.camera_vfx_v1",
+    "effect_type": "trail",
+    "trigger": "Real ash-ground gliding trail",
+    "stop_condition": "Fades out within 45 seconds and is recycled",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G060_volcano_stunt_route",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/VolcanoRoute.uproject",
+      "run_name": "gamefactory_G060_volcano_stunt_route_20261019_002152",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G060_volcano_stunt_route/gamefactory_G060_volcano_stunt_route_20261019_002152/pipeline/G060_volcano_stunt_route_whitebox"
+    },
+    "original_source_content_sha256": "1670c4ac562c34cf43304f8fe0e10cca92041f0b82fea35656e7585d502a9aa4",
+    "source_content_sha256": "95d1ef69ebfa1069c687ff805bfa9cfbe77ed114213839b0e1c2bd8204a8955d",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G060_volcano_stunt_route/input.json",
+    "review_source_manifest_sha256": "341746b579f46ff686004d59755691f70904032488c4b9dfb1caf58acb5f7c02",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G060_volcano_stunt_route/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G060_volcano_stunt_route/rubric_whitebox/rubric.json",
+      "sha256": "300b15b3f084878c7dc4ae29f8f485e0bf537e5a0da82d61ec7f6a028c8793b3",
+      "contract_id": "G060_volcano_stunt_route.whitebox.endpoints-v2-candidate.c6949a484099f77f8ade2673625ede7689b2a9259a347d0b8b61318b90d5dd6c"
+    },
+    "gamefeel_id": "G060_volcano_stunt_route.WB.G.03",
+    "gamefeel_name": "from_system=Road Surface System → to_system=Sliding and Risk System; Road Surface and Terrain (frozen values in this package)",
+    "requirement_ids": [
+      "G08"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "guidance",
+        "evidence": [
+          {
+            "line_end": 128,
+            "line_start": 124,
+            "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoWorld.cpp",
+            "quote": "FVector(Len/100,21,.1),Lava,FRotator(6.28,0,0)"
+          },
+          {
+            "line_end": 31,
+            "line_start": 29,
+            "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoWorld.cpp",
+            "quote": "Mat->SetVectorParameterValue(TEXT(\"Color\"),C);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G08",
+          "Lava pool positions frozen by seed=1060"
+        ],
+        "priority": "P1",
+        "reason": "Orange-red lava pools have been generated at fixed positions; the recognizable ground red-light warning marker in front of the pools is still missing. The pool surface currently only uses the base material color, and the generation chain does not create the corresponding glowing warning.",
+        "repair_goal": "Add the ground red-light warning visible before contact at the frozen lava pools",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0002",
+        "verification_steps": [
+          "Advance normally to the section two and three lava pools and observe the ground danger boundary and red-light warning before contact.",
+          "Use A/D or Space to avoid per the warning and confirm the prompt position matches the actual danger area."
+        ],
+        "requirement": "Lava pool positions are frozen by seed and have red light warning markers on the ground)",
+        "requirement_ids": [
+          "G08"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Add the required ground red-light warning at the frozen lava pool positions so the player can identify the danger before contact."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0002"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G060_volcano_stunt_route/review.json",
+    "scope_notes": [
+      "static_only: only review_task.json's designated initial_game_gen frozen delivery was reviewed, with 8 G assertions and 54 frozen sub-items in total; it was not swapped for a later repair project.",
+      "All evidence.path values are relative to the repository root (the directory containing README.md); line numbers start at 1, and citations come from the frozen game source or the original requirements. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen G bindings, mechanic/UI/media contracts, asset slots, configuration, native game source, and related entry scripts were read. Contracts and asset-slot declarations are used only for locating and are not treated as proof of implementation.",
+      "The project configuration points /Engine/Maps/Entry at the native VolcanoMode; game logic is generated by native classes and procedural geometry. The manifest's binary_engine_assets is empty; the public A3Game harness/plugin is not used as grounds for gameplay logic being complete.",
+      "G.s0023–G.s0035 are checked against their explicit placeholder-sound acceptance scope for sound role, event connection, and lifecycle; the F05 overall picture presentation is reviewed separately under G.s0022.",
+      "The single-slot LastEvent overwrite, deduplication of same-name events, and single-audio-component truncation root causes affect multiple frozen sub-items; keeping each conclusion does not mean duplicate implementations are recommended.",
+      "Pure system-coupling declarations, mechanic verification methods, count/attribute references, and no-gamepad/no-voice-over scope statements are marked NOT_GAMEFEEL, with their dependencies retained.",
+      "IMPLEMENTED_STATIC only proves a static implementation chain exists; it does not mean runtime success, keys actually working, readability, audio quality, latency, sync, or feel pass. verification_steps are all pending native-operation acceptance.",
+      "No files were modified this round, and no engine, build, tests, recording, network access, or other models were run; no repair, evaluation restoration, queue, or score operations were executed, and no implementation judgment was based on historical logs, screenshots, or scores."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G060_volcano_stunt_route.vfx.0002.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0002",
+    "parent_gamefeel_id": "G060_volcano_stunt_route.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 5,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 2,
+        "IMPLEMENTED_STATIC": 1,
+        "PARTIAL_IMPLEMENTATION": 2
+      },
+      "requirement_ids": [
+        "E03",
+        "G08"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Add the ground red-light warning visible before contact at the frozen lava pools",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "ground_glow"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 101,
+    "source_subcheck_review": {
+      "category": "guidance",
+      "evidence": [
+        {
+          "line_end": 128,
+          "line_start": 124,
+          "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoWorld.cpp",
+          "quote": "FVector(Len/100,21,.1),Lava,FRotator(6.28,0,0)"
+        },
+        {
+          "line_end": 31,
+          "line_start": 29,
+          "path": "test_data/eval_data/refinement/games/G060_volcano_stunt_route/project/Source/VolcanoRoute/Private/VolcanoWorld.cpp",
+          "quote": "Mat->SetVectorParameterValue(TEXT(\"Color\"),C);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G08",
+        "Lava pool positions frozen by seed=1060"
+      ],
+      "priority": "P1",
+      "reason": "Orange-red lava pools have been generated at fixed positions; the recognizable ground red-light warning marker in front of the pools is still missing. The pool surface currently only uses the base material color, and the generation chain does not create the corresponding glowing warning.",
+      "repair_goal": "Add the required ground red-light warning at the frozen lava pool positions so the player can identify the danger before contact.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0002",
+      "verification_steps": [
+        "Advance normally to the section two and three lava pools and observe the ground danger boundary and red-light warning before contact.",
+        "Use A/D or Space to avoid per the warning and confirm the prompt position matches the actual danger area."
+      ],
+      "requirement": "Lava pool positions are frozen by seed and have red light warning markers on the ground)",
+      "requirement_ids": [
+        "G08"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Add the ground red-light warning visible before contact at the frozen lava pools",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: the lava danger area is in a valid state; end: cleared with the real danger area's lifecycle.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G060_volcano_stunt_route.vfx.0002.camera_vfx_v1",
+    "effect_type": "ground_glow",
+    "trigger": "The lava danger area is in a valid state",
+    "stop_condition": "Cleared with the real danger area's lifecycle",
+    "particle_system_required": false
+  }
+]

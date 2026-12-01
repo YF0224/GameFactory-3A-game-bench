@@ -1,0 +1,646 @@
+# "The Shattered Continent Where Fourteen Civilizations Coexist with Disasters" | Complete Design Document for Asymmetric Real-Time Strategy Game with Fourteen Factions
+
+```yaml
+case_id: G025
+base_case_id: G025
+title: The Shattered Continent Where Fourteen Civilizations Coexist with Disasters
+category: Strategy / Base Assault
+tier: L-Stress
+engine: ue5
+report_track: Stress
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 2025
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: benchmark/test_case/RTS_versus.md   # Source field only (provenance): This spec has fully migrated mechanism content; the main text does not depend on this file
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Source, Version, and Usage of This Document (Migration and v3 Revision Notes)
+
+- **This file is a complete design document that can be directly provided to the game generation model**: The main text is fully migrated from the team test case `test_data/test_samples/game_rts_example/RTS_versus.txt` (mechanics-v1, 453 lines). The requirement coverage is equivalent to the original design document, with no omissions in faction mechanics, unit stat tables, formulas, cross-faction interactions, and unified adjudication standards. `benchmark/test_case/RTS_versus.md` is a curated version from the same source, serving only as a provenance record and not as a substitute for the main text; in case of discrepancies between the two, this file shall prevail and such differences shall be explicitly recorded.
+- Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporates zkx review rulings—mechanism subsections and all unit tables remain within acceptance scope, four representative scenarios do not exempt other sub-rules (AUD10), asset_unit_map.json unit mapping and implementation_defaults.json pending declaration configurations (AUD11/12), F07 observation and F11 life exchange independent behavior scoring (AUD13), Space tactical pause queuing semantics (AUD02), restart/interruption recovery (AUD03), layout_manifest.json (AUD04); adds world settings W01–W08, cinematic camera FE01–FE10, cutscene videos CG01–CG05, and positive scope list N01–N06); Runtime Engine: **Unreal Engine 5**—Reason for selection: High-throughput runtime and large-scale scene management required for real-time concurrency of fourteen factions, multiple timers, and large-scale unit rendering; UE5's large-scene rendering and Niagara particle system overhead are controllable; Target platform: Windows 64-bit desktop build; Camera: RTS Camera (region jumping, zooming, edge panning, FE01); Input: Keyboard and Mouse (RTS operations, including Space for tactical pause commands); Build Launch: Directly run the exe after UE5 packages the Windows build, or launch using the delivered build package.
+- **Independent Oracle Declaration**: The proportional damage reduction formula in Section G03 of the main text (DEF=100/200/400 → Damage Reduction 50%/66.67%/80%) and the numerical rulings in Sections C04–C11 of Chapter Nineteen (D04 vs G04 ≈1230.77/hit, X05 vs D02 ≈1462.5/hit, Mother Core EHP 32000 and Decapitation 107/27 hits, etc.) constitute the independent, verifiable oracle examples for all formula-based requirements in this document.
+- **Stress Axis Declaration** (L-Stress): ① Rule Breadth—14 sets of heterogeneous resource/production/victory paths, cannot be replaced by a single faction logic; ② Real-time Concurrency—Multiple timers, unit behaviors, disasters, and global rules running simultaneously; ③ Combined States—Infection, transformation, rule rewriting, and consumption progress stacking. Stress Scenarios ≥2: Scenario 1 = Runtime verification of individual faction mechanisms (Static Layer, F01–F14 subsection probes); Scenario 2 = Confrontation of heterogeneous faction mechanisms in frozen representative scenarios (Dynamic Layer; four representative scenarios are used for focused playtesting, **do not replace full mechanism acceptance for fourteen factions, 13 regions, and all unit tables**; scenario combinations and tolerances are frozen by rubric.txt).
+- **Unit Data and Asset Mapping**: Total of **82 unit/object data rows** (F01×18, F02×5, F03×10, F04×3, F05×6, F06×1, F07×7, F08×9, F09×5, F10×3, F11×2, F13×11, F14×2; F12 has no own unit rows, reusing existing units via takeover). Deliver **asset_unit_map.json** per zkx ruling: Map all 82 unit rows to base models and derived instances (P01 Latent uses host appearance, C01 has no entity, E03 regional effects do not fabricate meshes); numerical unit tables and F01–F14 behaviors must not be merged due to mesh reuse (AUD11). P01 configurations pending implementer declaration are centralized in **implementation_defaults.json** (battle start threshold, F07 resources, ecological advancement threshold, negative buff order, F10 response threshold, root segment acceleration merge, victory/defeat and map size), fixed and hash-recorded before launch; scenes cannot be deemed ready if not submitted (AUD12).
+- **Reference Image Binding**: The 9 original schematic images in this package's `images/` directory (`H01U_rescue_militia.png`, `M01_quadruped.png`, `X01_observer.png`, `N07_armored_wolf.png`, `generated_ref_05.png`, `generated_ref_06.png`, `generated_ref_07.png`, `generated_ref_08.png`, `generated_ref_09.png`) correspond one-to-one with items A01–A09 in Section "Twenty-One: Original Appearance Reference Binding". They constrain only identifiable appearance and do not alter any numerical values. If only text is received without images, it must be declared that image consistency cannot be verified; claiming to have seen the images is prohibited.
+- Originality Boundary: Do not copy names, characters, worldviews, plots, dialogues, emblems, or character designs from any commercial works; faction names are functional classifications, and heroes use functional names and stable IDs. Existence of the document does not equate to gameplay completion; static pages, info pages, or demo animations alone cannot prove playability.
+- Rule Priority: "XIX. Unified Standards and Conflict Handling [C01—C16]" in this document > General Numerical and Map Rules > Faction Mechanics > Unit Base Data > Reference Images and Example Estimates; statements conflicting with Chapter Nineteen rulings defer to Chapter Nineteen.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: L-Stress fourteen-faction asymmetric real-time strategy (real-time advancement + pause to issue orders, not turn-based tactical chess). Capabilities included in this test case: 14 sets of heterogeneous resource/production/combat/diplomacy rules, random splicing and unlock events across 13 regions, 82 unit data entries, counter relationships and cross-faction interactions, combined states such as infection/disaster/rule rewriting/devouring, configurable objectives and win/loss conditions at start, focused playtesting on four representative scenarios, videos for opening/deployment/region unlocking/campaign/settlement, and RTS feel presentation layer.
+- S02 Core loop in one sentence: Select faction and expedition objectives → Reconnaissance and economic construction → Cross-area expansion and counter-matchup combat → Respond to infection, disasters, and global rules → Achieve start objectives for settlement.
+- S03 Flow: Title → Faction Selection and Objective Configuration (play CG01 before first entry; G09 opening displays objectives/resources/map/seed/difficulty) → World Progression (production/expansion/diplomacy/disaster/rule switching) → Region Unlock Event (play CG03 upon first unlock) → Key Battles (play CG04 upon first cross-faction confrontation) → Victory or Defeat based on opening objectives → Settlement (play CG05 before panel) → Restart or Return.
+- S04 Minimum Complete Flow: Title, Faction Selection, Opening Configuration Display, Playable RTS Battle, Endgame Settlement, and Restart must all exist with real entry points; four representative scenarios (frozen by rubric) serve as focused playtest entries, not replacing full mechanism acceptance.
+- S05 Failure Recovery Entry: In-battle Esc pause/Space tactical pause command (allows queuing commands, does not advance state, restores and re-validates line by line, AUD02); Interruption recovery per G09/AUD03—Restart restores same seed initial state, cancels old timers/feedback/command queues; Victory/Defeat settlement triggers once and locks gameplay; Enter on settlement interface to restart.
+- S06 Pause and Time Standards: Esc pause freezes all simulation timers; Speed multiplier uniformly affects production, cooldowns, latency, rule switching, and region growth (G10); Window loss of focus auto-pauses; UI animation time does not advance combat state.
+
+(Below is the full migration text)
+
+
+
+
+[Usage Instructions]
+This document is intended as input for game development large language models. Implement a playable game according to the mechanisms below, without copying names, characters, worldviews, plots, dialogues, emblems, or character designs from any existing commercial works. All faction names are functional classifications, and heroes use functional names and stable IDs, not corresponding to named characters.
+This document is compiled from the provided RTS requirements: retain resource, production, combat, diplomacy, disaster, growth, unit data, and unlock mechanisms for the fourteen factions; remove work comparisons, original plot, character identity rankings, kinship relations, and old version change logs. Appearance is constrained by the four original schematic diagrams attached at the end of this document, and does not follow the original character designs. Renaming does not constitute a legal guarantee against all intellectual property risks.
+The genre is Real-Time Strategy (RTS), not turn-based tactical chess with alternating actions. Squares are logical map units, time progresses in real-time, and pausing to issue commands is supported.
+The full acceptance scope includes all rules in this document; during phased implementation, each item must be marked as implemented, partially implemented, or not implemented; info pages or static animations cannot be counted as gameplay completion.
+Rule Priority: "Unified Standards and Conflict Handling" in this document > Faction Mechanics > Unit Base Data > Examples and Estimates. Parameters without given values must be declared by the implementer as configuration defaults, not misrepresented as original requirements.
+
+I. General Numerical and Map Rules [G01—G10]
+The G01 map uses a grid logic, where 1 cell is approximately 2 meters. Footprint sizes of 1/4/9/16/25/36 correspond to 1×1/2×2/3×3/4×4/5×5/6×6 cells respectively; movement units cannot pass through blocked tiles, and flying or water-based movement must follow the corresponding traversal rules.
+G02 Field Definitions: HP=Health Points; ATK=Base damage per attack; DEF=Armor; Range and Vision are measured in squares; Attack Interval and Production Time are measured in seconds; Move Speed=squares/second. "—" in tables indicates not applicable or unable to attack, and must not be treated as zero-second attack interval.
+G03 Damage must be reduced proportionally: Actual Damage = Effective ATK × Counter Coefficient × 100/(100+Effective DEF)×(1-Applicable Resistance). Fixed ATK-DEF style damage reduction is prohibited. When DEF=100/200/400, damage reduction is 50%/66.67%/80% respectively. Use floating-point accumulation to avoid rounding low damage to zero each time.
+G04 Base DPS=ATK/Attack Interval; Conditional DPS is calculated separately when conditions like control, area, counter, or resurrection apply. ∞ is a logical marker for unattackable, should not directly participate in numerical calculations, health bar proportions, or be serialized as illegal values.
+G05 Growth and continuous regional enhancement add fixed increments to base values; each attribute uses at most one set of burst multiplicative buffs. Enrage, enhanced forms, and limit removal do not multiply HP/DEF. Counters, armor, and damage resistance are independent damage calculation layers, not repetitive self-attribute buffs.
+G06 The entire map starts black; current friendly vision is revealed; areas left out of vision display as gray memory. Enemy positions, states, and health in memory do not update with real objects. Scouting, stealth, infection, and shared vision must all respect information visibility.
+G07 Thirteen regions are randomly stitched; seams are high-frequency combat zones. The faction relationship matrix is a directional 14×14 hostility matrix, range 0—100. Initial values between non-player factions are generated within 40—90 based on random seed. Specific battle start thresholds must be configured and displayed; do not let all non-player factions naturally ally.
+G08 Player defaults to operating F01. Cross-region rescue, acquiring technology, and changing hostile relations are the main routes for weak-combat factions to deal with strong enemies. Achieving conditions can unlock other factions; environmental factions should not be forcibly changed into conventional troop-producing factions.
+G09 Single-match objectives, failure conditions, initial resources, map size, random seed, and difficulty must be configurable and displayed at the start. Victory and defeat must be achievable through normal operations, and the game must allow restarting after failure. The original requirements did not provide a unified victory condition; "clearing all unkillable objects" must not be used as a clearance condition.
+G10 Time conversion applies only to timers explicitly written as in-game hours: 1 game hour=2.5 actual simulation seconds, 48 game hours=120 seconds. Pause freezes all simulation timers; speed multiplier uniformly affects production, cooldowns, latency, rule switching, and region growth. UI animation time cannot advance combat state.
+
+II. Fourteen Faction Directory and Region IDs
+F01 Human Collaboration Faction: Rescue population, three-stage equipment, intelligence intervention.
+F02 Heavy Colossal Faction; R02 Colossal Zone: Injury charging, limited inheritance, resurgence.
+F03 Territorial Energy Faction; R03 Territorial Zone: 47-node economy, territorial burst, elite conversion.
+F04 Adaptive Mechanical Faction; R04 Mechanical Zone: Exploration data, loss promotion, damage learning.
+F05 Infection Conversion Faction; R05 Infection Zone: Zero production buildings, latent conversion, host fusion.
+F06 Mobile Disaster; R06 Disaster Zone: Predict route, guide, unattackable.
+F07 Far-Domain Observation Faction; R07 Observation Zone: Observation unlocks output, energy attraction, aerial production base.
+F08 Predatory Ecological Faction; R08 Ecological Zone: Biomass evolution, multi-lineage, regional spread.
+F09 Distributed Swarm Faction; R09 Link Zone: Local networking, synchronized output, severe injury disconnection, target interception economy.
+F10 Environment Editing Faction; R10 Editing Zone: No conventional troops, world editing, resident response economy.
+F11 Life Exchange Field; R11 Exchange Zone: No-entity field, life-driven, delayed conversion.
+F12 Rule Scheduling Field; R12 Scheduling Zone: Public preview, global rule changes, covert command takeover.
+F13 Captured Assembly Faction; R13 Capture Zone: Zero own tech tree, reverse imitation, internal faction competition.
+F14 Expansion Root System; R14 Root Zone: Regional timer, severable root segments, high-risk universal resources.
+The world consists of thirteen terrain regions R02—R14; F01 survivors are distributed among them, without adding a fourteenth independent continent.
+
+III. Human Collaboration Faction [F01]
+F01-A Three-Stage Equipment
+Weapons are composed of [Platform]+[Energy]+[Payload].
+Platform: Melee Handle, Precision Launcher, Field Generator, Orbital Calibrator, Aerial Mount, Life Conversion Device.
+Energy: Field Energy, Chemical Energy, Nuclear Energy, Battery, Bio-Energy.
+Payload: Kinetic, Cryogenic, Electric, Armor-Piercing, Coagulant, Toxin, Decay.
+Each triplet produces a stable, independent damage_id; re-equipping the same combination must yield the same ID. Mechanical learning distinguishes by ID; switching combinations only switches to another resistance item, not deleting the old one. Unlocking regions gradually expands slot options; reaching ~27 types in ~3 regions and hundreds of combinations across all regions is a content scale goal, not an additional hard-coded combination formula.
+New combinations require 5 seconds of calibration upon first use, reducing damage by 50%; previously calibrated combinations do not recalibrate when switched back to. Specific component bonuses and applicable units must be configured; changing text alone must not affect combat.
+
+F01-B Intelligence Intervention
+Scouting new square +2 Intelligence/square (once per square), recovering enemy samples +15/sample (once), interrogating prisoners +40/prisoner (once).
+Command | Intelligence Cost | Actual Effect
+Signal Decoy | 30 | Attracts Faction A to specified square; if Faction B is present, forms contact and hostility determination
+Increase Hostility | 60 | A's hostility toward B +40, lasts 90 seconds
+Battle Outcome Misdirection | 100 | A attributes its own losses to B; A's permanent hostility toward B +25
+When H02 is present, the costs of the above three items are reduced by 25%. Matrix results are clamped to 0–100; when temporary increments expire, only the increment is removed, without reverting permanent changes added during that period.
+
+F01-C Heroes and Detection Modules
+The detection module is an equipment slot, not an additional producible unit. It provides stealth detection and can identify offline disguisers and latent infected.
+Enhanced form lasts 20 seconds: ATK ×2.2, Move Speed ×1.5; ends with Weakness for 15 seconds, reducing affected attributes by 50%, must be consistent with G05. After the module becomes invalid, its bound hero permanently loses this enhancement capability.
+
+F01-D Economy
+Resources: Survivors (population capacity and limited troop source), Supplies (production), Intelligence (tactics).
+Survivors can only be rescued from strongholds in each district; losses do not regenerate naturally. Deploying troops consumes both capacity and troop source simultaneously; deaths do not return reusable troop source. Engineering units do not consume additional population. Mass-produced humans are positioned as functional units, not required to have equal combat cost-effectiveness against powerful enemies when unbuffed.
+
+F01-E Mass-Produced Units
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Cost | Prod Time | Function
+H01U | Rescue Militia | 80 | 6 | 0 | 1 | 1.2 | 3.0 | 6 | 1 | 30 Supplies + 1 Population | 8 | Build, Repair, Rescue
+H02U | Mech-Response Infantry | 110 | 14 | 10 | 7 | 0.9 | 3.2 | 9 | 1 | 60 Supplies + 1 Population | 12 | Damage vs F04 ×1.5, Sample Recovery
+H03U | Anti-Air Infantry | 120 | 18 | 15 | 10 | 1.5 | 2.8 | 11 | 1 | 90 Supplies + 1 Population | 16 | Humans' only mass-produced unit with conventional anti-air capability
+H04U | Heavy Warrior | 220 | 30 | 30 | 1 | 1.0 | 3.4 | 7 | 1 | 110 Supplies + 2 Population | 18 | Melee frontline, can use Extreme Enhancer
+H05U | Area Field Caster | 90 | 22 | 5 | 8 | 1.8 | 2.6 | 10 | 1 | 120 Supplies + 1 Population | 20 | Area effects, negative fields, infection exclusion
+H06U | Light Air Transporter | 100 | 8 | 5 | 1 | 1.1 | 6.0 Fly | 14 | 1 | 70 Supplies + 1 Population | 14 | Reconnaissance and Transport
+H07U | Engineering Vehicle | 200 | — | 20 | — | — | 2.4 | 8 | 1 | 80 Supplies | 14 | Deploy response nodes, decoys, clear fungal networks and vegetation spread
+Flame Cleansing is F01's mass-production capability to block the expansion of F05's fungal network and F08's anchored vegetation; it cannot be given only to unobtainable heroes.
+
+F01-F Heroes and Bound Modules
+ID | Skill Name | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Skill Positioning
+H01 | Breakthrough Hero | 4200 | 520 | 90 | 1 | 0.8 | 4.0 | 12 | Primary human single-combat unit
+H02 | Tactical Coordination Hero | 480 | 45 | 50 | 1 | 1.1 | 3.8 | 12 | Intelligence intervention cost -25%
+H03 | Area Buff Hero | 560 | 70 | 60 | 2 | 1.0 | 3.8 | 10 | Buff Skill: Radius 4 grids, Base Damage 260
+H04 | Composite Modified Hero | 1100 | 145 | 110 | 1 | 0.7 | 4.2 | 9 | 20% chance of brief loss of control when F03 is present; judgment cycle must be declared
+H05 | Melee Specialist | 700 | 95 | 75 | 1 | 0.9 | 3.9 | 8 | Can engage in single combat against F03 officers
+H06 | Body Enhancement Specialist | 400 | 55 | 50 | 1 | 1.0 | 3.6 | 8 | Body Enhancement Melee
+H07 | Spatial Field Specialist | 300 | 60 | 30 | 9 | 1.8 | 2.8 | 12 | Group Teleportation, Isolation, Cold Storm
+H08 | Long-Range Designation Specialist | 260 | 85 | 40 | 16 | 2.4 | 2.6 | 18 | Ultra-long-range precision output
+H09 | Orbital Support Specialist | 240 | 300 | 30 | Global | 12 | 2.6 | 12 | Interruptible 3-second channel; one-time overload ATK 900
+H10 | Aerial Reconnaissance Hero | 180 | 20 | 15 | 1 | 1.0 | 6.5 Fly | 16 | Reconnaissance, Transport
+H11 | Attached Detection Module | 60 | — | 0 | — | — | Attached | 12 | Equipment slot, anti-stealth, unlocks negotiation
+Skills:
+1. Mass Teleport: Teleport entire army, CD 300 seconds, consumes 1 H05U charge.
+2. Cube Isolation: Single-target isolation for 8 seconds, applicable to allies and enemies.
+3. Cryo Storm: Radius 5 tiles, damage vs F05 ×4; no base damage provided, serves as a configuration item.
+4. Extreme Enhancer: Exclusive to H04U, ATK/Move Speed ×3, lasts 30 seconds, unit is removed after effect ends; does not enhance HP/DEF.
+5. Orbital Overload: H09's current attack increases from 300 to 900; the used orbital turret is permanently destroyed, global maximum 26 turrets; not a repeatable basic attack dealing 900 damage.
+Weakness: Mass-produced units have weak frontal output, relying on intelligence, terrain, rescue, and cross-faction relations.
+
+IV. Heavy Colossus Faction [F02]
+F02-A Injury Charging
+Gain 1 Rage per 1 point of actual damage taken. Faction-wide Rage reaches 3000 to trigger Outburst: All units' ATK/Move Speed ×3 for 45 seconds; immune to slow/knockback, normal buildings on path are cleared. Ends with Fatigue for 30 seconds, ATK ×0.6. Do not allow free attrition via low-damage high-frequency attacks; there should be outbursts or induced routes.
+F02-B Limited Inheritance and Revival
+A total of 100 limited Inheritance Elites appear in sequence; they cannot be reproduced or resurrected repeatedly. For every 1 lost, G05 gains base increments: Max HP +200, ATK +15, DEF +3, all additive.
+When G05's HP reaches zero, it enters Dormancy; after 30 seconds, if other living F02 units remain on the field and revival attempts are not exhausted, it revives. Maximum 3 revivals; after revival, HP cap is sequentially 75%, 50%, 25% of the grown cap, not multiplicative. If no other living F02 units exist, it is removed.
+F02-C Immunity to Field Energy
+Damage and control from 'Field Energy' sources are ineffective; kinetic non-field energy, chemical energy, nuclear energy, and biological sources work normally. Countermeasures must switch energy sources, not just payloads.
+F02-D Economy
+No gathering: Clearing buildings yields +80 Food, destroying human units yields +25 Food; Food is used for production, no proprietary tech tree.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Cost | Prod Time
+G01 | Normal Colossus | 1400 | 90 | 100 | 1 | 1.6 | 2.6 | 8 | 4 | 150 Food | 25
+G02 | Inheritance Elite | 3200 | 260 | 175 | 1 | 1.4 | 3.0 | 9 | 4 | 400 Food | 50
+G03 | Identification Elite | 3400 | 240 | 190 | 1 | 1.4 | 3.0 | 12 | 4 | Hero | —
+G04 | Assault Elite | 3000 | 300 | 160 | 1 | 1.2 | 3.2 | 8 | 4 | Hero | —
+G05 | Colossus Commander | 25000 | 1800 | 300 | 1 | 1.2 | 3.2 | 12 | 9 | Hero | —
+G03: Displays spell target areas with acquired visible information within a radius of 12 tiles, providing counter-spell identification.
+G05: Can control 1 neutral large creature; Outburst ATK 5400 when not inherited. It is a strategic obstacle requiring diplomatic or environmental mechanism handling, but not an unsolvable target.
+Normal Colossi can be imitated and modified by F13; modified products have a 15% defection probability per minute.
+Main Weakness: F08 Giant Fish Hunter deals ×5 damage to F02. Base ATK 70 ×5 against DEF 100 produces 175 actual damage per hit.
+
+V. Territory Energy Faction [F03]
+F03-A Node Economy
+47 nodes on the map; each occupied node provides +12 Field Energy/sec; each Lord is bound to their territory. When losing bound territory, the Lord's attributes decrease by 30%; recovering restores them. Ownership relations must be queryable.
+F03-B Three-Stage Enhancement
+Normal = Base values; Local Enhancement consumes 200 Field Energy, ATK ×1.6 and allows mobile casting; Full Enhancement consumes 800 Field Energy, allowed only within own territory, ATK/Move Speed ×2.5, does not multiply HP/DEF; after ending, associated nodes halt production for 60 seconds. Cannot continue activating the highest form when leaving territory. The two enhancements are mutually exclusive.
+F03-C Elite Conversion
+After an enemy hero becomes invalid, a convertible object remains for 8 seconds; consuming 500 Field Energy converts it into this faction's unit while retaining original skills. Converted units deal +40% damage to their original faction. Each residual object can be converted only once.
+F03-D Internal Relations
+47 Lords have pairwise relation values 0–100; when two Lords with relation value >60 are on the same field, they do not share vision, and there is a 30% chance to transfer enemy targets to each other rather than handling them personally. Trigger cycle and single transfer range must be declared; cannot resample every frame.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Cost | Prod Time
+D01 | Basic Energy Soldier | 180 | 20 | 20 | 1 | 1.0 | 3.4 | 7 | 1 | 50 Field Energy | 10
+D02 | Combat Officer | 600 | 85 | 60 | 2 | 0.9 | 3.8 | 10 | 1 | 220 Field Energy | 24
+D03 | General Lord | 5000 | 420 | 225 | 3 | 1.3 | 3.2 | 12 | 4 | Hero | —
+D04 | Heavy Strike Lord | 9000 | 1600 | 350 | 2 | 1.0 | 4.0 | 13 | 4 | Hero | —
+D05 | Displacement Lord | 4200 | 300 | 200 | 10 | 1.6 | 2.4 Fly | 16 | 4 | Hero | —
+D06 | Composite Lord | 5500 | 380 | 250 | 2 | 1.2 | 3.0 | 11 | 4 | Hero | —
+D07 | Bio-Control Lord | 4800 | 400 | 210 | 4 | 1.1 | 3.4 | 10 | 4 | Hero | —
+D08 | Split Lord | 4000 | 260 | 190 | 1 | 0.9 | 3.6 | 10 | 4 | Hero | —
+D09 | Solidification Lord | 4600 | 350 | 220 | 8 | 1.5 | 3.0 | 12 | 4 | Hero | —
+D10 | Core Lord | 60000 | 4000 | 600 | 4 | 1.0 | 3.6 | 20 | 9 | Endgame Target | —
+Exclusive Abilities:
+D04 deals ×2 damage to F02/F07.
+D05 can teleport any movable unit (including allies) to specified coordinates, CD 45 seconds, cannot move non-entity or fixed terrain objects.
+D06 converts destroyed units into composites, with HP at 0.6x and ATK at 0.8x of the original unit.
+D07 controls neutral creatures; when suppressed by a higher-pressure target, the control device has a 50% chance to reverse and cause 2000 base damage. Pressure criteria must be clearly configured.
+D08 splits share HP, not increasing total health; generates 1 subsidiary body every 20 seconds (HP 300 / ATK 55), maximum 12.
+D09 Solidification Ray has range 8 and controls for 3 seconds.
+A squad of 10 Lords can use a Joint Skill: Total ATK ×1.5, coverage radius 10 tiles; does not multiply with other outbursts.
+D02 can call 4 D01 reinforcements every 30 seconds; source, cap, or cost configurations need to be supplemented to prevent infinite free loops.
+Main Weakness: F08 Energy Ants deal ×5 damage to F03.
+
+VI. Adaptive Mechanical Faction [F04]
+F04-A Loss Promotion
+After mechanical units become invalid, the Core receives data, and subsequent production lines only produce models of the current level; see unified standards for whether old units upgrade.
+Level | Cumulative Faction Loss Threshold | Base Attribute Coefficient | Unlocked Ability
+Mk.I | 0 | 1.00 | Quadrupedal Body
+Mk.II | 8 | 1.15 | Deploy Tool Module
+Mk.III | 20 | 1.30 | Acoustic Induction
+Mk.IV | 40 | 1.45 | Sensory Jamming Shell
+Mk.V | 70 | 1.60 | Remove All Output Limits
+F04-B Independent Damage Learning
+Each damage_id has an independent count; upon hit, resistance to that ID increases by 3 percentage points, capped at 100%; the first unknown ID requires 3 seconds to establish protection, and the first hit is not reduced by this learned resistance.
+If the same ID is not hit again within 30 seconds, resistance decreases by 2 percentage points per second, minimum 0. Changing combinations does not clear existing learned items. Upon reaching 100%, the unit is currently completely immune to that ID, but still affected by out-of-combat decay, preventing permanent lockout.
+F04-C Alert Status
+Level 1: No threat, observation only; Level 2: Single weak unit, basic module; Level 3: Group or insect-level biological threat, deploy modules; Level 4: Flying or bird-level biological threat, full anti-air; Level 5: Hero threat, ATK ×1.8. When multiple conditions are met, the highest level is adopted; specific perception range, downgrade delay, and detection frequency are explicit configurations.
+Mk.I–III have anti-air range ×0.5 and damage ×0.5, not completely lacking anti-air; Mk.IV and above or Alert ≥4 restore full anti-air capability.
+F04-D Economy
+No gathering: Scanning new tiles yields +3 Data/tile, new species yield +50 Data/species, must deduplicate; active exploration, can be guided by false signals.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Cost | Prod Time
+M01 | Quadruped Basic Machine | 400 | 35 | 75 | 6 | 1.0 | 3.4 | 10 | 1 | 80 Data | 14
+M02 | Heavy Adaptive Machine | 1800 | 180 | 200 | 9 | 1.2 | 3.0 | 13 | 4 | 400 Data | 40
+M03 | Production Core | 8000 | — | 300 | — | — | 0 | 16 | 16 | Strategic Object | —
+M01's Mk.III+ Acoustic Induction causes nearby humans to move toward it. M02's Mk.IV Jamming Shell has radius 5 tiles, base damage 400; Mk.V Overload ATK ×1.8 lasts 15 seconds, does not multiply with Alert Level 5.
+F04-E Strategic Vulnerability Period
+The four promotions respectively cause the Core to enter 15 seconds of Reconstruction: DEF=0, production halts. After the Core is destroyed, the faction level returns to Mk.I, and the learning table is cleared; whether and how production restarts must be clarified, cannot default to having an active Core.
+The Core is immobile and must have reachable bypass defense lines, cross-faction displacement, disaster guidance, or target removal routes via normal operations. Reconstruction is merely a window, not guaranteeing that any unit can alone complete the breakthrough within the window.
+
+VII. Infection Conversion Faction [F05]
+F05-A Latency
+No production buildings. When an infection source exists in an adjacent or same tile, there is an 8% infection probability per second. After infection, the original faction, appearance, selection, and control are retained, with only hidden status and mild symptoms; converts to F05 after 120 simulation seconds. Applicability to non-biological hosts must be declared in unit tags.
+F05-B Fusion
+Multiple infected bodies can merge; transition depends on host mass, not just quantity. 4 human hosts can only yield a normal fusion body; must absorb an overlord-level host to become a high-order fusion body.
+F05-C Network
+Infected buildings or vehicles form a fungal network; movement speed on the network increases by 40% for this faction, and the network shares vision. Can be cleared by fire.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Condition
+P01 | Latent Marker | Inherits Host | Inherits | Inherits | Inherits | Inherits | Inherits | Inherits | Inherits | 120-second countdown
+P02 | Human Infected | 350 | 40 | 40 | 1 | 1.0 | 3.6 | 8 | 1 | Human Host
+P03 | Giant Infected | 1600 | 110 | 120 | 1 | 1.5 | 2.6 | 8 | 4 | Giant Host
+P04 | Quad Fusion | 1400 | 90 | 90 | 1 | 1.3 | 2.4 | 7 | 4 | 4 Human Infected, not transcended
+P05 | High-Order Fusion | 14000 | 900 | 325 | 2 | 1.1 | 2.8 | 12 | 9 | Overlord Host
+P06 | Mycelial Grid | 200/grid | — | 0 | — | — | 0 | 6 | 1 | Anchored Network
+Human Countermeasures:
+Prophylactic: Use before infection, 60 seconds immunity to infection, 40 Supplies.
+Isolation Terminator: Removes infected units but does not produce F05 units, 20 Supplies.
+Life Conversion Device: Pauses latent countdown, uses F11 drive power.
+Exclusionary Negative Field: Removes juveniles and rescues the host, cost uses Field Energy, specific value needs configuration.
+Cryo Storm: Deals ×4 damage to F05.
+
+VIII. Mobile Disaster [F06]
+F06-A Not a conventionally operable army. Only one Ridge Disaster Entity exists; cannot be selected as a normal attack target, does not accept move commands or negotiation.
+Advances slowly along a fixed path, clearing normal units and buildings of all factions upon contact; displays prediction of the next 3 path segments (gray arrows).
+High-cost guidance signal consumes 200 Intelligence, allowing lateral offset of the path by ±1 segment; can use the route to clear strong enemies. Cannot be replaced by normal 30 Intelligence decoys.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint
+K01 | Ridge Disaster Entity | ∞ | Contact Removal | ∞ | 1 | — | 0.35 | 20 | 36
+Interactions between special unkillable entities are governed by unified standards; triggering NaN by subtracting Infinity is not allowed.
+
+IX. Far-Domain Observation Faction [F07]
+F07-A Observation
+Damage against unobserved target types is reduced by 50%; continuous observation for 3 seconds completes identification, and data on this type is permanently shared across the entire faction.
+F07-B Energy Attraction
+High-energy events attract troops away from current tasks: orbital support, nuclear energy, and large-area skills all generate signals. Humans can spend 120 Intelligence to set up energy decoys. Priorities for competing signals must be configured and cannot switch arbitrarily every frame.
+F07-C Skills
+Gravity Field: Enemy movement speed -70% within a radius of 4 tiles, CD 20 seconds.
+Repulsion Field: All units within a radius of 3 tiles are knocked back 6 tiles, CD 25 seconds.
+Local Fast-Forward: Allied attack frequency +200%, lasting 12 seconds, CD 60 seconds; i.e., frequency ×3, interval /3.
+Exotic Creature Summon: HP 3000/ATK 400, lasts 90 seconds, CD 120 seconds; summon limit must be configured.
+F07-D Air Base
+All production and supply depend on the mobile airbase; production stops when the base is destroyed, while existing units are retained.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Cost | Prod Time
+X01 | Remote Observer | 900 | 60 | 100 | 8 | 1.4 | 4.2 | 22 | 1 | 100 | 18
+X02 | Remote Operator | 2400 | 260 | 225 | 5 | 1.1 | 3.8 | 14 | 1 | 300 | 32
+X03 | Omni-Field Operator | 5200 | 620 | 300 | 6 | 1.0 | 4.0 | 15 | 4 | Hero | —
+X04 | Heavy-Field Commander | 6200 | 740 | 325 | 6 | 1.0 | 4.0 | 15 | 4 | Hero | —
+X05 | Near-Field Commander | 6500 | 780 | 340 | 5 | 0.9 | 4.2 | 15 | 4 | Hero | —
+X06 | Primary Observation Commander | 7000 | 820 | 350 | 6 | 0.9 | 4.2 | 16 | 4 | Hero | —
+X07 | Air Production Platform | 20000 | 400 | 400 | 12 | 3.0 | 0.8 Fly | 24 | 25 | Base | —
+X03 possesses a complete set of area skills. X01 has a 40% probability per minute of losing contact when entering stealth forest zones or disturbed waters.
+F07's resource types and sources are not specified; they must be marked as supplementary configuration. It is forbidden to secretly reuse F04 exploration data and claim it was explicitly defined in the original text.
+
+X. Predatory Ecology Faction [F08]
+F08-A Predatory Growth
+Does not produce combat units via buildings. Destroying units yields biomass equal to their max HP × 0.1 (valuation point declared under unified standards). When a unit accumulates enough biomass to reach a threshold, it evolves: Larva → Adult → Enhanced → Overlord; maximum 4 forms. Base HP/ATK for each form is 1.8 times that of the previous form, retaining acquired fixed bonuses; infinite evolution is not allowed.
+F08-B Five Lineages
+Quantity Forest Zone: Stable, high reproduction efficiency, corresponding to N01—N05, including fish effective against giants and ants effective against territorial factions.
+Assault Forest Zone: High single-target attack, corresponding to N06, N07.
+Sessile Forest Zone: Immovable vegetation, terrain control, corresponding to N08, N09.
+Stealth Forest Zone and Disturbed Water Zone: Lineages that require unlocking; specific available species are not given, so fabricating already-defined numerical requirements is not allowed.
+Select one main nest at the start; occupying other lineage nodes expands available species.
+F08-C Counters
+Giant-Eating Fish deals ×5 damage to F02; Energy Ants deal ×5 damage to F03. F05 deals ×2.5 damage to biological hosts of this faction.
+F08-D Sessile Spread
+Every 60 seconds, converts adjacent 1 tile into a sessile environment, blocking passage and normal resources on that tile; own attributes gain a fixed increment of 30% of base value; fire cleaning blocks the spread.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Biomass/Condition
+N01 | Energy Ant | 120 | 25 | 30 | 1 | 0.8 | 4.2 | 6 | 1 | 30
+N02 | Giant Fish Hunter | 400 | 70 | 60 | 1 | 1.0 | 5.0 Water | 8 | 1 | 80
+N03 | Swarm Insect | 200 | 30 | 40 | 1 | 0.9 | 4.0 | 7 | 1 | 50
+N04 | Swift Avian | 320 | 45 | 50 | 1 | 0.9 | 6.5 Fly | 12 | 1 | 70
+N05 | Armored Overlord | 7000 | 550 | 375 | 1 | 1.3 | 3.0 | 10 | 9 | Overlord
+N06 | Heavy Bear Beast | 2600 | 340 | 200 | 1 | 1.4 | 3.2 | 9 | 4 | 300
+N07 | Swift Wolf Beast | 8000 | 900 | 250 | 1 | 0.9 | 4.4 | 11 | 9 | Overlord
+N08 | Inducing Strain | 60 | 0 | 0 | — | — | 0 | 2 | 1 | Anchored
+N09 | Anchored Vine | 300 | 20 | 70 | 2 | 1.5 | 0 | 5 | 1 | Spreads 1 tile every 60 seconds
+N08: Being consumed by a creature causes it to enter a 40-second loss of control, attacking any faction's units within its attack range; if it clears all units in vision, it concentrates residual resources into one tile and consumes the host to generate a seedbed, producing 3 N08 units after 60 seconds. Only abstract transformation effects are shown; no bloody or self-harm performances are required.
+N05 is the highest armor unit for this faction, not the highest in the entire game; N07 can become a neutral creature controlled by G05.
+
+XI. Distributed Swarm Faction [F09]
+F09-A Local Link
+Within a 10-cell radius they automatically form a link and need no commander. One link supports at most 12 valid units; excess units cannot receive this link bonus and should form a separate network. For each additional 1 other valid unit, base ATK+1%, base movement speed+0.8%; the theoretical cap of an ordinary link is +20%. With 12 units it is actually ATK+11%, movement speed+8.8%; you cannot pretend 21 units still receive the same 12-unit link bonus.
+Synchronized attack involves at most 8 members, CD 6 seconds; others execute normal attacks, and synchronized attacks must not generate extra basic attack counts. Shared vision and target allocation only work within effective links.
+F09-B Basic Stats and Population
+Basic soldier HP 180/ATK 35/Interval 0.6/Move Speed 4.6, stronger and faster than human militia. Production cycle 6 seconds, cost 40; supports production queues. Each city node increases population capacity by 25.
+F09-C Critical Injury Disconnection and Camouflage
+HP < 30% automatically disconnects from the network, losing link bonuses and shared support. Same-species units have a 20% exclusion check per minute against disconnected units. Only disconnected units can camouflage into other factions; ordinary members cannot; reconnection to the network is only possible when HP > 70%. Anti-stealth and scent screening can identify camouflage.
+F09-D Threat Assessment
+When not under attack, observes intruders first; after being attacked, deploys only an estimated sufficient number of units, with other members stopping reinforcement once numbers are adequate. Threat thresholds can be exploited by players; algorithms and thresholds must be inspectable.
+F09-E Interception Economy
+Resources come from interrupting enemy targets nearing completion, rather than being awarded directly for kills. Let base yield B be configurable: Completion < 30% yields 0.5B; 30%–60% yields B; 60%–80% yields 2B; > 80% yields 3B. The same event can only be settled once. Boundary attribution is explained in unified standards.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Cost | Prod Time
+B01 | Link Soldier | 180 | 35 | 40 | 1 | 0.6 | 4.6 | 10 | 1 | 40 | 6
+B02 | Node Guard | 320 | 55 | 70 | 2 | 0.7 | 4.2 | 12 | 1 | 90 | 12
+B03 | Offline Special Ops | 800 | 130 | 100 | 1 | 0.6 | 4.8 | 12 | 1 | Hero | —
+B04 | Link Coordinator | 1200 | 160 | 125 | 2 | 0.7 | 4.4 | 15 | 1 | Hero | —
+B05 | City Node | 3000 | — | 200 | — | — | 0 | 14 | 16 | Population Capacity +25 | —
+B04 increases link radius from 10 to 18; does not cancel the hard limits of 12 members/8 synchronizers. Its bonus cap upgrade value must be clarified according to unified standards, and copying the already deprecated 60%→90% is not allowed.
+B03 starts with 25% HP and in a disconnected state; reconnects only when HP > 70%. Basic melee units use short-range tools and act in formation; they gain +4 tiles of extra vision against humans.
+
+XII. Environment Editing Faction [F10]
+F10-A Has no conventional troops, uses world editing tools, and does not win by producing soldiers.
+Tool | Effect | Response Energy Cost | CD
+Terrain Hotspot | Raises a 5×5 area, center deals 200 damage/second continuously; can instantly remove an entire hotspot and ordinary units on it | 800 | 60 seconds
+Electric Storm | Randomly triggers 350 base damage somewhere on the map every 3 seconds | 500 | 90 seconds
+Drought | All faction resource output -50%, lasting 60 seconds | 400 | 90 seconds
+Restorative Flower Field | Radius 8 tiles, allies and marked protected units +40 HP/second | 300 | 45 seconds
+Dense Fog | Reduces vision across the entire map to 3 tiles, lasting 40 seconds | 350 | 75 seconds
+Response Node | Node-covered residents continuously generate response energy | 250 | 20 seconds
+Target Removal | Locks onto one ordinary attackable target across the entire map, ignoring its HP/DEF/damage immunity, and removes it from the battlefield | 3000 | 180 seconds
+Terrain Sculpting | Raises/lowers a single tile, changing paths and high ground | 80/tile | 5 seconds
+F10-B Economy
+Response Energy/second = Number of humans within node coverage × 0.5 × Crisis Coefficient. Coefficient ranges from 1–3, determined by states such as being surrounded, building losses, and population decline; duplicate coverage settlement for the same resident must be configured to avoid farming. Protecting limited residents and managing risk is the economic loop.
+F10-C Request Bias
+When many residents trigger responses simultaneously, the editing core appears in the response area; the requester's location can be used to determine where it appears.
+The bias table from request to actual execution must be public:
+Clear area enemies → Simultaneously clear own ordinary buildings in the area.
+Protect residents → Encase them in raised terrain.
+Gain power → Consume nearby limited life resources in exchange for enhancement.
+Make enemies leave → Teleport enemies near the requester's base.
+Allows reverse exploitation through understanding rules, but must not change meaning purely randomly.
+ID | Object | HP | ATK | DEF | Range | Move Speed | Vision | Footprint
+E01 | Environment Edit Core | ∞ | Rule Effect | ∞ | Full Map | 4.0 | Full Map | 4
+E02 | Response Node | 1500 | — | 150 | — | 0 | 12 | 4
+E03 | Terrain Hotspot | ∞ | 200/sec | ∞ | Area | 0 | — | 25
+The entity itself is unattackable; has no ordinary army. Specific effects use abstract terrain and energy changes, without reproducing named characters' bodies, iconic items, or performances.
+
+XIII. Life Exchange Field [F11]
+F11-A Does not rely on field energy or cooldowns, using limited life resources as the driving force.
+Absorbing a target yields Driving Force = (1 - Target Level / Max Level) × Target Current HP. Level range and max level must be fixed; calculation results must not be negative, settlement must deduct corresponding available life resources, and repeatedly targeting the same target infinitely is not allowed.
+The entity itself has no physical form and cannot be targeted by attacks; continuous area effects apply to all factions (including itself).
+Effect | Mechanism | Driving Force Cost
+Life Conversion Device | Pauses infection incubation timer; changes recovery to losing 1% of max HP per second without reaching zero thereby | 400
+Delay Agent | Extends the failure timer of infected units by 60 seconds, one-time use | 150
+Decay Domain | Radius 12 tiles, all faction units' attributes -20% | 30/sec
+ID | Object | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint
+C01 | Life Exchange Entity | No Physical Form | — | — | Area | — | Slow Drift | Global | —
+C02 | Exchange Device Carrier | 240 | 30 | 25 | 3 | 1.4 | 3.0 | 9 | 1
+C02 can join human teams and carry devices/delay agents. F11 is a diplomatic path for continuously suppressing infection conversion, not the only anti-infection method; F01's prevention, purification, and low-temperature capabilities remain effective.
+
+XIV. Rule Dispatch Field [F12]
+F12-A Produces no troops, switches one global rule every 90 seconds, with a 15-second advance notice, applicable to objects meeting target types among all fourteen factions.
+Rule | Effect
+Remote Silence | Ranged attacks are ineffective this cycle
+Double Yield | Kill resource yield for eligible targets ×2 this cycle
+High Speed Low Attack | All movable units' move speed ×2, ATK ×0.5
+Building Protection | Ordinary buildings are indestructible this cycle
+Neutral Return | Disabled units reappear as neutral at their original position
+Attack Normalization | Ordinary units' ATK is forced to 100
+Attribute Swap | Ordinary units' current HP and ATK are swapped, ensuring caps are legal
+Old rules are revoked after switching; multiple rules cannot stack infinitely. Global rule priority, exemptions for non-attack buildings and unkillable objects are seen in unified standards.
+F12-B Covert Command Takeover
+Can take over at most 3 units simultaneously; retains appearance, UI affiliation, and formation, but executes dispatch field commands, with attributes unchanged. Players identify via abnormal behavior; cannot directly display red enemy markers before identification.
+The entity itself has no physical form, is unattackable, and has no conventional troop types; taken-over units retain original data. The unlocked operation method is the rule panel, and production buildings should not be added out of thin air.
+
+XV. Captured Assembly Faction [F13]
+F13-A Has no proprietary tech tree. Destroying other factions' units has a 30% chance to drop technical samples; collecting them unlocks corresponding imitated units. Imitated units have HP = Source Base HP × 0.85, ATK = Source Base ATK × 0.8, generated by formula, avoiding manual entry of error-prone values.
+F13-B Basic physiology is identical to humans; stealth state must not automatically leak information via special outlines or affiliation colors before identification.
+F13-C Seven internal groups are mutually hostile, with default hostility 55. Among them, the Heavy Equipment Group uses industrial ruin strongholds; there is no requirement to reuse religious, character, or story settings.
+F13-D Against High-Value Targets
+Each time the player achieves a hero upgrade, point capture, or population achievement threshold, F13's hostility toward the player +10; when > 80, it prioritizes attacking the player's highest-value unit. Threshold events must be deduplicated.
+ID | Unit | HP | ATK | DEF | Range | Interval | Move Speed | Vision | Footprint | Cost | Prod Time
+S01 | Captured Infantry | 100 | 12 | 5 | 5 | 1.1 | 3.2 | 7 | 1 | 25 Captured Goods | 7
+S02 | Heavy Equipment Soldier | 140 | 28 | 25 | 8 | 1.3 | 2.8 | 9 | 1 | 70 Captured Goods | 14
+S03 | Intelligence Scout A | 380 | 35 | 30 | 4 | 1.0 | 3.0 | 14 | 1 | Hero | —
+S04 | Intelligence Scout B | 420 | 55 | 35 | 5 | 0.9 | 3.8 | 12 | 1 | Hero | —
+S05 | Light Assistant | 120 | 15 | 10 | 5 | 1.1 | 3.4 | 7 | 1 | Hero | —
+S06 | Melee Leader A | 300 | 40 | 30 | 3 | 1.0 | 3.4 | 8 | 1 | Hero | —
+S07 | Melee Leader B | 300 | 40 | 30 | 3 | 1.0 | 3.4 | 8 | 1 | Hero | —
+S08 | Recovery Captain | 450 | 60 | 50 | 4 | 0.9 | 3.8 | 10 | 1 | Hero | —
+S09 | Area Coordinator | 600 | 70 | 60 | 4 | 1.0 | 3.6 | 12 | 1 | Hero | —
+S10 | Imitation Colossus | 1190 | 72 | 80 | 1 | 1.6 | 2.6 | 8 | 4 | Sample Unlock | 30
+S11 | Imitated Basic Mech | 340 | 28 | 60 | 6 | 1.0 | 3.4 | 10 | 1 | Sample Unlock | 16
+S03/S04 are responsible for cross-regional intelligence. S08 increases sample drop rate from 30% to 60%; S09 provides hero location reconnaissance, and whether it penetrates black fog must be clearly displayed as a special ability according to unified standards. S10 has a 15% defection probability per minute.
+Economy: Kills yield captured goods equal to target max HP × 0.05; clearing buildings yields +60; controlled human labor yields +8/sec per unit. All represented as abstract resource states, without abuse performances.
+
+XVI. Expanding Root System [F14]
+F14-A: Does not produce combat units, does not move, does not perform basic attacks, does not negotiate.
+Occupation radius centered on the core increases by 1 tile every 45 seconds: r(t)=r0+floor(t/45 seconds) tiles, covering an area of approximately πr². r0 is the declared initial radius.
+Covered tiles lose passage and normal resources, and ordinary buildings are cleared. Displays occupation progress across the map; cutting root segments delays expansion by 45 seconds, and the core is unkillable.
+F14-B High-Risk Resources
+Each extractable root segment yields 500 Universal Energy, convertible into resources of any faction; each segment can be extracted only once and cannot be re-selected for repeated farming.
+After extraction, the expansion interval of that segment is reduced from 45 seconds to 22 seconds for 60 seconds. Benefits and acceleration risks take effect simultaneously.
+ID | Object | HP | ATK | DEF | Move Speed/Growth | Vision | Footprint
+T01 | Expansion Core | ∞ | — | ∞ | 0 | Full Map | 36
+T02 | Root Segment | 800/grid | — | 200 | Radius +1 grid/45s | 4 | 1
+It is a time-limited pressure source and a source of universal resources; the victory path is to complete objectives early, not to deplete its HP.
+
+17. Cross-Faction Interaction [X01—X04]
+X01 Counter and Exception Table
+Attack/Effect Source | Target | Coefficient or Effect
+F08 N02 | F02 | Damage ×5
+F08 N01 | F03 | Damage ×5
+F05 | F08 Biological Host | Damage ×2.5
+F10 Target Removal | Normal Attackable Objects | Directly removed ignoring HP/Armor/Damage Immunity
+F02 G05 | F03 Lord | Damage ×2
+F03 D04 | F02/F07 | Damage ×2
+F07 X04/X05/X06 | F03 D02 | Damage ×3
+F06 K01 Contact | Normal Units/Buildings | Directly removed
+F11 Life Conversion Device | F05 Latent Mark | Pause conversion
+F08 Concealed Forest Zone/Disturbed Waters | Entering Scout Units | 40% loss of contact per minute
+F01 Low-Temperature Storm | F05 | Damage ×4
+Flame Cleanup | F05 Mycelial Network/F08 Fixed Environment | Damage ×3 and prevent spread
+
+X02 Zone Stitching and Technology Migration
+Thirteen zones are randomly adjacent; hostile factions attack each other at the seams. Survivors in each zone carry different technology categories, including Field Energy, Emitters, Nuclear Power, Wasteland Equipment, and Life Conversion Devices. Rescue and combine technologies across zones, rather than just increasing unified attack upgrades.
+
+X03 Thirteen-Zone Unlock Events
+Zone | Normal Gameplay Event
+R02 | Survive encounter and recover F02 sample
+R03 | Defeat any Lord, or obtain a detection module and complete negotiations
+R04 | Destroy one Production Core Matrix, obtain algorithm data
+R05 | Complete 120 simulated seconds of isolation observation with no new infections
+R06 | Successfully divert disaster path once using 200 Intelligence Guidance Signal
+R07 | Use 120 Intelligence Energy decoys to mobilize observation forces
+R08 | Lure any hostile unit into an ecological area and cause it to be preyed upon
+R09 | Cause a linked unit to be critically injured and go offline, then identify it
+R10 | Meet the population and morale thresholds for concentrated response, specific thresholds require configuration
+R11 | Successfully prevent one latent transformation using an exchange device
+R12 | Complete current victory objective while global rules are in effect
+R14 | Complete match objective when root coverage progress ≥80%
+R13 | Defeat any internal group and collect its technology samples
+Unlock events must be saved and reproducible. Natural/Rule-based factions provide operation modes consistent with mechanics after unlocking; if not currently supported, they must be marked as unimplemented, not just have buttons light up.
+
+X04 Resource Comparison Baseline (for balance auditing, does not imply free exchange for everyone)
+1 RP = 1 Supply = 1 Food = 1 Field Energy = 1 Data = 1 Loot = 2 Response Energy = 0.5 Biomass.
+Human Supply Point baseline 12/sec = 720 RP/min; F02 Building Plunder +80 Food, baseline approx. 600 RP/min; F03 per node 12/sec = 720 RP/min; F04 Scan 3/grid + New Species 50, baseline approx. 500 RP/min; F13 baseline approx. 480 RP/min; F10/F08 vary by situation.
+Intelligence, Population, Drive, and F09 Interception Resources have no given RP conversion and cannot be arbitrarily added to the above equation. Only Root System Universal Energy can be converted into faction resources; specific exchange and anti-loop rules need configuration.
+Raw Metric Q = HP × ATK / Cost (RP) is for diagnosis only; Human functional units may be lower; the target range for non-human mass-produced units is 50–180, not a guarantee that all existing data has achieved this. Skills, production speed, map accessibility, and loss cost must also be considered.
+
+18. Effective Durability and Strategic Value [V01—V03]
+V01 Armor-adjusted durability EHP for units without mechanics = HP × (1 + DEF/100). When counters, resistances, ranges, or controls exist, the attacker and scenario must be specified before providing conditional EHP; different standards must not be mixed in the same column.
+V02 Units with Revival/Growth/Escort must be split: EHP of main body at each stage, escorts that must be dealt with, revival counts, and decapitation alternative paths. Objects that cannot be killed are marked as unattackable; strategic objects list accessibility and all-faction impact after destruction separately.
+V03 Strategic Objects: M03 downgrades and clears learning after destruction; X07 stops production after destruction; F03 losing nodes weakens the bound Lord; T01/E01/C01/F12 main bodies cannot be directly attacked. Do not classify strategic objects as low threat just because their HP is low.
+Reference values (calculating armor only, excluding skills and counters): G01=2800; G02=8800; N05=33250; M03=32000; X07=100000; P05=59500; D10=420000.
+Threat levels are mainly for content arrangement: D10/G05 are top-tier single entities; P05/D04/N07/N05/X06 are high threat; general Lords, Observer Commanders, and Inherited Elites are Elite tier; M02/P03/G01/S10 are Strong Unit tier; Human mass-produced combat power is lowest but bears necessary functions.
+
+19. Unified Terminology and Conflict Resolution [C01—C16]
+The following are original requirement conflicts or omissions found during organization. The first half states the conflict fact, the second half states the engineering terminology adopted in this input; these decisions do not falsely claim that the source files were originally consistent.
+C01 Gameplay descriptions mixed "Turn-Based Strategy" and "Real-Time". Adopt Real-Time Strategy + Pause to Issue Orders for G01–G10, without adding turn-based mechanics.
+C02 Growth additive principles coexist with Mechanical/Ecological class multipliers. Class coefficients are used to generate the base template for that stage, not as a continuous buff multiplied with bursts; fixed growth is added after the template. Mechanics apply the current template only to newly produced units, while the Core maintains the base values in the table; after the Core is destroyed, existing units revert to Mk.I and clear learning, avoiding "whole-species evolution reset" being only a UI change.
+C03 When bursts occur simultaneously, adopt the largest positive burst multiplier per attribute, without multiplication; implementers must declare the order of negative corrections and rule overrides. Stage base templates do not accumulate inflation from repeatedly entering and exiting states.
+C04 Mechanical Resistance "+3%", "33 times", "Permanent Immunity", and "Decay after 30 seconds" conflict. Adopt +3 percentage points after each hit, capped at 100%, 99% after the 33rd hit, 100% after the 34th; current hit uses resistance before the hit for calculation. Record hits for the first 3 seconds for unknown IDs but do not apply learning damage reduction, applying accumulated resistance after; immunity can still decay, and known IDs will not repeatedly gain the initial learning protection period.
+C05 G05 initial DEF 300, +3 per elite, should be DEF 600 after 100, not 390. Adopt formula: Max HP 45000, ATK 3300, DEF 600; Burst ATK 9900, DEF unchanged.
+C06 G05 Conditional Total EHP Example: Considering only G02×100 as escorts that must be cleared, Escorts 880000; Growing Main Body including armor 315000; 3 revivals total Main Body ×2.5 = 787500; Total 1667500. Inheritance timing, special elite replacement, bypassing escorts, counters, or target removal will change this estimate, so it cannot be treated as fixed HP for all situations.
+C07 Swarm "21 units full capacity" conflicts with the 12-member limit. Prioritize the hard limit of 12 members, normal 12 members get ATK +11%, Move Speed +8.8%; +20% is just an unreached theoretical cap. B04 old cap 60%→90% is no longer used; this input only enforces radius 18 and 12/8 person limits, with extra gains needing explicit configuration and defaulting to normal caps.
+C08 D04's counter-adjusted ATK 3200 does not equal actual damage 3200. Damage against G04 DEF 160 is approximately 1230.77, requiring 3 hits in base state rather than 1. Do not skip armor calculations to achieve narrative outcomes.
+C09 X05 against D02 requires ×3 counter, actual damage = 780×3×100/160 = 1462.5; without counter it is 487.5, do not mix them.
+C10 H01 and D03 base swap: H01 vs D03 single hit 160, D03 vs H01 approx. 221.05. H01 needs 32 hits, D03 needs 19 hits; both first hits at t=0 result in 24.8s and 23.4s respectively. Raw values do not guarantee H01 victory; achieve goals with legal buffs or control, do not write as guaranteed win in base duel.
+C11 Core durability and decapitation time old estimates do not match the armor formula. This input does not inherit the old TTK table. M03 normal EHP 32000, Reconstruction Phase HP 8000; H09 normal 75/hit, 8000 needs 107 hits, first hit at t=0 approx. 1272s; DEF 0 needs 300/hit, 27 hits approx. 312s. Overload 900 is a single attack consuming a turret with guidance, not estimated as infinite 900 normal attacks.
+C12 Ecological 4 forms = 3 advancements, base ×1.8 per stage; not total ×1.8, nor can N05/N07 already dominant be advanced three more times. Template stages and evolution thresholds for units in each table are missing and need clear configuration; evaluation must not imagine requiring a unique threshold.
+C13 Root radius formula must be r0+floor(t/45s) grids, not written as "45s × count". Hazard extraction interval explicitly uses 22 seconds. How local root segment acceleration merges into the overall coverage profile must be declared, but the 60-second risk duration must not be omitted.
+C14 Unattackable objects are unaffected by Target Removal, Contact Clear, Attribute Swap, Attack Normalization, or Neutral Revival; F12 Building Protection Period applies to normal buildings and takes precedence over Contact Clear. F12 Neutral Return activates at most once per rule activation for the same entity, without issuing duplicate kill rewards; Giant Revival and Neutral Return failing in the same instance execute only one path, prioritizing Faction Revival, judging Neutral Return only after attempts are exhausted.
+C15 Probability p per minute is sampled once per continuous one-minute window; for continuous time simulation, use 1-(1-p)^(dt/60) equivalent conversion, which must be declared, and p cannot be treated as per-frame probability. Infection is 8% once per second; multiple infection sources do not stack counts by default. F09 Revenue Boundary: q<0.30→0.5B; 0.30≤q<0.60→B; 0.60≤q≤0.80→2B; q>0.80→3B.
+C16 Descriptions such as highest vision, highest armor, unique anti-infection must be corrected according to the current table: X01 vision 22 is lower than X07's 24 and global objects; N05 DEF 375 is not the highest in the game. Special global hero detection must be marked separately, and ordinary fog of war memory leakage of real-time data must be prevented.
+
+20. Parameters Implementers Must Clarify But Are Not Fixed by Source Text [P01]
+List in implementation notes or configuration:
+- Initial map size, seed, playable default factions/scenarios, win/loss conditions, number of population rescue points and resource points.
+- Operation methods for Move/Attack/Box Select/Form/Pause/Cancel; control boundaries for AI or Environment-type factions.
+- Hero acquisition methods, spawn timing for objects that cannot be normally produced, production ports for Mother Cores and Air Bases, capacity of each production queue.
+- F07/F09 resource base units and acquisition base values; F08 advancement thresholds and template stages for each species.
+- Decoy lifespan and attraction radius, whether rage decays, whether bursts can refresh, skill parameters for which cooldown/duration/radius/cost were not provided.
+- Stealth detection algorithm, relationship matrix war threshold, F03 internal teleport sampling timing, S09 privilege global reconnaissance information range.
+- Undefined unit EHP additional mechanisms and verifiable definitions for "Pressure/Host Mass/Threat Assessment/Morale".
+New default values must satisfy core mechanisms; do not remove costs, caps, hostile relationships, or failure paths to pass evaluation. The development model should output a rule coverage list and real verification results; unimplemented items must be identifiable.
+
+21. Original Appearance Reference Binding [A01—A09]
+Images are input together with the images folder in the same directory as this TXT; if the model receives only text without images, it must state that image consistency cannot be verified and cannot claim to have seen the images.
+These character images are specifically for subsequent Image-to-3D generation, serving as visual input for generating 3D model files like GLB/OBJ, not already generated 3D models, skeletons, or animations. Images are redrawn by image editing models from original designs, adopting a single subject, complete form, light gray background, and clear material volume; no text, numbers, annotation lines, grids, color bars, or watermarks are allowed in the images.
+Input corresponding images one by one when generating 3D, retaining limb count, entity connections, main color scheme, silhouette, and key equipment, without generating background or ground shadows into the model. Prioritize obtaining complete meshes with distinguishable separated limbs and reasonable equipment connections; reference images cannot guarantee back structure, topology, or binding quality of generated results, which still need checking and repair after generation. Only constrain the form, main color scheme, and key equipment of the following units; pixel-level replication of lighting or shadows is not required. Functional data is based on this document.
+A01 images/H01U_rescue_militia.png → F01 H01U Rescue Militia.
+Must maintain: Complete human form; closed rounded dark gray helmet and horizontal amber visor; sand-colored workwear, teal shoulder protection; dark pants and boots; teal boxy backpack; hanging repair tools. This appearance does not upgrade militia to heavy heroes, nor grant ranged weapons. Actions must at least distinguish moving, repairing, rescuing, and incapacitated.
+A02 images/M01_quadruped.png → F04 M01 Quadruped Base Machine.
+Must maintain: Low hexagonal light-colored armored torso; exactly four dark gray jointed legs; wide triangular feet; single cyan circular sensor at the front; rectangular folding module on the back; non-human face. When advancing and unfolding modules, retain the quadruped main silhouette, do not switch to normal bipedal human form.
+A03 images/X01_observer.png → F07 X01 Far-Domain Observer.
+Must maintain: Slender pear-shaped dark blue torso; two legs and two arms; smooth head without mouth; vertical row of three mint-green sensing points; asymmetrical copper-colored curved sensor rack behind the left shoulder. Normal standing/walking, do not grant flight ability due to image shape. Provide a 3-second recognizable prompt when observation accumulates.
+A04 images/N07_armored_wolf.png → F08 N07 Swift Wolf Beast.
+Must maintain: Quadruped wolf shape, wide head; dark rust-red main body; ivory layered mineral armor on shoulders and back; teal glowing marks on flanks; long drooping tail. Do not draw as bear, normal dog, or mechanical quadruped; back armor is appearance only, does not change DEF 250 in the table.
+A05 images/generated_ref_05.png → F08 N02 Giant Fish Hunter.
+Must maintain: Streamlined aquatic predatory fish shape; robust jaws suitable for giant caliber; deep cyan main body with light belly; complete fins; do not grant land movement capability.
+A06 images/generated_ref_06.png → F08 N04 Swift Avian.
+Must maintain: Single-headed dual-winged avian silhouette; long wingspan; gray-green main body with signal orange wingtips; distinguishable claws; do not change move speed and vision values in the table.
+A07 images/generated_ref_07.png → F06 K01 Ridge Disaster Entity.
+Must maintain: Huge ridge-like moving disaster silhouette; rock shell and rift patterns; teal crack light; no face, no unit details; 36-grid footprint sense does not require proportional modeling, collision body depends on engine.
+A08 images/generated_ref_08.png → F01 H06U Light Flight Transporter.
+Must maintain: Single-person flight transport equipment; complete stretcher/hanging structure; sail-gray main body with amber indicator lights; no armed accessories.
+A09 images/generated_ref_09.png → F01 H07U Engineering Vehicle.
+Must maintain: Compact engineering vehicle; folding crane arm and tool rack; sand-colored armor with teal hatch cover; no weapon appearance.
+Common Style: Low-poly/simplified geometry, clear silhouettes at RTS zoom. Functional main colors cannot replace affiliation colors; affiliation is represented by base circle/small flag/UI; camouflage state must not expose friend/foe base circles. No gore, no existing brands, no iconic original character accessories.
+
+---
+
+## 22. World Setting and Creation Baseline [W01–W08]
+
+- W01 World and Era Background: The Fourteen Flags of the Shattered Continent—A great catastrophe tore the continent into thirteen drifting regions, where fourteen civilizations and mobile disasters coexist; expedition is the only way out for each faction.
+- W02 Scene Location: Thirteen terrain zones (R02–R14: Giant Zone, Territory Zone, Mechanical Zone, Infection Zone, Disaster Zone, Observation Zone, Ecological Zone, Link Zone, Edit Zone, Exchange Zone, Dispatch Zone, Loot Zone, Root Zone) randomly stitched; seams are high-conflict areas; F01 Survivors are distributed among them.
+- W03 Player Identity and Current Mission Motivation: The player is the commander of an Expeditionary Faction; motivation is to choose a faction and expedition goal for this mission, scout neighboring zones, rescue allies, and strive for resources and technology, completing the expedition under continuously changing battlefield rules (expedition goal narrative facing the player, evaluation process is not treated as game story).
+- W04 Failure Cost and Ending Expression: Achieve expedition victory or failure according to publicly stated goals at start (CG05 Dual Imagery); face unattackable objects using rule-allowed detours, guidance, or objective paths, do not set destroying all objects as a mandatory goal; settlement must display reasons and restart/return entries.
+- W05 Narrative Source: F01 Human Collaboration = Catastrophe Survivor Collaboration Organization; F02–F14 = Thirteen heterogeneous civilizations evolved from catastrophe (Giant, Territory Energy, Adaptive Mechanical, Infection Conversion, Moving Disaster, Far-Domain Observation, Predatory Ecology, Distributed Swarm, Environment Editing, Life Exchange, Rule Dispatch, Loot Assembly, Expanding Roots); Zones = Thirteen drifting landmasses. All original, no commercial work names used.
+- W06 Visual Style and Color Materials: Realistic stylized shattered continent; Main colors = Rock Brown #8A7A66, Catastrophe Purple #4A4E6F, Signal Orange #E4762C, Mechanical Cyan #4A6F8C, Ecological Green #7FBF6A; Materials = Weathered steel, vine-covered rock, energy light bands, and floating dust; Common style: Low-polygon/simplified geometry, clear silhouettes under RTS zoom; Affiliation indicated by base ring/small flag/UI, camouflage does not leak through base ring (Section 21 caliber).
+- W07 Environmental Atmosphere and Sound Language: Continental wind and distant disaster muffled sounds as base; sound effect language is "Resource Income + Tech Unlock + Infection Alert + Disaster Warning + Rule Preview + Campaign Settlement", all sound effects delivered according to §23 FE06 freeze list; mixing priority: Disaster/Rule Warning > Combat and Infection Alerts > Resource/Tech Feedback > Environmental Wind.
+- W08 Story Expression Method: Opening Video (CG01) explains world situation and expedition goals → Faction Deployment Video (CG02) carries opening choices → Zone Unlock Video (CG03) carries expansion pace → Campaign Video (CG04) carries confrontation → Settlement Video (CG05) concludes; narrative prompts do not block control, modify values, or leak hidden states.
+
+## 23. Performance, Camera, and Feedback [FE01–FE10]
+
+> Numbering Note: The main text F01–F14 in this example is occupied by fourteen factions, performance feedback uses FE prefix to avoid ambiguity.
+
+- FE01 View and Camera: RTS camera supports zone jump, zoom, and edge panning; disaster warnings and rule previews use target zone markers rather than forced camera; camera reset only occurs during explicit scene cut/reset, not passing through occluders or leaking real-time information outside vision.
+- FE02 Key Operation Camera Changes: Disaster path warning and zone unlock slightly push in 0.05s (provide close option); provide "Camera Shake On/Off" and "Reduce Dynamic Effects" settings (close camera shake and violent rotation, keep status prompts; closing does not affect judgment and values, FEEL04).
+- FE03 Input and Latency: Click/Box Select/Form/Order to feedback ≤100 milliseconds (P95, ≥30 samples/category, desktop standard); frame stutter does not change timing standard.
+- FE04 Environmental Persistent Effects: Zone dust, disaster path trails, mycelial network and fixed vegetation growth, root expansion pulsation. Pure presentation layer, does not participate in judgment.
+- FE05 Event Feedback Table (Event → Visual Presentation → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Resource Income (resource_gain) | Resource icon bounce + number float up | Resource income sound | Dissipate in 0.3s |
+| Tech Unlock (technology_unlock) | Tech panel flash + unlock light band | Tech unlock sound | Panel refresh |
+| Infection Occurrence (infection_state) | Unit purple glow + mycelial network spread line | Infection alert sound | State stabilizes |
+| Disaster Warning (disaster_path_preview) | Disaster path gray arrow + zone marker | Disaster warning sound | Path changes/ends |
+| Rule Preview (rule_preview_timeline) | Global rule banner + 15-second countdown bar | Rule preview sound | Rule takes effect |
+| Root Expansion (root_spread) | Occupied radius outer ring pulse + progress bar update | Root hum | Current expansion completes |
+| Combat Counter Hit | Counter color frame + damage number | Combat hit sound | End in 0.2s |
+| Zone Unlock | Zone boundary light band lights up + unlock banner | Zone unlock sound | Banner retracts |
+| Strategic Victory (strategic_win) | Objective achieved light pillar + panoramic zoom out | Victory horn | Enter settlement |
+| Failure/Interrupt | Objective failure gray screen + reason label | Failure bass | Enter settlement |
+
+- FE06 Key Sound Effect List (10 one_shot + 2 ambient loops, all frozen requirements): Resource income sound, technology unlock sound, infection alert sound, disaster warning sound, rule preview sound, combat hit sound, area unlock sound, victory horn, failure bass tone, root system expansion hum; Ambient loops: Continental wind, disaster zone hum. No voiceover requirements (narrative presented via text/banners). Vibration events to dispatch log ≤50ms, log contains source_event_id/monotonic time/amplitude/duration_ms/channel/device_available; verify dispatch and disable behavior when no vibration hardware is present, do not claim physical motor has vibrated.
+- FE07 VFX Informational and Occlusion Constraints: Fog memory (fog_memory), counter matchup markers (counter_matchup), infection status, disaster path preview, rule timeline, root system expansion progress are informational VFX and must be clearly distinguishable; particles must not occlude HUD and key interaction targets; hidden states such as Lurking (F05 P01), Camouflage (F09), Stealth Command Takeover (F12) must not be automatically revealed by particles/vibration/camera; non-settlement single full-screen occlusion ≤0.5 seconds; do not display truth-value export effects in-game.
+- FE08 Audio-Visual Synchronization: Infection sound and purpleization on the same frame; disaster sound and path arrows on the same frame; rule sound and banner on the same frame; unlock sound and light band on the same frame.
+- FE09 Screen Shake: Minor jitter for disaster contact/rule rewriting (≤ 1.5% of screen height); pause/settlement/restart cancels unfinished shake and effects without affecting judgment; can be disabled in settings.
+- FE10 Frontend Interface: Title (Faction Selection/Start/Settings/Exit) → Start Configuration Display (G09: Objectives/Failure Conditions/Initial Resources/Map Size/seed/Difficulty) → RTS HUD (Resources/Population/Tech/Diplomacy Matrix/Area Control/Objective Progress) → Settlement Panel (Reason/Restart/Return) → Pause Panel (Resume/Restart/Return/Settings); Key status icons combined with text; auto-pause on window focus loss; narrative beat prompts do not block controls.
+
+## 24. Cutscene Videos [CG01–CG05]
+
+- CG01 Fourteen Flags (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, before entering faction selection from the title screen for the first time
+  - Content and Character Scene: Panoramic view of the Shattered Continent—thirteen drifting areas slowly shifting amidst the cataclysmic dust curtain, fourteen flags intermittently visible in the wind, silhouettes of disaster entities advancing on the horizon
+  - Asset Correspondence: Area terrain, disaster entities, and in-game models/textures share source design
+  - Skippable: Enter/Space or Skip button → directly enter Faction Selection; natural completion → enter Faction Selection
+  - State Consistency: Hash of initial state is identical after skip or natural completion; no game timing advances during playback
+- CG02 Expedition Deployment (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, after confirming faction and start configuration, before entering World Progression
+  - Content and Character Scene: The base of the selected faction lights up in the corresponding area, scout units and initial production queues deploy, start objective banner freezes on screen
+  - Asset Correspondence: Selected faction units, base, and in-game models share source
+  - Skippable: Esc/Enter to skip → directly enter World Progression; natural completion → enter World Progression
+  - State Consistency: No game timer advances during playback
+- CG03 Area Unlock (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, when any X03 area unlock event is triggered for the first time
+  - Content and Character Scene: Light bands at area seams light up, new area civilization silhouettes emerge from the fog, unlock banner marks the area name and the moment unlock conditions are met
+  - Asset Correspondence: Area boundaries, unlock banners, and in-game UI/models share source
+  - Skippable: Esc/Enter to skip → directly continue (unlock state maintained); natural completion → continue
+  - State Consistency: Simulation time freezes during playback, does not leak information about unlocked areas
+- CG04 Matchup Clash (Combat, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, during the first cross-faction matchup clash (first engagement between units of two different factions, including counter determination)
+  - Content and Character Scene: Units of two heterogeneous factions meet at an area seam, counter relationships presented with color frames and damage numbers, disasters or global rules intervene in the background
+  - Asset Correspondence: Participating units on both sides share source with in-game models
+  - Skippable: Esc/Enter to skip → directly continue battle (engagement state maintained); natural completion → continue
+  - State Consistency: Simulation time freezes during playback, restores to pre-freeze state instantly upon completion
+- CG05 Expedition Endgame (Ending, 6 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per game, after victory or failure based on start objectives is established, before the settlement panel appears
+  - Content and Character Scene: Victory imagery = expedition objective achieved light pillar, selected faction flag planted in target area, continental dust curtain disperses slightly; Failure imagery = objective gray curtain falls, base lights retract, disaster entity silhouettes press closer
+  - Asset Correspondence: Selected faction units, base, areas, and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual win/loss; no game timer advances during playback
+
+## 25. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Players can choose one of 14 factions and configure the start according to G09 (Objectives/Resources/Map/seed/Difficulty), perform RTS mouse/keyboard operations for scouting/box selection/forming/pausing commands (Space tactical pause allows queuing commands without advancing state, AUD02), produce and fight according to each faction's mechanics (all subsections F01–F14), win using counters and cross-faction interactions (X01–X04), and expand available operations through 13 area unlock events (X03).
+- N02 Flow and Interface Capabilities: Title, Faction Selection, Start Configuration Display (G09 frozen items displayed item by item), RTS HUD (Resources/Tech/Diplomacy/Area Control/Objectives), Endgame Settlement (display reason and Restart/Return), Pause (Esc freeze + Space tactical queuing), One-click Restart (reproduce with same seed).
+- N03 Presentation Capabilities: CG01–CG05 videos, all FE04–FE09 event feedback and sound effects (resource income/tech unlock/infection alert/disaster path preview/rule preview timeline/root system expansion), Shattered Continent atmosphere layer.
+- N04 Input Scope: Keyboard and mouse are the complete input method (move/attack/box select/form/pause/cancel, P01 caliber); controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §23 FE06 frozen sound effect list (10 one_shot + 2 ambient loops); no voiceover requirements.
+- N06 Presentation Layer Freedom and Acceptance Boundaries: Unfrozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, not evaluated as missing; this round takes "all rules in this document" as the complete acceptance scope, four representative scenes are for focused playtesting only, not replacing per-faction and 82-unit data acceptance; commercial-grade campaigns, plot, achievements, ladder, replay system, 14×14 faction exhaustive matchup matrix, cross-platform saves, account system, online multiplayer are non-frozen requirements (original convergence list carries this positively, mechanisms are not reduced).
+
+## 26. Mechanism Acceptance Supplement Caliber (zkx ruling, DRAFT_LOCAL)
+
+- L01 Generated Objects and Mapping: All 82 unit/object data rows must be traceable to base models and derived instances via asset_unit_map.json (9 categories bound to A01–A09 reference images + text task base bodies + attachments), instance reuse exports instance mapping; wave scripts, UI icons, route hints, and effects must not be faked as 3D object tasks.
+- L02 Map and Areas: Thirteen areas randomly spliced (R02–R14), seams are high-frequency combat zones; area layout is determined by start seed and map size configuration (G09/P01).
+- L03 Target/Interactive/Scene/UI Objects: Resource points, production ports, area boundaries, diplomacy panels, rule panels referenced in main text G01–G10 and F01–F14 exist by category and are accessible at runtime; quantities and attributes follow the main text tables.
+- L04 Deliverable Caliber: Implementation must deliver layout_manifest.json (instance ID, coordinates, colliders, passability relations, script event table, seed and hash; diff=0 for restart with same seed and version; decorative scene.glb does not replace numerical levels, navigation maps, or colliders) + asset_unit_map.json (AUD11) + implementation_defaults.json (AUD12).
+- AUD10 Complete F01–F14 and all unit tables remain within acceptance scope; four dynamic scenes (rubric frozen) are coupling focuses, do not exempt other sub-rules; each Fxx-A etc. subsection must have runtime probes, economy, vision, unlock, hidden takeover etc. cannot only check entry points.
+- AUD11 asset_unit_map.json maps all 82 unit rows to base models and derived instances; P01 Lurking uses host appearance, C01 has no entity, E03 area effects, do not fabricate meshes; digital unit tables and F01–F14 behaviors must not be merged due to mesh reuse.
+- AUD12 P01 configurations to be declared are centralized in implementation_defaults.json (combat threshold, F07 resources, ecological advancement threshold, negative gain order, F10 response threshold, root segment acceleration merge, win/loss and map size); must be fixed and hash recorded before launch; scene cannot be judged ready if not submitted.
+- AUD13 F11 Life Exchange acts on lurking conversion pause, life consumption, and restoration after device dismantling; must be independent of infection probability test evidence. F07 needs to test observation duration threshold, 120 intelligence decoy cost, attraction results, and aerial base accessibility.
+- Event order, tactical pause, restart recovery, and layout_manifest delivery follow the general standards of §1 S05/S06 and L04 AUD01–AUD04.
+
+## 27. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Stress
+  complexity_profile: {coupling: C3, persistence: P2, recovery: R2, runtime_complexity: B3, hidden_state: H2}
+  dominant_dimensions: [runtime_complexity, coupling]
+  rationale: "L-Stress Precedent (difficulty_design §6.4): 14 sets of heterogeneous resource/production/combat rules + diplomacy/counter/infection/disaster/devour cross-system relationships + multi-timers and unit behavior real-time concurrency + hidden and transformation state superposition; per-faction verification + representative scene dual context; four representative scenes are for focused playtesting only, do not change this document (AUD10); zkx mechanism acceptance supplement caliber (AUD10–13) is for acceptance boundary repair, does not reduce faction and unit tables"
+  downgrade_boundary: "Compressed to ≤4 sets of isomorphic factions and no cross-faction counter/infection/rule rewriting is no longer Stress, downgrade to M"
+  upgrade_boundary: "Already the Stress upper limit of this plan, no further upgrade (prevent commercial-grade bloat)"
+  stress_axes: [Rule Breadth, Real-time Concurrency, Combined States]
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 30 items (text-to-3D 21, image-to-3D 9); object task assets are: h01u_rescue_militia, m01_quadruped, x01_observer, n07_armored_wolf, n02_giantcatcher_fish, n04_swift_flyer, k01_ridge_disaster, h06u_light_air_transport, h07u_engineering_vehicle, g01_titan_biped_base, d01_energy_lord_base, p02_infected_host, p06_mycelium_web_tile, x07_sky_production_platform, b01_swarm_dragonfly_base, e01_world_editor_core, c02_life_exchange_carrier, h03_field_generator_attachment, s01_salvage_infantry_base, t02_root_segment, m03_production_mother_core, b05_city_node, t01_expansion_core, e02_response_node, h11_detector_module, h03u_aa_launcher_attachment, h08u_rail_designator_attachment, d04_lord_hammer_attachment, n08_lure_strain, n09_sedentary_vine. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 24 items; covering actions: move, repair, rescue, death, move, attack, hit, death, move, attack, hit, death, move, attack, hit, death, move, attack, hit, death, move, attack, hit, death.
+- video/audio/mechanic/UI: 5/12/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

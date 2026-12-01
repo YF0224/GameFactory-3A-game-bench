@@ -1,0 +1,286 @@
+# "Seasonal Planting at the Highland Seed Station" | Seasonal Farming Mechanism Input Specification
+
+```yaml
+case_id: G042
+base_case_id: G042
+title: Seasonal Planting at the Highland Seed Station
+category: Simulation / Management
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1042
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Seasonal Planting at the Highland Seed Station"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed yyy feedback — P0 three frozen items: ① End-of-season income definition = "End-of-season Net Profit" = Cumulative Sales Revenue (including orders ×1.5 premium) − Order Penalties − Total Seed Expenditure, win threshold 500 with attached ordinary strategy witness examples 544; ② Public weather sequence = 10-day sequence frozen by seed and daily events exportable (Days 1/2/4/6/7/9/10 Sunny, Days 3/5/8 Rainy); ③ Same simulation step priority frozen = Date/Weather → Growth Progression → Order Deadline → Player Actions, and four stages include seed state; additionally supplemented world setting, fixed camera, event feedback table, frozen sound effect list, cutscene videos and reference image binding); Running Engine: **Three.js (WebGL)** — Reason for selection: Grid farmland, schedule, orders and status UI are main implementation objects, suitable for lightweight Web delivery; **Startup Entry Frozen: Three.js built as self-contained static Web page, running on local static server on desktop Chrome/Edge latest stable version, canvas 1920×1080, minimum usable 1280×720**; Camera: Fixed 45° top-down oblique view (single screen 12-grid ridge farming area + seed station counter, non-rotatable/non-zoomable); Input: Mouse click (keyboard Tab as panel shortcut assistance); Build Startup: Three.js project built as static Web page (Vite/ESBuild bundling or single-file HTML) then run according to above entry.
+- Originality Boundary: All names, crops, scenes, copy and art in this work must be original, not using any commercial work's names, characters or designs.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Season Instance > Generator Free Supplement; unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: Single-season (10 days) farming management slice. Not annual rotation, NPC socializing, or farm expansion.
+- S02 Core Loop in One Sentence: Sow → Water/Care → Growth Advancement (Weather Impact) → Harvest → Sell/Deliver Orders → End-of-Season Net Profit Target.
+- S03 Flow: Main Menu → Season Start (Day 1) → Daily Farming (Sowing/Watering/Harvesting/Delivery/Sales) → Day Advancement → Day 10 End → End-of-Season Settlement.
+- S04 Minimum Complete Flow: Seed station counter, farmland operations, order panel, sales entry, end-of-season settlement, and restart new season must all exist with real entry points.
+- S05 Failure Recovery Entry: End of season target not met → Settlement shows failure and allows one-click restart of a new season (full reset); Esc to pause (simulate freeze).
+
+## 2. Complete Core Loop and Stages [S06–S12]
+
+Complete Loop: Main Menu → Season Start → Daily Farming → Day Progression → … (10-day loop) → Day 10 End → End-of-Season Settlement → Restart/Return to Menu; Esc to pause at any farming stage. Six elements for each stage are as follows (referencing corresponding rules in spec §3–§7):
+
+- S06 Main Menu
+  - input: System startup, player clicks "Start New Season"
+  - precondition: program startup complete (C01 can play before the first game start)
+  - state_change: Initialize season state (Funds 200, Day 1, Weather takes first day of sequence, 2 Orders activated, Farmland all empty)
+  - feedback: Main Menu Interface (F10)
+  - next_actions: Click "Start New Season" → S07
+  - outcome: No state side effects
+- S07 Season Start (Day 1 Morning)
+  - input: System entry (after C01 finishes or skips)
+  - precondition: Main menu completed
+  - state_change: Display Day 1 (Date, Weather Sunny), 12 empty fields, seed station counter and order panel
+  - feedback: HUD (I06) and Order Panel
+  - next_actions: Enter S08 Farming Operations
+  - outcome: Season timer (60 simulation seconds/day) starts
+- S08 Daily Farming Stage (60 simulation seconds/day)
+  - input: Player clicks farm grid (plant/water/harvest based on tool context), clicks seed station to buy seeds, clicks order panel to deliver, clicks sell button (I01)
+  - precondition: Current day's weather and order status valid
+  - state_change: Planting deducts seed cost, watering valid for current day, harvesting adds to backpack, delivery settles premium on time, selling adds funds (G03/G04/M01–M04)
+  - feedback: Grid stage icons, rain/watering effects, order and sell feedback (F05), HUD (I06)
+  - next_actions: 60 seconds exhausted → S09; Esc → Pause
+  - outcome: Accumulation of daily operation logs and weather events (G06)
+- S09 Day Progression
+  - input: System (automatic when 60 simulation seconds reached)
+  - precondition: Daily farming stage ended
+  - state_change: Settle according to G05 simulation step priority — ① Date +1, Weather switches to next day in sequence ② Rainy day auto-waters and advances crop growth in all grids ③ Order deadline judgment (penalty 30 for undelivered expired orders and close order) ④ Enter next day's farming operation window
+  - feedback: Day progression banner and weather switch effects (F05)
+  - next_actions: Days 2–10 → S08; After Day 10 progression → S10
+  - outcome: Cross-day farmland/funds/order status retained (V04)
+- S10 End of Season (Day 10 End)
+  - input: System settlement
+  - precondition: Day 10 progression completed
+  - state_change: Settle end-of-season net profit according to G06 definition = Cumulative Sales Revenue (including premium) − Order Penalties − Total Seed Expenditure
+  - feedback: End-of-season reconciliation scrolling entries (F05)
+  - next_actions: Enter S11
+  - outcome: Season data frozen pending judgment
+- S11 End-of-Season Settlement
+  - input: System settlement
+  - precondition: End-of-season reconciliation completed
+  - state_change: Net Profit ≥500 → V01 Victory Settlement; <500 → V02 Defeat Settlement (display revenue composition and order fulfillment)
+  - feedback: C03 settlement video (dual imagery) + End-of-Season Panel (F05/F06)
+  - next_actions: Enter to restart → S06; Return to menu → S06
+  - outcome: Determine and settle according to V01/V02
+- S12 Pause
+  - input: Player presses Esc
+  - precondition: In S07–S10 stage
+  - state_change: Freeze day progression, crop growth and order timing (G07)
+  - feedback: Pause Panel (Continue/Restart/Return to Menu)
+  - next_actions: Esc/Continue → return to original stage; Restart → S06
+  - outcome: After resuming, timer accumulates continuously from the freeze point, no drift
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Day as progression unit (60 simulation seconds per day); Gold coins and item counts as integers; Time as game simulation seconds (frozen on pause).
+- G02 Crop Table (frozen values in this package): Three crops — Fast-growing Leafy Greens (matures in 3 effective watering days, sell price 30, seed 12); Highland Potato (5 effective watering days, sell price 60, seed 24); Cold-resistant Flower (7 effective watering days, sell price 120, seed 48). 12 Farm Grids; Initial Funds 200; Seeds can only be planted on the day of purchase with cost deducted that day (no seed hoarding).
+- G03 Growth Rules (frozen values in this package, P0 fix: four stages include seed state): Stages = Seed State (entered upon planting) → Sprouting → Growing → Mature; Advance one stage per **effective watering day** (Leafy Greens 3 days, Potato 5 days, Flower 7 days to mature); Watering on planting day counts as the 1st effective watering day; Growth stagnates on unwatered days (does not regress); Rainy days automatically count as watering. State transfer oracle: Fast-growing Leafy Greens reach Sprouting → Growing → Mature on the 1st/2nd/3rd effective watering days respectively, does not rot after maturity and can wait for harvest; any deviation is FAIL.
+- G04 Weather and Orders (frozen values in this package, P0 fix: public sequence): Season 10-day weather frozen by seed=1042 and **published daily in table** — Days 1/2/4/6/7/9/10 Sunny, Days 3/5/8 Rainy (total 3 rainy days); Daily weather events exportable. Two limited-time orders — Deliver 4 Fast-growing Leafy Greens before end of Day 3 (price ×1.5 on time), Deliver 2 Highland Potatoes before end of Day 7 (×1.5); Penalty 30 for overdue non-delivery and close order.
+- G05 Simulation Step Priority (frozen values in this package, P0 fix): Day advance when daily 60 simulated seconds are exhausted is settled in fixed order—① Date switch and weather events → ② Rainy days automatically water and advance all crop growth → ③ Order deadline judgment (deliveries on the deadline day are settled first within the daily farming window, expiration is handled only during day advance) → ④ Enter next day's operation window. Player actions within the same simulation step do not affect ①②③ already settled in this step.
+- G06 End-of-Season Income Definition and Victory Judgment (frozen values in this package, P0 fix): **End-of-Season Net Profit = Cumulative Sales Revenue (including order ×1.5 premium) − Order Penalties − Total Seed Expenditure**; End-of-Season Net Profit ≥500 is Victory. Ordinary strategy witness (requires reachability verification, if recalculation shows unreachable, correct rules rather than relax threshold): Day 1 plant 12 Leafy Greens + 4 Potatoes (expenditure 192) and water; Day 2 water; Day 3 rain auto-matures 12 Leafy Greens → Deliver Order 1 (4×45=180) and sell remaining 8 plants (240); Day 4 plant 8 Leafy Greens (96) and water; Day 5 rain (Potatoes mature, Deliver Order 2: 2×90=180, sell 2 Potatoes 120); Day 6 new Leafy Greens mature and sell (240) and plant 4 Leafy Greens (48) water; Day 8 rain (Day 6 planted mature, sell 120) — Cumulative Revenue 880, Penalties 0, Seed Expenditure 336, **End-of-Season Net Profit 544 ≥500**.
+- G07 Pause and Randomness: Esc pauses and freezes day progression, crop growth and order timing; Window loss of focus auto-pauses; Cannot skip days within season; fixed_seed=1042 freezes weather sequence; **Full trace of weather and farming exportable** (date, weather events, planting/watering/stage progression/harvest per grid, order delivery/overdue, individual sales).
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard/Mouse: Click farm grid = Plant/Water/Harvest (based on current tool context: Space+Select Seed = Plant, Watering Can = Water, Sickle = Harvest; toolbar click to switch); Click seed station counter = Buy Seeds; Click Order Panel "Deliver" = Deliver on time; Click Sell Button = Sell mature crops in backpack; Tab = Order and Backpack Panels; Esc = Pause; Settlement Interface Enter = Restart New Season.
+- I02 Input Semantic Boundary: Insufficient funds makes planting invalid; Clicking harvest on non-mature crops is invalid; Watering empty fields is valid (invalid consumption? — Watering empty fields is invalid and produces no state change); Farm clicks do not register when panels are open; Input invalid during pause.
+- I03 Input Priority: Pause and settlement states block all gameplay inputs; Gameplay keys do not register when panels are open; Multiple inputs in the same frame are settled in the order declared by mechanisms in §6.
+- I04 Focus and Click-Through Rules: Clicking canvas captures input focus; Panel layer blocks click-through; Window loses focus automatically pauses (G07).
+- I05 No controller requirement; Touch is a presentation layer extension, not included in acceptance denominator.
+- I06 UI States That Must Be Displayed: Date (x/10), Current Weather, Funds, Inventory (item count by crop category), Order Status (quantity/deadline/completion mark), Crop Stage Icon per Grid (Seed/Sprout/Growing/Mature), Cumulative Sales Income and Seed Expenses for the Season, Cumulative Order Penalties.
+
+## 5. Scene and Content List [L01–L04]
+
+- L01 Generated Objects: Three crops (each with four distinguishable stage appearances: Seed State/Sprouting/Growing/Mature), 1 Seed Station Counter, Watering Can/Sickle Tool Set, 1 Irrigation Trough (source for manual watering), 1 Prayer Flag Line (W02/W06 atmosphere), Harvest Basket Group (delivery and sell containers), Order Panel, Highland Farmland Scene; Decorations are non-frozen requirements.
+- L02 Scene (frozen layout): Single-screen highland farmland (12-grid ridge farming area 4×3 arrangement + seed station counter bottom right); Weather and lighting switch with daily events (rain effects on rainy days); Crop stage icons float above grids.
+- L03 Target/Interactive/Scene/UI Objects: The interface elements (menus/HUD/order panel/settlement panel) and interactables (12-grid hitboxes, seed station counter, deliver button, sell button) referenced in this spec §3–§7 exist by category and are accessible at runtime; growth progression is driven by the engine's day-advance timer, and decorative crop models must not replace the stage state machine; quantities and attributes are subject to the corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Growth Stages (Core Mechanic)
+  - input: Daily watering (player) or automatic watering on rainy days (system)
+  - precondition: A crop is present in the grid and has not yet advanced for the day (at most one stage advance per grid per day)
+  - state_change: Advance according to the four stages of G03 (including seed state); stagnate without regression on water-deficit days; remain harvestable after maturity
+  - output: Change the crop stage in the grid according to G03
+  - observable: Crop stage event (grid number, date, watering flag, new stage)
+  - invalid_case: Watering an empty plot is ineffective; repeated watering on the same day does not trigger repeated advancement; growth freezes during pause/settlement
+  - recovery: After watering on a stagnation day, advancement resumes on the next valid day with no regression penalty
+- M02 Weather
+  - input: System schedules based on seed (G04 published sequence)
+  - precondition: Day advance phase (S09 ①)
+  - state_change: Rainy day → entire field automatically considered watered and growth advances; Sunny day → manual watering required
+  - output: Settle growth according to G03/G05
+  - observable: Daily weather event (date, sunny/rainy, automatic watering scope)
+  - invalid_case: Weather does not alter crop parameters (only determines automatic watering); deviation of trace from the published sequence results in FAIL
+  - recovery: No rollback; continue with the sequence on the next day
+- M03 Time-Limited Orders
+  - input: Click deliver on the order panel (player)
+  - precondition: Corresponding crops are in the inventory and within the time limit (or already expired)
+  - state_change: On-time delivery → settle payment at selling price ×1.5 and close the order; Overdue → penalize 30 and close (G04)
+  - output: Record accounts according to G04
+  - observable: Order status event (delivered/overdue/fine, including date and quantity)
+  - invalid_case: Delivery is invalid if quantity is insufficient; delivery is impossible after expiration; order timing freezes during pause
+  - recovery: Overdue fines are included in the end-of-season net profit calculation and cannot be remedied (reset upon restarting the next season)
+- M04 Selling and End-of-Season Goals
+  - input: Click sell (player) / End-of-season settlement (system)
+  - precondition: Mature crops in inventory (for selling); Day 10 day-advance completed (for settlement)
+  - state_change: Selling adds funds at G02 selling price; End-of-season settles net profit according to G06 criteria and checks if ≥500
+  - output: Record accounts and determine outcome according to G06
+  - observable: Sales ledger and end-of-season reconciliation panel (income/fines/seed expenditure details, tolerance 0)
+  - invalid_case: Negative funds are unreachable (income settlement precedes expenditure determination); selling with an empty inventory is invalid
+  - recovery: One-click restart at end-of-season fully resets for a new season (V03)
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Net profit at end of day 10 ≥500 → Settlement judges victory (displays income composition, orders completed, seed expenses, and net profit).
+- V02 Failure Condition: Net profit at end of season <500 → Settlement shows failure (no mid-game hard failure; crops do not rot).
+- V03 Recovery Semantics: One-click restart of a new season at end of season—Farmland, weather sequence, orders, funds (reset to initial 200), and inventory are all reset (seed reproduction).
+- V04 persistent_state: No cross-session persistence; farmland/orders/funds/inventory states are retained across days within a session (P1) and cleared upon restart.
+- V04 Soft-lock and Unreachable State Handling: No permanent soft-locks—≥500 is reachable via normal strategies (G06 witness example 544, requires reachability verification); failure paths are reachable; restarting from the settlement screen is the final recovery path.
+- V05 persistent_state Lifecycle: Current action-level state is settled immediately; current session-level state (farmland/orders/funds/inventory) is retained within the session and cleared upon restart; no cross-session state (S tier: full clear upon restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Original highland world "Cloud Ridge Highlands"—mountain villagers have bred seeds on steep slope terraces for generations, and the Highland Seed Station preserves the spark of cold-resistant crops; the harvest of one rainy season determines the coming year for the entire mountain hollow.
+- W02 Scene Location: Mid-mountain Seed Station of Cloud Ridge Highlands—12-grid ridge-terraced fields, wooden seed station counter, distant mountains, sea of clouds, and prayer flags; rain clouds pass over daily during the rainy season.
+- W03 Player Identity and Current Task Motivation: The player is a young breeder at the seed station, taking over a season's experimental field left by their master—achieving a net profit of over 500 within 10 highland days to prove the experimental field is worth keeping.
+- W04 Cost of Failure and Ending Expression: Insufficient net profit = the experimental field's wooden sign is removed, ridges return to wild grass (C03 failure imagery); Goal met = seed station sign lights up, new seeds stored, clouds clear (C03 victory imagery).
+- W05 Narrative Source: Three crops (fast-growing leafy greens/highland potatoes/cold-resistant flowers) = breeding achievements of three generations in the mountain hollow; Seed Station = wooden shack planted by the master; Orders = reservations from the valley market and pharmacy. All original, no commercial work names used.
+- W06 Visual Style and Color/Material: Cool highland farming style; Primary colors = Cloud Ridge Cyan #4A7C6F, Ridge Brown #7A6248, Sprout Green #7FB069, Prayer Flag Red #C25B4A; Materials include wet brown ridge soil, wooden frames, coarse cloth bags, and cold-resistant petals.
+- W07 Environmental Atmosphere and Sound Language: Highland wind and distant bird calls as base; Sound effect language = sowing, watering, rainfall, harvesting, coins, order alerts, day advance (F06 freeze list); Mixing priority: Order expiration alert > Harvest/Coins > Watering/Rainfall > Wind environment.
+- W08 Storytelling Method: C01 Season start explains experimental field and goals → Weather shifts and growth stage expressions carry the farming rhythm during the process → C03 Settlement concludes with dual imagery; Narrative serves only as packaging and does not alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Fixed 45° top-down oblique view, single screen covering the 12-grid ridge area + seed station counter; camera cannot rotate or zoom; at 1920×1080, stage icons above grids do not overlap each other, and readability is maintained at 1280×720 (I06).
+- F02 Key Operation Camera Changes: No camera movement required (fixed position); operated grid highlights for 0.4 seconds.
+- F03 Input and Latency: See I06 latency criteria (click-to-grid feedback ≤100ms, desktop P95); frame stalls do not change timing criteria.
+- F04 Persistent Environmental Effects: Drifting highland cloud sea, swaying prayer flags, smoke from the seed station, switching between sunny light spots/rainy eave drips; all are purely presentational layer.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Sowing | Soil-lifting animation within the grid + seed icon emerging | seed_plant | Animation convergence |
+| Watering | Water ripple in grid + soil darkens | water_splash | Ripple ends |
+| Rainy Day Start | Full-screen rain curtain + eave drips | highland_rain_loop | Rainy day ends |
+| Stage Advance | Stage icon above grid switches with bounce | day_advance (advance gear) | Icon stabilizes |
+| Crop Maturity | Mature icon above grid highlights with gold frame | harvest_ready | Player harvests or day advances |
+| Harvest | Cutting animation + inventory count scrolls | harvest_pickup | Animation concludes |
+| Sell | Coins pop up + funds scroll | coin_chime | Coin animation concludes |
+| On-time Order Delivery | Order card checked + amount settlement scrolls | order_complete | Card stabilizes |
+| Overdue Order Non-delivery | Order card red frame + fine amount scrolls | order_alert | Card closes |
+| Day Advance | "Day N · Sunny/Rainy" banner for 1.5 seconds | day_advance | Banner retracts |
+| End-of-Season Goal Met | C03 Victory Imagery + Settlement Panel | victory_sting | Enter settlement panel |
+| End-of-Season Goal Not Met | C03 Failure Imagery + Settlement Panel | defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (9 one_shots + 2 ambient loops, all frozen requirements): seed_plant, water_splash, harvest_pickup, coin_chime, order_alert, order_complete, day_advance, victory_sting, defeat_sting; Ambient loops: highland_wind_loop (highland wind and bird calls), highland_rain_loop (rainy day rainfall). No voiceover requirements.
+- F07 VFX Information and Occlusion Constraints: Stage icons, order cards, and day advance banners are informational VFX and must be clearly distinguishable; Rain curtains must not occlude the 12-grid stage icons and counter; Non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Synchronization: The sowing sound is synchronized with the soil-tossing frame; the harvesting sound is synchronized with the cutting animation frame; the coin sound is synchronized with the fund scrolling frame; the day-advance sound is synchronized with the banner frame; the order alert sound is synchronized with the red border frame.
+- F09 Screen Shake: No shake requirements for this title (farming fixed camera); Presentational layer is free, no frozen items.
+- F10 Front-end Interface: Title (Start New Season/Settings/Exit) → Farming HUD (all I06 items) → Order Panel (quantity/deadline/deliver button) → Pause Panel (Continue/Restart/Return) → End-of-Season Settlement Panel (income composition/order completion/seed expenditure/net profit and determination; Enter to restart); Key status icons combined with text; Window loss of focus triggers auto-pause.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Season Start Reclamation (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per session, after clicking "Start New Season" from the title for the first time, before the Day 1 farming window
+  - Content and Character/Scene: Morning mist on Cloud Ridge Highlands, breeder walks to the 12-grid empty field, turns over ridge soil, smoke rises from the seed station wooden house, first seed enters the soil
+  - Asset Correspondence: Crops, seed station, scene, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → directly enter Day 1 farming window; Natural completion → enter farming window
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Weather and Growth Stages (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once during day advance on the first rainy day of the session (Day 3) (picture-in-picture, does not interrupt operations), at most once per session
+  - Content and Character/Scene: Clouds pass over, rain curtain falls on terraces, ridge soil absorbs water, sprouts push through soil and joint, stage icons light up sequentially
+  - Asset Correspondence: Crop stages and scene share the same source
+  - Skippable: Esc/Enter to skip → immediately return to farming view; Natural completion → automatically return
+  - State Consistency: Does not interrupt farming operations; game timer progresses normally during playback
+- C03 Harvest and End-of-Season Settlement (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per session, when V01/V02 conditions are met, before the end-of-season settlement panel appears
+  - Content and Character/Scene: Victory Imagery = seed station sign lights up, new seeds stored, clouds clear; Failure Imagery = experimental field wooden sign removed, ridges return to wild grass, twilight settles
+  - Asset Correspondence: Seed station, crops, scene, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Players can complete sowing and watering care (M01/M02), manage on-time delivery of two time-limited orders (M03), harvest and sell crops (M04), and achieve end-of-season net profit ≥500 with normal strategies (V01, G06 witness).
+- N02 Flow and Interface Capabilities: Main menu, season start, daily farming, day advance, end-of-season reconciliation, end-of-season settlement, pause (including auto-pause on loss of focus), and one-click restart all have real entry points.
+- N03 Presentation Capabilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, 11 F06 sound effects.
+- N04 Input Scope: Mouse is the complete input method; Keyboard Tab is for panel assistance; Controller/Touch are presentational layer extensions and do not enter the acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (9 one_shot + 2 ambient loops); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportion of corresponding assets, not the farmland layout (12-grid and counter positions are frozen according to this spec L02); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluation must not add deduction items due to missing references for N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_crop_stage_sheet_sketch.png | Composite image of three crops in four stages | 3D_object image_to_3d |
+| images/ref_seed_station_sketch.png | Seed station counter and tool set | 3D_object image_to_3d |
+| images/ref_scene_highland_farm_sketch.png | Cloud Ridge Highlands farmland scene | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (sowing→care→growth→harvest→selling→end-of-season); growth/weather/orders are all within the farming system, no cross-system causal chains; multi-grid crop parallel advancement (B1); retained across days within session (P1), cleared on restart; end-of-season criteria, public weather sequence, and simulation step priority are determinability fixes, not upgraded"
+  downgrade_boundary: "Removing weather and orders still results in S (simpler)"
+  upgrade_boundary: "If harvest/funds persist across seasons and determine next season's rules, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 8 items (text-to-3D 5, image-to-3D 3); object task assets are: highland_leafy_green_crop, highland_potato_crop, highland_cold_flower_crop, seed_station_counter, highland_soil_tile, rain_water_barrel, prayer_flag_line, harvest_basket. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 1 item; covers action: plant_and_harvest.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

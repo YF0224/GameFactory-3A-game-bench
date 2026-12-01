@@ -1,0 +1,135 @@
+[
+  {
+    "import_id": "G058_pitch_dreams_football.import.3d_scene.G058_scene_001.v1",
+    "game_id": "G058_pitch_dreams_football",
+    "task_id": "G058_scene_001",
+    "asset_kind": "3d_scene",
+    "asset_name": "G058_scene_001",
+    "description": "Top-down stylized 5v5 community football pitch environment with penalty boxes, center circle, sidelines, bench zone and simple surrounding grass, one coherent game-ready 3D scene, no UI, labels or text",
+    "spec_ref": "L02",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project/ProjectSettings/ProjectVersion.txt"
+    },
+    "target": {
+      "asset_name": "G058_scene_001",
+      "layout_constraints": "Small 5v5 pitch; penalty boxes and center circle remain legible from top-down view"
+    },
+    "asset_requirements": {
+      "layout_constraints": "Small 5v5 pitch; penalty boxes and center circle remain legible from top-down view",
+      "output_format": "glb"
+    },
+    "reference_images": [
+      "test_data/eval_data/init_game/G058_pitch_dreams_football/3D_scene/ref_images/ref_pitch_topdown.png"
+    ],
+    "asset_path": "test_data/eval_data/asset/G058_pitch_dreams_football/assets/3d_scene/G058_scene_001",
+    "general_requirement": "test_data/eval_data/init_game/G058_pitch_dreams_football/general_requirement.txt",
+    "import_goal": "Import G058_scene_001 into the specified delivery and connect to actual slots/events, verifying 3d_scene adaptation in the engine."
+  },
+  {
+    "import_id": "G058_pitch_dreams_football.import.cg_video.G058_cg_001.v1",
+    "game_id": "G058_pitch_dreams_football",
+    "task_id": "G058_cg_001",
+    "asset_kind": "cg_video",
+    "asset_name": "Season Opening",
+    "name_zh": "Season Opening",
+    "description": "Top-down view of a small-town community pitch, eleven player silhouettes line up as six rival club flags rise, first whistle blows, bright stylized top-down look, cinematic, original design, no text",
+    "spec_ref": "C01",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project/ProjectSettings/ProjectVersion.txt"
+    },
+    "target": {
+      "asset_name": "Season Opening",
+      "trigger": "First entering the season from the main menu (once per match)"
+    },
+    "asset_requirements": {
+      "cg_type": "Opening",
+      "duration_sec": 10,
+      "resolution": "1280x720",
+      "fps": 24,
+      "trigger": "First entering the season from the main menu (once per match)",
+      "start_condition": "First entering the season from the main menu (once per match)",
+      "end_condition": "natural playback end or skip input",
+      "skippable": true,
+      "skip_behavior": "skip_to_declared_next_state",
+      "next_state": "declared_playable_entry_state"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G058_pitch_dreams_football/assets/cg_video/G058_cg_001",
+    "general_requirement": "test_data/eval_data/init_game/G058_pitch_dreams_football/general_requirement.txt",
+    "import_goal": "Import G058_cg_001 into the specified delivery and connect to actual slots/events, verifying cg_video adaptation in the engine."
+  },
+  {
+    "import_id": "G058_pitch_dreams_football.import.audio.G058_sfx_001.v1",
+    "game_id": "G058_pitch_dreams_football",
+    "task_id": "G058_sfx_001",
+    "asset_kind": "audio",
+    "asset_name": "kickoff_whistle",
+    "description": "Standard football kickoff whistle, clear and dry",
+    "spec_ref": "F06",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project/ProjectSettings/ProjectVersion.txt"
+    },
+    "target": {
+      "asset_name": "kickoff_whistle",
+      "trigger": "G08 Kick-off"
+    },
+    "asset_requirements": {
+      "audio_type": "sound_effect",
+      "sound_category": "one_shot",
+      "duration_sec": 1.0,
+      "loop": false,
+      "trigger": "G08 Kick-off",
+      "stop_condition": "natural_end",
+      "ducking": "none"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G058_pitch_dreams_football/assets/audio/G058_sfx_001",
+    "general_requirement": "test_data/eval_data/init_game/G058_pitch_dreams_football/general_requirement.txt",
+    "import_goal": "Import G058_sfx_001 into the specified delivery and connect to actual slots/events, verifying audio adaptation in the engine."
+  },
+  {
+    "import_id": "G058_pitch_dreams_football.import.motion.G058_pitch_dreams_football_mot_001.v1",
+    "game_id": "G058_pitch_dreams_football",
+    "task_id": "G058_pitch_dreams_football_mot_001",
+    "asset_kind": "motion",
+    "asset_name": "pass_and_shoot",
+    "name_zh": "pass_and_shoot",
+    "description": "Player receives a pass, takes one controlled touch, swings through a shot, and follows through toward the goal.",
+    "spec_ref": "F05,L01",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G058_pitch_dreams_football/project/ProjectSettings/ProjectVersion.txt"
+    },
+    "target": {
+      "source_asset": "football_match",
+      "motion_name": "pass_and_shoot",
+      "action_name": "pass_and_shoot",
+      "related_object_tasks": []
+    },
+    "asset_requirements": {
+      "task_type": "humanoid",
+      "action_name": "pass_and_shoot",
+      "loop": false,
+      "clip_type": "oneshot",
+      "duration_sec": 1.4,
+      "in_place": true,
+      "stationary": true,
+      "root_motion_mode": "in_place_xz",
+      "trigger": "shot_input",
+      "start_condition": "ball is within controllable distance and shot input is pressed",
+      "end_condition": "ball leaves the foot and follow-through ends",
+      "cancel_behavior": "cancel_on_tackle"
+    },
+    "reference_images": [],
+    "asset_path": "test_data/eval_data/asset/G058_pitch_dreams_football/assets/motion/G058_pitch_dreams_football_mot_001",
+    "general_requirement": "test_data/eval_data/init_game/G058_pitch_dreams_football/general_requirement.txt",
+    "import_goal": "Import G058_pitch_dreams_football_mot_001 into the specified delivery and connect to actual slots/events, verifying motion adaptation in the engine."
+  }
+]

@@ -1,0 +1,276 @@
+# "Hidden Infection in a Closed Ecological Station" | Information Hiding Containment Strategy Mechanism Input Specification
+
+```yaml
+case_id: G024
+base_case_id: G024
+title: Hidden Infection in a Closed Ecological Station
+category: Strategy / Base Assault
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1024
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work title: "Hidden Infection in a Closed Ecological Station"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Absorbed zkx review rulings—active infection definition and isolation non-cure semantics (AUD10), transmission same-tick snapshot and deduplication rules (AUD11), detection as timestamped snapshot, player-layer information boundaries (AUD12), disposal 3 discrete clicks and resource boundaries (AUD13), 300-second deadline unified settlement; Added world setting, camera input, performance feedback, cutscene videos, and positive scope list); Running engine: **Godot 4.x (Windows Desktop Build)**—Reason for choice: Member patrol and transmission ticks for single-layer closed stations delivered as browser instant-play, state machine and card UI overhead controllable; Camera: Management view with pan and zoom; Input: Keyboard/Mouse (select member/command buttons); Build launch: Open project in Godot 4.x and build Windows desktop package, run on Windows desktop or local headless launch.
+- Originality boundary: Public domain mechanisms of information hiding containment strategies are reusable; All names, members, scenes, copy, and art in this work are original, using no names, characters, or designs from any commercial works.
+- Rule priority: This document's global values and rules > Mechanism chapters > Ecological station instances > Generator free supplements; Unspecified values may serve as explicitly marked configuration defaults, must not be disguised as established requirements of this text.
+- This document is for game generation models, aiming to output a playable hidden infection containment game; Existence of the document does not equal completed gameplay, static pages or demo videos cannot alone prove playability. fixed_seed=1024 freezes initial latent carriers and patrol routes.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-match information-hiding containment strategy, single-player single-match, closed eco-station with 20 members. Capabilities included in this test case: Latent invisible information gap, paid detection snapshots, quarantine is not cure, same-tick snapshot propagation and deduplication, converted entity disposal requires 3 hits, active infection metric, 300-second deadline unified settlement, opening/propagation/settlement videos, alarm haptic performance layer.
+- S02 Core loop one-liner: Observe visible symptoms → Pay for detection evidence → Quarantine/Dispose → Propagation and conversion advance → 300-second deadline unified settlement.
+- S03 Flow: Title → Start (play C01 before first entry, 2 latent carriers specified by seed) → Early Zero Week → Spread Detection Phase (symptoms appear, first propagation event plays propagation video per §10 C02) → Cleanup Finale Phase → 300-second deadline unified settlement (play C03 before panel) → Restart or Return.
+- S04 Minimum complete flow: Member panel, detection command, quarantine command, disposal command, resource display, 300-second win/loss settlement, and restart must all exist with real entry points.
+- S05 Failure recovery entry: One-click restart on failure judgment (seed reproduces full reset); No in-session saves; Esc pauses, Space for tactical pause queue.
+- S06 In-session coupling edge overview: E01 Infection System→Visibility System (latent shows as healthy on player layer); E02 Detection System→Isolation System (detection results determine isolation targets); See §6 M01/M02.
+
+## 2. Complete Core Loop and Phases [S07–S12]
+
+- S07 Launch and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; play opening video per §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Start"
+  - outcome: No cross-match state written
+- S08 Early Zero Week
+  - input: Select member, D=Detect, Q=Isolate (Trigger: Player); Patrol AI and timer progression (Trigger: System)
+  - precondition: In playing state and not paused/settling
+  - state_change: Settle each time step per §6 M01–M04; Member status, resources, isolation zone, active count update in real-time
+  - feedback: Per §9 F05 (detection cone, infection marker, isolation barrier, alarm pulse)
+  - next_actions: Latency expires to symptoms or detected → "Spread Detection Phase"
+  - outcome: Player layer and true layer dual-track logs continuously recorded
+- S09 Spread Detection Phase
+  - input: Same as S08; Dispose transformed entity = Select then click dispose button 3 times (Trigger: Player)
+  - precondition: Existence of symptomatic members or latency expiration events
+  - state_change: Symptoms visible, transformation countdown starts; Play transmission video per §10 C02 for first successful transmission infection per session
+  - feedback: Per §9 F05 (infection_marker, transformation alarm, isolation confirmation)
+  - next_actions: Effective containment → "Cleanup Finale Phase"; Active infections >8 → Judgment failure settlement
+  - outcome: Isolated members stop timing/transmission/patrol (AUD10)
+- S10 Cleanup Finale Phase
+  - input: Same as S08 (Trigger: Player/System)
+  - precondition: Active or isolated members still exist in the station
+  - state_change: Isolation and disposal continue; Active count approaches zero
+  - feedback: Isolation confirmation and disposal completion effects
+  - next_actions: Continue until 300 seconds → "Deadline Unified Settlement"
+  - outcome: Early zeroing does not end the game (settlement only at 300 seconds)
+- S11 300-Second Deadline Unified Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: Reach 300 seconds (or prior active >8 judgment failure)
+  - state_change: **Unified Settlement**—Zero active infections in station at deadline (Active = Unisolated latent + Unisolated symptomatic + Undisposed transformed entities, AUD10) → Victory; Active infections still exist at deadline or prior active >8 → Failure; Settlement triggers only once and locks gameplay
+  - feedback: Settlement panel displays active/isolated/transformed entity counts, detection costs, reasons
+  - next_actions: Restart or return to title
+  - outcome: No cross-match state written
+- S12 Pause
+  - input: Esc (Trigger: Player); Window loss of focus auto-triggers (Trigger: System)
+  - precondition: In gameplay state
+  - state_change: Pause overlay opens, infection timing/patrol/transmission ticks all freeze; Space tactical pause allows queuing commands but does not advance state (AUD02); Disposal buttons disabled during Esc pause (AUD13)
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Continue → Return to gameplay
+  - outcome: State is consistent field-by-field after resumption
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Members/resources/counts are integers; Distance in meters; Time in game simulation seconds (pause freezes).
+- G02 Members and State Machine (Frozen values in this package): Ecological station members **20** (AI patrol); State machine Healthy→Latent (**Invisible**)→Symptomatic (Visible)→Transformed Entity; Initial latent **2** specified by seed=1024.
+- G03 Infection Timeline (Frozen values in this package + AUD11): Latency period **90 seconds** → Expires to symptoms; Symptomatic for **60 seconds** without isolation → Transforms into hostile entity (Security disposal 3 knockdowns, AUD13). Transmission tick: Global **t=30,60,90…** simulation seconds; **Take state snapshot at start of each tick**—Select **nearest healthy member within 3 meters** for each unisolated latent/symptomatic member; Break ties by member ID; **Multiple sources targeting same target infect only once**; **Newly latent this tick cannot transmit**; **Phase expiration converts first then takes transmission snapshot** (avoid cascade chaining).
+- G04 Detection and Isolation (frozen values in this package + AUD12/13): A single detection of 1 member costs **5 resources** (reveals their true status, with a timestamped snapshot); site-wide universal screening = 20×5＝100; initial resources **120**; if resources are less than 5, detection is rejected, but exactly 5 resources can be deducted to 0; isolation is free, but the isolation zone capacity is **6**; when the isolation zone is full at 6, further isolation requests are rejected without changing resources or status (AUD10); repeated isolation of already isolated members has no effect.
+- G05 Judgment Criteria (zkx adjudication frozen, AUD10): **Active Infection = Unisolated Latent + Unisolated Symptomatic + Untreated Converted Entities** (isolated individuals are not counted as active but retain the disease tag); Isolation = stops the member's latent/conversion timer, transmission, and patrolling (isolation is not a cure); round time **300 seconds**; **Active Infection >8 results in immediate loss**; **Unified settlement at 300 seconds cutoff**—victory is judged only if active infections are zero at the deadline; clearing infections early does not end the game.
+- G06 Dual-Track Export and Oracle (frozen values in this package + AUD11/12): Exports two sets of logs to the evaluator simultaneously: "Internal True State" and "Player-Visible State"; **Detection is a one-time true state snapshot with a timestamp—latent individuals who have not been detected and are not symptomatic still appear healthy on the player layer; detected information retains the detection moment and does not automatically broadcast subsequent hidden changes**; the player layer updates only upon symptom onset, public disposal, or re-detection; the evaluator's truth file must not be connected to the game HUD. Transmission oracle examples—Latent individual P and healthy member A are 2 meters apart; after a 30-second transmission tick, A's state necessarily changes from Healthy → Latent, and A still displays "Healthy" on the visible layer; within the same tick, if two source members target A simultaneously, A is infected only once. Esc pause freezes infection timing, patrolling, and transmission ticks.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: Click member = Select; D = Detect (costs 5 resources); Q = Isolate (move to isolation zone); Dispose of Converted Entity = First select the converted entity, then click the Security Disposal button **3 times** (each discrete click adds +1 only; selection clicks do not count as disposal, AUD13); Space = Tactical Pause Queue; Esc = Pause; Enter on Settlement Screen = Restart.
+- I02 Input Semantic Boundaries: Detection is invalid and has no side effects when resources are less than 5; Isolation is invalid when the isolation zone is full at 6 (resources and state remain unchanged); Re-isolating already isolated members is invalid; Disposal button is invalid when no converted entity is selected; Inputs are invalid during pause/settlement; Disposal is disabled during Esc pause.
+- I03 Keyboard and mouse are the complete input methods; the member panel must distinguish between "Visible State" and "Detected State" markers (I06).
+- I04 Input Priority: Pause and settlement states block all gameplay input; Multiple inputs in the same frame are settled in the order declared by each mechanism in §6 (AUD01).
+- I05 Focus and Blur: Click canvas to capture input focus; Panel layer blocks click-through; Window blur auto-pauses.
+- I06 UI must display status: Member visible status (Healthy/Symptomatic/Converted), detected marker and detection time, resources (0–120), quarantine zone occupancy (0–6), active infection count (true metric for evaluation export only; HUD displays player-layer metric), match time (300 seconds), disposal progress (0–3).
+- I07 Input Latency Target: Click to visual feedback ≤150 milliseconds (WebGL standard, P95, ≥30 samples/category).
+
+## 5. Eco-Station and Content List [L01–L04]
+
+- L01 Generated Objects: 20 Eco-Station Members (same model AI patrolling, refer to A01 reference image); Isolation Pods (Isolation Zone, capacity 6, refer to A02 reference image); Pathogen Scanner (detection equipment); Converted Entities (hostile form, model after member conversion); Station Alarm Light Columns (carrier for alarm_pulse); Disposal Projector Device (carrier for security disposal VFX).
+- L02 Scene (Code Block Freeze Standard):
+
+```text
+Single-layer enclosed eco-station: Section corridors + Public area
+Member patrol routes and initial latent individuals are frozen by seed=1024 (initially 2 latent individuals)
+Transmission radius 3m (same-tick snapshot); Latent period 90 seconds, Symptomatic Conversion Window 60 seconds
+Isolation zone capacity 6; Initial resources 120, Detection 5/time; Round time 300 seconds
+```
+
+- L03 Target Objects/Interactive Objects/Scene/UI Objects: Interface elements referenced in §3–§9 (Member Panel/Detection/Isolation/Disposal/Resources HUD/Settlement Panel) and interactive objects (Members, Scanners, Isolation Pods, Converted Entities, Alarm Lights) exist by category and are accessible at runtime; quantities and attributes are subject to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles, color schemes, particle parameters, and sound tones without specified values are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Deliver layout_manifest.json per zkx ruling (instance IDs, coordinates, colliders, passability relations, script event tables, seed and hash; diff=0 for restarts with same version and seed; decorative scene.glb does not replace numerical levels, navigation maps, or colliders).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Separation of Infection Latency and Visibility (Core Mechanism)
+  - input: seed initial + 30-second transmission tick (triggered by: System)
+  - precondition: In play state (not paused)
+  - state_change: Healthy → Latent (invisible on player layer) → Symptomatic (visible) → Converted Entity; each tick propagates via same-tick snapshot per AUD11 (each source selects the nearest healthy individual within 3 meters, ties broken by ID, multiple sources targeting one target infect only once, new infections this tick do not propagate further, expiration converts first then takes snapshot)
+  - observable: Dual-track logs (True State Layer + Player Visible Layer); Transmission events (including Member ID and distance); Conversion events (including countdown)
+  - invalid_case: Isolated members do not participate in transmission or conversion; state changes occurring after the snapshot do not affect this tick's judgment
+  - recovery: No failure state; loss of control follows V02
+- M02 Detection Snapshot and Information Boundary (Core Mechanism)
+  - input: D Detection Command (triggered by: Player)
+  - precondition: Resources ≥5
+  - state_change: Consume 5 resources (supports deducting exactly 5 down to 0) → Record a **timestamped one-time true state snapshot** for that member, panel marker updates to that moment; latent individuals who are undetected and asymptomatic still appear healthy on the player layer; detected information does not automatically broadcast subsequent hidden changes (updates only upon symptom onset, public disposal, or re-detection)
+  - observable: Detection event (Member ID, resources before/after, revealed result, timestamp); Player layer update event
+  - invalid_case: Rejected with no side effects if resources are less than 5; Evaluator truth file must not be connected to game HUD
+  - recovery: No failure state
+- M03 Isolation and Conversion (Core Mechanism)
+  - input: Q Isolation / Symptomatic 60-second expiration (triggered by: Player/System)
+  - precondition: Isolation requires isolation zone occupancy <6
+  - state_change: Isolated individuals are removed from patrolling, stopping their latent/conversion timers and transmission; **retain disease tag** (isolation is not a cure) and **are not counted in active infections** (AUD10); requests are rejected when isolation is full at 6 without changing resources or state; unisolated symptomatic individuals convert into hostile entities upon expiration
+  - observable: Isolation event (including isolation zone occupancy), Isolation rejection event, Conversion event (including countdown)
+  - invalid_case: Invalid and no side effects for repeated operations when isolation zone is full or member is already isolated
+  - recovery: No failure state
+- M04 Disposal and Cutoff Settlement (Core Mechanism)
+  - input: Select converted entity then click disposal button 3 times; 300-second endgame (triggered by: Player/System)
+  - precondition: Disposal requires selecting a converted entity first; Settlement requires reaching 300 seconds or active infections >8
+  - state_change: **Each discrete click adds +1 to disposal progress** (selection clicks do not count); converted entity collapses (disposed) after 3 clicks; Active Infection >8 → Immediate Loss; **Unified settlement at 300 seconds cutoff**—Victory if zero active infections (unisolated latent + unisolated symptomatic + untreated converted entities all equal 0) at deadline, otherwise Loss; clearing infections early does not end the game; settlement triggers only once and locks gameplay
+  - observable: Disposal progress event (0–3), Endgame judgment event (including active/isolation/converted entity counts)
+  - invalid_case: Disposal clicks are invalid if no converted entity is selected; Disposal is disabled during Esc pause, Space tactical pause only queues (AUD13)
+  - recovery: Restart from settlement screen is the final recourse
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Infection System → to_system=Visibility System; changed_state=Latent members display as healthy on the player layer (information asymmetry), forcing paid detection decisions; Verification method=Dual-track log comparison (True Layer Latent vs. Visible Layer Healthy, ≥3 samples).
+- E02 from_system=Detection System → to_system=Isolation System; changed_state=Timestamped detection results determine isolation targets and transmission blocking; Verification method=Comparison of state_before/after in transmission logs for Post-Detection Isolation vs. Undetected Neglect.
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: **Zero active infections in the station at the 300-second unified settlement** (unisolated latent, unisolated symptomatic, and undisposed converted entities are all 0; isolated individuals do not count as active but retain disease tags) → Victory settlement (displays detection cost and isolation count); clearing early does not directly end the game.
+- V02 Failure Condition: Active infections in-game **>8 triggers immediate failure**; active infections remaining at 300 seconds → Failure settlement (notes active count); settlement triggers only once.
+- V03 Recovery Semantics: One-click restart upon failure; member states, resources, and isolation areas are fully reset according to seed; no in-game saves.
+- V04 persistent_state: None (full clear on restart; true state/resources/isolation zone retained only within the round).
+- V05 persistent_state lifecycle: Action-level instant settlement; session-level state retained within session, cleared on restart; no cross-session retention.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—detection/isolation/disposal paths are always available; isolation and disposal remain possible even when resources are exhausted (isolation is free); 300-second cap provides a clear endgame; Restart on the settlement screen is the final recovery path; missing recovery entry points must not be interpreted as normal failure.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The First Red Light of the Eco-Station — An unknown latent infection appears at the relay eco-station of the Deep Space Cultivation Plan, with only one duty cycle available for the disposal window.
+- W02 Scene Location: Single-layer enclosed eco-station (corridor sections + public cultivation area), members move along fixed patrol routes, with the isolation pod located at one end of the station.
+- W03 Player Identity and Current Task Motivation: The player is an Eco-Station Disposal Officer; motivation is to complete detection, isolation, and converted entity disposal before infection spreads, reducing active infections in the station to zero and maintaining it until the 300-second shift ends.
+- W04 Failure Cost and Ending Expression: Success = Station green lights restore, cultivation pods relight (C03 Victory Imagery); Failure = Red lights fully on, station enters meltdown lockdown (C03 Failure Imagery); Isolation and disposal are medical procedures, not punitive performances.
+- W05 Narrative Source: Scanner = Handheld Pathogen Scanner; Isolation Pod = Negative Pressure Quarantine Pod; Converted Entity = Infection Disorder Form; Alarm Light Column = Station Emergency Indicator; Resources = Detection Reagent Reserve. All original, no gore or self-harm performance.
+- W06 Visual Style and Color/Material: Cold white laboratory style + bioluminescent accents; Main colors = Cold White #EAF2F8, Cultivation Green #7FBF6A, Quarantine Yellow #E8C559, Alarm Red #C0392B, Detection Cyan #7FD8E8; Materials include composite paneling, glass quarantine covers, and soft-light indicators.
+- W07 Environmental Atmosphere and Sound Language: Ventilation hum and cultivation pump rhythm as base; sound effect language is "Detection Scan + Positive Marker + Isolation Barrier + Disposal Pulse + Alarm", all sound effects delivered per §9 F06 frozen list; Mixing priority: Active >8 and Conversion Alarm ＞ Isolation/Disposal Feedback ＞ Detection ＞ Environmental Hum.
+- W08 Storytelling Method: Opening Video (C01) explains red lights and shift objectives → Transmission Video (C02) carries the narrative of infection spread → Settlement Video (C03) concludes; narrative prompts do not block controls or change values; **narrative prompts do not leak any undetected latent information**.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Management perspective allows panning and zooming; focuses on member cards and isolation zone during detection/isolation without changing simulation time (FEEL01); Camera reset occurs only during explicit scene cuts/resets, not leaking hidden states.
+- F02 Key Operation Camera Changes: Slight push-in 0.03s upon positive detection; slight shake 0.08s upon conversion alarm; provides "Camera Shake On/Off" and "Reduce Motion Effects" settings (disabling does not affect judgment or values).
+- F03 Input and Latency: See I07 (≤150ms WebGL P95); frame stalls do not change timing metrics.
+- F04 Persistent Environmental Effects: Ventilation airflow, cultivation pod plant breathing, indicator light inspection, isolation pod soft light. Purely presentational, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Detection Scan (scan_cone) | Scan cone sweep + progress ring | Detection scan sound | Completes in 1 second |
+| Positive detected (infection_marker) | Red label on member card + marker appears | Positive alert sound | Marker remains visible |
+| Isolation Confirmation (isolation_barrier) | Barrier light wall rises + member moves in | Isolation confirmation sound | Barrier stabilizes |
+| Isolation Rejection (zone full) | Isolation zone red frame flashes | Rejection short sound | Ends in 0.3s |
+| Symptom Onset | Member glows + patrolling slows | None (carried by card) | Conversion window starts |
+| Conversion Alarm (alarm_pulse) | Alarm light column pulses + edge warning | Conversion alarm sound | Converted entity generated |
+| Disposal Click (disposal) | Disposal projection beam + progress 0–3 | Disposal pulse sound (per click) | Completes in 3 clicks |
+| Disposal Complete (disposal_complete) | Converted entity dissipates + green light | Disposal completion sound | Dissipation ends |
+| Isolation Snapshot Visible | Isolation pod panel displays disease tag | None | Carried by panel |
+| 300-second Unified Settlement | Station-wide light sequence + settlement banner | Victory/Failure sound | Enter settlement |
+
+- F06 Key Sound Effect List (10 one_shot + 1 ambient loop, all frozen requirements): Detection scan sound, Positive alert sound, Isolation confirmation sound, Isolation rejection sound, Disposal pulse sound, Disposal completion sound, Conversion alarm sound, Active limit exceeded alarm sound (>8 results in loss), Victory horn, Failure bass tone; Ambient loop: Eco-station ventilation hum. No voiceover requirements. Vibration events to scheduling log ≤50ms, log contains source_event_id/monotonic time/amplitude/duration_ms/channel/device_available; verify scheduling and disable behavior when no vibration hardware is present, do not claim physical motor vibration occurred.
+- F07 VFX Informative and Occlusion Constraints: Detection cone, positive marker, isolation barrier, alarm pulse, disposal progress are informative VFX, must be clearly discernible; **Latent individuals who are undetected and asymptomatic must not be leaked by any particles/camera/sound effects** (AUD12); particles must not occlude member cards and disposal buttons; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Detection sound and cone sweep same frame; Positive sound and marker same frame; Isolation sound and barrier same frame; Disposal sound and projection beam same frame; Alarm sound and pulse same frame.
+- F09 Screen Shake: Conversion alarm/Loss slight jitter (≤ 1.5% of screen height); Cancel unfinished shakes and effects during Pause/Settlement/Restart; Settings can disable (FEEL04).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Station HUD (all items in I06 + Member List) → Detection/Isolation/Disposal Operation Panel → Settlement Panel (Active/Isolation/Converted Entity Count/Detection Cost/Reason/Restart/Return) → Pause Panel (Continue/Restart/Return/Settings, Space tactical pause queue); Key status icons combined with text; Auto-pause on window focus loss; Narrative beat prompts do not block controls.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 First Red Light (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Once per session, before entering the start from the title screen for the first time
+  - Content and Character Scene: Eco-station interior—inspection indicator lights turn on one by one, a member's red alert light suddenly turns on and then off, camera pans over the detector and isolation pod, stopping at the 300-second mark on the shift clock
+  - Asset Correspondence: Members, detectors, isolation pods share source design with in-game models/textures
+  - Skippable: Enter/Space or Skip button → Directly enter start; Natural completion → Enter start
+  - State Consistency: Hash of initial state is identical after skip or natural completion; no game timing advances during playback
+- C02 Silent Spread (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Upon the first successful transmission infection per round (first Healthy → Latent tick event), once per round
+  - Content and Character Scene: Overhead view of corridor—patrolling members pass each other, an invisible ripple spreads from the latent individual to nearby members, a red line flashes briefly between two cards and disappears, detector red light initially turns on
+  - Asset Correspondence: Members, detectors share source with in-game models
+  - Skippable: Esc/Enter to skip → Continue playing directly (infection state maintained); Natural completion → Continue playing
+  - State Consistency: Simulation time freezes during playback; **video must not label the latent truth value of undetected members**
+- C03 Shift End (Ending, 6 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, after V01 or V02 is established, before settlement panel appears
+  - Content and Character Scene: Victory Imagery = Station-wide green lights restore section by section, isolation pod panels reset to zero, cultivation pods relight; Failure Imagery = Red lights fully on, station meltdown doors drop, shift clock stops at the exceeded mark
+  - Asset Correspondence: Eco-station, isolation pods, alarm light columns share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can select members and pay for detection to gather evidence (M02), isolate symptomatic/latent individuals to block transmission (M03), dispose of converted entities with 3 discrete clicks (M04/AUD13), observe the rhythm of same-tick snapshot propagation and plan (M01), and maintain zero active infections until the 300-second unified settlement (V01).
+- N02 Process and Interface Abilities: Member panel (separation of visible state/detected markers), Detection/Isolation/Disposal entry points, Resource display, 300-second win/loss settlement (distinguishing reasons), Pause (Esc freeze + Space tactical queue), One-click restart.
+- N03 Presentation Abilities: C01–C03 videos, F04–F09 all event feedback and sound effects (detection cone/positive marker/isolation barrier/alarm pulse/disposal projection), enclosed eco-station atmosphere layer.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 frozen sound effect list (10 one_shot tracks + 1 ambient loop); no voiceover required.
+- N06 Presentation Layer Freedom: Unfrozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, not evaluated as missing; Multiplayer, full plot dialogue, conventional production/building, random mutation multi-pathogens, map switching and multi-stations are not in the acceptance denominator for this round (original convergence list scope bears this positively).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → Eco-station member image-to-3D input and T-pose reference.
+- A02 `images/generated_ref_02.png` → Isolation pod image-to-3D input and architectural appearance reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H2}
+  dominant_dimensions: [hidden_state, coupling]
+  rationale: "In-round multi-system coupling: Infection→Visibility (E01), Detection→Isolation (E02) two reproducible A→B edges (C2); Invisible latency + detection snapshot information boundary constitutes multi-layer hidden state driving judgment (H2); 20 members concurrent patrolling and same-tick transmission tick (B2); Universal screening/selective checking multi-strategies and isolation blocking recovery (R2); In-round state retention (P1); AUD10–13 active criteria/snapshot propagation/information boundary/disposal semantics are state and information boundary fixes, do not change M tier"
+  downgrade_boundary: "Downgraded to S if latent period is visible (no information asymmetry)"
+  upgrade_boundary: "Upgraded to L-Regular if infection results or resources persist across rounds and change subsequent round rules"
+  stress_axes: []
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 (text-to-3D 4, image-to-3D 2); object task assets are: eco_station_member, isolation_pod, pathogen_scanner, infected_converted_entity, station_alarm_column, disposal_projector. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 5; covering actions: walk, scan, death, lunge, fall_dissolve.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,294 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.09.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Low satiety halves stamina recovery.",
+    "test_action": "Through normal consumption bring satiety below 20, then stop running to recover stamina with other conditions identical.",
+    "pass_condition": "The recovery rate is half the normal value, and the end-point stamina matches that rate.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 51
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.11.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Resting on a bench advances time and restores state.",
+    "test_action": "With energy not full and stress high enough, rest once normally on a bench.",
+    "pass_condition": "Game time advances 30 minutes, and this active effect gives energy +15, stress −10.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 52
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.12.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Buying one pack of a favorite item gives 5 uses.",
+    "test_action": "With sufficient cash, buy one pack of a favorite item through the shop.",
+    "pass_condition": "Cash is deducted by 120, one pack is added to inventory, and the use count is 5.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 53
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.13.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "A prepaid commission delivery settles only the remaining payment.",
+    "test_action": "Accept a commission that supports prepayment, collect 100 prepaid, then complete the delivery normally.",
+    "pass_condition": "Delivery pays only the remaining reward, the prepayment record is written off, and the final total income equals the agreed reward.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 54
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.14.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Trust reaching 20 unlocks an extra commission.",
+    "test_action": "Through normal relationship events bring the corresponding NPC's trust to 20, then interact.",
+    "pass_condition": "That NPC's pre-announced extra help/commission entry has been unlocked.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 55
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.15.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Returning a borrowed item settles trust only once.",
+    "test_action": "Borrow and return one item normally, then interact with that NPC again.",
+    "pass_condition": "The corresponding NPC's trust increases by 8, and repeated interactions no longer settle this return.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 56
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.17.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Sorting 8 pieces of trash settles the cleanup wage.",
+    "test_action": "Accept the day's cleanup work for free, find and correctly sort 8 pieces of trash, then deliver.",
+    "pass_condition": "The task completes and 300 cash is gained, and that work's reward cannot be claimed again that day.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 57
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.18.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Dismounting the bicycle uses a safe landing point.",
+    "test_action": "After legally borrowing a bike, ride to a wall and dismount.",
+    "pass_condition": "The character lands at a nearby standable position, and neither the bicycle nor the character clips through the wall.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 58
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.20.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Knocking over an item increases attention only once.",
+    "test_action": "Knock over one settleable item through normal movement and wait for this response to end.",
+    "pass_condition": "This time attention increases by only 10.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 59
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.21.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "After leaving witnesses, attention decays per the rules.",
+    "test_action": "With existing attention, move out of all witnesses' sight range, keep no new events, and keep running.",
+    "pass_condition": "After a cumulative 20 seconds without pausing simulation time, attention drops by 2 points per second.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 60
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.26.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "Rent day settles after a normal payment.",
+    "test_action": "Advance normally to 20:00 on day 3 and choose to pay rent with sufficient cash.",
+    "pass_condition": "Cash is deducted by the amount due, arrears return to zero, and settlement is entered.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 61
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G045_daily_street_lightlane.WB.C2.38.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G045_daily_street_lightlane",
+    "repair_goal": "The same task's reward is not paid twice.",
+    "test_action": "Complete one task normally and claim its reward, then interact with the same task again.",
+    "pass_condition": "The same task ID shows only one reward credit.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 62
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G045.GF.0007.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G045_daily_street_lightlane",
+    "category": "camera_view",
+    "repair_goal": "The road material responds to day/night lighting.",
+    "test_action": "Observe one real day/night change from a fixed camera position.",
+    "pass_condition": "The road surface light and dark change with the real day/night lighting.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 69
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G045.GF.0013.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G045_daily_street_lightlane",
+    "category": "ui_guidance",
+    "repair_goal": "The objective prompt updates after breakfast is completed.",
+    "test_action": "Complete the breakfast-related conversation and purchase normally.",
+    "pass_condition": "The HUD objective leaves the initial breakfast instruction and matches the actual next step.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 70
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G045.GF.0021.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G045_daily_street_lightlane",
+    "category": "ui_guidance",
+    "repair_goal": "Highlight the current interaction object.",
+    "test_action": "Change the actually selected target between two interactable objects.",
+    "pass_condition": "The highlight switches with the current real selected object.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 71
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G045.GF.0012.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G045_daily_street_lightlane",
+    "category": "ui_state",
+    "repair_goal": "A low life-state shows a prominent warning.",
+    "test_action": "Bring one life state down to the original rules' low-state range.",
+    "pass_condition": "That state shows a warning distinguishable from ordinary white text.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 72
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G045.GF.0015.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G045_daily_street_lightlane",
+    "category": "ui_state",
+    "repair_goal": "The graphics setting is switchable and actually takes effect.",
+    "test_action": "Open settings and switch one graphics tier to another.",
+    "pass_condition": "The game's actual graphics configuration switches to the chosen tier.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 73
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G045.GF.0050.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G045_daily_street_lightlane",
+    "category": "ui_guidance",
+    "repair_goal": "When a rent deferral is rejected, state that trust is insufficient.",
+    "test_action": "Try to defer rent when other conditions are met but trust is insufficient.",
+    "pass_condition": "The rejection feedback clearly states insufficient trust.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 74
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G045.GF.0052.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G045_daily_street_lightlane",
+    "category": "event_feedback",
+    "repair_goal": "The autosave does not overwrite the trade success prompt.",
+    "test_action": "Complete a purchase that autosaves.",
+    "pass_condition": "The trade completion and amount information can still be read by the player.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 75
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

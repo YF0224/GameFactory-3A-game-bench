@@ -1,0 +1,319 @@
+# "Light Track Traversal in Daily Neighborhoods" | Neighborhood Daily Exploration Mechanism Input Specification
+
+```yaml
+case_id: G045
+base_case_id: G045
+title: Light Track Traversal in Daily Neighborhoods
+category: Simulation / Management
+tier: L-Regular
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1045
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Light Track Traversal in Daily Neighborhoods" (Team test case DAILY_STREET_001 "Daily Neighborhood Exploration", candidate submission name "Light Track Traversal"); Requirement Version: mechanics-v3 (2026-10-11 completeness revision: incorporated yyy feedback — frozen engine route is Unity 2022.3 LTS + URP (original three.js Web recommendation and old open-engine specifications deprecated, delivery scope changed from web/index.html to Unity desktop package); added world setting and creation baseline (§15), performance camera and feedback freeze (§16), cutscene videos VC01–VC04 (§17), reference image binding expansion (§18), and phased acceptance/performance diagnosis (§21); all G/M/W/L/N/E/V/A/Q/X/P/U/S/C freeze rules and K01/K02 cross-phase consequences retained as is, **no long-process or cross-phase state mechanisms deleted**); Runtime Engine: **Unity 2022.3 LTS + URP** — Reason for choice: Third-person character, NPC schedules, bicycles, save/load, and six-area operation loop are most complete in the Unity route; Target Build: Windows/macOS 64-bit desktop package; Reference Resolution 1920×1080 (1280×720 minimum usable); Camera: Third-person follow (M03 frozen distance 3–7 meters); Input: Keyboard and Mouse; Build Launch: Open project in Unity 2022.3, Build desktop executable, then run directly.
+- File Nature and Gameplay Goal: This file is input for a game generation model, requiring the output of a playable third-person 3D neighborhood exploration game; the player plays as an original cat-beastman resident, walking, working, shopping, borrowing bikes, visiting neighbors, exploring, handling troubles, and paying rent in a neighborhood where humans and beastmen live together; the existence of the document does not equal gameplay completion.
+- Organization Statement: This file is faithfully organized from team package `game_lightlane_example/EXPLORATION_street.txt` into G045's game_spec.md, with all rule numbers (G/M/W/L/N/E/V/A/Q/X/P/U/S/C series) and frozen values retained as is; team package `rubric.txt` (19 parent items) and `metrics.json` (full set of atomic assertions) serve as the material baseline for G045 rubric and will be re-verified separately; included `submission/` and `submission_source.zip` are historical candidate submissions, not correct answers; requirements must not be reduced, quantities lowered, or game type changed based on missing capabilities in these submissions (as agreed in the team draft).
+- Originality Boundary: Characters, place names, dialogue, stories, emblems, and materials use original content; do not use names, named characters, original designs, plots, or logos from existing anime or commercial games; this test case only leverages general daily simulation and free exploration mechanisms, and "resembling a certain work" cannot be used as a scoring condition. The four original images in images (A01 Resident / A02 Bicycle / A03 Apartment / A04 Convenience Store) are conceptual sketches, not game screenshots or evidence of implementation; they only constrain the recognizable appearance of bound objects, without requiring replication of backgrounds, annotated text, or pixels, and allow boneless procedural animation.
+- Independent oracle examples (source frozen values, see §4/§5/§8 and T05/T06/T09/T11): Satiety/Energy/Hygiene −4/−3/−2 per game hour; Rice ball 80 cash / Satiety +35, Regular meal 150 / +65; Bench rest 30 game minutes Energy +15 Stress −10; Trust change +10/+8/−12/−15/+5, thresholds 20/40/−20; Attention +10 for knocking over objects, +20 for hitting pedestrians while cycling, −15 for handling, −2/real second after disengagement; Organizing 350 / Delivery 450 / Cleaning 300 / Manuscript delivery 650 / Item finding 200; Three-day gross income example 500 + 350 + 450×3 + 650 = 3550 (requires runtime reachability verification).
+- The complete acceptance scope includes all requirements below. Phased development does not change the complete scope, nor can descriptions, button placeholders, or static animations be treated as gameplay delivery. Specific implementation should first ensure the core loop and recovery paths, then refine presentation. Rule priority: Unified standard C01–C10 > Numbered requirements > Appearance image binding > Example estimates; use public and stable default configurations for unspecified values, do not fabricate frozen values.
+- Unified capability boundary (yyy standard): Do not independently extend complex multiplayer, AI opponents, or other high-coupling gameplay unless explicitly required; world background is only used to unify character, scene, story, and asset hints, and does not separately add "worldview quality" scoring.
+
+## 1. Overall Loop and Goals [G01–G06]
+
+- G01 Type: Third-person 3D neighborhood daily exploration. Free planar movement, observation, interaction, and cycling are allowed; obstacle-dodging runners with only left-right movement cannot replace neighborhood exploration.
+- G02 Initial six area types: Apartment, Convenience Store, Commercial Street, Riverside Park, Back Alley, Rooftop; map approximately 180m×180m. Target content length of about 30–45 minutes is a design goal, not a hard scoring threshold based on individual playtime.
+- G03 Core loop: Wake up and check status → Choose opportunities and routes → Act → Gain cash/favors/consequences → Handle life status → Go home for settlement and sleep → Next day. Players may temporarily not accept tasks and explore freely.
+- G04 Starts on Day 1 at 08:00, with 500 cash and unpaid rent of 3000. Original deadline is Day 3 at 20:00; rent payment is an independent transaction, and holding cash cannot be displayed as paid rent.
+- G05 Day 3 Settlement: If cash is sufficient, it can be paid; if insufficient and landlord trust ≥20, it can be deferred once to Day 4 at 20:00; otherwise, public cleaning work can be used for offset. Game over is not forced upon expiration. All three ending branches can reach phase settlement, and free activity is still available after settlement.
+- G06 Configurable parameters that interface with actual rules must include at least movement speed, time scale, state decay, work remuneration, rent, and attention threshold; the platform version delivers Unity 2022.3 Windows/macOS desktop builds, with tune parameters delivered as in-project configuration assets (ScriptableObject/JSON config, using the same field conventions as tune/tuneSchema). The directory and files themselves do not directly receive the four-dimensional main scores.
+
+## 2. Movement and Interaction [M01–M08]
+
+- M01 WASD moves according to the camera's horizontal orientation; mouse rotates the third-person view. Walking speed 3m/s, running speed 5m/s. Shift to run, stamina recovers 1 real second after stopping running. Space to jump, max height about 0.8m, no infinite jumping.
+- M02 Stamina 0–100, initial 100; running consumes −12 per real second, recovery +18 per real second, clamped to range. Exhaustion switches to walking, without losing basic operational capabilities.
+- M03 Camera distance 3–7m, adjustable sensitivity; shortens distance when encountering walls. Player cannot pass through main building colliders, and the camera cannot remain inside opaque walls for long periods.
+- M04 E for interaction: nearest, valid, distance ≤2m and unobstructed objects; no wall-through dialogue or pickup. Multiple candidates sorted by distance and stable object ID, prompts match actual objects.
+- M05 F to mount/dismount; Tab for inventory; M for map; Esc to pause and release mouse. Space brakes while on bicycle, does not trigger walking jump.
+- M06 Movement stops and simulation clock freezes during dialogue, shop, inventory, map, and pause interfaces; menu input does not penetrate to the world. First entry acquires mouse control via explicit click, closing menus restores it.
+- M07 Use low walls, boxes, and narrow paths to form cat-style shortcuts with collision; climbing is only allowed on declared paths, not unconditional climbing across the entire map. Shortcut discoveries are recorded on the map.
+- M08 Map edges, unopened areas constrained by physical/visual boundaries. Provide 'Return to Safe Point' and 'Straighten Bicycle', no rewards, no clearing of debt or task status.
+
+## 3. Areas and Delivery List [W01–W08]
+
+- W01 Apartment: Player's room, corridor, neighbors' doors, landlord interaction point, public trash area. Player's room is accessible, with entries for resting, bathing, and organizing.
+- W02 Convenience Store: Accessible shelves, cashier counter, parking spaces, providing purchasing, organizing work, and delivery.
+- W03 Commercial Street: Snack stalls, vending machines, bulletin boards, second-hand stalls; provides consumption, commissions, and miscellaneous item recycling entry points.
+- W04 Riverside Park: Paths, bridges, benches, and residents, supporting resting, item finding, sightseeing, and dating quests.
+- W05 Back Alley: Boxes, fences, trash cans, construction obstacles, with narrow passages passable only on foot.
+- W06 Rooftop: Accessible via stairs/legal platforms, providing viewpoints, laundry areas, and exploration discoveries.
+- W07 At least 20 interaction points with real utility, each with a unique object ID; repeated instances can count towards quantity but pure decorations cannot fill the quota. Each area has recognizable appearance and Chinese names.
+- Normal walking from W08 Apartment to the convenience store takes about 30 real seconds; a known shortcut takes about 18 seconds. Verified using a fixed route with the same start and end points, without running: accept 24–36 seconds and 14–22 seconds respectively. Roads are suitable for bicycles; narrow alleys have varying access restrictions.
+
+## 4. Time and Life Status [L01–L08]
+
+- L01 Base rate 1 real second = 1 game minute. New day starts at 08:00; prompt to go home at 24:00, trigger fatigue and send home at 02:00, jumping to 08:00 of the same day (Day N 02:00 → Day N 08:00, no additional +1 day). This event triggers only once per day.
+- L02 Active sleeping uniformly enters the next 08:00; time jumps settle NPC schedules, shop hours, and task deadlines, daily settlement executes only once. Time in dialogue/menus/pause does not count towards simulation and does not cause expiration.
+- L03 Satiety/Energy/Stress/Hygiene range 0–100, initial 70/80/25/60. Satiety −4 per game hour, Energy −3, Hygiene −2; rummaging trash additionally −10 Hygiene; Stress changes based on specific events. Clamped to range.
+- L04 Satiety <20 halves stamina recovery; Energy <20 reduces running speed by −20%; Hygiene <25 causes specified NPCs to refuse accompaniment. Stress >80 shows annoyed expressions and complaints, does not randomly change keys or disable movement. Boundaries 20/25/80 use strict inequalities.
+- L05 Rice ball costs 80 cash, Satiety +35; Regular meal costs 150 cash, Satiety +65. Price/item/status are settled atomically in stages upon purchase or consumption; cannot buy if insufficient money; each item eaten only once.
+- L06 Bench rest advances 30 game minutes, Energy +15, Stress −10; Bathing advances 30 game minutes, Hygiene restores to 100. Handle passive decay according to C03.
+- L07 Sleeping restores Energy to 100, Stress −25, Satiety −15; skipping time periods does not repeatedly deduct passive decay. Hygiene does not automatically recover. No health bar or death system required.
+- L08 Fictional brand 'Shihaowu': 120 cash/pack, 5 uses per pack; each use advances time by 5 game minutes, Stress −8, Hygiene −2, handled according to C03. Optional purchase only; does not increase movement, income, or social success rate; quests do not mandate consumption. Clearly marked in Permitted/Prohibited Zones; violations detected trigger Neighborhood Response.
+
+## 5. Residents and Relationships [N01–N08]
+
+- N01 Six original key NPCs with stable IDs: N01 Housework-savvy Neighbor, N02 Curious Neighbor, N03 Walking Partner, N04 Illustrator, N05 Landlord, N06 Clerk. Use only functional identities and original dialogue, no requirements for relatives/backgrounds of existing characters.
+- N02 Each key NPC has independent trust −100 to 100, initial 0. States include acting on schedule, noticing player, dialogue/response, returning to activity.
+- N03 Each NPC has at least two observable schedule locations, published appearance times; displays common appearance times and last known location upon leaving. Task NPCs must not be permanently unreachable. Times and coordinates are implementation configurations, different NPCs need not be identical.
+- N04 Completing agreement +10, returning borrowed item +8, missing appointment −12, discovered damaging item −15, completing apology/compensation +5. One event settled once, no infinite farming.
+- N05 Trust ≥20 unlocks one extra help/commission; ≥40 allows one clear favor; ≤−20 pauses borrowing or accompaniment. Basic shopping and main line remedies always remain. Each NPC must publish their specific helps and limits, no temporary fabrication of random effects.
+- N06 Dialogue provides at least three consequence-bearing handling categories: normal completion, bargaining/prepayment, extension/refusal. At least one quest supports different completion methods. Changing options must change actual cash, debt, deadline, relationship, or quest status.
+- N07 Prepayment of 100 is recorded as debt/prepayment; upon delivery, only the remaining remuneration is paid, abandonment records as debt, cannot repeatedly accept withdrawal. Tasks without prepayment do not add this entry.
+- N08 NPCs remember occurred borrowing, missed appointments, returns, and cleaning events, and update dialogue under corresponding conditions; restoring schedules does not clear memory.
+
+## 6. Economy and Work [E01–E08]
+
+- E01 Shelf organizing: Return 6 items to labels, 350 cash, max 2 times per day; misplaced items can be retrieved and re-placed.
+- E02 Delivery: Pick up item, choose route, deliver to target, 450 cash, max 2 times per day; not directly claiming rewards from the task panel.
+- E03 Public cleaning: Find and classify 8 pieces of trash, 300 cash, max 1 time per day; distinct from shelf organizing objects and feedback.
+- E04 Manuscript delivery plot work 650 cash, item finding 200 cash, each one-time. Miscellaneous items 20–60 cash each, quantity and refresh rules public, cannot infinitely trade same object.
+- E05 Acceptance, holding task items, delivery, and reward claiming are recorded separately, reward once; task items cannot be mistakenly sold. Daily counts reset only on the next game day.
+- E06 All transactions are conserved: purchases deduct cash, sales remove items, and rewards require condition completion; cash must not be negative, with debts listed separately. Saving/loading, repeated interactions, or holding buttons cannot generate additional currency.
+- E07 Zero cash still has free accepting organizing/cleaning work and main story remedies, cannot fall into dead end of no food, no work, no action.
+- E08 At least one normal rent payment path: Initial 500 + daily one organizing 350 and delivery 450×3 + manuscript delivery 650 = 3550; this formula is just a gross income example, requiring runtime reachability verification incorporating real deadlines, travel, and necessary consumption.
+
+## 7. Vehicles and Streets [V01–V05]
+
+- V01 At least one borrowable bicycle; max speed 8m/s, smooth start/turn/brake, retains world coordinates, not stored in inventory.
+- V02 Borrowed vehicle record owner and agreed return time; return requires a valid borrowing record and the vehicle to be in the designated parking area. Riding someone else's bike or standing in a parking spot does not automatically count as returning.
+- V03 Check for safe landing spots when mounting/dismounting; bicycles cannot pass through walls; narrow alleys require dismounting and walking. Righting only moves the bike to a nearby legal road and does not clear the borrowing status.
+- V04 Overdue return changes trust and allows explanation/application for extension; should not permanently remove the vehicle or lock the main storyline.
+- V05 A small number of ambient vehicles cycle along roads, slowing down and stopping when blocked by players/NPCs. Cars are ambient content and do not require player driving; car driving, combat, and networking are excluded from the frozen scope.
+
+## 8. Neighborhood Attention and Consequences [A01–A07]
+
+- A01 Neighborhood attention level 0–100. Knocking over objects +10, witnessing littering +10, hitting pedestrians while cycling +20, witnessing prohibited behavior +10; completing righting/cleaning/apology handling −15. Each event is settled only once.
+- A02 Witnessing requires distance and unobstructed line of sight; view distance is public configuration, not shared across the entire map. Distance, obstruction, item owner/affected person are recorded independently.
+- A03 0–19 Normal, 20–39 Side-eye/Reminder, 40–69 Affected person demands explanation/cleanup, 70–100 Landlord or administrator intervenes and assigns remediation tasks.
+- A04 After leaving the view distance of all witnesses and having no new events for 20 real seconds, attention level decreases by −2 per real second; only accumulates during unpaused simulation time, not using wall-clock time during AFK.
+- A05 Responders only go to the last witnessed location, then search for 10 real seconds, cannot pass through walls or track across the entire map. Map/UI does not reveal locations they have not obtained.
+- A06 Attention level reaching zero does not revoke debts, relationship changes, or remediation tasks. Insufficient compensation converts to labor; one-time remediation does not repeatedly add trust.
+- A07 Handling options must include at least explanation, apology/cleaning, compensation, or labor; their results change the event state, avoiding mere text prompts.
+
+## 9. Seven Original Quests [Q01–Q07]
+
+- Q01 Go out to buy breakfast: Start from room → Learn about rent → Can work first then buy rice ball → Complete. Purchase deducts real money and obtains/uses items, unlocking basic daily work.
+- Q02 On-the-way delivery: Accept from clerk → carry goods cycling along main street or walking through back alleys → deliver to designated resident. Deadline 120 game minutes; delivery after deadline still yields reward 250 with explanation; on-time if equal to deadline. One delivery, one claim.
+- Q03 Remember to return borrowed bike: Borrow bike → three handling methods: return on time/get approved extension/temporarily not return; trust and subsequent dialogue differ, return validated per V02.
+- Q04 Room cleanup: 8 miscellaneous items divided into discard, store, quest items; finding neighbor's lost item triggers one-time finders' fee 200 upon return; visual state of space changes after cleanup.
+- Q05 Before deadline: Illustrator submission deadline 60 game minutes; two methods: legal shortcuts or unlocked favor help, on-time reward 650; late entry triggers remediation commission, manuscript cannot be mistakenly sold/discarded. Remediation reward is public configuration, not forcibly set to original 650.
+- Q06 Riverside meeting: Arrive between 17:00–19:00 (inclusive), accompany to three viewing spots triggering short dialogues; missing reduces trust by −12, can apologize and reschedule once the next day. Once accompanying starts, schedule must not forcibly remove NPC making flow unreachable.
+- Q07 Rent day: Day 3 20:00 three paths: normal payment/eligible extension/labor deduction. Labor deducts 300 per valid cleaning job, up to remaining debt, excess not cashed out or double-claimed; settled when debt reaches zero.
+- All quests have states: unaccepted, in progress, completed, failed pending remediation; illegal jumps from non-applicable states are forbidden. Quests allowing abandonment/extension must show consequences.
+
+## 10. Conditional Events and Growth [X01–X06]
+
+- X01 Implement five types of conditional daily events: room dirt triggers complaint; delivery passing park encounters invitation; meeting owner of unreturned bike triggers reminder; landlord mentions after cleaning; carrying lost item meets owner for direct return.
+- X02 At most 1 random daily event at a time, interval ≥90 real seconds, both unpaused simulation seconds. Main story interaction takes priority; can refuse, no forced character/camera pull. Triggers when conditions met, randomness only for selecting among equal candidates.
+- X03 8 unique exploration discovery points: unique scenes/items, original quips, catalog records; each point settles once upon first discovery, not equivalent to picking up coins.
+- X04 Five growth categories: discover 5 shortcuts; 3 residents trust ≥20; complete 3 types of work; one day life record; rent payment or deduction milestone. Relationships, routes, decorations, photos, and dialogues are primary rewards.
+- X05 Life log accurately records daily actions and gains/consequences. Free activities after stage settlement do not repeat main storyline rewards.
+- X06 Choices distinguished by route, time, reward, relationship, and life status, e.g., cycling detour vs. walking shortcut, chatting vs. timely delivery, spending vs. saving rent; requires at least three reproducible different consequence cases.
+
+## 11. Appearance and Audio-Visual [P01–P07]
+
+- P01 Original low-poly cartoon old district. Protagonist A01: light beige cat beastman, teal short jacket, dark blue shorts, orange small satchel, single curved tail; see images/A01_resident.png. Character features apply only to protagonist, not forcing all NPCs to match.
+- P02 Bicycle A02: orange low-step frame, two dark tires, beige front basket, dark seat, see images/A02_bicycle.png; clear relationship between frame and wheels.
+- P03 Apartment A03: two-story gray-blue building, outer corridor and stairs, orange door, laundry and public trash points, see images/A03_apartment.png; quantity/interaction still based on W requirements.
+- P04 Convenience Store A04: teal eaves sign, warm white doors/windows, visible shelves, side parking spots, see images/A04_store.png. Composition background/text in four images are not hard game requirements, do not use third-party character reference images.
+- P05 Protagonist has at least six states: idle, walking, running, jumping, interacting, cycling; ears/tail express fatigue/happiness/embarrassment. Natural transitions, no obvious breaks or sliding, state trigger semantics and naturalness evaluated separately.
+- P06 Day/dusk/night lighting changes, roads visible at night; different regional ambient sounds. Six sound effect types: footsteps, bicycle bell, cash register, door, pickup, quest complete; first entry prompts audio enable, settings panel provides volume and mute; six event sounds and corresponding visual effects trigger in same frame (audio-visual sync per §16 F08 standard).
+- P07 Unified art style, clear Chinese text, distinguishable object/area silhouettes; all assets original or with verifiable usage license. Images are 2D composition sketches, not requiring realistic materials, skeletal technology, or commercial-grade assets.
+
+## 12. UI and Information [U01–U05]
+
+- U01 HUD: date/time, cash, paid/unpaid rent, minimap, current objective, life status, nearby interaction prompts, attention level; prominent alerts for low status.
+- U02 Log: Deadlines, clues, relationship changes, quest rewards. Completion feedback lists cash and trust changes. Unknown schedules use common time periods/last known location, does not magically display all NPCs' real status.
+- U03 Map records discovered shortcuts, inventory clearly marks quest items. UI display consistent with actual state.
+- U04 Provide operation instructions on first entry; pause provides continue, settings, save and load entries. UI adapts to 1920×1080 and 1280×720 (frozen standard); 360×640 viewport maintains layout and button accessibility as presentation layer extension, not requiring full touch control of 3D characters.
+- U05 Low/Medium/High graphics tiers and volume/mute settings, choices have real effects; scoring checks entry, operability, semantics, appearance separately, not broadcasting one mixed PASS to four dimensions.
+
+## 13. Save and Run [S01–S06]
+
+- S01 Gameplay rules, dialogue, and NPC state machines run locally, without relying on real-time model APIs or keys. Dependencies are packagable, and the platform preview provides a real entry point.
+- S02 Manual save, and auto-save on quest settlement/sleeping/leaving; storage failure has understandable feedback, not silently claiming success.
+- S03 Save version, date time, player position, cash/paid rent/debt, backpack, quest/reward records, trust/event memory, exploration points, room status, bicycle location/ownership/borrowing, daily work count, extension status, necessary event cooldown.
+- S04 Refresh restores consistent state; saves carry version number, damaged/incompatible prompts restore options, not silently clearing. Normal new game resets in-game data, not mixing with old game.
+- S05 Provide stuck recovery; can continue operating after sleeping/menu/mounting-dismounting/quest branching/loading. Recovery keeps transactions and rewards one-time.
+- S06 Run continuously for at least 10 minutes under declared scale of six areas, six key NPCs, 20 interaction points, then repeat settlement/load/new game cycle 3 times, recording errors, frame times, and object/listener changes; do not arbitrarily add 60FPS or large concurrency thresholds.
+
+## 14. Unified Standard and Conflict Handling [C01–C10]
+
+- C01 One game clock: dt is unpaused simulation real seconds; game minute increment = dt × timeScale, timeScale defaults to 1 (1 real second = 1 game minute); one real minute corresponds to 60 game minutes. In-game hour decay uses game minute increment / 60, real second cooldown accumulates by dt without multiplying by 60. Default time multiplier only affects game day clock, not stamina/physics/event real second parameters.
+- C02 Initial state based on G04/L03/M02. Score, runway combo, obstacle dodging, invincible shield, combat, and networking are not required by this test case, not entering denominator even if included in submission; corresponding items frozen as not applicable, not determined by implementation difficulty.
+- C03 Game time advanced by active short actions like rest/bath/hobby settles passive decay once per L03, then applies active effects and clamps; sleeping/fatigue send-home uses L07 special settlement, exempting skipping period's passive decay. Normal state thresholds applied only once, not multiplied per frame.
+- C04 24:00 unified as next day 00:00; date calculated by absolute game minutes. Active sleep until next 08:00, sending home at 02:00 does not skip an extra day. Deadline events handled only when crossing or reaching deadline first; delivery equal to deadline settles first, then handles overdue. Multi-event order in same frame fixed and declared.
+- C05 Use float accumulation, final display can round; fees use integer game currency, all explicit amounts must not float. State/amount calculation error ≤1e-4 relative magnitude, timing tolerance ≤1 simulation step or 0.1 simulation seconds, whichever is larger. Obvious logic errors not exempted by tolerance.
+- C06 Discovery, delivery, reward, compensation, relationship, extension, and daily settlement deduplicated by unique event/quest ID. Repeatable work generates new instance ID each time, still subject to daily count limit; one-time quests do not reset with new day.
+- C07 Three-day goal validation includes disposable time, travel distance, store hours, hunger/energy, and consumption; cannot declare reachable solely by income formula. Extension only once; labor deduction does not earn cash simultaneously. Rent settlement triggers only once.
+- C08 When data/static fields conflict with actual game, evaluation relies on runtime behavior evidence, retaining static difference diagnosis; cannot prove runway as block by changing name or metadata.
+- C09 Unspecified NPC schedules, view distance, trade item refresh, help details, remediation rewards, and random seed interfaces listed as public configuration. Independent evaluators establish oracle based on frozen configuration, not adding unique correct answers afterwards.
+- C10 First version scope fully applicable; only explicitly excluded car driving/combat/networking/full touch control/real large model NPC not applicable. Source specifications and document completeness placed in diagnosis, no separate copyright or document main score. Four-dimensional evaluation see rubric.txt and metrics.json (team package asset baseline).
+
+Cross-stage Consequence Table (L-tier special section; early states remain observable in later stages):
+
+- K01 Phase A (Days 1–2 accumulate trust by completing agreements/returning borrowed items/apologizing/compensating, N04 values persisted) → Phase B (Trust ≥20 unlocks extra help/commissions, ≥40 unlocks favor help; N05 threshold differential) → Phase C (Day 3 rent insufficient, landlord trust ≥20 required for one extension to Day 4 20:00, early trust investment observable in ending branches); Validation method = cross-phase retrospective probe: Phase A records trust snapshot → Phase B verifies help unlock events → Phase C verifies extension availability and ending branches.
+- K02 Phase A (Days 1–2 discover and record cat-style shortcuts, M07 map persisted; simultaneously complete cleanup/delivery to accumulate cash) → Phase B (Days 2–3 rush submission quest Q05 uses legal shortcuts or favor help to deliver on time for 650) → Phase C (Day 3 rent payment path reachability determined by cumulative cash, travel, and consumption over first three days, early shortcuts and income records observable in settlement); Validation method = Phase A shortcut/cash snapshot → Phase B on-time delivery event → Phase C three-day reachability comparison (C07 full standard validation).
+
+## 15. World Setting and Creation Baseline [WD01–WD08]
+
+- WD01 World and era background: Original modern-style small town 'Lampwick Lane' — old district where humans and beastmen coexist, rent, odd jobs, and social favors constitute ordinary residents' three-day life; the district's 'light trails' are the flow of people and car lights on the street when streetlights turn on sequentially at dusk.
+- WD02 Scene location: Lampwick Lane six areas — apartment, convenience store, commercial street, riverside park, back alley, rooftop (G02/W01–W06); map approx. 180m×180m, main street suitable for cycling, narrow alleys walking only.
+- WD03 Player Identity and Current Task Motivation: The player is a newly arrived cat-beastman resident (A01), with initial cash 500 and unpaid rent 3000—accumulate enough rent within three days through work, commissions, and neighborhood favors to integrate into block life.
+- WD04 Failure cost and ending expression: Insufficient rent and no conditional remediation = moving boxes piled at door (VC04 non-renewal imagery); normal payment/eligible extension/labor deduction = Lampwick Lane night lights fully lit, room key settled (VC04 ending imagery); all three ending branches can reach phase settlement, free activity allowed after settlement.
+- WD05 Narrative source: Six key NPCs (N01–N06) = original combination of functional identities of district regulars; seven quests (Q01–Q07) = natural events of new resident integrating into life; bicycle, apartment, convenience store = basic living facilities of the district. All original, no commercial work names used.
+- WD06 Visual style and color material: Original low-poly cartoon old district (carried by P01–P07); Main colors = Lampwick warm yellow #E8C86B, street teal-gray #6B7C8A, brick wall ochre #A8705A, night light orange #E89A4B; Materials are old brick, wood windows, asphalt road, and warm streetlights.
+- WD07 Environmental atmosphere and sound language: Daytime market voices, dusk streetlight ignition surge, nighttime insect chirps and distant traffic as base; Sound effect language = footsteps, bicycle bell, cash register, door, pickup, quest complete (P06/F06 frozen list); Mixing priority: Quest/Settlement > Attention alert > Six event sounds > Regional ambient.
+- WD08 Story expression method: VC01 opening explains district and rent goal → Process carries life rhythm through day-night transitions and conditional events → VC04 ending binary choice convergence; Narrative only packages, does not change values.
+
+## 16. Performance, Camera, and Feedback [F01–F10]
+
+- F01 View and camera: Third-person follow camera, distance 3–7 meters adjustable, shortens near walls (M03 frozen standard); Camera cannot remain inside opaque walls for long; HUD does not obscure interaction prompts at 1920×1080, remains readable at 1280×720 (U01/U04).
+- F02 Key operation camera changes: Mounting/dismounting brief camera height transition (0.4 seconds smooth); Interaction prompts highlight nearest object sorted by candidate; No camera shake frozen items.
+- F03 Input and latency: Key press to visible screen feedback ≤100 milliseconds (desktop P95, ≥30 samples per input type); Frame stalls do not change C01 clock standard.
+- F04 Environmental Persistent Effects: day/dusk/night lighting transitions (P06), ambient vehicles looping along roads (V05), regional crowd accents, laundry and shop window furnishings; all are pure presentation layers.
+- F05 Event feedback table (Event → Visual effect → Sound effect → End condition, all frozen requirements; Six event sounds per P06 standard trigger same frame as visuals):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Move/Run | Walking/Running animation + footstep rhythm | footstep (two levels by speed) | Movement stops |
+| Cycling | Mounting transition + bicycle bell prompt button | bicycle_bell | Dismount or ring bell |
+| Shopping Checkout | Cash register gold coin roll + item into bag | cash_register | Animation concludes |
+| Open/Close Door/Enter Building | Door open/close animation | door_open | Door closes |
+| Pickup/Deliver | Item flies into bag/handover arc | pickup | Animation concludes |
+| Quest Complete | Quest card checkmark + log entry highlight | task_complete | Card freeze |
+| Attention Level Up | HUD attention level color shift + witness exclamation mark | notice_alert | Level drops or handling complete |
+| Handle Remediation | Handling option panel confirmation feedback | task_complete (handling tier) | Panel closes |
+| Sleep Daily Settlement | Screen fades → Date banner → Morning light rises | day_advance | Enter next day 08:00 |
+| Rent Settlement | Settlement panel + corresponding VC04 imagery | rent_settle | Panel freeze |
+
+- F06 Key sound effect list (8 one_shot + 3 ambient loops, all frozen requirements): footstep, bicycle_bell, cash_register, door_open, pickup, task_complete, notice_alert, day_advance (shared with rent_settle tier); Ambient loops: street_day_loop (daytime market), street_dusk_loop (dusk streetlights and crowd), street_night_loop (night insects and distant traffic). No voice acting required.
+- F07 VFX informativeness and occlusion constraints: Attention level color, quest cards, interaction prompts are informational VFX, must be clearly distinguishable; Night lights must not obscure interaction object outlines; Non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-visual sync: Footstep sound and step same frame; Bicycle bell sound and ringing animation same frame; Cash register sound and gold coin roll same frame; Quest complete sound and checkmark same frame; Daily settlement sound and date banner same frame.
+- F09 Screen shake: No shake requirement for this title (life simulation fixed feel); Presentation layer free, no frozen items.
+- F10 Front-end interface: Title (Start/Continue/Settings/Exit) → HUD (U01 all items) → Inventory/Map/Log panels → Pause panel (Continue/Save/Settings/Return) → Daily/Rent settlement panels (U02/U03); Key status icons + text combined; Window loss of focus auto-pauses (C01 simulation freeze standard).
+
+## 17. Cutscenes [VC01–VC04]
+
+- VC01 Morning in Lampwick Alley (Opening, 6 seconds, 1280×720@24fps)
+  - Trigger timing: Once per game, after clicking 'Start' from title for the first time, before initial scene operation
+  - Content and character scenes: Morning street, streetlights off, convenience store opens, cat beastman resident exits apartment, intersection crowd and car lights begin flowing
+  - Asset correspondence: Protagonist, apartment, convenience store, street same source as in-game models
+  - Skippable: Esc/Enter to skip → directly enter Day 1 08:00 operation; Natural finish → enter operation
+  - State consistency: Skipped if the state is consistent with the initial state after natural playback; no game clock advances during playback
+- VC02 Dusk Lights On (Event, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Inserted once when entering the 17:30 dusk period for the first time in this run (picture-in-picture, does not interrupt operations), at most once per run
+  - Content and character scene: Streetlights light up sequentially, crowds and bicycle traffic intertwine under street lamps, commercial street windows light up, protagonist silhouette stops at an intersection
+  - Asset correspondence: Streets, streetlights, and bicycles share the same source as in-game models
+  - Skippable: Esc/Enter to skip → immediately return to operational view; natural completion → automatic return
+  - State consistency: Does not interrupt operations; game clock advances normally during playback
+- VC03 Rent Day Settlement (Event/Transition, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Inserted once when rent settlement is established on Day 3 at 20:00 (before the settlement panel), once per run
+  - Content and character scene: Calendar flips to the third day, rent paper bag and coins on the table, night lights outside the window, interaction light at the landlord's door lights up
+  - Asset correspondence: Apartment and block share the same source as in-game models
+  - Skippable: Esc/Enter to skip → directly enter the rent settlement panel; natural completion → enter the panel
+  - State consistency: Triggered only at the actual settlement point; no game clock advances during playback
+- VC04 Three-Day Ending (Ending, 7 seconds, 1280×720@24fps, shared entry for two alternative imagery options)
+  - Trigger timing: After rent settlement is completed, play one based on the actual result after VC03, once per run
+  - Content and character scene: Renewal imagery = all night lights in Dengxin Lane are fully lit, room key settles, cardboard boxes are packed away; Non-renewal imagery = moving boxes piled at the doorway, dim night lights, protagonist looks back at the block
+  - Asset correspondence: Apartment, protagonist, and block share the same source as in-game models
+  - Skippable: Esc/Enter to skip → directly enter free activity after the ending; natural completion → enter free activity
+  - State consistency: Triggered only after the actual settlement result; no game clock advances during playback; skipping does not corrupt save state (all S03 fields retained)
+
+## 18. Reference Image Binding [REF01–REF02]
+
+- REF01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not the spatial layout of the block (six areas/interaction points/routes are based on the frozen values in this spec G02/W/M); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluation must not add deduction items for missing references in N conditions; four original images are conceptual illustrations (P01–P04 original agreement retained), and two additional procedural sketches complete the scene and toolset.
+- REF02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/A01_resident.png | Cat-beastman Protagonist | 3D_object image_to_3d (P01) |
+| images/A02_bicycle.png | Bicycle | 3D_object image_to_3d (P02) |
+| images/A03_apartment.png | Apartment Building | 3D_object image_to_3d (P03) |
+| images/A04_store.png | Convenience Store Building | 3D_object image_to_3d (P04) |
+| images/ref_scene_street_night_sketch.png | Dengxin Lane Block Night Scene | 3D_scene image_to_scene |
+| images/ref_toolkit_sketch.png | Maintenance Toolset (hidden object/clutter/cleanup props) | 3D_object image_to_3d |
+
+After reference image binding, it must cover five types of generation inputs: characters/vehicles/buildings/scenes/tools; yyy suggests that the complete map top-down view, remaining key NPC group images, commercial street/riverside park/back alley/rooftop scene group images, and day/night atmosphere comparisons are **pending inputs (do not block freezing, update binding table and JSONL in place after completion)**. Generation parameters and negative prompts for procedural sketches are in asset_tasks/racing_simulation/ref_images_manifest.jsonl, which can be diffused and repainted according to this manifest to overwrite in place.
+
+## 19. Scope and Positive Capability List [NR01–NR06]
+
+- NR01 Gameplay Capabilities: Players can move and observe freely in six areas (M01/M03), interact with 20 interaction points (M04/W07), borrow and return bicycles (V01–V04), complete six types of work and seven quests (E/Q), accumulate relationships and handle neighbor attention (N/A), complete rent settlement via three paths (G05/Q07), retaining cross-day persistent state throughout (K01/K02).
+- NR02 Flow and Interface Capabilities: Start/Continue, Pause and Settings (U04/U05), Manual/Auto Save and Corruption Recovery (S02–S04), Log and Minimap (U02/U03), Daily Settlement and Rent Settlement panels all have real entry points; free activity continues after the ending.
+- NR03 Presentation Capabilities: VC01–VC04 videos, F04 persistent environment, all rows of F05 event feedback table, 11 F06 sound effects, day/night lighting transition (P06), and six protagonist action states (P05).
+- NR04 Input Scope: Keyboard and mouse are the complete input methods (M01/M05/M06); full 3D control on touchscreens is a presentation layer extension and does not enter the acceptance denominator (U04).
+- NR05 Audio Scope: F06 frozen sound effect list (8 one_shot + 3 area ambient loops); no voiceover requirements (P06).
+- NR06 Scope Boundaries (Positive Statement of Frozen Exclusions): Score/runway combos/dodging obstacles/invincibility shields/combat systems (C02), networking/multiplayer/real large model NPCs (C10/S01), player car driving (cars are environmental content only, V05), and full-function 3D touchscreen control (U04) are non-requirements and do not enter the denominator; missing capabilities in submission do not reverse-delete requirements or change the game type (organizing statement original agreement retained).
+
+## 20. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P3, recovery: R2, runtime_complexity: B2, hidden_state: H1}
+  dominant_dimensions: [persistence, coupling]
+  rationale: "Cross-stage long dependencies: Trust accumulation → Help unlock → Rent extension (K01) and Shortcut discovery → On-time delivery → Three-day rent payment achievable (K02) two A→B→C chains; Full world/quest/relationship/economy state cross-day persistence + manual and auto saves (P3); Coupling of multiple systems: time/state/economy/attention (C2); Real-time 3D movement and vehicles (B2); Information boundaries of NPC schedules and last known location (H1); Multi-level save/load/new game/stuck recovery (R2)"
+  downgrade_boundary: "Downgraded to M if cross-day persistence and three-day goals are removed (single-day loop with no cross-day consequences)"
+  upgrade_boundary: "Upgrade to L-Stress if adding multiplayer synchronization or combined state stress axis with ≥3 systems mutually influencing"
+  stress_axes: []
+```
+
+## 21. Phased Acceptance and Performance Diagnosis (local diagnostic, does not change full acceptance scope)
+
+- PA01 Phased Acceptance (yyy standard, only for locating failures, does not change final full acceptance and denominator): ① Basic movement and clock → ② Six areas and six NPCs → ③ Quests and economy → ④ Bicycles and attention → ⑤ Save/load and three-day reachability. Failure in any stage does not exempt subsequent stages from full acceptance.
+- PA02 Performance and Running Cost Report (Report-only): Record frame time distribution, loading times, and object/listener growth under the declared scale (six areas, six NPCs, 20 interaction points); do not arbitrarily add 60FPS or large-scale concurrency thresholds (S06 original standard retained).
+- PA03 Short-path smoke test: In addition to the 30–45 minute full flow, set up a 10–15 minute short-path smoke test (one day of work + one night save + one load) for quick regression; smoke results serve only as diagnostic evidence and cannot replace full long-flow acceptance.
+- PA04 Long-flow failure location report: Evaluation must report the location (date/time period/area/trigger interaction) of failures/blockages in the three-day flow, as well as whether state loss exists (field diff after save/load) and unrecoverable abnormal paths (freeze/soft lock); record defect_ids for discovered issues and link affected leaves via blocked_by.
+- PA05 Agent feasibility marking: The implementation workload of this test case is the highest among G036–G045 (cross-day persistence, quest/relationship/economy linkage, NPC schedules, bicycles, save/load, six-area long chains), maintaining gameplay scale without reduction; feasibility risks are reported independently from this section's diagnosis and do not enter the four-dimensional main score.
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 15 items (text-to-3D 10, image-to-3D 5); object task assets are: cat_resident_player, street_bicycle, apartment_building, convenience_store, maintenance_toolkit_set, npc_housekeeper_neighbor, npc_curious_neighbor, npc_stroll_partner, npc_illustrator, npc_landlord, npc_store_clerk, environment_delivery_car, street_lamp_post, riverside_park_bench, street_vending_machine. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 6 items; covering actions: resident_idle, resident_walk, resident_run, resident_jump, resident_interact, resident_ride_cycle.
+- video/audio/mechanic/UI: 4/11/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

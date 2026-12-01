@@ -1,0 +1,1412 @@
+{
+  "game_id": "G039_sky_ring_flight",
+  "assets": {
+    "G039_cg_001": {
+      "assertions": []
+    },
+    "G039_cg_002": {
+      "assertions": []
+    },
+    "G039_cg_003": {
+      "assertions": []
+    },
+    "G039_scene_001": {
+      "assertions": []
+    },
+    "G039_sky_ring_flight_obj_005": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G039_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_001",
+          "asset_name": "wind_swell",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Short wind swell on takeoff with canvas flutter and propeller spin-up tail",
+          "duration_sec": 1.2,
+          "sample_rate": 48000,
+          "seed": 5391,
+          "trigger": "Takeoff from ground (trail expands in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Short wind swell on takeoff with canvas flutter and propeller spin-up tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_002",
+          "asset_name": "ring_pass_chime",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Bright ring pass chime with a bell-like ping tail and soft airy pad",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5392,
+          "trigger": "Pass through rings in order (same frame as ring gate pulse)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Bright ring pass chime with a bell-like ping tail and soft airy pad",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_003",
+          "asset_name": "ring_miss_warning",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Ring miss warning with two quick mid-tone notes and a slight flutter",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5393,
+          "trigger": "Out of order/skip ring (missed ring warning)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Ring miss warning with two quick mid-tone notes and a slight flutter",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_004",
+          "asset_name": "stall_pre_warning",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Pre-stall caution beep, single mid-frequency tone with soft repetition",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5394,
+          "trigger": "Speed ≤45 stall warning (HUD turns yellow in the same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Pre-stall caution beep, single mid-frequency tone with soft repetition",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_005",
+          "asset_name": "stall_alarm",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Stall alarm with urgent dual-tone siren pulses and rising wind noise bed",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5395,
+          "trigger": "Speed <40 stalls (red alert same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Stall alarm with urgent dual-tone siren pulses and rising wind noise bed",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_006",
+          "asset_name": "thermal_whoosh",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Rising thermal whoosh with light particle sparkle textures and a lift swell",
+          "duration_sec": 1.2,
+          "sample_rate": 48000,
+          "seed": 5396,
+          "trigger": "Enter updraft column (particle wrap same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Rising thermal whoosh with light particle sparkle textures and a lift swell",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_007",
+          "asset_name": "crash_impact",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Aerial crash impact with wood creak, canvas tear and debris scatter",
+          "duration_sec": 0.9,
+          "sample_rate": 48000,
+          "seed": 5397,
+          "trigger": "Collide with island body/ring frame/water surface (white flash same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Aerial crash impact with wood creak, canvas tear and debris scatter",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_008",
+          "asset_name": "reset_woosh",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Respawn transition whoosh with airy shimmer and a beacon ping tail",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5398,
+          "trigger": "Reset to checkpoint (fade out/in same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Respawn transition whoosh with airy shimmer and a beacon ping tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_009",
+          "asset_name": "timeout_alarm",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Time-out alarm with three descending urgent pulses and a low wind tail",
+          "duration_sec": 1.5,
+          "sample_rate": 48000,
+          "seed": 5399,
+          "trigger": "420 seconds timeout results in loss",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Time-out alarm with three descending urgent pulses and a low wind tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_010",
+          "asset_name": "victory_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Victory sting with bright sky-island bells and a warm rising finish",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5400,
+          "trigger": "V01 Settlement (victory imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Victory sting with bright sky-island bells and a warm rising finish",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_011": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_011",
+          "asset_name": "defeat_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Defeat sting with muted low bells and a cold wind fade",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5401,
+          "trigger": "V02 Settlement (timeout/reset limit imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Defeat sting with muted low bells and a cold wind fade",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_012": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_012",
+          "asset_name": "wind_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless high-altitude wind ambience over a cloud sea, airy and clean, no voices or music",
+          "duration_sec": 14,
+          "sample_rate": 48000,
+          "seed": 5402,
+          "trigger": "Full-cycle ambient loop (mute on pause, fade out on settlement)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless high-altitude wind ambience over a cloud sea, airy and clean, no voices or music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_013": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_013",
+          "asset_name": "wind_zone_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless wind-valley turbulence loop with gusty layers suitable for runtime intensity by distance to wind core",
+          "duration_sec": 10,
+          "sample_rate": 48000,
+          "seed": 5403,
+          "trigger": "Wind field zone (Ring 5–8 section) loops; does not play outside wind zone",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless wind-valley turbulence loop with gusty layers suitable for runtime intensity by distance to wind core",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G039_sfx_014": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G039_sky_ring_flight",
+          "task_id": "G039_sfx_014",
+          "asset_name": "engine_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless light courier glider engine loop with propeller hum suitable for runtime pitch modulation by speed",
+          "duration_sec": 8,
+          "sample_rate": 48000,
+          "seed": 5404,
+          "trigger": "Full-flight loop (pitch varies with speed)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+        "general_requirement_sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless light courier glider engine loop with propeller hum suitable for runtime pitch modulation by speed",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G039_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G039_scene_001",
+      "game_id": "G039_sky_ring_flight",
+      "sources_sha256": "fa17f5d8d69781706c3412ba1460b9e2ac252615f9f92617dc91238426e9f992",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "Islands are clearly situated on ordinary ground or water, or lack a sea of clouds, failing to form floating archipelagos above the cloud sea.",
+              "id": "R01",
+              "pass_criterion": "Floating islands and the cloud sea beneath them are identifiable in the six views, with a clear vertical spatial relationship between the two.",
+              "requirement": "The scene depicts a floating archipelago above a sea of clouds.",
+              "sources": [
+                {
+                  "quote": "Floating sky islands above a cloud sea",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The cloud sea or the bottom of the islands is clipped or occluded, making it impossible to determine if the islands are floating above the cloud sea."
+            },
+            {
+              "fail_criterion": "The scene clearly presents night, noon, or other lighting atmospheres inconsistent with sunrise.",
+              "id": "R02",
+              "pass_criterion": "The sky and environmental lighting have an identifiable sunrise atmosphere; the physical presence of the sun is not required.",
+              "requirement": "The scene is set at sunrise.",
+              "sources": [
+                {
+                  "quote": "at sunrise",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Fixed rendering lighting or background is insufficient to identify the time of day depicted in the scene."
+            },
+            {
+              "fail_criterion": "The sky and overall visuals clearly adopt dark realistic, industrial realistic, or other styles inconsistent with bright painterly styles.",
+              "id": "R03",
+              "pass_criterion": "The sky features a bright painterly representation, and the overall environment has a bright cloud sea illustration style.",
+              "requirement": "Adopts a bright painterly cloud sea visual style.",
+              "sources": [
+                {
+                  "quote": "bright painterly sky",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Bright cloud sea illustration style",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Rendering does not show the sky or material representation is insufficient, making it impossible to distinguish the design style."
+            },
+            {
+              "fail_criterion": "When fully verifiable, the total number of ring gates is not twelve, or they do not form three sections each containing four rings.",
+              "id": "R04",
+              "pass_criterion": "Twelve ring gates are verifiable across the six views, distributed into three sections: low-altitude island edge, wind valley, and high altitude, with four rings per section; the same ring gate appearing in different views is not counted repeatedly.",
+              "requirement": "Twelve ring gates form three sections, with four rings per section.",
+              "sources": [
+                {
+                  "quote": "twelve ring gates in three sections",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Position of 12 rings in 3 sections (4 rings each)",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Ring gates overlap, are occluded, or extend beyond the frame, making complete counting or section attribution impossible."
+            },
+            {
+              "fail_criterion": "Low-altitude section ring gates are clearly far from the island edge, or are in similar high-altitude positions as the high-altitude section, failing to reflect low-altitude island edge placement.",
+              "id": "R05",
+              "pass_criterion": "Low-altitude section ring gates are arranged along the island edge, allowing their low-altitude attribute to be identified from their relative position to the island body and other sections.",
+              "requirement": "Low-altitude section ring gates are distributed along the island edge.",
+              "sources": [
+                {
+                  "quote": "low island-edge rings",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The island edge or adjacent sections are not visible, making it impossible to judge the spatial relationship of low-altitude ring gates."
+            },
+            {
+              "fail_criterion": "The scene lacks an identifiable wind valley, or there are no visual wind lines within the wind valley.",
+              "id": "R06",
+              "pass_criterion": "A wind valley section is identifiable, with linear visual elements expressing airflow direction; this item only checks static appearance and position.",
+              "requirement": "Identifiable wind lines exist in the wind valley.",
+              "sources": [
+                {
+                  "quote": "a wind valley with drifting stream lines",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Semi-transparent wind lines",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The wind valley is occluded, or the linear elements are too small or have unclear transparency, making it impossible to identify them as wind lines."
+            },
+            {
+              "fail_criterion": "When the wind valley is fully observable, the number of updraft columns is not two, or their appearance does not show upward-extending column forms.",
+              "id": "R07",
+              "pass_criterion": "Two updraft columns are identifiable in the wind valley, with static forms or particle distribution expressing an upward airflow trend.",
+              "requirement": "Visual representation of two updraft columns set in the wind valley.",
+              "sources": [
+                {
+                  "quote": "a wind valley with drifting stream lines and two rising thermal columns",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Airflow columns are occluded by the island body or overlap each other, making it impossible to determine the quantity and upward-extending form."
+            },
+            {
+              "fail_criterion": "The high-altitude section does not rise to a relatively high position, or its ring openings are not narrower relative to other sections.",
+              "id": "R08",
+              "pass_criterion": "High-altitude section ring gates are located at a relatively high position, and their ring openings are narrower than those in the low-altitude and wind valley sections; judged based on multi-view spatial relationships, not merely perspective reduction.",
+              "requirement": "High-altitude section uses narrower ring gates.",
+              "sources": [
+                {
+                  "quote": "narrow high-altitude rings",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Perspective, occlusion, or insufficient view coverage makes it impossible to judge true relative height and ring opening size."
+            },
+            {
+              "fail_criterion": "Lighthouse island is missing, or the high-altitude ring gate section is clearly far from the lighthouse island.",
+              "id": "R09",
+              "pass_criterion": "An island with an identifiable lighthouse exists in the scene, and the high-altitude ring gate section is arranged near this island.",
+              "requirement": "High-altitude ring gates are near the lighthouse island.",
+              "sources": [
+                {
+                  "quote": "high-altitude rings near a lighthouse isle",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The position of the lighthouse or high-altitude ring gates is occluded, making it impossible to verify proximity."
+            },
+            {
+              "fail_criterion": "Takeoff platform is missing, or the platform is clearly not located at the cliff top or edge of the starting island.",
+              "id": "R10",
+              "pass_criterion": "A takeoff platform is identifiable, located at the cliff top or edge of the first island, connecting to the low-altitude starting ring section.",
+              "requirement": "Takeoff platform set at the cliff of the first island.",
+              "sources": [
+                {
+                  "quote": "takeoff deck on the first island cliff",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Takeoff platform stands on the cliff top of the first island",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Platform or cliff is not visible, or the first island cannot be identified from the scene layout."
+            },
+            {
+              "fail_criterion": "The scene is made into an object display array, collage panel, or contains prohibited lower-half text or UI.",
+              "id": "R11",
+              "pass_criterion": "Islands, ring gates, and environmental elements form a coherent spatial scene, not an object lineup or collage display; no text panels or UI prohibited by scene tasks appear in the image; this item does not verify playability.",
+              "requirement": "Assets are presented as a coherent environmental scene, not as display panels or object displays.",
+              "sources": [
+                {
+                  "quote": "Scene: 1 unit; must generate a coherent playable space, without lower-half text, collage panels, object lineups, or UI.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The six views only cover local areas, making it impossible to judge whether the whole is a coherent scene or a display collage."
+            },
+            {
+              "fail_criterion": "Ring frames clearly show colors or materials inconsistent with copper, such as pure white plastic or gray stone.",
+              "id": "R12",
+              "pass_criterion": "Ring gate frames have an identifiable copper material appearance; unspecified rust, carving, or decorative details are not required.",
+              "requirement": "Ring frames use copper material representation.",
+              "sources": [
+                {
+                  "quote": "Copper-colored ring frames",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Ring frames are too small, backlit, or covered by effects, making color and material unidentifiable."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static six views cannot prove actual wind line drift, actual rising of airflow particles, or their animation timing; check items only verify static visual expression.",
+          "requirement": "Dynamic representation of wind line drift and updraft column rise.",
+          "sources": [
+            {
+              "quote": "drifting stream lines and two rising thermal columns",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed static images cannot prove random seed, precise world coordinates, physical radius, or wind field vectors; layout data and engine object verification are required.",
+          "requirement": "Layout, updraft column radius, and wind field vectors follow frozen parameters.",
+          "sources": [
+            {
+              "quote": "Position of 12 rings in 3 sections (4 rings each), 2 updraft columns (radius 10), and wind field vectors are frozen by seed=1039",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Images cannot prove world unit distances, nor confirm checkpoint reset positions; no additional requirement for visible checkpoint markers shall be made based on this.",
+          "requirement": "Checkpoints are located at specified positions below and behind each ring.",
+          "sources": [
+            {
+              "quote": "Pre-ring checkpoints are located 20 units below and behind each ring",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Rendering cannot prove whether the model contains triggers, colliders, or other judgment components internally; asset structure and engine implementation verification are required.",
+          "requirement": "This asset is only a visual shell; judgment bodies are independently constructed by engine program objects.",
+          "sources": [
+            {
+              "quote": "visual shell only",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Ring penetration judgment bodies/colliders/checkpoint reset bodies/airflow column judgment bodies are constructed by engine program objects; ring frame models are appearance parts and do not carry judgments",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Coherent space can be observed statically, but true playability, flight accessibility, and gameplay loop require runtime verification and cannot be proven by six views.",
+          "requirement": "The scene space is coherent and playable.",
+          "sources": [
+            {
+              "quote": "Must generate a coherent playable space",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Originality and whether commercial work shapes are used cannot be reliably proven solely by fixed six views; creation source verification is required; reference image similarity is not a substitute.",
+          "requirement": "Asset art and shapes comply with originality boundaries.",
+          "sources": [
+            {
+              "quote": "All names, aircraft, ring frames, archipelagos, copy, and art in this work must be original, without using names, characters, or shapes from any commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G039_sky_ring_flight_obj_005": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G039_sky_ring_flight_obj_005",
+      "game_id": "G039_sky_ring_flight",
+      "sources_sha256": "7a377d3e13fff61e8bca9244604aad88c27a81f3667c04957f2f46bd9bdc3576",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "When views are sufficient, the ribbon array lacks mast support, or clearly adopts a non-mast mounting structure.",
+              "id": "R01",
+              "pass_criterion": "Visible wind ribbon arrays are mounted on masts, forming an identifiable mast-style wind line instrument.",
+              "requirement": "Uses a structure with mast-supported wind ribbon arrays.",
+              "sources": [
+                {
+                  "quote": "Mast-mounted wind streamer array",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Mounting position is occluded or clipped, making it impossible to judge the connection relationship between the array and the mast."
+            },
+            {
+              "fail_criterion": "Flags are missing, or clearly appear as thick blocks rather than thin strip structures.",
+              "id": "R02",
+              "pass_criterion": "Flags appear as slender, thin sheet-like strip structures.",
+              "requirement": "Flags are thin strip ribbons.",
+              "sources": [
+                {
+                  "quote": "thin pennant ribbons",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Ribbons are occluded, only show edges facing the camera, or have insufficient pixels, making it impossible to judge shape and thickness."
+            },
+            {
+              "fail_criterion": "Fully visible assets lack anemometer cages, or corresponding parts are clearly solid objects without cage structures.",
+              "id": "R03",
+              "pass_criterion": "Anemometer parts with open skeleton or cage structures are identifiable.",
+              "requirement": "Includes cage-style anemometer parts.",
+              "sources": [
+                {
+                  "quote": "anemometer cage",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Suspected parts are occluded or resolution is insufficient, making it impossible to confirm whether they have a cage structure."
+            },
+            {
+              "fail_criterion": "The anemometer cage clearly becomes the dominant volume of the entire prop, failing to reflect the description of a small part.",
+              "id": "R04",
+              "pass_criterion": "The anemometer cage appears as a small accessory component in the overall visual scale of the wind instrument.",
+              "requirement": "Anemometer cage is a small part.",
+              "sources": [
+                {
+                  "quote": "a small brass anemometer cage",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "There are no effective views showing both the cage and the whole simultaneously, making it impossible to compare relative scales."
+            },
+            {
+              "fail_criterion": "The cage clearly shows colors or material appearances inconsistent with brass.",
+              "id": "R05",
+              "pass_criterion": "The cage's color and metal shading support a brass material appearance.",
+              "requirement": "Anemometer cage has a brass material appearance.",
+              "sources": [
+                {
+                  "quote": "brass anemometer cage",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering does not show material, or lighting and occlusion make the brass appearance unidentifiable."
+            },
+            {
+              "fail_criterion": "Multiple independent wind line instruments appear, or group placements include other independent props.",
+              "id": "R06",
+              "pass_criterion": "Six views show the same complete wind line instrument, with mast, ribbons, and anemometer forming one prop.",
+              "requirement": "Visually appears as one complete prop.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Clipping or occlusion makes object quantity and part attribution undeterminable; static images are not used to judge whether it is a single mesh."
+            },
+            {
+              "fail_criterion": "The whole clearly adopts high-density, complex realistic shapes, lacking the form simplification of low-poly style.",
+              "id": "R07",
+              "pass_criterion": "Main parts are expressed with simplified polygonal blocks, and the whole has a clear low-poly style.",
+              "requirement": "Adopts low-poly design style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Model display is too small or rendering information is insufficient, making it impossible to identify the modeling style."
+            },
+            {
+              "fail_criterion": "All main visible surfaces show continuous smooth transitions, lacking the required planar faceting representation.",
+              "id": "R08",
+              "pass_criterion": "Main visible surfaces show flat facets and clear faceting shading.",
+              "requirement": "Surfaces use planar faceting representation.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or material display methods mask facet changes, making it impossible to distinguish between planar faceting and smooth surfaces."
+            },
+            {
+              "fail_criterion": "The outer contour has obvious messy protrusions, fragments, or adhesions, making the main shape difficult to recognize.",
+              "id": "R09",
+              "pass_criterion": "The outer contour is simple and clear, and the main forms of the mast, ribbons, and cage are identifiable.",
+              "requirement": "Maintain a clear and simple contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background, clipping, or occlusion makes the asset's outer contour unreliable to identify."
+            },
+            {
+              "fail_criterion": "The surface has obvious dense fine lines, micro-engravings, fragmented wear, or other fine surface decorations.",
+              "id": "R10",
+              "pass_criterion": "The surface is expressed with simple color blocks and planar patches, without recognizable fine surface details.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image resolution or material display is insufficient to determine whether fine surface details exist."
+            },
+            {
+              "fail_criterion": "The asset's own shape and color scheme clearly present a realistic or dark style incompatible with the bright illustration style.",
+              "id": "R11",
+              "pass_criterion": "The asset's shape, color scheme, and light/shadow expression exhibit a bright, illustrative style.",
+              "requirement": "Conforms to the game's bright illustration style.",
+              "sources": [
+                {
+                  "quote": "Bright cloud sea illustration style",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Rendering does not show the asset's color scheme, or the displayed lighting makes it impossible to reliably judge the asset's inherent style."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "The wind zone boundary marking function requires scene layout and wind zone range as evidence; fixed six-view angles of an isolated asset cannot prove this.",
+          "requirement": "Used as markers for wind field area boundaries.",
+          "sources": [
+            {
+              "quote": "marks wind zone boundaries",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Several wind vanes/wind flags (wind zone boundaries)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "The vertical orientation in the image cannot prove the model's coordinate axis definition; asset coordinates or import data need to be checked.",
+          "requirement": "Adopts the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static rendering cannot prove the actual triangle count or whether it has been minimized; the original text also does not provide an executable quantity threshold. Low-polygon appearance is covered by visual inspection separately.",
+          "requirement": "Minimize triangle count as much as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Originality and commercial work sources require evidence of the creation process or source; fixed six-view angles cannot independently prove this.",
+          "requirement": "Asset art must be original and must not use any names, characters, or designs from commercial works.",
+          "sources": [
+            {
+              "quote": "All names, aircraft, ring frames, archipelagos, copy, and art in this work must be original, without using names, characters, or shapes from any commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G039_sky_ring_flight",
+    "source": {
+      "path": "test_data/eval_data/init_game/G039_sky_ring_flight/general_requirement.txt",
+      "sha256": "e47360209aaab1434365d1e67cb650df301c3962c069b00752ddf51deb07c266"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creation Baseline [W01–W08]\n- W01 World and Era Background: The Migratory Bird Festival of the \"Floating Archipelago\"—every year when the monsoon shifts, archipelago messengers pilot gliders along the 12-ring Sky Road to deliver the first letter of the new year to each island's lighthouse; the Sky Road passes through wind valleys and cloud pillars, serving as the highest tribute to pilot skill.\n- W02 Scene Location: The Archipelago Sky Road suspended above the sea of clouds—the takeoff platform stands on the cliff top of the first island, rings 1–4 are laid along the low-altitude island edges, rings 5–8 cross the wind valley (persistent crosswinds, dual air current columns), rings 9–12 ascend into narrow high-altitude rings, and the final ring hovers above the lighthouse on the last island.\n- W03 Player Identity and Current Mission Motivation: The player is a candidate messenger pilot for the archipelago, who must pass through all 12 rings in order within 420 seconds, with no more than 10 resets, to complete the first official delivery.\n- W04 Cost of Failure and Ending Expression: Timeout or exceeding reset limit = \"Letter Delayed\"—lighthouse lights dim, envelope blown away by wind (C03 failure imagery); completing the route = lighthouse lit up, envelope delivered (C03 victory imagery).\n- W05 Narrative Source: Glider = Messenger Mail-Wing Plane (biplane light aviation style); Ring Passing = Suspended Ring Gates of the Archipelago Lighthouse Alliance; Air Current Columns = Rising warm currents in the wind valley; Checkpoint Buoys = Rescue buoys of the Lighthouse Alliance. All original, not using commercial work names.\n- W06 Visual Style and Color/Material: Bright sea-of-clouds illustration style; Main colors = Cloud White #F4F7F2, Mail-Wing Red #D9553F, Lighthouse Gold #E8B84B, Distant Island Cyan #6A9C8F; Materials include canvas wing surfaces, balsa wood fuselage, copper-colored ring frames, and semi-transparent wind lines.\n- W07 Environmental Atmosphere and Sound Language: High-altitude wind howling and distant seabird calls as background; Sound effect language = engine, wind lines, ring-pass chime, stall alarm, reset (F06 freeze list); Mixing priority: Stall Alarm > Missed Ring Warning > Ring-Pass Chime > Engine > Wind Environment.\n- W08 Story Expression Method: C01 Opening explains the Migratory Bird Festival and delivery mission → During gameplay, wind lines and ring gate pulses carry route progression → C03 Settlement concludes with dual imagery; Narrative serves only as packaging and does not change numerical values.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: Bright sea-of-clouds illustration style; Main colors = Cloud White #F4F7F2, Mail-Wing Red #D9553F, Lighthouse Gold #E8B84B, Distant Island Cyan #6A9C8F; Materials include canvas wing surfaces, balsa wood fuselage, copper-colored ring frames, and semi-transparent wind lines.",
+    "palette_hex": [
+      "#F4F7F2",
+      "#D9553F",
+      "#E8B84B",
+      "#6A9C8F"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

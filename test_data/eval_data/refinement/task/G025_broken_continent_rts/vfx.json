@@ -1,0 +1,193 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G025_broken_continent_rts",
+    "tier": "L-STRESS",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G025_broken_continent_rts/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G025_broken_continent_rts/project/BrokenContinent.uproject",
+      "run_name": "gamefactory_G025_broken_continent_rts_20261015_065346",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G025_broken_continent_rts/gamefactory_G025_broken_continent_rts_20261015_065346/pipeline/G025_broken_continent_rts_whitebox"
+    },
+    "original_source_content_sha256": "d9876847b985323e98035167c5c1ee0ef9403be572d9d353d0f11dc5a4c831e6",
+    "source_content_sha256": "bddd3bbcc7b789c5d7b9e81b3fe178a1a60c78278a597aca89857a4df4ad5cb1",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G025_broken_continent_rts/input.json",
+    "review_source_manifest_sha256": "cfacc6832afeb470072ca33c4321d8e1afb7f0714531e84c3d572c3d4ed2cb50",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G025_broken_continent_rts/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G025_broken_continent_rts/targeted_corrections.json",
+    "rubric": {
+      "path": "test_data/test_samples/G025_broken_continent_rts/rubric_whitebox/rubric.json",
+      "sha256": "671e5a53861176691fda2144c172fe564f39285b2898be190767abbd8f4f6031",
+      "contract_id": "G025_broken_continent_rts.whitebox.endpoints-v2-candidate.0ab6510d772482e0a7872ba037af71b0e0edfd374db3972704d2dc21fb74997c"
+    },
+    "gamefeel_id": "G025_broken_continent_rts.WB.G.02",
+    "gamefeel_name": "Event feedback table (Event → Visual Presentation → Sound Effect → End Condition, all frozen requirements); Input and latency; Time conversion applies only to timers explicitly written as in-game hours, and 4 other related rules",
+    "requirement_ids": [
+      "FE05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 288,
+            "line_start": 288,
+            "path": "test_data/eval_data/refinement/games/G025_broken_continent_rts/project/Source/BCMechanic/Private/BCRuntime.cpp",
+            "quote": "if(Result.Len()>0)return;if(Win&&Rule!=0)Unlock(12,\"objective completed while global rule active\");Result=Win?\"VICTORY\":\"DEFEAT\";Phase=\"result\";Hint=Why;Emit(Win?\"victory\":\"defeat\",Why);"
+          },
+          {
+            "line_end": 16,
+            "line_start": 16,
+            "path": "test_data/eval_data/refinement/games/G025_broken_continent_rts/project/Source/BCUI/Private/BCHUD.cpp",
+            "quote": "Text(S.Result,W*.26,H*.29,2.5,S.Result==\"VICTORY\"?FLinearColor(.3,1,.75):FLinearColor(1,.5,.3));"
+          }
+        ],
+        "mechanic_dependencies": [
+          "strategic_win"
+        ],
+        "priority": "P1",
+        "reason": "Victory events and settlement text exist, but there is no objective-achieved light column, panoramic pull-back, or victory fanfare call chain.",
+        "repair_goal": "On strategic victory a light column appears at the objective achieved point; the camera pull-back is handled by Gamefeel",
+        "searches": [
+          {
+            "paths": [
+              "test_data/eval_data/refinement/games/G025_broken_continent_rts/project/Source"
+            ],
+            "query": "victory|strategic_win|SetViewTarget|Zoom|PlaySound|DrawDebug"
+          }
+        ],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0016",
+        "verification_steps": [
+          "Natively complete one configurable victory objective.",
+          "Observe whether the objective-achieved light column and camera pull-back are on the same frame as the victory event, hear the victory fanfare, then enter the settlement panel."
+        ],
+        "requirement": "Placeholder sound acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Fields | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Strategic Victory (strategic_win) | Objective completion light pillar + panoramic zoom-out | Victory horn | Enter settlement |",
+        "requirement_ids": [
+          "FE05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Show the objective-achieved light column on the same frame as the strategic victory event and pull the camera back, play the victory fanfare, then enter settlement."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0016"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G025_broken_continent_rts/review.json",
+    "scope_notes": [
+      "Only the initial_game_gen whitebox delivery corresponding to selected_project and its frozen text_files/source_files were checked; it did not switch to a repair project.",
+      "review_task.json, the original general_requirement.txt, the selected_project source code, configuration, UI/mechanic/asset slots/lifecycle/scene manifest, and asset_unit_map were read; no engine, build, tests, recording, network access, or other models were run.",
+      "No guesses were made about the internal unparsed contents of the binary Continent.umap and M_Whitebox.uasset; any related invisible implementation that cannot be proven by the text call chain should remain statically uncertain.",
+      "All conclusions are static_only; verification_steps are suggested native-input acceptance steps and do not mean actual play, completion, or verification has passed."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G025_broken_continent_rts.vfx.0016.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0016",
+    "parent_gamefeel_id": "G025_broken_continent_rts.WB.G.02",
+    "parent_context": {
+      "subcheck_count": 14,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 4,
+        "NEEDS_IMPLEMENTATION": 1,
+        "PARTIAL_IMPLEMENTATION": 9
+      },
+      "requirement_ids": [
+        "FE05",
+        "FE03",
+        "G10",
+        "S06"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "On strategic victory a light column appears at the objective achieved point; the camera pull-back is handled by Gamefeel",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "beam"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 34,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 288,
+          "line_start": 288,
+          "path": "test_data/eval_data/refinement/games/G025_broken_continent_rts/project/Source/BCMechanic/Private/BCRuntime.cpp",
+          "quote": "if(Result.Len()>0)return;if(Win&&Rule!=0)Unlock(12,\"objective completed while global rule active\");Result=Win?\"VICTORY\":\"DEFEAT\";Phase=\"result\";Hint=Why;Emit(Win?\"victory\":\"defeat\",Why);"
+        },
+        {
+          "line_end": 16,
+          "line_start": 16,
+          "path": "test_data/eval_data/refinement/games/G025_broken_continent_rts/project/Source/BCUI/Private/BCHUD.cpp",
+          "quote": "Text(S.Result,W*.26,H*.29,2.5,S.Result==\"VICTORY\"?FLinearColor(.3,1,.75):FLinearColor(1,.5,.3));"
+        }
+      ],
+      "mechanic_dependencies": [
+        "strategic_win"
+      ],
+      "priority": "P1",
+      "reason": "Victory events and settlement text exist, but there is no objective-achieved light column, panoramic pull-back, or victory fanfare call chain.",
+      "repair_goal": "Show the objective-achieved light column on the same frame as the strategic victory event and pull the camera back, play the victory fanfare, then enter settlement.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/eval_data/refinement/games/G025_broken_continent_rts/project/Source"
+          ],
+          "query": "victory|strategic_win|SetViewTarget|Zoom|PlaySound|DrawDebug"
+        }
+      ],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0016",
+      "verification_steps": [
+        "Natively complete one configurable victory objective.",
+        "Observe whether the objective-achieved light column and camera pull-back are on the same frame as the victory event, hear the victory fanfare, then enter the settlement panel."
+      ],
+      "requirement": "Placeholder sound acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Fields | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Strategic Victory (strategic_win) | Objective completion light pillar + panoramic zoom-out | Victory horn | Enter settlement |",
+      "requirement_ids": [
+        "FE05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "On strategic victory a light column appears at the objective achieved point; the camera pull-back is handled by Gamefeel",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real strategic victory event; end: ends on entering settlement.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G025_broken_continent_rts.vfx.0016.camera_vfx_v1",
+    "effect_type": "beam",
+    "trigger": "Real strategic victory event",
+    "stop_condition": "Ends on entering settlement",
+    "particle_system_required": false
+  }
+]

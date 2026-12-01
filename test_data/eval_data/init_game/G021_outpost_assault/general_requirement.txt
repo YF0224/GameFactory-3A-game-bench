@@ -1,0 +1,285 @@
+# "Outpost Defense and Attack on the Desert Coast" | Input Specification for Single-Cycle Defense-Expedition-Attack Mechanism
+
+```yaml
+case_id: G021
+base_case_id: G021
+title: Outpost Defense and Attack on the Desert Coast
+category: Strategy / Base Assault
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1021
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Outpost Defense and Offense on the Desert Coast"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporated zkx review rulings—defense budget/construction costs/tower and trap parameters/range and auto-targeting frozen (AUD10/11/14), loot can be negative and upgrade formulas, fortification rewards idempotent by object ID (AUD12), withdrawal as intermediate settlement and distinction of three settlement outcomes, same-frame game-over priority (AUD13); added world setting, camera input, performance feedback, cutscene videos, and positive scope list); Runtime Engine: **Godot 4.x (Windows Desktop Build)**—Reason for selection: Single-screen top-down defense and offense delivered for instant play in browser, grid-based construction and wave logic have controllable overhead in Godot; Camera: Top-down camera (supports zoom and edge panning); Input: Keyboard and mouse (click to place/select targets); Build Launch: Open project in Godot 4.x and build Windows desktop package, run on Windows desktop or start headless locally.
+- Originality Boundary: Public domain mechanisms of defense-deployment and expedition offense/defense are reusable; all names, unit types, scenes, copy, and art in this work are original, and no names, characters, emblems, designs, or lines from any commercial works are used.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Arena instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults, not disguised as established requirements of this text.
+- This document is for game generation models, with the goal of outputting an actionable single-screen top-down defense and offense game; the existence of the document does not equal completed gameplay, and static pages or demo videos alone cannot prove playability. fixed_seed=1021 freezes enemy island fortification positions and incoming wave scripts.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-screen top-down offense/defense (defense + deployment two-phase single loop), single-player single match. Capabilities included in this test case: Defense budget construction, trap consumption, squad deployment and landing point selection, troop counters, incoming wave scripts, loot economy and upgrades, retreat intermediate settlement, main keep destruction match loss, three settlement results (victory/defeat/retreat), opening/wave/settlement videos, offense/defense feel presentation layer.
+- S02 Core loop in one sentence: Deploy defenses → Form expedition squad → Select landing point → Destroy target fortifications and bring back loot → Upgrade defenses → Deploy again, until enemy core is destroyed.
+- S03 Flow: Title → Defense state (play C01 before first entry) → Squad deployment (select squad + landing point) → Offensive state (enemy target island, including 2 incoming waves) → Retreat settlement (intermediate settlement, layout/loot/upgrades retained) → Return to defense state for upgrades → Loop → Destroy enemy core = Completion or Main keep destroyed = Match loss → Settlement (play C03 before panel) → Restart or return.
+- S04 Minimum complete flow: Defense interface, squad interface, offensive combat, retreat settlement, upgrade entry, completion/match loss settlement, restart must all exist with real entries.
+- S05 Failure Recovery Entry: Expedition squad wiped out or 180-second timeout → Withdrawal intermediate settlement (layout/loot/upgrades retained, free re-grouping and re-expedition); Main keep destroyed → Game-over settlement (Enter to restart clears global state); One-click restart on settlement interface.
+- S06 In-match Coupling Edge Overview: E01 Defense System → Incoming Loss System (layout changes enemy incoming losses); E02 Loot System → Upgrade System (loot reinvestment changes next expedition combat power)—both limited to the current match loop (P1).
+
+## 2. Complete Core Loop and Stages [S07–S13]
+
+- S07 Launch and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; play opening video per §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Defense State"
+  - outcome: No cross-match state written
+- S08 Defense State (Construction and Upgrades)
+  - input: Click to place/sell buildings and traps, click to upgrade (Trigger: Player)
+  - precondition: In Defense State and budget/loot sufficient (M01/M04 criteria)
+  - state_change: Tower/trap placement (deducts defense budget) or sale (full refund, before expedition); upgrades deduct 100 loot per AUD12 formula; defense budget retained within match, destroyed towers/consumed traps not refunded (AUD14)
+  - feedback: Per §9 F05 (placement grid, tower range circle, upgrade pulse)
+  - next_actions: Group for expedition → "Offense State"
+  - outcome: Expedition start locks defense snapshot (AUD11)
+- S09 Grouping for Expedition
+  - input: Select unit counts in grouping interface, select landing point (Trigger: Player)
+  - precondition: Group size ≤20 units (free re-grouping, AUD11/14)
+  - state_change: Squad formed, landing point confirmed (East Beach/South Cliff/West Bay); expedition start locks defense snapshot, resets 180-second timer and two-wave script (AUD13)
+  - feedback: Grouping panel (three unit types/cap/counters hint)
+  - next_actions: Enter "Offense State"
+  - outcome: Expedition squad state independent of defense
+- S10 Offense State (Target Island)
+  - input: Click target point to move (units auto-engage) (Trigger: Player); incoming waves triggered by script (Trigger: System)
+  - precondition: In Offense State and not paused/settling
+  - state_change: Resolve combat and counters per §6 M02/M03; destroy fortifications/core to count loot; two incoming waves (t=30/90 seconds, 4 units each: 2 Riflemen, 1 Armored, 1 Breaker) attack main keep along nearest reachable route (AUD11); first wave trigger plays wave video per §10 C02
+  - feedback: Per §9 F05 (hit flash, loot popup text, wave alarm, core hit vibration)
+  - next_actions: Destroy enemy core → "Clear Settlement"; Squad wiped out/timeout → "Withdrawal Settlement"; Main keep destroyed → "Game-over Settlement"
+  - outcome: Judged per §7 V01/V02/V03, same-frame game-over priority (G06)
+- S11 Withdrawal Settlement (Intermediate Settlement)
+  - input: Enter=Return to Defense State (Trigger: Player)
+  - precondition: V03 holds (Squad wiped out or 180-second timeout)
+  - state_change: Layout, loot, upgrades, enemy fortification/core damage, and one-time reward states retained; next expedition resets 180-second timer and two-wave script (AUD13); do not play C03 (withdrawal is not end-game)
+  - feedback: Withdrawal panel displays reason (wiped out/timeout) and summary of retained states
+  - next_actions: Return to Defense State for free re-grouping and re-expedition
+  - outcome: Intermediate settlement does not clear global state
+- S12 Clear/Game-over Settlement
+  - input: Enter=Restart / Esc=Return (triggered by: Player)
+  - precondition: V01 (Enemy core destroyed) or V02 (Main keep destroyed) holds
+  - state_change: Enter corresponding end-game settlement; play settlement video per §10 C03 before panel appears (once per match, three imagery types)
+  - feedback: Clear panel (loot/damage ratio/time taken); Game-over panel notes "Main Keep Destroyed"
+  - next_actions: Enter to restart and clear global state or return to title
+  - outcome: Only Enter restart after Clear/Game-over clears global state (AUD13)
+- S13 Pause
+  - input: Esc (Trigger: Player); Window loss of focus auto-triggers (Trigger: System)
+  - precondition: In Defense State or Offense State
+  - state_change: Pause overlay opens, combat and timing (including 180 seconds and wave scripts) freeze
+  - feedback: Pause panel (Continue/Restart/Return/Settings)
+  - next_actions: Resume → Return to original state
+  - outcome: State is consistent field-by-field after resumption
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Unit counts, building counts, loot, defense budget, time (seconds) are all integers; grids are logical coordinates.
+- G02 Unit Types and Counters (Frozen values in this package): Three unit types—Sand Gunner (Base ATK 10, HP 40), Rock Armor Vehicle (ATK 40, HP 120), Wall Breaker (ATK 25, HP 60). Mutual counters: Rock Armor Vehicle counters Sand Gunner, Sand Gunner counters Wall Breaker, Wall Breaker counters Rock Armor Vehicle, counter coefficient ×1.5, countered ×0.75, same type ×1.0. Damage resolution (AUD14): **First calculate base ATK after upgrades, then multiply by counter coefficient, finally floor(x+0.5) to round, minimum 1 per hit**. Independent oracle examples: Rock Armor Vehicle vs Sand Gunner single hit 40×1.5＝**60**; Sand Gunner vs Rock Armor Vehicle single hit 10×0.75＝floor(7.5+0.5)＝**8**; Unupgraded Sand Gunner vs non-counter target 10×1.0＝**10**.
+- G03 Defense and Buildings (zkx ruling frozen, AUD10/14): Defense budget **300** (independent of loot; initial loot **100**); Construction costs: Tower **50**, Ground Trap **25**; Selling buildings before expedition **fully refunds** defense budget; Tower HP 300, ATK 20, interval 1 second, range **6 grids**, auto-target (prioritize nearest enemy within range, break ties by entity ID descending, AUD14); Ground traps deal **50 unarmored damage** once to triggering unit then consume (no refund); Main Keep HP **1000**; Enemy Core HP **1200**, Peripheral Fortifications HP **200**; Construction slots no more than 8 buildings/6 trap slots. Defense budget retained within match, destroyed towers/consumed traps not refunded (AUD14).
+- G04 Expedition and Waves (zkx ruling frozen, AUD11): Each expedition max **20 units**, grouping and re-grouping free; Three unit types move speed 2 grids/sec, attack interval 1 second; Sand Gunner/Rock Armor Vehicle/Wall Breaker range **6/3/4 grids**; No armor layers in this example, damage coefficient to buildings **1.0**; Expedition start locks defense snapshot; Two incoming waves at expedition simulation **t=30/90 seconds** with 4 units each (2 Riflemen, 1 Armored, 1 Breaker), attack main keep along nearest reachable route; When no target, units move to command point, attack destructible blockers when blocked by buildings (AUD14).
+- G05 Loot and Upgrades (zkx ruling frozen, AUD12): Destroy enemy core **+200**; Destroy each enemy peripheral fortification **+20**; Own building destroyed **−10** (loot can be negative); Only two upgrade types: Unit base ATK +10% (Level k ATK = Base×(1+0.1k)), Own building max HP +20% (Level k max HP = Base×(1+0.2k)), each costs **100 loot**, must have ≥100 to upgrade; Upgrade effects add to base value, **do not automatically refill lost HP**, valid only for current match; Fortification rewards **once per match per object ID** (idempotent, repeated destruction does not re-issue).
+- G06 Timing, Ruling, and Same-frame Priority (zkx ruling frozen, AUD13): Single expedition time limit **180 seconds** (timeout treated as wipe-out withdrawal); fixed_seed=1021 freezes enemy island fortification positions and incoming wave scripts, same seed and operation sequence events are reproducible; Main keep destroyed and enemy core destroyed in same frame → **Game-over priority**; Settlement triggers only once and locks gameplay; Check failure before success (AUD01). Esc pauses freezing combat and timing; Defense/Grouping/Settlement interfaces do not advance combat time.
+- G07 Construction Economy Oracle (AUD14 criteria): Independent example—Initial defense budget 300 builds 4 towers (200) + 4 traps (100) = exactly exhausted, selling 1 tower refunds 50; One upgrade costs 100 loot (initial 100 → 0); Tower vs incoming Rifleman single hit 20×1.0=20 (same 1.0 coefficient for buildings), Rifleman HP 40 → eliminated in 2 hits; Any deviation is FAIL.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: Defense State click to place/sell buildings and traps; Grouping interface click to select unit counts; Offense State click target point to move (units auto-engage); Esc=Pause; Settlement interface Enter=Restart/Return to Defense State; Space does not participate in tactical pause (no queue command need in this example, pause is Esc).
+- I02 Input Semantic Boundary: Upgrade click invalid and no side effect when loot <100; Construction invalid when defense budget insufficient; Grouping >20 units invalid; Placement invalid when building/trap slots full; Gameplay input invalid during pause/settlement.
+- I03 Keyboard and mouse are complete input methods; no controller required.
+- I04 Input Priority: Pause and settlement states block all gameplay input; Same-frame multiple inputs resolved in order declared by each mechanism in §6 (AUD01 event order).
+- I05 Focus and Blur: Click canvas to capture input focus; Panel layer blocks click-through; Window blur auto-pauses.
+- I06 UI mandatory display states: Defense budget, loot, allied building/trap counts, squad composition (counts for three types), deployment countdown (180s), incoming wave preview, main keep HP, enemy core HP, landing point selection.
+- I07 Input Latency Target: Click to visual feedback ≤150 milliseconds (WebGL standard, P95, ≥30 samples/category).
+
+## 5. Arena and Content List [L01–L04]
+
+- L01 Generated Objects: Own Main Keep 1 (per A01 reference image); Defense Towers (8 building slots), Ground Traps (6 trap slots); Enemy Target Island (1 Core, 6 Peripheral Fortifications, 2 Defense Line segments); Three unit type models (Sand Gunner/Rock Armor Vehicle/Wall Breaker, Riflemen per A02 reference image); Incoming wave script (seed frozen, 2 waves); Two fixed top-down maps.
+- L02 Arena (code block frozen scope):
+
+```text
+Two fixed top-down maps: Own Outpost 32×20 grids, Enemy Target Island 36×22 grids
+8 building slots, 6 trap slots (not exceeding original cap, AUD10); 3 landing points (East Beach, South Cliff, West Bay)
+Enemy island fortification positions and incoming wave scripts frozen by seed=1021
+Two incoming waves: Expedition simulation t=30/90 seconds, 4 units each (2 Riflemen, 1 Armored, 1 Breaker), attack main keep along nearest reachable route
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements referenced in §3–§9 (Defense/Grouping/Settlement/Pause panels, HUD) and interactables (construction grids, trap slots, landing points, targets) exist by category and are enterable at runtime; quantities and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles, color schemes, particle parameters, and sound tones without specified values are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Deliver layout_manifest.json per zkx ruling (instance IDs, coordinates, colliders, passability relations, script event tables, seed and hash; diff=0 for restarts with same version and seed; decorative scene.glb does not replace numerical levels, navigation maps, or colliders).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Defense Deployment (Core Mechanism)
+  - input: Place/sell/upgrade commands in Defense State (Trigger: Player)
+  - precondition: Construction requires defense budget ≥50 (Tower)/≥25 (Trap) and corresponding empty slot; Upgrade requires loot ≥100; Sale fully refunds only before expedition
+  - state_change: Tower/trap placement (deduct budget) → Changes path and loss of enemy incoming units; Upgrades increase base ATK/max HP per AUD12 formula (do not refill lost HP); Destroyed towers/consumed traps not refunded (AUD14)
+  - observable: Defense snapshot (tower/trap/slot) and reconciliation of enemy incoming loss ledger; Budget/loot ledger
+  - invalid_case: Insufficient budget/loot, full slots make click invalid with no side effect
+  - recovery: Sale refund allows re-deployment; Withdrawal intermediate settlement retains layout (AUD13)
+- M02 Landing Points and Combat (Core Mechanism)
+  - input: Select landing point in expedition interface; Select target point in Offense State (Trigger: Player)
+  - precondition: Group size ≤20 units and in Offense State
+  - state_change: Different landing points → Contact different enemy defense line sequences → Combat loss differential; Combat prioritizes nearest enemy within range, breaks ties by entity ID descending; Attack destructible blockers when blocked by buildings (AUD14)
+  - observable: Landing events and per-unit combat loss ledger (including spatial distribution and counter fields)
+  - invalid_case: Over-limit/invalid target click rejected with no side effect
+  - recovery: Squad wipe-out/timeout proceeds to M03 Withdrawal
+- M03 Unit Counters and Three Settlements (Core Mechanism)
+  - input: Group configuration + combat judgment; End-game judgment (Trigger: System)
+  - precondition: In Offense State
+  - state_change: Resolve damage per G02 counter table and AUD14 rounding formula; Enemy core destroyed → Clear settlement; Expedition squad wiped out/180-second timeout → Withdrawal intermediate settlement (retains layout/loot/upgrades/enemy fortification damage/one-time reward states); Main keep destroyed → Game-over settlement; Same-frame main keep and core destruction prioritizes game-over (AUD13)
+  - observable: Counter hit damage differential (including both side type fields), three settlement events (win/lose/retreat)
+  - invalid_case: Post-settlement triggers rejected (once per type per match)
+  - recovery: Free re-grouping and re-expedition after withdrawal; Enter restart clears global state after clear/game-over
+- M04 Loot Economy and Idempotency (Core Mechanism)
+  - input: Destroy enemy objects (Trigger: System); Upgrade click (Trigger: Player)
+  - precondition: Loot ≥100 required to upgrade (AUD12)
+  - state_change: Core +200/Fortification +20/Own building destroyed −10; Fortification rewards once per match per object ID (idempotent); Upgrade consumes 100, adds to base value (Level k ATK=Base×(1+0.1k), Max HP=Base×(1+0.2k))
+  - observable: Loot ledger (including object ID and idempotency flag), upgrade events and attribute differential (snapshots before/after upgrade)
+  - invalid_case: Repeated destruction of same fortification ID does not re-issue; Upgrade rejected when loot negative
+  - recovery: Withdrawal intermediate settlement retains loot and upgrades (AUD13)
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Defense System → to_system=Incoming Loss System; changed_state=Tower/trap layout changes path and loss of enemy incoming units (trap 50 damage consume, tower 20/sec range 6 grids); Verification method=Comparison of incoming loss ledger state_before/after for different defense snapshots under same seed and wave.
+- E02 from_system=Loot System → to_system=Upgrade System; changed_state=Loot reinvestment changes next expedition unit ATK/building max HP (AUD12 formula); Verification method=Comparison of squad combat power snapshots before/after upgrade (Level 1 ATK 10→11, Max HP 300→360).
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success condition (completion): Destroy enemy target core → Final victory settlement (display loot, kill-death ratio, time taken).
+- V02 Failure condition (match loss): Allied outpost main keep destroyed → Match loss settlement (note "Main Keep Destroyed"); if simultaneous with core destruction, match loss takes precedence (AUD13).
+- V03 Retreat (intermediate settlement): Expedition squad wiped out or 180-second timeout → Retreat settlement; layout, loot, upgrades, enemy fortification/core damage, and one-time reward states are retained; next expedition resets 180 seconds and two-wave script (AUD13) — distinct from completion/match loss endgame semantics; the three must be distinguished.
+- V04 persistent_state: Retained within match loop (defense layout/budget, loot, upgrades, enemy fortification damage, one-time reward states); No cross-match save, Enter restart after clear/game-over clears all globally (AUD13).
+- V05 persistent_state Lifecycle: Action-level instant settlement; Match-level state retained within match; Only Enter restart after clear/game-over clears global state; Not retained across matches.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—key targets achievable via normal operations (free re-grouping, sale refund); Main keep/core destruction provides clear end-game rather than infinite wait; Settlement interface restart is final recovery path; Missing recovery entry must not be interpreted as normal failure.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The Outpost's Second Order on the Desert Coast—coastal defenses are strained in the Wind-Sand Era, and the outpost is the last foothold at the continental bridgehead.
+- W02 Scene Location: Two top-down maps of Desert Coast (Own Outpost: Main Keep + Building Slots + Trap Slots; Enemy Target Island: Core, Peripheral Fortifications, Two Defense Line Segments, Three Landing Points).
+- W03 Player Identity and Current Task Motivation: Player is Outpost Commander; Motivation is to arrange first line of defense under approaching waves, organize expedition and destroy enemy coastal core, investing loot into subsequent operations.
+- W04 Failure Cost and Ending Expression: Enemy core destroyed=Victory (C03 Victory Imagery); Main keep destroyed=Game-over (C03 Game-over Imagery); Squad wiped out/timeout=Withdrawal (C03 Withdrawal Imagery, not end-game); Three result settlement interfaces distinguish reasons.
+- W05 Narrative Source: Tower = Outpost Rapid-Fire Sentry Tower; Trap = Desert Pitfall; Three Unit Types = Sand Gunner / Rock-Armor Car / Wall Breaker (Coastal Garrison Roster); Loot = Captured Military Supplies; Landing Points = Three Beachheads at East Beach / South Cliff / West Bay. All original.
+- W06 Visual Style and Color/Material: Desert Coast Military style; Primary Colors = Sand Gold #D8B96A, Rock Brown #8A7A66, Military Green #6E8F5A, Warning Orange #E4762C, Sea Mist Blue #7FA3B8; Materials are weathered rock, canvas fortifications, metal tower frames.
+- W07 Environmental Atmosphere and Sound Language: Base layer is coastal wind and sand; sound effect language consists of "Construction Placement + Tower Firing + Hit Flash + Loot Floating Text + Wave Alert + Upgrade Pulse"; all sound effects delivered per the §9 F06 frozen list; mixing priority: Wave/Main Keep Alert > Combat Hits > Construction/Upgrade > Environmental Wind/Sand.
+- W08 Storytelling Method: Opening video (C01) establishes the outpost and enemy core objectives → Wave video (C02) carries the narrative of escalating enemy raids → Settlement video (C03) concludes with three imagery motifs; narrative prompts do not block control or change values; early failure allows direct entry to the failure ending.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Top-down camera supports zooming and edge panning; combat effects do not alter map readability; Core hit causes slight shake for 0.08 seconds (FEEL01); camera reset occurs only upon explicit scene switch/reset.
+- F02 Key Action Camera Changes: Construction placement nudges for 0.03s; Core hit causes slight shake for 0.08s (≤ 1.5% of screen height); Victory camera slowly pushes toward core wreckage; provides "Camera Shake On/Off" and "Reduce Motion Effects" settings (disabling does not affect judgment or values).
+- F03 Input and Latency: See I07 (≤150ms WebGL P95); frame stalls do not change timing metrics.
+- F04 Persistent Environmental Effects: Drifting sand dust, sea fog bands, fluttering flags, fortification breathing lights. Purely visual layer, not involved in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Construction Placement | Placement grid flash + tower rising dust | Construction placement sound | Placement complete |
+| Sell Refund | Tower dismantling fade-out + budget rebound text | Sell refund sound | Ends in 0.3s |
+| Tower Firing | Bullet trail + hit sparks | Tower firing sound | Instant per shot |
+| Unit Hit | Hit flash + HP number | Hit sound | Ends in 0.15s |
+| Counter Hit | Damage number enlargement + counter color frame | None (carried by number) | Ends in 0.2s |
+| Loot Floating Text | +20/+200/−10 floating text | Loot floating text sound | Text floats out |
+| Upgrade | Upgrade pulse ring + attribute panel refresh | Upgrade pulse sound | Ends in 0.5s |
+| Incoming Wave Alert | Wave path preview + screen edge warning | Wave alert sound | 2s after wave start |
+| Main Keep Hit | Main keep flashes red + camera shakes for 0.08s | Main keep hit sound | Flash ends |
+| Enemy Core Destroyed | Core burst light pillar (core_destroyed_burst) | Core burst sound | Enter victory settlement |
+| Retreat | Team retreats with flag gathering visual | Retreat signal sound | Enter retreat settlement |
+
+- F06 Key Sound Effect List (10 one_shot + 1 ambient loop, all frozen requirements): Construction placement sound, sell refund sound, tower firing sound, unit hit sound, loot floating text sound, upgrade pulse sound, wave alert sound, main keep hit sound, core burst sound, victory/defeat settlement sound (one victory horn/one defeat bass); ambient loop: desert coastal wind/sand. No voiceover requirements. Vibration events to dispatch log ≤50ms, log contains source_event_id/monotonic time/amplitude/duration_ms/channel/device_available; when no vibration hardware is present, verify dispatch and disable behavior, do not claim physical motor has vibrated.
+- F07 VFX Informationality and Occlusion Constraints: Wave path preview, tower range circle, placement grid, main keep/core HP bars are informational VFX, must be clearly distinguishable; effects do not alter map readability (FEEL01); particles do not occlude HUD and key targets; non-settlement single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Tower firing sound and bullet trail same frame; loot floating text sound and floating text same frame; wave alert and preview same frame; core burst sound and light pillar same frame.
+- F09 Screen Shake: Main keep hit 0.08s (≤ 1.5% of screen height); pause/settlement/restart cancels unfinished shakes and effects; setting can be disabled (FEEL04).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Defense HUD (I06 full items + construction/upgrade panels) → Squad Interface (three unit types/cap 20/landing points) → Retreat/Victory/Defeat settlement panels (distinguish reasons/restart/return) → Pause Panel (Continue/Restart/Return/Settings); key status icons used with text; window loss of focus auto-pauses; narrative beat prompts do not block control.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Second Command (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before first entry from title to defense state
+  - Content and Character Scene: Panoramic view of desert coastal outpost—main keep flag unfurls in wind and sand, camera sweeps over empty construction slots and three beachheads, stopping at the silhouette of the enemy core across the strait
+  - Asset Correspondence: Main keep, tower frames, enemy core share source design with in-game models/textures
+  - Skippable: Enter/Space or skip button → directly enter defense state; natural completion → enter defense state
+  - State Consistency: Hash of initial state is identical after skip or natural completion; no game timing advances during playback
+- C02 Enemy Shadows on Beach (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Triggered by the first incoming wave of each expedition (expedition simulation t=30 seconds), once per expedition
+  - Content and Character Scene: Silhouettes of enemy landing craft approach the coastline, wave path preview unfolds on the map, main keep alert lights illuminate—rifleman/armor/breaker tri-color silhouettes advance along the preview route
+  - Asset Correspondence: Three unit types, main keep share source with in-game models
+  - Skippable: Esc/Enter skip → directly continue battle (wave state maintained); natural completion → continue battle
+  - State Consistency: Battle and timing freeze during playback, resume instantly according to pre-freeze state upon completion
+- C03 Three Types of Horns (Ending, 6 seconds, 1280×720@24fps, shared entry for three imagery)
+  - Trigger Timing: Before V01/V02 holds or retreat intermediate settlement panel appears (retreat plays brief retreat imagery, victory/defeat plays corresponding endgame imagery)
+  - Content and Character Scene: Victory Imagery = Enemy core burst light pillar, outpost flag planted on wreckage; Defeat Imagery = Main keep collapse dust cloud, flag falls; Retreat Imagery = Team flag gathers and returns to defense line (brief, non-endgame)
+  - Asset Correspondence: Main keep, core, units share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggered only after actual V01/V02/V03; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can build towers and traps with defense budget and sell for refund (M01), squad up to ≤20 units and choose landing points for expedition (M02), resolve combat per counter table and rounding formula (M03), gain loot and invest in upgrades (M04), freely re-squad and re-expedition after retreat intermediate settlement (V03), until destroying the enemy core (V01).
+- N02 Flow and Interface Abilities: Defense, Squadding, Attack, three types of settlement (Retreat/Victory/Defeat, distinguishing reasons), Pause (including auto-pause on focus loss), Upgrade Entry, One-click Restart.
+- N03 Presentation Abilities: C01–C03 videos, F04–F09 all event feedback and sound effects (placement grid/range circle/wave preview/counter flash/loot floating text/core burst), desert coastal atmosphere layer.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 frozen sound effect list (10 one_shot tracks + 1 ambient loop); no voiceover required.
+- N06 Presentation Layer Freedom: Unfrozen decorative shapes, color schemes, particle parameters, and timbres are generation freedoms, borne by L04, not evaluated as missing; persistent online, alliances, leaderboards, long-term upgrade trees, multi-map rotation, story achievements, unit skills, and manual micro-management are not in this round's acceptance denominator (original convergence list scope positively bears this).
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 `images/generated_ref_01.png` → Input for image-to-3D of friendly main keep and building appearance reference.
+- A02 `images/generated_ref_02.png` → Input for image-to-3D of Sand Gunner (Rifleman) and T-pose reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (Defense→Expedition→Settlement→Upgrade→Re-expedition); counters and upgrades are internal in-match progressions of combat/economy systems (P1); E01/E02 two coupled edges are both in-match loops and do not cross-system long chains (C1); multi-unit concurrency but isomorphic rules (B1); AUD10–14 budget/wave/idempotency/three settlements are economy and state boundary completions, do not change S tier"
+  downgrade_boundary: "Removing loot upgrades and landing point differences remains S (simpler)"
+  upgrade_boundary: "If upgrade/defense results persist across matches and change subsequent match rules, upgrade to L-Regular; if introducing resource→production→tactics cross-system chain, upgrade to M"
+  stress_axes: []
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 8 items (text-to-3D 4, image-to-3D 4); object task assets are: outpost_keep, sentry_tower, ground_trap, enemy_core, outer_bastion, rock_armor_car, sand_gunner, wall_breaker. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 8 items; covering actions: move, attack, hit, death, move, attack, hit, death.
+- video/audio/mechanic/UI: 3/13/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

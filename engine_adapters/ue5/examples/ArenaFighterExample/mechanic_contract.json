@@ -1,0 +1,29 @@
+{
+  "schema_version": "gamefactory3a.mechanic_contract.v1",
+  "contract_version": 1,
+  "gameplay_module": "ArenaFighterExample",
+  "state": [
+    {"name": "phase", "type": "EAAArenaFighterGamePhase"},
+    {"name": "player_health", "type": "float"},
+    {"name": "player_max_health", "type": "float"},
+    {"name": "opponent_health", "type": "float"},
+    {"name": "opponent_max_health", "type": "float"},
+    {"name": "objective_text", "type": "string"}
+  ],
+  "events": [
+    {"name": "encounter_started"},
+    {"name": "health_changed"},
+    {"name": "attack_performed"},
+    {"name": "opponent_defeated"},
+    {"name": "player_defeated"},
+    {"name": "arena_restarted"}
+  ],
+  "commands": [
+    {"name": "light_attack"},
+    {"name": "heavy_attack"},
+    {"name": "restart_arena"}
+  ],
+  "public_api_paths": [
+    "Source/ArenaFighterExample/Public/ArenaFighterMechanicContract.h"
+  ]
+}

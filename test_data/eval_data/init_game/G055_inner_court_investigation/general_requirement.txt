@@ -1,0 +1,821 @@
+# "Whispers in the Palace Walls" ｜ Palace Stealth Puzzle Mechanic Input Spec
+
+```yaml
+case_id: G055
+base_case_id: G055
+title: Whispers in the Palace Walls
+category: RPG / Narrative / Social
+tier: L-Regular
+engine: ue5
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1055
+spec_version: v2
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+- Version: mechanics-v2 (2026-10-11 completeness revision: froze the runtime engine as Unreal Engine 5.x; added presentation feedback supplement §29, cutscene videos §30, phase restart and historical state retention §31, and made §22 creative boundaries positive; all G01–G12 and P01–P22 rule numbers and frozen values are retained as-is); Runtime Engine: **Unreal Engine 5.x** (the engine fields in the spec, rubric, and asset task JSONL are kept consistent, engine uniquely frozen); Input Method: keyboard and mouse.
+- Compilation Statement: This file was faithfully ported by the team from `inner_court_investigation_package/game_spec.md` (design document version 1.0) into G055's game_spec.md, with all rule numbers (G01–G12, P01–P22) and frozen values retained as-is; the team package `rubric.txt` serves as the source baseline for the G055 rubric and is separately re-verified. fixed_seed=1055 is used for evaluation injection (sampling reproduction of the probability determinations in §4.3) and does not change the body rules.
+- Independent Oracle: the §7.2.3 "Old Sachet Residual Ash" scoring example (30→36→44→54→61→71→81) together with the §7.2.1 evidence strength formula and the §4.3 stealth/negotiation determination formulas are the frozen reconciliation standard; any deviation is FAIL.
+- Reference Images: This test case has no bound reference images; visual requirements are frozen solely by the original description in this file (no image bindings are added or fabricated).
+
+[Usage Instructions]
+This file is for a game generation model, and the goal is to output an operable third-person palace stealth puzzle game. Please implement per this file, and do not treat story introductions, static pages, or developer notes as completed gameplay. Characters use original Chinese names; stable IDs are used only for requirements and test metrics and do not replace character names. All characters, dialogue, events, and art must be original; do not add trademarks, named characters, emblems, designs, proprietary lines, or plot copies from other works.
+This work is not real-time strategy or turn-based tactical combat. There are no RTS-style resource bases or large armies; the player controls Shen Zhiwei to explore the palace, sneak, reason, and make relationship choices. Keyboard and mouse are the only operating devices; no gamepad instructions are generated.
+Rule Priority: this file's global values and rules > mechanic chapters > level instances > generator free additions. Values not specified may be used as explicitly labeled configuration defaults and must not be disguised as established requirements of this document. No quest-critical clue may be permanently deleted by random failure.
+
+## AI Game Generation Platform Master Design Prompt ｜ Narrative Stealth Puzzle Interactive Game
+
+> Please generate a third-person, single-player, story-driven palace stealth and environmental puzzle game based on this document. The core experience consists of spatial exploration, environmental mechanisms, identity disguise, route observation, and multi-solution infiltration; the story, characters, and art are all original settings. The work uses a completely original dynasty, character positions, events, art, and dialogue; characters use functional titles and stable IDs and do not use named characters, marks, or lines from real people or existing film and television works.
+
+## Usage Specification [G01–G04]
+
+- Treat the following settings as unified design constraints; if platform capabilities are limited, prioritize retaining the main storyline, stealth, clue board, alertness, and multiple endings.
+- Generate a playable third-person single-player adventure with a main story length of approximately 12–16 hours and side quests of 5–8 hours.
+- Target Platform: PC; keyboard and mouse only throughout; supports autosave and manual save.
+- Visuals: Stylized realistic art of a fictional ancient imperial court, avoiding historical documentary-style realism; night scenes must ensure readability.
+- Default difficulty "Palace Rules," with three tiers: "First Entry," "Palace Rules," and "Deep Palace Night Walk."
+- All numbers are initial balance values and may be fine-tuned overall by 10%–20% after internal testing, without changing the core relationships.
+- Do not degrade "puzzle solving" into a single combination lock; the same objective must provide at least two solutions or two paths.
+- Do not write female characters as single good-or-evil labels; every key character must have interests, fears, bottom lines, and verifiable motives.
+- Combat is a high-risk fallback, not the primary way to solve problems; killing key characters must not become the default optimal solution.
+- When generating dialogue, avoid appropriating lines from any existing film or television work; use original expression and new situations.
+
+## 1. One-Sentence Concept and Experience Promise
+
+The player plays as Shen Zhiwei, investigating a tampered imperial roster within a "living maze" composed of etiquette, rumors, access controls, and social favors; through observation, disguise, stealth, mechanisms, cross-verification of testimonies, and relationship management, deciding how the truth is revealed while protecting oneself and companions.
+
+### 1.1 Experience Pillars
+
+- Understand Space: The palace is not a collection of corridors, but a deducible map composed of lines of sight, daily routines, access controls, guards, and etiquette.
+- Observe Before Acting: Listen to footsteps, watch patrols, identify clothing ranks, record who can enter which door.
+- Use Identity as a Tool: Borrow clothes, errands, and favors; different identities open different paths and bring different risks.
+- Let Clues Speak to Each Other: Physical evidence, testimonies, timelines, ledgers, and relationship networks mutually verify.
+- Choices Have Echoes: Short-term safety, long-term trust, reputation, and evidence integrity affect subsequent chapters and endings.
+- Failure Still Progresses: Being discovered may trigger interrogation, search, confinement, or relationship loss, without requiring frequent reloads.
+
+### 1.2 Target Audience and Content Boundaries
+
+- Suited to players who enjoy narrative adventure, stealth, reasoning, and character relationship management.
+- Suggested age rating: teen and above; no depiction of torture details, gory executions, or sexual violence.
+- Palace intrigue conflicts are presented through power, reputation, resources, trust, and institutional pressure.
+- The player may choose restraint, cooperation, deception, or exposure; the player is not forced into a single "correct" moral route.
+
+## 2. World Background and Story Premise
+
+In the fictional Great Zhou Dynasty, era name Jinghe. The palace is preparing to revise the "Inner Court Annual Records," which document personnel transfers, rewards, medicinal herb requisitions, entry/exit times, and annotations on old cases. A page of the "Winter Solstice Night Duty Roster" in the archives was swapped, implicating a fire from years ago and a female official forced to leave the palace.
+Shen Zhiwei enters the palace as a newcomer, initially just wanting a peaceful life. She discovers an old sachet in the Jinse Courtyard that does not belong to her, containing half a duty roster tag. Gu Huaiqing reminds her that the medicinal fragrance formula on the sachet could not come from standard Imperial Pharmacy requisitions. Xu Lingyi discovers that a page number in a roster does not match the testimony of a serving eunuch. The player begins the investigation from here.
+The case is not simply about "finding the bad guy": the roster may have been altered to cover up saving someone, framing others, taking the blame for someone, or exchanging for power. The player must confirm who changed it, why, who benefits, and when it can be safely made public.
+
+### 2.1 Chapter Structure
+
+- **Prologue: First Entry Through the Palace Gate**: Become familiar with controls, etiquette, and the first patrol route; complete one non-lethal infiltration. Objective: Recover the lost recommendation token and confirm that Jinser Court is not a random assignment.
+- **Chapter 1: Night Incense at Jinser Court**: Investigate the sachet, medicinal herbs, and the night duty room; establish the clue board. Objective: Prove the sachet came from the palace's old storehouse, not from the player character's own belongings.
+- **Chapter 2: Flower Shadows and Rosters**: Infiltrate the Shangyi Bureau, Flower Room, and Archives to piece together the duty roster. Goal: Confirm the time window when the roster was altered and identify three people with access to the archives.
+- **Chapter 3: Silent Palace Banquet**: A large-scale social stealth level; etiquette, sightlines, seating order, and dishes become the puzzle. Objective: Obtain the pre-banquet medicinal cuisine record without provoking open conflict.
+- **Chapter 4: Rainy Night at the Imperial Medical Bureau**: Vertical exploration of the Imperial Medical Bureau's rooftops, corridors, and medicine storehouse; trace the herb batch. Objective: Match the two testimonies with the physical batch numbers and decide whether to protect the witness.
+- **Chapter 5: Cold Palace Old Archives**: Timed evidence search and emotional choice; the old palace servant provides mutually contradictory memories. Objective: Find the original transcript from the night of the fire and confirm the concealed rescue route.
+- **Chapter 6: Imperial Archive Review**: The final infiltration; enter the archive review room via multiple routes and arrange the order of evidence presentation. Objective: The player decides the evidence, the target, the timing, and who bears the consequences.
+- **Epilogue: Spring Message Beyond the Walls**: Present different endings and resolve character relationships based on previous variables. Goal: Show the long-term impact of choices, not evaluating the player with a single score.
+
+## 3. Core Loop
+
+1. Arrive at Area: View area layout, access controls, and daily routine summary.
+2. Observe Environment: Mark guards, chatter, climbable points, cover, tools, and anomalies.
+3. Formulate Hypothesis: Write down "Who, When, By What Means, Possible Route" in the notebook.
+4. Select Identity and Route: Uniform, errand, password, relationship, or environmental mechanism.
+5. Execute Action: Sneak, converse, collect evidence, unlock, schedule NPCs, or create distractions.
+6. Handle Consequences: Changes in alert, suspicion, trust, evidence integrity, and palace rumors.
+7. Return to Safe Point: Organize evidence, unlock new reasoning questions and the next chapter entrance.
+
+## 4. Value Scale and Global Rules [G05–G12]
+
+### 4.1 Unified Scale
+
+| Metric | Range | Explanation |
+|---|---:|---|
+| Character Attributes | 1–10 | Capability baseline; each point affects the relevant determination by approximately 5%–8%. |
+| Skill Proficiency | 0–100 | Behavioral proficiency; every 20 points unlocks one stable advantage. |
+| Area Alertness | 0–100 | The intensity of immediate pursuit of the player in that area. |
+| Personal Suspicion | 0–100 | An NPC's suspicion of the player's identity or account. |
+| Relationship Trust | -100–100 | A single character's trust in Shen Zhiwei, with 0 as neutral. |
+| Reputation | -100–100 | The palace's overall impression of Shen Zhiwei, tagged as Cautious, Virtuous Repute, Sharp Edge, etc. |
+| Evidence Strength | 0–100 | Composite value of evidence verifiability, independent sources, and preservation state. |
+| Resources | Integer | Consumables such as silver, spices, medicinal herbs, and passage credentials. |
+| Time | In-game minutes | Used for patrols, ceremonies, errands, and time-limited windows. |
+
+### 4.2 Difficulty Coefficients
+
+| Difficulty | Detection Multiplier | Clue Hints | Interrogation Tolerance | Puzzle Assistance |
+|---|---:|---|---:|---|
+| First Entry Through the Palace Gate | 0.70 | Key clues are automatically marked once | 2 mistakes | Mechanism outlines and route hints enabled |
+| Palace Rules | 1.00 | Requires active observation | 1 mistake | Optional light hints, no answers given |
+| Deep Palace Night Walk | 1.25 | No automatic marking | 0 mistakes | No directional hints, accessibility options still retained |
+
+- Difficulty only affects detection speed, hints, and tolerance, not plot accessibility.
+- Important evidence must not be entirely lost due to random dice rolls; failure should change the acquisition cost or evidence quality.
+- Save points are set at safe houses, chapter transitions, and before important social scenes.
+
+### 4.3 Determination Formulas
+
+Stealth success rate = base value 55 + (Stealth Proficiency - 50) × 0.55 + environment modifier + identity match modifier - alertness penalty.
+Negotiation success rate = 50 + (Etiquette or Insight - 5) × 6 + trust modifier + evidence support - other party's wariness.
+Lockpicking success does not use pure randomness: tools, observed structural clues, and operating rhythm determine the result; mistakes add noise or time cost.
+Any probability determination must display three tiers of hints — "Safe / Risky / High Risk" — and is not required to display exact percentages.
+Environment occlusion modifiers: screen +20, dark area +15, crowded group +10, open bright area -20, in front of a backlit window -10.
+Identity match modifiers: same errand +20, temporarily borrowed clothes +10, attire rank mismatch -15, expired passphrase -25.
+Evidence support modifiers: one independent physical item +10, two mutually independent pieces of evidence +20, a single rumor +0.
+
+## 5. Player Character: Shen Zhiwei [P01]
+
+| Item | Value / Setting |
+|---|---|
+| Age | 17 (at the start of the story) |
+| Height | 162 cm |
+| Weight | 48 kg (visual setting only, not used in attribute determinations) |
+| Stamina | 6/10 |
+| Agility | 7/10 |
+| Insight | 8/10 |
+| Etiquette | 7/10 |
+| Memory | 9/10 |
+| Negotiation | 7/10 |
+| Stealth | 6/10 |
+| Initial Reputation | 0 |
+| Initial Silver | 18 taels |
+| Initial Relationships | Xu Lingyi +20; Gu Huaiqing +15; Yu Heng +5 |
+
+### 5.1 Ability Growth
+
+- 1 skill point per chapter; side quests and no-damage levels grant extra points, with a total cap of 12 points.
+- Stamina, Agility, Insight, Etiquette, Memory, Negotiation, and Stealth can all be upgraded; the cap for a single attribute is 10.
+- Specialization does not require the player to be well-rounded; low attributes are compensated by items, companion assistance, and alternative routes.
+- Shen Zhiwei has no supernatural abilities; "perception" manifests as focused observation and inference, not X-ray vision.
+
+### 5.2 Player Weaknesses and Constraints
+
+- Newcomer Identity: Insufficient seniority; actively ordering eunuchs or maids increases suspicion.
+- Short action windows: Prolonged stays after curfew gradually raise area alert.
+- Non-combat specialist: Can subdue ordinary guards in direct confrontation at most, but cannot defeat elite guards.
+- Relationships have costs: Covering up for someone once may delay the appearance of another clue.
+- Evidence must be preserved: Wet paper, volatile incense ash, and contaminated tools reduce evidence strength.
+- Etiquette can protect or restrict: Publicly questioning high-ranking figures will rapidly change reputation.
+
+## 6. Stealth and Identity Roleplay [P02]
+
+The core of stealth is not crouching, but "looking like you have a reason to be here." Each area marks accessible identities, reasonable actions, restricted zones, and interrogation triggers.
+
+### 6.1 Identity Types
+
+| Identity | Accessible Areas | Advantages | Risks |
+|---|---|---|---|
+| Consort's Attendant | Outer court side halls, bedchamber outer rooms | Can pass with a group, explanations are simple | Must answer correctly when asked the principal's name or errand. |
+| Shangyi Bureau Female Clerk | Etiquette room, outer edge of the registry racks | Can view shift rosters and ceremonial implements | Attire details are strict; a wrong title easily gives you away. |
+| Female Physician | Imperial Medical Bureau pharmacy, consultation corridor | Can access medicinal herbs and medical record summaries | Must identify herb names; a wrong combination exposes you. |
+| Flower House Laborer | Flower house, inner garden paths | Can carry flowers, plants, and cutting tools | Unsuitable for entering high-security archive areas. |
+| Meal Delivery Palace Servant | Kitchen, banquet rear corridor | Can move about before and after banquets | Must have genuine documents when the tray is inspected. |
+| Inner Attendant Scribe | Archive outer room, duty room | Can inquire about paper and seal paste | Mismatched build, accent, or waist badge leads to interrogation. |
+| Identity-less Plain Clothes | Public areas, secret passages | Low expected value, no uniform restrictions | All formal gate checks must be bypassed. |
+
+### 6.2 Disguise Rules
+
+- Attire is divided into five items: main color, pattern, waist badge, footwear, and accessories; at least four must match for a stable disguise.
+- Clothing can be borrowed, swapped, soiled, or recognized; important characters remember the outfits the player commonly uses.
+- Using the same identity continuously across more than 3 areas triggers a "Familiar Face" check.
+- Disguise is not invisibility: Colleagues will ask questions appropriate to the identity, which can be answered using clues or memory preparation.
+- Using a low-rank identity in front of a high-ranking person is prohibited; a rank mistake adds 25 points of suspicion.
+- Each disguise has a "reasonable stay time," typically 4–8 minutes, which can be extended by genuine duties.
+
+### 6.3 Detection Model
+
+- NPC detection is jointly determined by six factors: line of sight, distance, lighting, noise, identity, and behavioral anomalies.
+- Sight cones are divided into near vision 0–5 m, mid vision 5–12 m, and far vision 12–20 m; screens and door frames provide occlusion.
+- Footstep noise: Slow Walk 5, Fast Walk 15, Run 35, Object Collision 45 (0–100).
+- Dialogue noise: Whisper 5, Normal Conversation 12, Argument 35, Shout 60.
+- Upon detecting an anomaly, enter "Notice" for 2 seconds, then "Confirm" for 5 seconds, and finally "Investigate."
+- NPCs can see the player enter cover; cover cannot erase an existing sighting.
+- Alertness below 25: idle chatter; 25–49: patrol changes; 50–74: temporary questioning; 75–99: search and seal the doors; 100: capture or chapter-level consequences.
+
+## 7. Evidence Reasoning and Clue Board [P03]
+
+The clue board is the player's workbench, not a plot encyclopedia that automatically provides answers. Each clue records source, time, credibility, verifiable points, and potential biases.
+
+### 7.1 Evidence Categories
+
+- Physical Evidence: Paper fibers, sealing clay, incense ash, medicine packets, fabric fibers, lock wear.
+- Record Evidence: Duty rosters, reward ledgers, medicinal herb requisition forms, banquet seating charts, gatehouse logs.
+- Verbal evidence: witness recollections, idle talk, interrogation testimony; fear, interests, and memory bias must be taken into account.
+- Spatial evidence: direction of footprints, accessible routes, blind spots in line of sight, traces of doors and windows being opened or closed.
+- Relational evidence: who relays messages for whom, who has authority, who is absent at critical times.
+
+### 7.2 Clue Quality
+
+| Quality | Score | Manifestation |
+|---|---:|---|
+| Rumor | 10–24 | Source is vague; used only to propose hypotheses. |
+| Clue | 25–49 | Has factual direction, but alternative explanations may exist. |
+| Corroboration | 50–74 | Has an independent source or details that can be re-verified. |
+| Strong Evidence | 75–89 | Can rule out most alternative explanations; the source is complete. |
+| Decisive Evidence | 90–100 | Can reconstruct the chain of events, with reliable preservation and source chain. |
+
+#### 7.2.1 Calculation Basis for Evidence Strength
+
+Evidence strength is not a subjective impression value. When each piece of evidence is created, a base score is calculated first, then points are added or subtracted according to verification, independence, source chain, and preservation state; the system clamps the result to 0–100.
+`Evidence Strength = clamp(Base Reliability + Re-verifiability Score + Independent Corroboration Score + Source Chain Score + Preservation Score − Contamination/Coercion/Contradiction Deduction, 0, 100)`
+
+| Component | Range | Calculation Basis |
+|---|---:|---|
+| Base Reliability | 0–40 | Evidence type and degree of original completeness; originals outrank retold copies, direct observation outranks hearsay. |
+| Re-verifiability Score | 0–20 | Whether other characters or the player can repeatedly examine the same feature; verification steps must be recorded. |
+| Independent Corroboration Score | 0–20 | Corroboration from different sources and different formation processes with matching conclusions; same-source material does not score repeatedly. |
+| Source Chain Score | 0–10 | Completeness of discovery location, time, handlers, and transfer records. |
+| Preservation Score | 0–10 | Evidence remains unmoistened, unmixed, unaltered, unsealed, and unlost from acquisition to submission. |
+| Contamination/Coercion/Contradiction Deduction | 0 to −40 | Contamination −5 to −20; coerced testimony −15 to −30; unexplained key contradiction −10 to −25. |
+
+- Upon initial discovery, the system assigns base reliability by type: Rumor 10, Unverified Oral Statement 18, Second-hand Copy 22, Scene Trace 25, Original Ledger or Physical Object 30, Verifiable Original Record 35, Original with Complete Sealing Information max 40.
+- Each completed valid re-verification adds 5–10 points depending on difficulty; the same verification action may not score repeatedly. Re-verifiability Score caps at 20 points.
+- Independent corroboration is counted by source cluster: the same witness retelling, copies of the same ledger, and retellings by the same handler all belong to one source cluster; each new independent source cluster adds at most 10 points, and Independent Corroboration Score caps at 20 points.
+- Each recorded source-chain item adds points: discovery location and moment +4, discoverer +2, transfer record +2, sealed state +2; 10 points maximum in total.
+- Complete sealing +10; slight but explainable exposure +5; dampness, mixing in other samples, or an unrecorded handling process earns no Preservation Score and deducts points according to the degree of damage.
+- Testimony obtained under coercion cannot exceed 49 points on its own; at least one independent piece of physical evidence or record corroboration is required to break this cap.
+- Evidence strength describes "evidence credibility and usability for deduction," not directly equivalent to someone's probability of guilt. High-strength evidence can still support multiple interpretations.
+- The system does not allow score farming through repeated clicking, repeated questioning, or repeatedly submitting the same physical evidence; each point-scoring source for each evidence ID is settled only once.
+
+#### 7.2.2 Evidence Handling Results and Score Changes
+
+| Player Action | Score Change | Applicable Conditions |
+|---|---:|---|
+| Find the original rather than a transcribed copy | +8 to +15 | The original and the copy can be clearly distinguished, and the original has not been tampered with. |
+| Complete handwriting, page numbering, seal paste, or fiber comparison | +5 to +10 | The comparison target has a reliable source, and the method is explained in-game. |
+| Have an independent character re-verify the physical item | +5 to +10 | The re-verifier did not participate in forming the evidence or in earlier retellings. |
+| Find a second independent record that confirms the first | +10 | The two records are not copies from the same source, and the key time or subject matches. |
+| Fill in missing discovery and transfer records | +2 to +8 | Only record handling processes that genuinely occurred and can be verified. |
+| Unauthorized unsealing, alteration, or sample mixing | −10 to −25 | The degree of damage is determined by the action and by subsequent re-verifiability. |
+| Witness testimony is clearly coerced | −15 to −30 | The testimony can still serve as a lead, but its credibility drops. |
+| An unexplained key contradiction appears | −10 to −25 | The contradiction must involve time, location, identity, or item origin. |
+
+#### 7.2.3 Scoring Example: Ash Remnants of an Old Sachet
+
+- Initial discovery: physical item at the scene, Base Reliability 30; not yet verified and source records incomplete, initial strength 30.
+- Recording Jinse Courtyard discovery location, time, and discoverer: Source Chain +6, becomes 36.
+- Yu Heng independently compares incense samples, confirming ash characteristics: Verifiability +8, becomes 44.
+- Finding flower room requisition form, records show same batch of spices entered old warehouse: Independent Corroboration +10, becomes 54.
+- Gu Huaiqing checks medicinal herb fibers mixed in the ash: Verifiability +7, becomes 61.
+- Sealing residual ash in an independent paper packet and registering handover: Preservation +10, becomes 71 (Corroboration Level).
+- If an original old warehouse ledger without transcription is found and batch number confirmed, add Independent Corroboration +10, becomes 81 (Strong Evidence).
+- If the player mixes the ash remnants with another incense sample, deduct 15 first; an independent ledger and uncontaminated remnants can later restore part of the probative value, but the lost sample information cannot be recovered.
+
+#### 7.2.4 Fields the Generation Prompt Must Output
+
+Every evidence object must output: `Evidence ID, Name, Type, Discovery Location, Discovery Time, Discoverer, Base Reliability, Current Strength, Source Cluster, Re-verification Points, Independent Corroboration, Source Chain Status, Preservation Status, Contamination Risk, Supported Hypotheses, Possible Alternative Explanations, Strength Change Log`.
+Every strength change must give a specific reason, such as “+8: completed paper fiber comparison”, and may not show only “evidence is more reliable”.
+The player investigation UI shows the strength tier and the reasons for changes; the developer debug UI shows the score of each item. Deduction reasons must not be hidden from the player.
+
+### 7.3 Deduction Actions
+
+- Connect two clues: establish "support / contradiction / dependency / common source" relationships.
+- Establish a timeline: place watch hours, patrol rounds, duties, weather, and access controls on the same scale.
+- Propose character hypotheses: indicate motive, opportunity, authority, and counter-evidence.
+- Reenact routes: verify on a top-down view whether someone can reach a location within a limited time.
+- Verify sources: compare handwriting, ink paste, page numbers, paper batches, and handlers.
+- Submit inferences: choose to make public, inquire privately, continue investigation, or postpone.
+
+### 7.4 Handling Deduction Failure
+
+- Incorrect identification does not lock the main storyline, but will damage relationships or cause targets to shift.
+- When evidence is insufficient, the system gives a prompt such as "Still lacking authority / time / independent source," without revealing the answer.
+- The player may withdraw a hypothesis; an accusation already made public cannot be fully withdrawn and forms a long-term reputation variable.
+- Auto-assist mode splits key deductions into three questions, but players still need to select evidence.
+
+## 8. Rites, Relationships, and Resources [P04]
+
+### 8.1 Relationship Dimensions
+
+Every important character includes five values: Trust, Affinity, Wariness, Debt, and Secret Awareness. Trust affects cooperation, Affinity affects private conversation, Wariness affects interrogation, Debt affects requests, and Secret Awareness affects endings.
+A single choice can raise one value and lower another at the same time; relationships must not be flattened into a single affinity bar.
+
+### 8.2 Palace Reputation Tags
+
+- Steady: Public actions are more easily interpreted as cautious; secret investigations take slightly longer.
+- Intelligent: NPCs are more willing to discuss affairs; adversaries notice the player earlier.
+- Gentle: Lowers the threshold for asking help; increases the difficulty of aggressive interrogation.
+- Sharp: Resource allocation is faster; high-ranking figures become more wary.
+- Proper: Increases tolerance in formal occasions; reduces flexibility in improvisational disguise.
+- Suspicious: Clue extraction is faster; gaining casual conversation relationships becomes slower.
+
+### 8.3 Resource Economy
+
+| Resource | Initial / Cap | Use | Source |
+|---|---:|---|---|
+| Silver | 18 taels / 99 | Buy ordinary items, pay off non-key menial staff | Monthly allowance, side quests, rewards. |
+| Spices | 3 portions / 12 | Create scent clues or briefly mask the smell of medicine | Flower house, pharmacy, trading. |
+| Paper and ink | 2 sets / 8 | Rubbings, making comparisons, copying transit passes | Archive room, writing desk, purchasing. |
+| Favors | 2 points / 10 | Request an escort, pass word, stall an inspection | Helping characters, keeping promises. |
+| Medicinal herbs | 1 portion / 10 | Identify combinations, relieve fatigue, verify medicine packets | Imperial Medical Office, flower house, rescue. |
+| Transit credentials | 0 / 5 | One-time entry into a restricted gate area | Errands, forgery, or borrowing. |
+
+### 8.4 Supply Acquisition Rules
+
+- Ordinary supplies may be replenished through exploration; key story items have no random drops.
+- Each chapter provides at least three non-paid acquisition methods: exploration, relationship requests, and bartering.
+- Bribes will not buy the silence of key characters, only affecting miscellaneous task processes or causing brief delays in interrogation.
+- Material rescue: If a companion loses their residence or duty due to player choices, spend 1 Favor + 3 taels to arrange temporary lodging.
+- When resources are insufficient, the main storyline can still continue; the system converts this into time cost, risk, or relationship costs.
+- Merchants have a daily limit of 2–4 items; prices are affected by reputation and palace rumors, with fluctuations not exceeding 30%.
+
+## 9. Key Character Function Table [P05]
+
+Character stats serve only gameplay checks; do not turn appearance stats into ability advantages or disadvantages. Each character has Trust, Wariness, and a clear assistance specialty.
+
+| Character | Attributes / Specialties | Goals and Boundaries |
+|---|---|---|
+| Shen Zhiwei (player) | Insight 9, Memory 9, Etiquette 7, Stealth 6 | Investigate the roster; junior in seniority, so forceful actions easily draw interrogation. |
+| Xu Lingyi | Etiquette 9, Negotiation 8, Insight 7 | Can arrange formal visits and access public accounts; will not endorse accusations made without evidence. |
+| Yu Heng | Crafting 9, Hearing 8, Memory 7 | Can identify scents and make scent markers; values promises and a sense of safety. |
+| Gu Huaiqing | Medicine 9, Observation 8, Negotiation 6 | Can verify medicinal herbs and treat minor injuries; cannot openly act beyond her authority. |
+| Afan | Palace Rules 9, Memory 8, Negotiation 8 | Verifies errands and suggests routes; refuses to implicate the innocent. |
+| Pei Yunzhou | Observation 8, Riding 8, Negotiation 7 | Provides news from outside the palace and relays messages; usable in only limited chapters, and exposing the relationship is costly. |
+| Qiao Wanning | Etiquette 10, Insight 9, Guard 9 | Maintains order through institutions and agents; hard for her to verify every detail in person. |
+| Wen Suqi | Authority 9, Insight 7, Guard 8 | High-pressure social opponent; her interests can be inferred, and misjudgments quickly escalate her alertness. |
+| Zheng Yunshu | Insight 8, Memory 8, Etiquette 8 | Neutral information hub; unwilling to be drawn into open conflicts with no way out. |
+| Du Huaili | Authority 10, Memory 9, Observation 8 | Guards gate access and imperial audience procedures; complete paperwork is more effective than personal ties. |
+| Shao Tingzhang | Tracking 8, Authority 7, Stealth 4 | Patrols on a fixed route; can be observed and bypassed. |
+| Mancang | Repair 8, Stealth 8, Negotiation 6 | Assists with mechanisms and hauling; requires a clear evacuation plan. |
+| Lu Qingheng | Palace Rules 9, Observation 8, Guard 9 | Interrogation and procedure review; cannot watch multiple gate areas at the same time. |
+| Meng Lanting | Etiquette 8, Memory 8, Negotiation 7 | Newcomer guidance and low-risk information source; afraid of being drawn into the struggles of the main consorts. |
+| Yao Suqiu | Memory 6, Observation 7, Courage 3 | Witness to an old case in the cold palace; when frightened she confuses years and hours. |
+
+When Trust is below -30, the character refuses to assist proactively; above 40 they offer extra routes; above 75 they can take on one high-risk support action per chapter. Companions provide opportunities but do not complete deductions for the player.
+
+## 10. Sources of Pressure and How to Respond [P06]
+
+This work has no monsters or alien factions; the opposing force is a palace power network made up of institutions, information, gate control, and specific enforcers. Combat power values represent the pursuit pressure exerted on the player and do not indicate good or evil.
+
+### 10.1 Faction Tiers
+
+| Tier | Unit / Character | Pressure Value | Main Abilities | Countermeasures |
+|---|---|---:|---|---|
+| Top tier | The Emperor and the inner court adjudication process | 100 | Change the rules, seal off areas, decide whether evidence enters review. | Decide whom to submit to and when, and present a re-verifiable chain. |
+| High tier | The proxy networks of Qiao Wanning and Wen Suqi | 85 | Deploy palace staff, create reputation pressure, raise area inspection levels. | Split information sources, divert attention, exploit differences in interest. |
+| Upper-middle tier | Supervisors of the Imperial Household Department, the Bureau of Ceremonial, and the Imperial Medical Office | 65 | Control ledgers, medicinal herbs, shift schedules, and transit credentials. | Procedure verification, relationship exchanges, finding contradictions in records. |
+| Enforcement tier | Senior palace maids, duty-room eunuchs, patrol eunuchs | 45 | Interrogate identities, seal doors, track footprints and objects. | Compliant errands, disguise, detours, submitting genuine documents. |
+| Grassroots tier | Gatekeepers, menial staff, kitchen helpers | 25 | Provide sightings, pass word, or briefly obstruct. | Polite negotiation, helping them finish errands, avoiding alarm. |
+| Environment | Curfew, rain and snow, banquets, ceremonial procedures | 10–60 | Alter visibility, passage, noise, and time windows. | Observe patterns, change routes, use the environment as cover. |
+
+### 10.2 Response Principles
+
+The top tier sets the rules, the middle tier holds the records, and the grassroots tier controls the scene. The player cannot solve high-tier problems by defeating the grassroots tier; verifiable information must be obtained tier by tier and a legitimate institutional entry point found.
+- Top-tier characters will not become combatable Bosses.
+- High-tier threats are presented through schedules, access controls, and proxy orders.
+- Middle-tier weaknesses are procedures and cross-referenced records.
+- The weaknesses at the grassroots level are repetitive work, limited perspective, and genuine human emotional needs.
+- Environmental pressure changes dynamically by chapter, with no unprompted random penalties.
+
+## 11. Light Actions and Non-lethal Conflict [P07]
+
+- Players can push doors, climb over low walls, climb colonnades, slide under tables, extinguish lights, and move objects.
+- Close-quarters actions are limited to three types: breaking free, briefly subduing, and blocking line of sight; subduing an ordinary guard requires 2.5 seconds of close-range action.
+- Elite guards cannot be subdued head-on; the player should flee, hide, call for help, or negotiate.
+- Weapons appear only as environmental props and do not provide mass destruction capabilities.
+- Conflict consequences: Injury reduces stamina; subduing guards increases Alertness by 20 and may damage companion trust.
+- Passing through unharmed unlocks the "Silent Walker" narrative title, without granting excessive stat advantages.
+
+## 12. Puzzles and Mechanisms [P08]
+
+### 12.1 Puzzle Design Principles
+
+- Each major puzzle has at least three steps: observation, deduction, and interaction.
+- Puzzle clues must be obtainable in the same area or in the preceding safe area; they must not depend on pixel-perfect searching.
+- At least two solutions for the same objective: choose any two from identity route, environment route, relationship route, and evidence route.
+- Puzzle answers should be deducible from world laws, not relying on guessing numbers without hints.
+- Failure feedback must explain whether the error lies in timing, tools, sequence, or premises, without directly giving the answer.
+- Mechanisms will not require players to repeatedly perform meaningless precise operations.
+
+### 12.2 Reusable Mechanism Components
+
+1. **Screen Line-of-Sight Chessboard**: Move screens to change guard lines of sight, while creating observable shadow gaps.
+2. **Water Clock Timing Mechanism**: Read water levels, drip speed, and patrol rhythms to calculate safe windows.
+3. **Page Splicing**: Restore the swapped page order based on page numbers, fibers, trimmed edges, and ink color.
+4. **Scent Identification**: Compare burnt incense remnants, sachet residue, and medicinal herb smells; the ventilation direction must be taken into account.
+5. **Corridor Acoustics**: Use clapping, footsteps, and dripping sounds to determine distances to empty rooms, false walls, and behind doors.
+6. **Plant Positions**: Reconstruct personnel routes using traces of moved flower pots, watering records, and seasonal differences.
+7. **Etiquette Order**: Seating arrangements, tea-serving order, and forms of address constitute a social logic puzzle.
+8. **Waist Tag Verification**: Identify forged passes by comparing casting patterns, knot wear, abrasion, and daily issuance registers.
+9. **Attire Substitution**: Match primary colors, waist tags, footwear, and errand items within a time limit.
+10. **Ledger Reconciliation**: Cross-reference monthly allowances, medicinal herbs, meals, and duty room expenses to find impossible records.
+11. **Lock Structure**: Observe latch wear and key tooth marks to determine the correct unlocking tool and direction.
+12. **Lattice Projection**: Infer whether someone can see indoor actions from the courtyard based on the angle of moonlight.
+13. **Candle Flame & Wind Direction**: Use flame deflection and smoke trails to detect gaps in secret doors, ventilation ducts, or recent passage.
+14. **Chess Game Review**: Map an unfinished chess game to character strategies or chronological order; complex chess skill is not tested.
+15. **Hidden Characters in Poetry Notes**: Discover missing characters and lines based on paper creases and line spacing, without requiring external allusion knowledge.
+16. **Medicinal Packet Compatibility**: Check quantities, wrapping paper, seals, and requisition forms to determine if herbs are from the same batch.
+17. **Banquet Food Service**: Reconstruct who could access which dish at what time based on temperature and serving order.
+18. **Garden Routes**: Deduce overhead routes using bridges, rockeries, floral windows, and patrol paths.
+
+## 13. Level Overview [P09]
+
+All chapters follow the same structure: goals, key puzzles, at least two routes, evidence status, and failure remedies. Each chapter retains only unique details that change gameplay.
+
+### Prologue: The Palace Gate and Jinse Courtyard
+
+- Area scale: small tutorial area; target duration: about 12 minutes.
+- Personnel: 1 gatekeeper + 2 patrolling palace servants.
+- Puzzles: Introduction pass, access control Q&A, screen stealth.
+- Evidence Goal: Prove that the player has been arranged to enter Jinse Courtyard.
+- Risks and alternatives: alert cap 35; if interrogated, use the referral token or ask Meng Lanting for help.
+
+### Chapter 1: Traces Left by Night Incense
+
+- Area scale: medium bedchamber complex; target duration: about 35 minutes.
+- Personnel: 3 patrols + 1 night-duty female official.
+- Puzzles: Incense ash comparison, lattice sightlines, water clock windows.
+- Evidence Goal: Find the old warehouse spice batch and cut thread ends.
+- Risks and alternatives: alert cap 55; straying into a bedchamber triggers interrogation but does not lose evidence.
+
+### Chapter 2: Page Numbers in the Bureau of Ceremonial
+
+- Area scale: medium office area; target duration: about 45 minutes.
+- Personnel: 4 patrols + 2 clerks.
+- Puzzles: Page splicing, waist tag verification, duty room timeline.
+- Evidence Goal: Obtain a copy of the rotation schedule and identify three contacts.
+- Risk & Alternatives: Borrow the identity of a female scribe, climb through windows at night, or request Xu Lingyi to formally review records.
+
+### Chapter 3: The Silent Palace Banquet
+
+- Area scale: large social area; target duration: about 50 minutes.
+- Personnel: 8 key NPCs + 6 service staff.
+- Puzzles: Seating puzzle, food service route, dialogue disguise.
+- Evidence Goal: Confirm the source of pre-banquet medicinal meal records.
+- Risk & Alternatives: Reaching alert level 70 ends the banquet early, but follow-up investigation routes remain available.
+
+### Chapter 4: The Imperial Medical Office on a Rainy Night
+
+- Area scale: vertical exploration area; target duration: about 55 minutes.
+- Personnel: 5 patrols + 1 guard.
+- Puzzles: Rain sound cover, medicinal packet compatibility, roof ridge routes.
+- Evidence Goal: Obtain medicinal herb batch numbers and independent testimonies.
+- Risks and alternatives: wet paper must be dried in time; heavy rain reduces visibility and increases the risk of slipping.
+
+### Chapter 5: Old Records of the Cold Palace
+
+- Area scale: time-limited exploration area; target duration: about 60 minutes.
+- Personnel: 3 inspectors + 2 witnesses.
+- Puzzles: Route reenactment, old fire maps, memory verification.
+- Evidence Goal: Restore original transcripts and settle Yao Suqiu.
+- Risk & Alternatives: Frightened witnesses will interrupt conversations; arrange safe exits first.
+
+### Chapter 6: Verifying Records Before the Emperor
+
+- Area scale: multi-route final chapter; target duration: about 70 minutes.
+- Personnel: High-level interrogation, inspection network.
+- Puzzles: Evidence sorting, submission strategy, double access control.
+- Evidence Goal: Decide the scope of disclosure and who bears the consequences.
+- Risks and alternatives: alert is not a failure condition; high alert raises the cost and risk of submission.
+
+### Epilogue: Spring Letter
+
+- Area scale: narrative wrap-up area; target duration: about 20 minutes.
+- Personnel: No hostile units.
+- Puzzles: Letter selection, relationship settlement.
+- Evidence Goal: Show endings and subsequent lives.
+- Risk & Alternatives: Allows players to view variable summaries and unresolved issues.
+
+### 13.1 Representative Quests and Puzzle Solutions
+
+Every quest includes at least the three stages of observation, deduction, and action. Any solution in the table can advance; failure changes the cost and does not lock the main story.
+
+| Quest | Key Clues | Viable Solutions | How to Continue After Failure |
+|---|---|---|---|
+| The Water Clock Does Not Lie | Water clock level, night-watch gong sound, undried water marks | Enter on a timed basis; block with a screen; ask a companion to draw the guard away | Alert +10, wait for the next window. |
+| One Page, Three Papers | Paper fiber, trimmed edges, ink tone, binding holes | Publicly check the register; look for waste paper scraps; compare with a rubbing of the catalog | A wrong assembly only forms a low-credibility hypothesis and can be checked again. |
+| The Same Waist Token | Cast patterns, cord wear, registration handwriting | Formal verification; approach the register through an errand; ask the token craftsman | Taking it privately raises suspicion if discovered, but the evidence can still be re-checked. |
+| The Silent Banquet | Serving order, seating chart, tray residual warmth | Disguise as a food server; a guest's request; check kitchen receipts after the banquet | After the banquet ends, switch to the kitchen follow-up route. |
+| Two Kinds of Incense Ash | Ash granules, spice bills, wind direction | Yu Heng compares the incense; the player makes a small sample; re-verify in a ventilated spot | A misjudgment can be corrected with the requisition slip and another sample. |
+| Three Questions About Warm Medicine | Medicine packet seals, requisition ledger, decoction time, medicinal residue | Gu Huaiqing assists; a medical maid's identity; privately obtain the combination table | Without the table, re-verify using the medicinal residue at the cost of more time. |
+| The Year in the Cold Palace | Old calendar, seasonal festivals, back of the prescription, repair marks | Calm the witness; use physical prompts; the player builds a timeline and questions her | The witness breaks off the conversation; arrange a safe exit first, then return. |
+| The Last Lamp | Night-watch rhythm, lamp oil amount, wind direction, companion positions | Coordinate companions; a legitimate errand; use the sound of rain to evacuate | Can switch to submitting at the main gate, increasing relationship and time costs. |
+
+Other mechanisms can be reused: lattice projection to infer sightlines, flower pot traces to reconstruct routes, wax seal cracks to judge if files were opened, gift list seating to infer empty seat usage, corridor echoes to locate false walls. Each mechanism must provide observable clues and at least one alternative solution.
+
+## 14. Quests and Unlocks [P10]
+
+### 14.1 Main Story Unlocks
+
+- Completing the Prologue unlocks Chapter 1, with no attribute threshold.
+- Chapter 2 requires either 'Spice Source' or 'Night Duty Time' clues to reach corroborative level.
+- Chapter 3 requires obtaining a formal banquet errand or establishing an accompanying identity through relationships.
+- Chapter 4 requires obtaining the medicinal herb batch number hypothesis; if not obtained, Gu Huaiqing can provide a follow-up investigation quest.
+- Chapter 5 requires two independent pieces of evidence pointing to the timeframe of the old case.
+- Chapter 6 does not require full evidence; the more complete the evidence, the lower the submission risk and the clearer the ending information.
+
+### 14.2 Side Quest Unlock Examples
+
+- "Old Debts of the Greenhouse": Yu Heng Trust ≥ 20 or find duplicate spice requisition forms.
+- "Xu Lingyi's Tea Gathering": Reputation ≥ -10 and complete one conflict-free negotiation.
+- "Winter Clothes in the Cold Palace": Renqing (Favors) ≥ 1 or discover repair records in the Old Archives.
+- "Man Cang's Secret Compartment": Complete one environmental puzzle; no character relationship threshold required.
+- "The Herbalist's Night Shift": Obtain medicinal herb batch numbers, or hire a short-term scribe for 2 taels.
+- "The Lost and Found Waist Token": Unlocks after being interrogated once, to remedy a systemic loophole.
+
+### 14.3 Combat Power / Ability Ladder
+
+| Stage | Player Unlocks | Effect | Corresponding Threat |
+|---|---|---|---|
+| New to the Palace Gate | Slow walk, observation, basic conversation | Identify sightlines and errand hints | Grassroots interrogation |
+| Familiar with the Rules | Stable disguise, patrol marking | Stay time under the same identity +2 minutes | Enforcement-tier patrols |
+| Skilled at Reading People | Testimony bias hints, relationship requests | Recognize evasions and contradictions, without automatically judging truth or falsehood | Middle-tier procedure review |
+| Weaving the Hidden Web | Companion support, two-point synchronized dispatch | One companion action can be arranged per quest | High-tier proxy networks |
+| Verifying Records Before the Emperor | Evidence chain submission, public scope selection | Decide who sees it first and what can be sealed | Top-tier adjudication process |
+
+## 15. Choices and Endings [P11]
+
+### 15.1 Global Variables
+
+- truth_score: Completeness of the fact chain 0–100.
+- evidence_integrity: Evidence preservation level 0–100.
+- public_exposure: Level of publicity 0–100.
+- ally_safety: Ally safety 0–100.
+- court_suspicion: Overall court suspicion 0–100.
+- compassion_debt: Commitments and debts owed by the player to others 0–10.
+- witness_consent: Whether witnesses participate voluntarily 0–100.
+
+### 15.2 Ending Groups
+
+- The Sealed Truth: truth ≥ 75, public_exposure < 40, ally_safety ≥ 60; the case is corrected but only a vague record remains for the outside world.
+- Clear Proof Before the Court: truth ≥ 85, evidence_integrity ≥ 75, public_exposure ≥ 60; the truth enters formal review, at the cost of upheaval in relationships and reputation.
+- Each Seeking Survival: truth 45–74 or ally_safety < 50; the player saves some companions, and the evidence can only change the system locally.
+- Trading Name for a Way: truth ≥ 60, court_suspicion ≥ 75; the player takes on the rumors voluntarily in exchange for the witness's escape and the preservation of key documents.
+- Echoes of the Palace Wall: truth < 45; the case cannot be concluded, but the clues the player leaves allow later arrivals to keep investigating.
+- Spring Letter Home (hidden variant): satisfies key characters' trust, a witness's voluntary cooperation, and a low-harm route; the epilogue additionally shows the companions' future whereabouts.
+
+### 15.3 Ending Fairness
+
+- Endings are triggered by cumulative variables, not determined exclusively by the final binary choice.
+- Display risk warnings before endings: scope of publicity, potentially affected characters, and evidence gaps.
+- There is no single perfect “everyone is happy” ending; there are genuine trade-offs among justice, safety, reputation, and freedom.
+- Hidden endings emphasize process conditions, not requiring collection of all items or completion of all side quests.
+
+## 16. NPC and Dialogue Rules [P12]
+
+- NPCs operate via schedule state machines: Work, Patrol, Rest, Socialize, Emergency.
+- Important NPCs remember three types of events: Player's public actions, whether promises were kept, and whether innocents were implicated.
+- Dialogue offers six types of intents: Observe, Question, Divert, Seek Help, Probe, End.
+- The player can observe before speaking; details observed can unlock specific questions.
+- Characters do not spontaneously know what the player did elsewhere unless there is a clear message transmission path.
+- Rumor propagation is delayed by 10–30 minutes of game time; secrets do not become known throughout the palace instantly.
+- Repeatedly questioning the same issue increases the other party's wariness by +10, unless new evidence or a new context appears.
+- Unified red-text prompts are not used when an NPC lies; the player must judge through contradictions, motives, and behavior.
+
+## 17. Art, Sound, and UI [P13]
+
+### 17.1 Art Direction
+
+- Colors: vermilion red, dark cyan, warm gold, old paper white; different areas are distinguished by lamp warmth.
+- Composition: door frames, window lattices, and screens create layered occlusion, emphasizing “seeing and being seen”.
+- Character silhouettes: identity is recognized by cuffs, waist tokens, hair ornaments, and footwear, not by faction colors over their heads.
+- Interaction prompts: Low-saturation wireframes; do not use modern sci-fi scanning effects.
+- Environmental variation: rain and snow, candlelight, and fog must affect gameplay but must not block key interactions.
+
+### 17.2 Sound Design
+
+- Footstep sound signatures designed separately for wooden corridors, stone floors, carpets, and wet ground.
+- Night watch gongs, water clocks, wind chimes, and kitchen copperware form clues for time and direction.
+- Music primarily features strings, xiao flutes, and low-frequency percussion; rhythm is added during investigations but avoids continuous oppression.
+- Evidence discovery uses short, detailed sounds, avoiding exaggerated "correct answer" sound effects.
+- Visualized auditory cues to support hearing-impaired players; the same puzzle can be solved using visual clues.
+
+### 17.3 UI Pages
+
+- Quest Page: Columns for current objectives, confirmed facts, and hypotheses to verify.
+- Clue Board: Four node types—characters, locations, times, physical evidence—with filterable associations.
+- Map: Access control levels, lighting, patrol directions, available identities, and extraction points.
+- Disguise Page: Attire match rate, duty explanation, remaining reasonable stay time.
+- Relationship Page: Trust, wariness, promises, and assistable requests; do not display hidden plot variables.
+- Resources Page: Quantity, source, and alternative acquisition methods.
+- Accessibility Page: Subtitles, subtitle speaker labels, text size, color modes, puzzle hint intensity.
+
+## 18. Keyboard and Mouse Controls and Accessibility [P14]
+
+- Keyboard: WASD to move, E to interact, Q for focused observation, C to crouch, Tab to open clue board, M to open map, Shift to walk fast, Esc to pause.
+- Mouse: Move observation view, Left Click to confirm/use objects, Right Click to cancel/exit observation, Scroll Wheel to switch interactive targets.
+- All keys are remappable; stealth supports hold or toggle mode.
+- Provides subtitle backgrounds, font size, contrast, colorblind modes, and highlighted interaction outlines.
+- All auditory cues have optional visual direction indicators.
+- Three levels of puzzle hints: topic reminder, known-condition summary, step-by-step hints; by default only the topic reminder is shown.
+- Timed levels allow a 25% extension or disabling the countdown; this does not affect ending eligibility.
+
+## 19. Failure Recovery and Anti-Frustration [P15]
+
+- After two consecutive stealth failures, the third action will show a visible alternative route hint.
+- Mission-critical NPCs will not permanently die or disappear due to normal alert status.
+- After an area is locked down, provide four recovery options: wait, seek help, apply legally, or detour.
+- If the player loses their disguise, they can change in storage rooms, behind screens, or in safe houses without forcing a level restart.
+- Damaged evidence reduces strength but does not erase information already learned by the player.
+- Missed side content can be supplemented through subsequent letters or oral accounts to provide background, avoiding collectible-style omission penalties.
+- Important state changes provide specific reasons, such as "Waist tag registered as stolen," rather than abstract failure prompts.
+
+## 20. AI Output Order [P16]
+
+1. First generate the global systems: attributes, alert, identity, resources, relationships, evidence, and ending variables.
+2. Generate a chapter map sketch: mark doors, patrols, cover, entrances, evacuation points, and safe houses.
+3. Generate a quest flow chart for each chapter, including at least two paths and a post-failure recovery plan.
+4. Generate character schedules and dialogue states; NPCs are not allowed to stand idle the whole time.
+5. Generate for each puzzle a clue placement table, answer logic, alternative solutions, and error feedback.
+6. Generate original dialogue, annotating speaker intent, prerequisite variables, relationship changes, and information credibility.
+7. Generate a variable impact list for the main story and side quests.
+8. Generate difficulty and accessibility parameters.
+9. Finally output the playable prototype priority: prologue + chapter 1 core loop + clue board + one ending variable settlement.
+
+## 21. Prototype Scope [P17]
+
+- Estimated playtime: 25–35 minutes.
+- Scenes: Palace Gate, Front Courtyard of Jinse Yuan, Outer Corridor of the Sleeping Hall, Corner of the Greenhouse.
+- Playable character: Shen Zhiwei; support characters: Meng Lanting, Afan.
+- Mechanics: Movement, Observation, Stealth, Identity Check, Dialogue, Clue Board, Simple Unlocking, Alert Recovery.
+- Main Puzzle: Origin of the sachet and the night watch time window.
+- Alternative Routes: Female Official duties, Nighttime screen stealth, Requesting Meng Lanting to lead the way.
+- Minimum Content: 3 NPC schedules, 2 disguise sets, 5 clues, 3 conclusion nodes, 1 resource exchange.
+- Prototype Completion Standard: New players can explain why they chose a certain route without looking at a guide.
+
+## 22. Scope and Positive Capability List (Creative Boundaries, v3 Positive Framing) [P18]
+
+- N01 Core capabilities of this work: observation, stealth, identity disguise, evidence deduction, clue-board linking, relationship management, and ritual negotiation; conflict is a high-risk option (§11) and does not constitute monster farming or numerical domination gameplay.
+- N02 Puzzle difficulty comes from information deduction and spatial observation; every puzzle provides observable clues and alternative solutions (§12.1).
+- N03 Completion conditions depend solely on information within this work; no knowledge of history or any existing film or television work is required.
+- N04 NPCs obey hierarchy, schedules, and memory consistency of events that have occurred; relationships are presented as multi-dimensional gray rather than a good-versus-evil binary.
+- N05 Failure recovery is based mainly on remediation and alternative routes (§19); key clues are not permanently deleted due to failure, players are not forced to replay long segments; restrained routes receive equivalent content and rewards.
+- N06 Ability checks are based on evidence, identity, environment, and relationship state; height and weight do not participate in stealth, charisma, or combat values.
+
+## 23. Area Data Examples [P19]
+
+| Area | Visibility | Noise Baseline | Access Control | Patrol Density | Safe Point |
+|---|---:|---:|---:|---:|---|
+| Outer corridor outside the palace gate | 80 | 15 | Low | Low | Referral point |
+| Jinse Courtyard | 55 | 10 | Low | Low | Inner room |
+| Bedchamber outer corridor | 35 | 8 | Medium | Medium | Behind the screen |
+| Flower house | 65 | 20 | Low | Low | Tool room |
+| Bureau of Ceremonial | 70 | 12 | High | Medium | Side room of the duty room |
+| Kitchen | 45 | 35 | Medium | Medium | Storeroom |
+| Banquet side hall | 50 | 45 | High | High | Corridor behind the screens |
+| Imperial Medical Office pharmacy | 60 | 18 | High | Medium | Consultation room |
+| Cold palace outer courtyard | 25 | 6 | Low | Low | Abandoned side room |
+| Corridor for verifying records before the emperor | 75 | 10 | Extremely high | High | No permanent safe point |
+
+## 24. Evidence Catalog Examples [P20]
+
+| ID | Evidence | Source | Initial Strength | Verifiable Method | Key Relationship |
+|---|---|---|---:|---|---|
+| E01 | Residue from Old Sachet | Jinse Yuan | 35 | Yu Heng compares with scent samples | Old Warehouse Batch |
+| E02 | Half Page of Duty Roster Tag | Jinse Yuan | 45 | Page Number and Binding Holes | Night Watch Duty |
+| E03 | Shangyi Bureau Schedule Copy | Shangyi Bureau | 60 | Handwriting and Registration Stamp | Access Permission |
+| E04 | Medicinal Herb Requisition Form | Imperial Hospital | 50 | Batch Number and Dosage | Medicine Package Source |
+| E05 | Banquet Food Service List | Kitchen | 55 | Serving Time | Contact Window |
+| E06 | Wax Seal Impression from Sealed Files | Archive Room | 65 | Crack Direction and Seal | File Opened |
+| E07 | Fragment of Yao Suqiu's Oral Account | Cold Palace | 25 | Cross-reference with Seasons and Old Calendar | Time of Old Case |
+| E08 | Wall Repair Traces | Cold Palace | 40 | Mortar Layers and Burn Marks | Escape Route |
+| E09 | Gatehouse Register | Palace Gate | 60 | Waist Token Wear Characteristics | Identity Substitution |
+| E10 | Man Cang's Route Sketch | Jinse Yuan | 30 | On-site walking reproduction | Spatial Accessibility |
+| E11 | Copy of Central Palace Gift List | Palace Banquet | 45 | Version Differences | Seating Arrangement |
+| E12 | Cut Sachet Thread Ends | Sleeping Hall Outer Corridor | 30 | Fiber Microscopic Comparison | Item Handler |
+
+## 25. Rule Priority [P21]
+
+- Plot Lock > Key Evidence Protection > NPC Schedule > Player Temporary Actions.
+- When the same NPC is simultaneously on patrol and in dialogue, resume schedule from the nearest reasonable node after ending the dialogue.
+- Organizing evidence in the Safe House does not consume Area Patrol Time, but consumes Chapter Time progression.
+- When area alert ≥75, gate access is upgraded; lowering alert requires leaving the line of sight and waiting 60 seconds or completing a legitimate errand.
+- Suspicion value is individual memory, and area alert is group reaction; the two cannot automatically reset each other to zero.
+- Borrowed uniforms must be recorded in Relationships and Supplies upon return or loss; infinite duplication is not allowed.
+- Companion support cannot appear instantly across a sealed area; their route and time cost must be clearly shown.
+
+## 26. Final Generation Command [P22]
+
+Based on this design, first output a playable vertical slice, and strictly follow this order:
+1. Demonstrate core operations and an original opening plot.
+2. Provide a top-down map of the area around Jinse Courtyard, including access controls, lines of sight, patrols, and hiding spots.
+3. Implement at least two infiltration routes and one identity interrogation.
+4. Implement the sachet origin puzzle, presenting observable clues, clue board reasoning, and error feedback.
+5. Implement optional support from one companion, but do not automatically complete reasoning for the player.
+6. Record evidence strength, alert level, relationships, and unlock conditions for the next chapter upon completion.
+7. Provide a developer debug panel to view values, but the player UI does not leak hidden variables.
+After completing the vertical slice, then expand the content chapter by chapter; keep the same numerical basis, identity rules, evidence rules, and character behavior logic.
+---
+Design document version: 1.0 | Genre: third-person palace stealth puzzle interactive game | Language: Simplified Chinese
+
+## 27. Cross-stage Consequence Table (L-tier dedicated section; early states remain observable in later stages)
+
+- K01 Stage A (in the prologue–chapter 1, build evidence such as “Old Sachet Ash Remnants” up to corroboration level, with the §7.2.3 scoring chain 30→54 committed) → Stage B (chapter 2 unlock condition “spice source” or “night-duty time” must reach corroboration level 50 points to advance, §14.1; later chapters unlock according to evidence hypotheses) → Stage C (chapter 6 submission risk decreases with evidence completeness; the epilogue ending group is triggered by global variables such as truth_score/evidence_integrity, §15; early evidence strength remains observable at the finale); Verification method = cross-stage retrospective probe: Stage A records an evidence strength snapshot → Stage B verifies the chapter unlock event → Stage C verifies ending variables against branches.
+- K02 Stage A (early side quests and promises accumulate relationship trust, e.g., Yu Heng trust ≥20 unlocks “The Old Accounts of the Flower House”, §14.2; the five relationship dimensions are committed) → Stage B (trust >40 provides extra routes, and the “Weaving the Hidden Web” stage unlocks companion support and two-point dispatch, §9/§14.3) → Stage C (the epilogue ally_safety and the hidden ending “Spring Letter Home” are jointly determined by key characters' trust, witness voluntariness, and a low-harm route, §15.2; early relationship investment remains observable in the final roster); Verification method = Stage A relationship snapshot → Stage B support unlock event → Stage C ending variable comparison.
+
+## 28. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P3, recovery: R2, runtime_complexity: B1, hidden_state: H2}
+  dominant_dimensions: [persistence, hidden_state]
+  rationale: "Long cross-stage dependencies: two A→B→C chains of evidence strength accumulation→chapter unlock→ending branch (K01) and relationship trust investment→companion support→epilogue ending variables (K02); chapters/global variables/relationships/evidence/reputation persist across chapters plus automatic and manual saves (P3); identity disguise-detection-alert and evidence-deduction-negotiation multi-system coupling (C2); NPC memory, rumor delay, and no prompts when lying create multi-layer information asymmetry (H2); turn-based checks with no real-time pressure (B1); safe-house saves/failure remediation/anti-frustration multi-level recovery (R2); newly added performance, videos, and stage restarts are all presentation and recovery layers and do not change the tier"
+  downgrade_boundary: "If cross-chapter persistence and global variable settlement are removed (each chapter independent, endings unrelated to early choices), it drops to M"
+  upgrade_boundary: "Upgrade to L-Stress if adding multiplayer synchronization or combined state stress axis with ≥3 systems mutually influencing"
+  stress_axes: []
+```
+
+## 29. Performance, Camera, and Feedback Supplement [F01–F08] (freezes event-driven feedback on the basis of §17/§18)
+
+- F01 Perspective and camera: follows §5 (third person) and the P14 keyboard-and-mouse settings; supplement: when observation/clue board is opened the camera zooms in slightly by 5% (0.5 seconds); when detected and pursued the camera zooms out slightly by 8% to widen the field of view; camera bounds = area collision volumes; camera auto-recentering can be turned off on the accessibility page.
+- F02 Camera changes on key actions: when evidence strength increase is confirmed the camera pushes in slightly toward the clue by 3% + holds for 0.3 seconds; when alert rises to 75 (search and door sealing) there is a small shake for 0.2 seconds; on capture failure the black-screen fade-in follows the §19 recovery flow; no slow motion.
+- F03 Input and latency targets: movement/interaction key to on-screen feedback ≤ 80 milliseconds; panel operations ≤ 100 milliseconds.
+- F04 Ambient environmental effects (frozen on the basis of §17.1): swaying lamp shadows (candle projection), screen backlit silhouettes, stirring paper pages, palace gate lamp outlines, night rain dripping from tiled eaves (rainy-night chapter), dust light shafts in secret passages; none may block key interactive objects (the §17.1 basis is retained).
+- F05 Event feedback table (event → presentation → end condition, all frozen requirements; sound effects reference the §17.2 sound signature design):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Pick up evidence | Paper/physical evidence outline highlight + flies into the clue board on filing | Brief detail sound (§17.2) | Registration complete |
+| Evidence strength increase | Clue node light color upgrades + strength number holds | Detail confirmation sound | 0.3s hold |
+| Disguise change | Garments put on piece by piece + match percentage ticked item by item | Fabric rustle | Complete |
+| Interrogation exchange | Screen silhouette pause + dialogue subtitles slightly shrink | Paper/fabric sounds | Dialogue ends |
+| Detection notice | Gaze cone highlighted for 2 seconds (§P02 notice state) | Brief attention sound | Confirmed or lifted |
+| Alert escalation | Area lamp color upgrades + one night-watch drum beat | Night-watch drum/gong sound (corresponding tier) | Persists until it falls back |
+| Break free/subdue | Action afterimage + guard staggers | Fabric and muffled thud | Action complete |
+| Relationship change | Relationship page emblem brightens or dims | Soft jade pendant clink | Persists |
+| Chapter switch | Night-tone transition + chapter title scroll unrolls | Transition string phrase (one-shot) | Transition complete |
+| Ending settlement | Verdict scroll unrolls (by ending group) | Final-chapter xiao phrase | Enters ending panel |
+
+- F06 Additional key sound effect list (coexists with §17.2): detail confirmation sound, attention sound, night-watch drum/gong (four alert tiers), soft jade pendant clink, transition phrase, verdict phrase; loop sound start/end: ambient sound loads by area, pursuit-rhythm music starts and stops with the pursuit state, everything muted while paused.
+- F07 VFX informativeness and occlusion constraints: gaze cones and alert lamp colors carry detection information (accompanied by the text prompts “notice/confirm/pursue”); rain, fog, and candle smoke do not block interactive objects or the clue board (§17.1 basis); pursuit particles and smoke particles ≤ 45 per frame.
+- F08 Audio-visual sync: night-watch drum and alert events are frame-synced; evidence confirmation sound and strength hold are frame-synced; verdict phrase and ending events are frame-synced.
+
+## 30. Cutscene Videos [C01–C05] (L tier ≥4; frozen according to the chapter structure)
+
+- C01 Opening · Palace Wall Night Scene (Opening, 12 seconds, 1280×720@24fps)
+  - Trigger timing: before the first entry from the title into the prologue, once per match
+  - Content and character scene: a night scene along the palace wall, eaves lamps lighting one after another, Shen Zhiwei standing with a lantern in the outer corridor of Jinse Courtyard, while in the distance amid night-watch drumbeats a roster is secretly swapped
+  - Asset correspondence: palace wall, Jinse Courtyard, and Shen Zhiwei share design sources with the in-game models
+  - Skippable: Esc/Enter to skip → enter the prologue directly; playing through naturally → same
+  - State consistency: no game timer advances during playback; entry state = prologue initial
+- C02 Area Transition · Page of the Shangyi Bureau (Transition, 8 seconds, 1280×720@24fps)
+  - Trigger timing: briefly inserted on the next frame after the chapter 2 unlock event, once per match
+  - Content and character scene: The book corridor of the Shangyi Bureau in morning light, with the corner of a roster page turned up, and a registration seal lying beside a manuscript with wet ink
+  - Asset correspondence: Bureau of Ceremonial, transcribed copy, and seal match those in-game
+  - Skippable: Esc to skip → return to exploration; playing through naturally → same
+  - State consistency: triggered only after the actual unlock; chapter state is unchanged on return
+- C03 Area Transition · Old Records of the Cold Palace (Transition, 8 seconds, 1280×720@24fps)
+  - Trigger timing: briefly inserted on entering chapter 5 (Old Records of the Cold Palace), once per match
+  - Content and character scene: dusk in the overgrown cold palace courtyard, repaired marks on broken walls set alongside fresh mortar, and a page of a damaged record lifted by the wind in the dusty light
+  - Asset correspondence: cold palace, broken walls, and damaged records match those in-game
+  - Skippable: Esc to skip → return to exploration; playing through naturally → same
+  - State consistency: entry state matches the chapter unlock conditions
+- C04 Truth Revealed · Verifying Records Before the Emperor (Event, 10 seconds, 1280×720@24fps)
+  - Trigger timing: briefly inserted after the chapter 6 event of submitting key evidence before the emperor (truth_score reaching the submission line), once per match
+  - Content and character scene: under the lamp on the imperial desk, the altered page and the original record are spread out side by side, the crack direction of the sealing wax matching the seal, and the rain outside the hall abruptly stops
+  - Asset correspondence: the corridor for verifying records before the emperor, the evidence objects, and the sealing wax imprint match those in-game
+  - Skippable: Esc to skip → return to the submission flow; playing through naturally → same
+  - State consistency: triggered only after the actual submission event; evidence state is unchanged
+- C05 Ending Settlement (Ending, 12 seconds, 1280×720@24fps, final frame with variants by ending group)
+  - Trigger timing: after any ending group triggers and before the ending panel, once per match
+  - Content and character scene: the verdict scroll unrolls; the final frame presents by the six ending groups of §15.2 (sealed/clear proof/each seeking survival/trading name for a way/echo/spring letter home)
+  - Asset correspondence: the scroll, the palace, and key characters match those in-game
+  - Skippable: Esc/Enter to skip → enter the ending panel directly; plays to the end naturally → the same
+  - State consistency: the final frame matches the ending group actually triggered
+
+## 31. Stage Restart and Historical State Retention [P23]
+
+- P23.1 Chapter-level restart: any chapter can be restarted from the chapter entry via “Restart This Chapter” — evidence strength changes, alert, and relationship changes within the chapter revert to the snapshot at the start of the chapter; evidence, relationships, reputation, and global variables of completed chapters do not roll back (partial historical state is retained).
+- P23.2 Global Restart: "Start Over" establishes a new game after secondary confirmation, clearing all data (seed=1055 retained for reproduction spot-check standards).
+- P23.3 Save/load semantics: follows the G03 automatic and manual saves; the chapter-entry autosave point is at the chapter start frame; loading restores the full snapshot (diff=0).
+- P23.4 Recovery boundary: chapter-level restart does not delete clue information already learned (the “confirmed facts” on the clue board are retained), only numeric state is rolled back; this does not conflict with the P15 failure remediation.
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 4 in total (text-to-3D 2, image-to-3D 2); the object task assets are: shen_zhiwei, evidence_pouch_ash, rota_manuscript, seal_wax_imprint. Only one object is allowed per item; composites must be split into separate tasks.
+- motion: 4; covered actions: idle, walk, crouch_sneak, evidence_examine.
+- video/audio/mechanic/UI: 5/10/1/1 tasks respectively; if any item is 0, it can only be an N/A explicitly stated for this case, and may not be silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

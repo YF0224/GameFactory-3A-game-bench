@@ -1,0 +1,112 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G060_volcano_stunt_route.WB.C2.19.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G060_volcano_stunt_route",
+    "repair_goal": "Stepping into lava returns to the checkpoint immediately.",
+    "test_action": "Reach section three normally and step into the lava pool from a traversable route.",
+    "pass_condition": "A fall is judged immediately, and the end-point character returns to the current checkpoint.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 99
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G060_volcano_stunt_route.WB.C2.37.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G060_volcano_stunt_route",
+    "repair_goal": "The section 1 score is saved to disk and retained across sections.",
+    "test_action": "Complete section 1 normally, record the base score and longest chain, then enter section 2.",
+    "pass_condition": "The section 1 score has been saved, and the same base score and longest chain can still be looked up after entering section 2.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 100
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G060.GF.0054.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G060_volcano_stunt_route",
+    "category": "ui_guidance",
+    "repair_goal": "Explain the effect of early falls on the action window.",
+    "test_action": "After two falls in the earlier part along the normal route, view the next section's help.",
+    "pass_condition": "The help explains that the earlier falls have already shortened the current window to the actual 0.8 seconds.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 96
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G060.GF.0050.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G060_volcano_stunt_route",
+    "category": "ui_guidance",
+    "repair_goal": "Explain the side route's risk and reward before the fork.",
+    "test_action": "Reach the fork between the main route and the side route but do not choose yet.",
+    "pass_condition": "Before choosing, one can read the prompt that the side route is low-risk steady scoring.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 97
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G060.GF.0045.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G060_volcano_stunt_route",
+    "category": "ui_state",
+    "repair_goal": "A chain badge icon is shown beside the chain multiplier.",
+    "test_action": "After normally building an action chain, view the CHAIN display.",
+    "pass_condition": "There is a recognizable chain badge icon beside the chain multiplier text.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 98
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G060.GF.0051.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G060_volcano_stunt_route",
+    "category": "input_feedback",
+    "repair_goal": "The rejection reason is shown when performing an action in midair-requiring state on the ground.",
+    "test_action": "Try an aerial action while in the grounded state.",
+    "pass_condition": "The interface clearly states that this action requires being airborne.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 99
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G060.GF.0048.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G060_volcano_stunt_route",
+    "category": "input_feedback",
+    "repair_goal": "A plain jump does not replay the old action name.",
+    "test_action": "Complete one action and wait for the prompt to end, then only jump without performing a new action.",
+    "pass_condition": "The old action name does not pop up again because of this jump.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 100
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

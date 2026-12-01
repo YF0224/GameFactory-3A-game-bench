@@ -1,0 +1,1609 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 42,
+            "line_start": 42,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+            "quote": "S.Ore+=60;Checkpoint(\"map2\");Emit(\"gamble_win\",\"Crystal vein opened: +60 ore (20 wager spent)\");"
+          },
+          {
+            "line_end": 58,
+            "line_start": 55,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "Refresh();"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Gamble success branch"
+        ],
+        "priority": "P1",
+        "reason": "The success message, ore resource display update, and broadcast-triggered procedural sound are implemented; the crystal eruption, ore-credited floating text, and 1.2-second feedback window are still missing. The result goes directly to the checkpoint and the stage rebuilds per the new phase.",
+        "repair_goal": "Erupt crystals on gamble success, reusing the real gain, without separate credited floating text",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0015",
+        "verification_steps": [
+          "Subsequently on device choose the ore gamble and place a bet; obtain a success result through normal restart and seed input, observe the eruption, ore floating text, and success sound, and confirm it ends after about 1.2 seconds. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Gambling Mining Success | Crystal eruption + ore credit floating text | gamble_win | Ends in 1.2 seconds |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "On the gamble success result add the crystal eruption, ore-credited floating text, and a 1.2-second placeholder presentation, connected to the success sound."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0015"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0015.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0015",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Erupt crystals on gamble success, reusing the real gain, without separate credited floating text",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 42,
+          "line_start": 42,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+          "quote": "S.Ore+=60;Checkpoint(\"map2\");Emit(\"gamble_win\",\"Crystal vein opened: +60 ore (20 wager spent)\");"
+        },
+        {
+          "line_end": 58,
+          "line_start": 55,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "Refresh();"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Gamble success branch"
+      ],
+      "priority": "P1",
+      "reason": "The success message, ore resource display update, and broadcast-triggered procedural sound are implemented; the crystal eruption, ore-credited floating text, and 1.2-second feedback window are still missing. The result goes directly to the checkpoint and the stage rebuilds per the new phase.",
+      "repair_goal": "On the gamble success result add the crystal eruption, ore-credited floating text, and a 1.2-second placeholder presentation, connected to the success sound.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0015",
+      "verification_steps": [
+        "Subsequently on device choose the ore gamble and place a bet; obtain a success result through normal restart and seed input, observe the eruption, ore floating text, and success sound, and confirm it ends after about 1.2 seconds. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Gambling Mining Success | Crystal eruption + ore credit floating text | gamble_win | Ends in 1.2 seconds |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Erupt crystals on gamble success, reusing the real gain, without separate credited floating text",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real ore-gamble success result; end: the 1.2-second presentation ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0015.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real ore-gamble success result",
+    "stop_condition": "The 1.2-second presentation ends",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 43,
+            "line_start": 43,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+            "quote": "Emit(\"contamination\",\"The supply crate is tainted with purple mist, and things in the rift have grown fiercer. Enemy attack +2 persists.\");"
+          },
+          {
+            "line_end": 36,
+            "line_start": 36,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftHUD.cpp",
+            "quote": "Q.Contaminated?\"CONTAMINATED  /  ENEMY ATK +2\":\"CLEAN EXPEDITION\""
+          }
+        ],
+        "mechanic_dependencies": [
+          "Persistent contamination marker"
+        ],
+        "priority": "P1",
+        "reason": "The contamination message, persistent HUD text marker, and broadcast sound are implemented; the purple mist attached to the HUD marker, the contamination purple glow on later enemies, and the attachment completion process are still missing. Enemy drawing and Refresh never read the contamination state to change appearance.",
+        "repair_goal": "After contamination takes effect the HUD marker carries purple mist, and later genuinely affected enemies show a purple glow",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0018",
+        "verification_steps": [
+          "Subsequently on device choose the damaged supply and accept contamination, and observe the HUD purple mist attachment; continue into the next battle and confirm the enemies' purple glow and the contamination text are retained. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Supply Contamination Activated | Purple fog attaches to HUD marker (enemies subsequently have purple glow) | contamination | Attachment complete |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect the contamination state to the placeholder presentation of the HUD purple mist and the later enemies' purple glow, keeping the text explanation."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0018"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0018.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0018",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "After contamination takes effect the HUD marker carries purple mist, and later genuinely affected enemies show a purple glow",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "smoke_glow"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 43,
+          "line_start": 43,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+          "quote": "Emit(\"contamination\",\"The supply crate is tainted with purple mist, and things in the rift have grown fiercer. Enemy attack +2 persists.\");"
+        },
+        {
+          "line_end": 36,
+          "line_start": 36,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftHUD.cpp",
+          "quote": "Q.Contaminated?\"CONTAMINATED  /  ENEMY ATK +2\":\"CLEAN EXPEDITION\""
+        }
+      ],
+      "mechanic_dependencies": [
+        "Persistent contamination marker"
+      ],
+      "priority": "P1",
+      "reason": "The contamination message, persistent HUD text marker, and broadcast sound are implemented; the purple mist attached to the HUD marker, the contamination purple glow on later enemies, and the attachment completion process are still missing. Enemy drawing and Refresh never read the contamination state to change appearance.",
+      "repair_goal": "Connect the contamination state to the placeholder presentation of the HUD purple mist and the later enemies' purple glow, keeping the text explanation.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0018",
+      "verification_steps": [
+        "Subsequently on device choose the damaged supply and accept contamination, and observe the HUD purple mist attachment; continue into the next battle and confirm the enemies' purple glow and the contamination text are retained. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Supply Contamination Activated | Purple fog attaches to HUD marker (enemies subsequently have purple glow) | contamination | Attachment complete |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "After contamination takes effect the HUD marker carries purple mist, and later genuinely affected enemies show a purple glow",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: actual contamination state and corresponding enemy spawn; end: after attachment completes, clears with the real contamination state.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0018.camera_vfx_v1",
+    "effect_type": "smoke_glow",
+    "trigger": "Actual contamination state and corresponding enemy spawn",
+    "stop_condition": "After attachment completes, clears with the real contamination state",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 11,
+            "line_start": 11,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftRuntime.cpp",
+            "quote": "Model.S.LastEvent=OK?\"save_stone\":\"save_error\";"
+          },
+          {
+            "line_end": 37,
+            "line_start": 35,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "Part(FString::Printf(TEXT(\"save_stone.orbit%d_%d\"),J,I),\"Sphere\""
+          }
+        ],
+        "mechanic_dependencies": [
+          "Node save success result"
+        ],
+        "priority": "P1",
+        "reason": "The save success message, sound broadcast, and the save stone's static double-ring geometry are implemented; the rune-ring rotation triggered by saving, the success light ring, and the convergence ending on the light ring are still missing. Tick only handles the camera and staff tip and does not drive the save ring.",
+        "repair_goal": "On real save success the rune ring rotates and a save light ring appears",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0019",
+        "verification_steps": [
+          "Subsequently on device complete a node, click save at the save stone or press E, and observe the save sound, ring rotation, success light ring, and end timing. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Save | Rune ring rotates + save success halo | save_stone | Halo ends |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect the save success event to the rune-ring rotation and the save success light ring, converging and ending on the light ring."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0019"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0019.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0019",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "On real save success the rune ring rotates and a save light ring appears",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "glow"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 11,
+          "line_start": 11,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftRuntime.cpp",
+          "quote": "Model.S.LastEvent=OK?\"save_stone\":\"save_error\";"
+        },
+        {
+          "line_end": 37,
+          "line_start": 35,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "Part(FString::Printf(TEXT(\"save_stone.orbit%d_%d\"),J,I),\"Sphere\""
+        }
+      ],
+      "mechanic_dependencies": [
+        "Node save success result"
+      ],
+      "priority": "P1",
+      "reason": "The save success message, sound broadcast, and the save stone's static double-ring geometry are implemented; the rune-ring rotation triggered by saving, the success light ring, and the convergence ending on the light ring are still missing. Tick only handles the camera and staff tip and does not drive the save ring.",
+      "repair_goal": "Connect the save success event to the rune-ring rotation and the save success light ring, converging and ending on the light ring.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0019",
+      "verification_steps": [
+        "Subsequently on device complete a node, click save at the save stone or press E, and observe the save sound, ring rotation, success light ring, and end timing. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Save | Rune ring rotates + save success halo | save_stone | Halo ends |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "On real save success the rune ring rotates and a save light ring appears",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real save success; end: the light ring ends and is recycled.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0019.camera_vfx_v1",
+    "effect_type": "glow",
+    "trigger": "Real save success",
+    "stop_condition": "The light ring ends and is recycled",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 99,
+            "line_start": 99,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+            "quote": "Emit(\"load_restore\",\"Rune memory restored: full state and random cursor\");return true;"
+          },
+          {
+            "line_end": 58,
+            "line_start": 55,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "Refresh();"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Save already exists",
+          "Restore success"
+        ],
+        "priority": "P1",
+        "reason": "The restore message, sound trigger, and post-restore stage refresh are implemented; the rewind-style flash and its end condition are still missing. load_restore is not in the Flash trigger set.",
+        "repair_goal": "Play a rewind-style flash after a real load restore",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0020",
+        "verification_steps": [
+          "Subsequently on device save at the save stone, keep playing to change resources, then press L to load, and observe the restore sound, the rewind-style flash, and the restored interface after it ends. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Load | Reverse-playback flash | load_restore | Flash ends |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect restore success to a rewind-style placeholder flash, and converge when the flash ends."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0020"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0020.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0020",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Play a rewind-style flash after a real load restore",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "flash"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 99,
+          "line_start": 99,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+          "quote": "Emit(\"load_restore\",\"Rune memory restored: full state and random cursor\");return true;"
+        },
+        {
+          "line_end": 58,
+          "line_start": 55,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "Refresh();"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Save already exists",
+        "Restore success"
+      ],
+      "priority": "P1",
+      "reason": "The restore message, sound trigger, and post-restore stage refresh are implemented; the rewind-style flash and its end condition are still missing. load_restore is not in the Flash trigger set.",
+      "repair_goal": "Connect restore success to a rewind-style placeholder flash, and converge when the flash ends.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0020",
+      "verification_steps": [
+        "Subsequently on device save at the save stone, keep playing to change resources, then press L to load, and observe the restore sound, the rewind-style flash, and the restored interface after it ends. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Load | Reverse-playback flash | load_restore | Flash ends |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Play a rewind-style flash after a real load restore",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real restore success; end: the flash ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0020.camera_vfx_v1",
+    "effect_type": "flash",
+    "trigger": "Real restore success",
+    "stop_condition": "The flash ends",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "mixed",
+        "evidence": [
+          {
+            "line_end": 57,
+            "line_start": 55,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "if(E==\"staff_hit\"||E==\"boss_roar\"||E==\"enemy_attack\"||E==\"block_gain\")Flash=.25;"
+          },
+          {
+            "line_end": 49,
+            "line_start": 49,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftHUD.cpp",
+            "quote": "if(Stage->Flash>0&&Numbers)Text(Q.Message,560,440,1.3,Warn);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Strike and Power Strike hits"
+        ],
+        "priority": "P1",
+        "reason": "The staff_hit procedural sound, brief damage message, camera shake, and staff-tip scaling are implemented; the blade flash/shockwave, the damage floating text anchored to the hit target, and the 0.3-second event window are still missing. The current Flash is 0.25 seconds, and an ordinary strike also starts the same shake.",
+        "repair_goal": "A real attack hit shows a blade flash or shockwave; not responsible for camera shake or damage floating text",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0022",
+        "verification_steps": [
+          "Subsequently on device use Strike and the obtained Power Strike separately, and observe the hit sound, the blade flash or shockwave at the hit point, the damage floating text, and their duration; compare with shake turned off in settings. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Attack Hit (Strike/Heavy Strike) | Blade flash/shockwave + damage floating text (Heavy Strike also shakes screen) | staff_hit | Ends in 0.3 seconds |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Add the placeholder hit blade flash or shockwave and damage floating text, distinguish the heavy-strike screen shake per the requirement, and converge within 0.3 seconds."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0022"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0022.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0022",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "A real attack hit shows a blade flash or shockwave; not responsible for camera shake or damage floating text",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "wave"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "mixed",
+      "evidence": [
+        {
+          "line_end": 57,
+          "line_start": 55,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "if(E==\"staff_hit\"||E==\"boss_roar\"||E==\"enemy_attack\"||E==\"block_gain\")Flash=.25;"
+        },
+        {
+          "line_end": 49,
+          "line_start": 49,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftHUD.cpp",
+          "quote": "if(Stage->Flash>0&&Numbers)Text(Q.Message,560,440,1.3,Warn);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Strike and Power Strike hits"
+      ],
+      "priority": "P1",
+      "reason": "The staff_hit procedural sound, brief damage message, camera shake, and staff-tip scaling are implemented; the blade flash/shockwave, the damage floating text anchored to the hit target, and the 0.3-second event window are still missing. The current Flash is 0.25 seconds, and an ordinary strike also starts the same shake.",
+      "repair_goal": "Add the placeholder hit blade flash or shockwave and damage floating text, distinguish the heavy-strike screen shake per the requirement, and converge within 0.3 seconds.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0022",
+      "verification_steps": [
+        "Subsequently on device use Strike and the obtained Power Strike separately, and observe the hit sound, the blade flash or shockwave at the hit point, the damage floating text, and their duration; compare with shake turned off in settings. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Attack Hit (Strike/Heavy Strike) | Blade flash/shockwave + damage floating text (Heavy Strike also shakes screen) | staff_hit | Ends in 0.3 seconds |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "A real attack hit shows a blade flash or shockwave; not responsible for camera shake or damage floating text",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real Strike or Power Strike hit; end: the 0.3-second window ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0022.camera_vfx_v1",
+    "effect_type": "wave",
+    "trigger": "Real Strike or Power Strike hit",
+    "stop_condition": "The 0.3-second window ends",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 59,
+            "line_start": 58,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+            "quote": "if(C==4){S.Strength+=2;Event=\"energize\";M+=\"  +2 STRENGTH\";}"
+          },
+          {
+            "line_end": 55,
+            "line_start": 55,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "if(E==\"staff_hit\"||E==\"boss_roar\"||E==\"enemy_attack\"||E==\"block_gain\")Flash=.25;"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Energize attachment"
+        ],
+        "priority": "P1",
+        "reason": "Energize only modifies strength and sets a message; in the complete stage build, feedback, and Tick there is no red aura or 0.5-second lifecycle corresponding to energize. The generic default sound and numeric text cannot substitute for this sub-item's red aura.",
+        "repair_goal": "Attach a red aura when energize takes effect, adding no new skill or sound requirements",
+        "searches": [
+          {
+            "paths": [
+              "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source",
+              "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source",
+              "test_data/eval_data/refinement/games/G035_rift_expedition/project/Source",
+              "test_data/eval_data/refinement/games/G035_rift_expedition/project/Config",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox/tools"
+            ],
+            "query": "Card|Drag|DrawHand|Flash|Tick|Route|Contaminated|Panel|Text"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0023",
+        "verification_steps": [
+          "Subsequently on device obtain energize through a normal reward, click to use it after drawing, observe the red aura on the player, and confirm it fades after about 0.5 seconds. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Charge Up | Red aura | — (No dedicated sound effect, shares attachment with attack hit) | Ends in 0.5 seconds |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "When energize takes effect, attach a red placeholder aura to the player and end it after 0.5 seconds; add no dedicated sound requirement."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0023"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0023.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0023",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Attach a red aura when energize takes effect, adding no new skill or sound requirements",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "aura"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 59,
+          "line_start": 58,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+          "quote": "if(C==4){S.Strength+=2;Event=\"energize\";M+=\"  +2 STRENGTH\";}"
+        },
+        {
+          "line_end": 55,
+          "line_start": 55,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "if(E==\"staff_hit\"||E==\"boss_roar\"||E==\"enemy_attack\"||E==\"block_gain\")Flash=.25;"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Energize attachment"
+      ],
+      "priority": "P1",
+      "reason": "Energize only modifies strength and sets a message; in the complete stage build, feedback, and Tick there is no red aura or 0.5-second lifecycle corresponding to energize. The generic default sound and numeric text cannot substitute for this sub-item's red aura.",
+      "repair_goal": "When energize takes effect, attach a red placeholder aura to the player and end it after 0.5 seconds; add no dedicated sound requirement.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source",
+            "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source",
+            "test_data/eval_data/refinement/games/G035_rift_expedition/project/Source",
+            "test_data/eval_data/refinement/games/G035_rift_expedition/project/Config",
+            "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox/tools"
+          ],
+          "query": "Card|Drag|DrawHand|Flash|Tick|Route|Contaminated|Panel|Text"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0023",
+      "verification_steps": [
+        "Subsequently on device obtain energize through a normal reward, click to use it after drawing, observe the red aura on the player, and confirm it fades after about 0.5 seconds. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Charge Up | Red aura | — (No dedicated sound effect, shares attachment with attack hit) | Ends in 0.5 seconds |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Attach a red aura when energize takes effect, adding no new skill or sound requirements",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real energize event; end: ends at 0.5 seconds.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0023.camera_vfx_v1",
+    "effect_type": "aura",
+    "trigger": "Real energize event",
+    "stop_condition": "Ends at 0.5 seconds",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 57,
+            "line_start": 55,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "E==\"block_gain\"?390"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Gaining block"
+        ],
+        "priority": "P1",
+        "reason": "The block_gain dedicated frequency, block message, and 0.25-second generic Flash are implemented; the shield bubble and the required 0.3-second ending process are still missing.",
+        "repair_goal": "A shield bubble appears when block is gained, without changing the block value",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0024",
+        "verification_steps": [
+          "Subsequently on device use Defend and Bulwark, observe the shield bubble, block sound, and block value, and confirm the visual feedback ends after about 0.3 seconds. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequirement Row | Gain Block | Shield bubble | block_gain | Ends after 0.3 seconds |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect the gain-block event to the player shield bubble placeholder feedback, keep the block sound, and end at 0.3 seconds."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0024"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0024.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0024",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "A shield bubble appears when block is gained, without changing the block value",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "shield"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 57,
+          "line_start": 55,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "E==\"block_gain\"?390"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Gaining block"
+      ],
+      "priority": "P1",
+      "reason": "The block_gain dedicated frequency, block message, and 0.25-second generic Flash are implemented; the shield bubble and the required 0.3-second ending process are still missing.",
+      "repair_goal": "Connect the gain-block event to the player shield bubble placeholder feedback, keep the block sound, and end at 0.3 seconds.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0024",
+      "verification_steps": [
+        "Subsequently on device use Defend and Bulwark, observe the shield bubble, block sound, and block value, and confirm the visual feedback ends after about 0.3 seconds. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequirement Row | Gain Block | Shield bubble | block_gain | Ends after 0.3 seconds |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "A shield bubble appears when block is gained, without changing the block value",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real block gained; end: ends at 0.3 seconds.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0024.camera_vfx_v1",
+    "effect_type": "shield",
+    "trigger": "Real block gained",
+    "stop_condition": "Ends at 0.3 seconds",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "BROKEN_LOGIC": 1
+    },
+    "gamefeel_status": "BROKEN_LOGIC",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 68,
+            "line_start": 62,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+            "quote": "Emit(\"poison_tick\",FString::Printf(TEXT(\"Poison dealt %d; now %d stacks\"),D,E.Poison));"
+          },
+          {
+            "line_end": 18,
+            "line_start": 18,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftRuntime.cpp",
+            "quote": "OnChanged.Broadcast(Model.S.LastEvent);return OK;"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Poison tick damage",
+          "End of turn"
+        ],
+        "priority": "P1",
+        "reason": "Emit only rewrites LastEvent, and Runtime broadcasts once only after the whole command ends. After poison settles, whether combat continues, combat is won, or the player dies, subsequent Emit calls overwrite poison_tick, so the already-written poison event never reaches the sound receiver; the stage also has no green-bubble tick presentation.",
+        "repair_goal": "Per-object poison settlement shows a green bubble, consuming the real event instance",
+        "searches": [],
+        "status": "BROKEN_LOGIC",
+        "subcheck_id": "G.s0025",
+        "verification_steps": [
+          "Subsequently on device normally obtain and use Scorch Shot and press E to end the turn; observe the cases of the enemy surviving and dying from poison separately, confirming the corresponding enemy shows a green tick and the poison sound plays. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Poison Resolution | Green bubble jump damage | poison_tick | Jump damage ends |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Retain each object's poison settlement event and actually dispatch it, connecting the green-bubble tick and the poison_tick placeholder sound until the tick ends."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0025"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0025.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0025",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "BROKEN_LOGIC",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Per-object poison settlement shows a green bubble, consuming the real event instance",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 68,
+          "line_start": 62,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftModel.cpp",
+          "quote": "Emit(\"poison_tick\",FString::Printf(TEXT(\"Poison dealt %d; now %d stacks\"),D,E.Poison));"
+        },
+        {
+          "line_end": 18,
+          "line_start": 18,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftMechanic/Source/RiftMechanic/Private/RiftRuntime.cpp",
+          "quote": "OnChanged.Broadcast(Model.S.LastEvent);return OK;"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Poison tick damage",
+        "End of turn"
+      ],
+      "priority": "P1",
+      "reason": "Emit only rewrites LastEvent, and Runtime broadcasts once only after the whole command ends. After poison settles, whether combat continues, combat is won, or the player dies, subsequent Emit calls overwrite poison_tick, so the already-written poison event never reaches the sound receiver; the stage also has no green-bubble tick presentation.",
+      "repair_goal": "Retain each object's poison settlement event and actually dispatch it, connecting the green-bubble tick and the poison_tick placeholder sound until the tick ends.",
+      "searches": [],
+      "status": "BROKEN_LOGIC",
+      "subcheck_id": "G.s0025",
+      "verification_steps": [
+        "Subsequently on device normally obtain and use Scorch Shot and press E to end the turn; observe the cases of the enemy surviving and dying from poison separately, confirming the corresponding enemy shows a green tick and the poison sound plays. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Poison Resolution | Green bubble jump damage | poison_tick | Jump damage ends |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Per-object poison settlement shows a green bubble, consuming the real event instance",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real poison_tick of each object; end: this tick ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0025.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real poison_tick of each object",
+    "stop_condition": "This tick ends",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G035_rift_expedition",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G035_rift_expedition/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G035_rift_expedition/project/RiftExpedition.uproject",
+      "run_name": "gamefactory_G035_rift_expedition_20261019_005719",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G035_rift_expedition/gamefactory_G035_rift_expedition_20261019_005719/pipeline/G035_rift_expedition_whitebox"
+    },
+    "original_source_content_sha256": "4978ae2665f2ea1db7cf4d3e576cf869bf2a06be263a05240c8bcde43ea1315d",
+    "source_content_sha256": "4e5ca9c869f8659f41de1c6032d1eac025cb0e0d2791d0c80cfa54373b8c0cb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/input.json",
+    "review_source_manifest_sha256": "40a14b68893f60e48e3fc8b3929fe3d03c201fac14293e0d8b03a457950f433d",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G035_rift_expedition/rubric_whitebox/rubric.json",
+      "sha256": "339cffe311cfc8aadc7555582a5276df877588cdb57a33673840f78787813e6f",
+      "contract_id": "G035_rift_expedition.whitebox.endpoints-v2-candidate.87a682b8a53f628298eb748750fb3baccc5b60c775e59f11395f0cbd15084b10"
+    },
+    "gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "mixed",
+        "evidence": [
+          {
+            "line_end": 57,
+            "line_start": 55,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "E==\"boss_roar\"?110:260"
+          },
+          {
+            "line_end": 60,
+            "line_start": 60,
+            "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+            "quote": "if(Shake&&Flash>0)Pos.X+=FMath::Sin(GetWorld()->TimeSeconds*100)*Flash*25;"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Boss attack intent execution"
+        ],
+        "priority": "P1",
+        "reason": "The low-frequency placeholder roar and camera shake after a non-lethal boss attack are implemented; the shockwave and 0.08-second hit-stop are still missing, the existing shake is a generic 0.25 seconds with no required 0.2-second screen shake or 0.3-second presentation window. A lethal hit also returns a failure event first and skips boss_roar.",
+        "repair_goal": "Show a shockwave on a real boss attack; screen shake and hit-stop are handled by Gamefeel",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0026",
+        "verification_steps": [
+          "Subsequently on device reach the boss, advance to the attack turn with E, and observe the cases of surviving and dying after taking the attack separately; confirm the roar, shockwave, screen shake, and hit-stop, and compare after turning off the shake setting. Not executed this round."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Boss Attack | Shockwave + 0.2 seconds screen shake + 0.08 seconds freeze frame | boss_roar | Ends in 0.3 seconds |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Complete the boss attack's shockwave, 0.2-second screen shake, 0.08-second hit-stop, and 0.3-second ending process, retaining the feedback handoff from the attack through to the ending."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0026"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G035_rift_expedition/review.json",
+    "scope_notes": [
+      "All conclusions are static_only: no engine, build, tests, recording, or network was started, no other models were called, no subtasks were launched, no files were modified, and no repair queue or score operations were performed.",
+      "Only review_task.json's designated initial_game_gen frozen RiftExpedition delivery was checked; all evidence.path values are relative to the repository root (the directory containing README.md), and no later repair project was referenced. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "The original requirements, frozen sub-conditions, UI/mechanic/presentation contracts, related asset slots, configuration, and generation entries were read, and the actual chain was checked along Controller → HUD → Runtime → Model → OnChanged → Stage/HUD. Contract and slot descriptions are not treated as proof of implementation.",
+      "The delivery entry configuration uses /Engine/Maps/Entry and the game's own RiftGameMode; the frozen manifest's binary_engine_assets is empty, and the game scene is built procedurally in C++. This round's missing conclusions do not rely on guesses about unparsed binary assets.",
+      "The A3GamePlayable public harness/plugin is not treated as this game's gameplay or feedback implementation; probes and auto-drivers inside generation scripts are also not treated as evidence of real native-input testing.",
+      "IMPLEMENTED_STATIC only means a static call or drawing basis exists and does not mean readability, audio quality, input response, latency, sync precision, feel, or full completion has been verified. verification_steps are all later real playtest steps and were not executed this round.",
+      "Nothing was failed for lacking final timbre, animation, or art; the actionable items target event semantics, feedback presentation, lifecycle, or binding gaps that should exist even at the placeholder stage. Cases with only contract slots but no acceptable placeholder feedback are not classed as PENDING_ASSET_INTEGRATION.",
+      "G.s0013 is a table title and G.s0004 is a description of count and attribute ownership, so neither adds an independent Gamefeel defect; related mechanic dependencies are retained. The association of the same underlying event coverage or presentation gap across different frozen sub-conditions should not be accumulated into a count of independent root causes."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G035_rift_expedition.vfx.0026.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0026",
+    "parent_gamefeel_id": "G035_rift_expedition.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 15,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1,
+        "BROKEN_LOGIC": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Show a shockwave on a real boss attack; screen shake and hit-stop are handled by Gamefeel",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "wave"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 53,
+    "source_subcheck_review": {
+      "category": "mixed",
+      "evidence": [
+        {
+          "line_end": 57,
+          "line_start": 55,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "E==\"boss_roar\"?110:260"
+        },
+        {
+          "line_end": 60,
+          "line_start": 60,
+          "path": "test_data/eval_data/refinement/games/G035_rift_expedition/project/Plugins/RiftUI/Source/RiftUI/Private/RiftStage.cpp",
+          "quote": "if(Shake&&Flash>0)Pos.X+=FMath::Sin(GetWorld()->TimeSeconds*100)*Flash*25;"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Boss attack intent execution"
+      ],
+      "priority": "P1",
+      "reason": "The low-frequency placeholder roar and camera shake after a non-lethal boss attack are implemented; the shockwave and 0.08-second hit-stop are still missing, the existing shake is a generic 0.25 seconds with no required 0.2-second screen shake or 0.3-second presentation window. A lethal hit also returns a failure event first and skips boss_roar.",
+      "repair_goal": "Complete the boss attack's shockwave, 0.2-second screen shake, 0.08-second hit-stop, and 0.3-second ending process, retaining the feedback handoff from the attack through to the ending.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0026",
+      "verification_steps": [
+        "Subsequently on device reach the boss, advance to the attack turn with E, and observe the cases of surviving and dying after taking the attack separately; confirm the roar, shockwave, screen shake, and hit-stop, and compare after turning off the shake setting. Not executed this round."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequired Row | Boss Attack | Shockwave + 0.2 seconds screen shake + 0.08 seconds freeze frame | boss_roar | Ends in 0.3 seconds |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Show a shockwave on a real boss attack; screen shake and hit-stop are handled by Gamefeel",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real boss attack event; end: the 0.3-second presentation ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G035_rift_expedition.vfx.0026.camera_vfx_v1",
+    "effect_type": "wave",
+    "trigger": "Real boss attack event",
+    "stop_condition": "The 0.3-second presentation ends",
+    "particle_system_required": false
+  }
+]

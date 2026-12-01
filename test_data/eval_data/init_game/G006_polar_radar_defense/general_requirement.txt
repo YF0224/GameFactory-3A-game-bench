@@ -1,0 +1,302 @@
+# "Night Defense of the Polar Radar Station" | Wave Survival Shooting Mechanism Input Specification
+
+```yaml
+case_id: G006
+base_case_id: G006
+title: Night Defense of the Polar Radar Station
+category: Shooter / Tactical
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1006
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Night Defense of the Polar Radar Station"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added world settings, camera inputs, performance feedback, cutscene videos, and positive scope list; Added Radar Pulse and Charging Corrosive Entity mechanisms; Fixed old version templated prerequisites); Running Engine: **Godot 4.x (Windows Desktop Build)**—Reason for selection: Raycasting, recoil curves, and snow/wind particles for first-person wave shooting have controllable implementation costs in Godot (shooting and action logic remain lightweight, no expansion to multiplayer or high-density VFX), WebGL export facilitates instant-play evaluation, target platform desktop browser (Windows Desktop Build); Camera: First-person; Input: Keyboard and Mouse; Build Launch: Open project in Godot 4.x and build Windows Desktop package, run on Windows Desktop or launch headless locally. The mechanic/ui/pipeline task engine fields in this spec, rubric, and asset task JSONL remain consistent.
+- Originality Boundary: Public domain mechanisms of wave survival shooting are reusable; All names, enemies, scenes, copy, and art in this work are original, using no names, mode packaging, characters, emblems, designs, or lines from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Arena instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults, not disguised as established requirements of this text.
+- This document is for game generation models, aiming to output a playable first-person wave survival shooting game; The existence of the document does not equal gameplay completion; static pages, class names, or demo videos cannot alone prove playability. fixed_seed=1006 controls enemy spawn points and presentation layer random streams within waves.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D first-person fixed-arena wave-based survival shooter, single-player per session. Capabilities included in this test case: Rifle shooting and hit-location damage differences, ammo economy and reload interruption, five-wave intensity curve, charging-type Corroded Entities (from Wave 3), radar pulse periodic scanning, core defense and win/loss settlement, opening/wave alert/settlement videos, shooting feel presentation layer.
+- S02 Core Loop in one sentence: Use radar scan to assess enemy situation → Aim and fire to kill enemies → Wave settlement and supply → Protect core and self to enter the next wave.
+- S03 Flow: Title Screen → Enter Defense Battle (play C01 before first entry) → Waves 1–5 (play C02 Wave Alert at the start of each wave from Wave 2 onwards) → Clear Wave 5 → Victory Settlement (play C03 before panel); Player or Core HP reaches zero at any time → Defeat Settlement (play C03 defeat imagery before panel) → Restart.
+- S04 Minimum complete flow: Title screen, playable combat, wave start/end prompts, supply credit prompts, victory settlement, defeat settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: One-click restart from settlement screen; Esc to pause during gameplay (continue or return to title).
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; Trigger opening video according to §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Defense Battle"
+  - outcome: No cross-match state written
+- S07 Defense Battle (Wave Progression)
+  - input: WASD movement, mouse aiming, LMB fire, R reload, Esc pause (Trigger: Player); Enemy spawning, radar pulses driven by system (Trigger: System)
+  - precondition: In Defense Battle state and not paused/settling
+  - state_change: Process each input according to §6 M01–M06; Enemy HP, Player and Core HP, ammo, radar pulse phase update in real time
+  - feedback: Hit/kill/radar/alert feedback according to §9 F05 (hit marker, headshot mark, pulse ring, core warning)
+  - next_actions: All enemies in wave killed → "Inter-wave Supply"; Player or Core HP reaches zero → "Failure Settlement"
+  - outcome: Determined according to §7 V01/V02; Same-frame conflicts handled per G08
+- S08 Inter-wave Supply
+  - input: wave_clear event (Trigger: System)
+  - precondition: All enemies in this wave (including Charging type) killed
+  - state_change: +60 reserve ammo credited; next wave generated according to G05 table (from Wave 2 onwards, play §10 C02 wave alert video before generation, same asset reused per wave)
+  - feedback: Supply credit banner (icon+text) and wave banner (F05)
+  - next_actions: Enter next wave "Defense Battle"; After clearing Wave 5 → "Victory Settlement"
+  - outcome: Wave progress retained in-game (V04)
+- S09 Victory Settlement
+  - input: Enter=Restart / Esc=Return to Title (trigger: player)
+  - precondition: V01 holds (Survive 5 waves)
+  - state_change: Enter "Victory Settlement"; Play settlement video per §10 C03 before panel appears (once per game)
+  - feedback: Settlement panel displays time taken and hit rate
+  - next_actions: Restart (full reset) or return to title
+  - outcome: No cross-match state written
+- S10 Failure Settlement
+  - input: Enter=Restart / Esc=Return to Title (trigger: player)
+  - precondition: V02 holds (Player HP 0 or Core HP 0, panel notes reason)
+  - state_change: Enter "Failure Settlement"; Play failure imagery of settlement video per §10 C03 before panel appears (once per game, shared assets for win/loss)
+  - feedback: Failure panel notes "Staff Killed" or "Core Breached"
+  - next_actions: Restart this match
+  - outcome: This match's state cleared, no cross-match side effects
+- S11 Pause
+  - input: Esc (trigger: player)
+  - precondition: In Defense Battle state
+  - state_change: Pause overlay opens, enemies, radar pulses, wave scheduling all frozen
+  - feedback: Pause panel (Continue/Restart/Return to Title/Settings)
+  - next_actions: Esc or "Continue" → Return to Defense Battle
+  - outcome: State after resuming is field-by-field identical to before pausing; window focus loss automatically pauses
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: HP and ammo are integers; distance unit is meters, arena is XZ plane metric, origin=Core position; time uses game simulation seconds (frozen when paused).
+- G02 Player and Weapon: Player HP 100; Rifle magazine capacity 30, initial reserve ammo 90, fire rate cap 8 rounds/sec (minimum firing interval 0.125 seconds); Rifle is the only weapon.
+- G03 Part Hit Damage (Deterministic Formula): Body = 34; Head = 34 × 2.0 = **68**; Limbs = round(34 × 0.7) = **24**. Independent oracle examples: Wave 3 Standard Corrosive Entity HP 130 → Body hits require 4 shots (34×4=136), Head 2 shots (68×2=136), Limbs 6 shots (24×6=144); Charging Type HP 60 → Body 2 shots (68), Head 1 shot (68), Limbs 3 shots (72).
+- G04 Ammo Economy: Firing deducts from magazine; Reload replenishes magazine from reserve, taking 2.0 seconds; Reserve ammo +60 after clearing each wave; Last kill in each wave always drops 1 Magazine Pickup (reserve ammo +30), other kills drop nothing; Reserve ammo cap 300.
+- G05 Wave Intensity Curve (Total 5 waves, next wave enters only after all are killed; from Wave 3, each wave includes 2 Charging types, counted in total enemy count for that wave):
+
+| Wave n | Enemy Count (incl. Charging) | Of which Charging | Single HP (Standard) | Enemy Move Speed (Standard, m/s) |
+|---|---|---|---|---|
+| 1 | 6 | 0 | 100 | 1.80 |
+| 2 | 8 | 0 | 115 | 1.95 |
+| 3 | 10 | 2 | 130 | 2.10 |
+| 4 | 12 | 2 | 145 | 2.25 |
+| 5 | 14 | 2 | 160 | 2.40 |
+
+  Standard Single HP Formula: 100 × (1 + 0.15 × (n−1)); Charging Type fixed HP 60, move speed 3.6 m/s (see G06).
+- G06 Enemies and Core: Standard Corrosive Entities deal 10 damage/contact to player (same enemy does not settle repeatedly within 1 second), attack rhythm 1 time/sec starting 0.5 seconds after closing in; Standard type reaching Radar Core causes Core damage 20/unit (Core HP 100, damage does not recover); Charging Corrosive Entities (from Wave 3) ignore player, rush straight to Core, cause Core damage 40/unit upon arrival and disappear; Charging type does not settle contact damage with player. Head/body/limb hitboxes for both enemy types must be distinguishable.
+- G07 Radar Pulse (v3 added frozen value): During Defense Battle state, station radar automatically scans every 8 seconds (system-driven, no player input required); Each scan marks positions of all living enemies (Standard and Charging) on HUD for 2 seconds, markers update in real-time with enemy movement, fade out after 2 seconds; Scan instant emits a cyan pulse ring VFX from Core (F05); Pulse cycle freezes during pause/settlement/video playback, resumes remaining cycle after resumption. Night vision is limited (snow/wind and low light), radar markers are the information source for cross-screen enemy awareness.
+- G08 Pause, Randomness, and Same-Frame Adjudication: Esc pause freezes enemies, radar pulses, wave timing, and firing; Window loss of focus auto-pauses; No timers advance during settlement and video playback. fixed_seed=1006 controls enemy spawn points and presentation layer random streams within waves, events with same seed and operation sequence are reproducible; Damage is deterministic formula. Same-frame adjudication: Player's last hit and Player/Core HP reaching zero in same frame → Hit settles first then failure judged; Enemy contact damage and enemy being killed in same frame → Kill settles first (dead enemies no longer settle contact damage).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keybindings: WASD=Movement (free positioning within arena); Mouse=View; Left Click=Fire (hold for continuous fire, subject to fire rate cap); R=Reload; Esc=Pause/Continue; Enter on settlement screen=Restart.
+- I02 Input Semantic Boundary: Firing with 0 magazine is invalid (produces empty chamber feedback, does not deduct reserve ammo); Reloading with 0 reserve ammo is invalid; Pressing Left Click during reload=Interrupt reload (M02); Gameplay keys do not register when panel is open.
+- I03 Keyboard+Mouse is the complete input method; clicking the canvas captures mouse focus.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; Same-frame multi-input order=Pause > Reload Interrupt > Fire.
+- I05 Focus and Loss of Focus: Click canvas to capture input focus; Window loss of focus auto-pauses (consistent with G08 standards).
+- I06 UI Mandatory Display States: Player HP, magazine/reserve ammo, Core HP, current wave (n/5, icon + text), remaining enemies on field (icon + number), radar pulse status (scan cycle/marks remaining).
+- I07 Input Latency Target: Key press/fire to visual feedback ≤100 milliseconds (recoil and crosshair spread belong to presentation layer, do not change I07 timing standard).
+
+## 5. Arena and Content List [L01–L04]
+
+- L01 Generated Objects: Defender (first-person hand and rifle model) x1, Normal Polar Corrosion Creature x1 type (distinguishable head/body/limb hitboxes), Charging Corrosion Creature x1 type (same hitbox structure, slimmer sprinting posture), Radar Station Core Device x1 (centered, with HP display), Individual Rifle x1, several snow barriers and radar antenna decorations (not involved in combat calculations), Radar Pulse Ring VFX assets, HUD and settlement interface assets.
+- L02 Arena (Code Block Freeze):
+
+```text
+60m × 60m Snowfield Defense Arena, origin=arena center (Radar Core at origin)
+Enemies enter from four boundary spawn points:
+  North (0, 0, 30) / South (0, 0, −30) / West (−30, 0, 0) / East (30, 0, 0)
+Player spawn (0, 0, 6) (6m south of Core)
+Four boundaries cannot be crossed; Charging type spawns from the diagonal point farthest from the core (seed frozen)
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements cited in §3–§9 (Title/HUD/Settlement Panel, Video Playback Layer) and interactables (Core Device, Magazine Pickup) exist by category and are accessible at runtime; Quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles, color details, particle parameters, and timbre choices outside of §9 F04 are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics.
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Shooting and Part Damage (Main Mechanism)
+  - input: Hold Left Click for continuous fire (Trigger: Player)
+  - precondition: In Defense Battle state and not paused/settling; Magazine ≥1; Time since last shot ≥0.125 seconds
+  - state_change: Raycast hits head/body/limb hitboxes settled per G03 (34/68/24) and deducts Enemy HP; Magazine −1; Hits and kills produce hit marker/headshot mark/kill feedback per F05
+  - observable: Per-shot events (part, damage, hit marker type) and Enemy HP snapshots
+  - invalid_case: Magazine 0 → Empty chamber feedback, no trajectory no damage; Hit barrier/decoration → No effect
+  - recovery: R Reload restores shooting capability
+- M02 Reloading and Ammo Economy
+  - input: R (Trigger: Player); Press Left Click during reload=Interrupt (Trigger: Player)
+  - precondition: Reload requires reserve ammo >0 and magazine <30 and not currently reloading
+  - state_change: 2.0 seconds full reload (eject-load-chamber three stages); On interrupt, magazine remains at unfinished value at interrupt moment (no refill no clear), pressing R again restarts full 2.0 second timer; Reload complete replenishes from reserve to 30; Reserve ammo +60 after wave clear, last kill drop pickup +30, cap 300
+  - observable: reload_start / reload_interrupted / reload_complete events and ammo ledger, ammo_supply / ammo_pickup events
+  - invalid_case: R invalid with no side effects if reserve ammo 0 or magazine full; Total ammo conservation (no spontaneous increase/decrease)
+  - recovery: No failure state; Restart resets ammo to initial
+- M03 Wave Intensity
+  - input: System scheduling (Trigger: System)
+  - precondition: All enemies in this wave (including Charging type) have been killed
+  - state_change: wave_clear → Supply credit → Generate next wave per G05 table (count/HP/move speed increase with wave; from Wave 3 includes 2 Charging types); Trigger V01 after clearing Wave 5
+  - observable: wave_start event (incl. enemy count, intensity parameters, Charging count), wave_clear event
+  - invalid_case: Next wave does not enter if previous wave not cleared; Repeated triggers rejected
+  - recovery: Restart returns to Wave 1 (enemies cleared, ammo and HP reset)
+- M04 Enemy Movement and Leaks (incl. Charging Type)
+  - input: System AI (Trigger: System)
+  - precondition: Enemy alive and in Defense Battle state
+  - state_change: Normal type moves in a straight line toward the core; taking hits does not change target; upon contact with player, deals 10 damage according to G06 (not repeated for the same enemy within 1 second); upon reaching the core, inflicts 20 core damage and disappears. Charger type (from Wave 3 onwards) ignores players and rushes directly to the core, with movement speed 3.6 and HP 60; upon reaching the core, inflicts 40 damage and disappears, without dealing contact damage to the player.
+  - observable: player_hit / core_damage events (including enemy type field) and coordinate streams
+  - invalid_case: Killed enemies no longer deal any damage (G08 same-frame kill takes priority)
+  - recovery: All enemies on the field are cleared upon restart
+- M05 Radar Pulse (added in v3)
+  - input: System-driven cycle, once every 8 seconds (triggered by: system)
+  - precondition: In defense battle state and not paused/settling/playing video
+  - state_change: At the moment of scanning, HUD marks the positions of all living enemies; markers last for 2 seconds and update in real-time as enemies move, fading out after 2 seconds; pulse cycle freezes during pause and resumes the remaining cycle after resumption
+  - observable: radar_sweep event with marker start/end timestamps, and pulse ring VFX start/end
+  - invalid_case: Dead enemies are not marked; no scanning or marking during pause/settlement periods
+  - recovery: No failure state; cycle resets upon restart
+- M06 Win/Loss and Restart
+  - input: Wave 5 cleared / Player HP=0 / Core HP=0 (triggered by: system judgment)
+  - precondition: In Defense Battle state
+  - state_change: Surviving all 5 waves → Victory settlement (display time used and hit rate); Player or Core HP reaches zero → Failure settlement (state reason); Battle freezes after settlement; same-frame conflicts resolved per G08
+  - observable: win / lose(reason) events and settlement interface
+  - invalid_case: Subsequent judgments after settlement rejected (once per match)
+  - recovery: Restart = full reset (waves, enemies, ammo, player and core HP)
+
+## 7. Success, Failure, and Recovery [V01–V06]
+
+- V01 Success Condition: All enemies in Wave 5 are killed (survive all 5 waves) → Victory Settlement (play C03 Victory Imagery before the panel), displaying time used and hit rate.
+- V02 Failure Condition: Player HP=0 (station member KIA) or Core HP=0 (core breached) → Defeat Settlement (play C03 Defeat Imagery before the panel), noting the reason; if occurring in the same frame as victory, follow G08 for priority of defeat determination (resolve the final hit first, then determine defeat).
+- V03 Recovery Semantics: One-click restart from the settlement interface; wave progress, ammo, player and core HP, and enemies are all reset to initial values; no saves, no checkpoints.
+- V04 persistent_state: In-game wave progress (current wave number) is retained between waves; fully cleared upon restart; no cross-game growth or unlocks.
+- V05 persistent_state lifecycle: Current action-level state is settled immediately; current game-level state (HP/ammo/waves/core) is retained within the game and cleared upon restart; no cross-game retained state.
+- V06 Softlock and Unreachable Handling: No permanent softlocks—key objectives can be achieved through normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is the final recovery path; when unreachable is determined, settle per V02 failure semantics rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Northern Outpost "Frost Anchor Station" in the Polar Night Era—a radar station watching over ice fissures; groups of Corrosives awakening from the deep freeze slowly surge towards all heat sources in the polar night.
+- W02 Scene Location: 60×60 meter snowfield defense arena, radar station core in the center, surrounded by low-light blizzard boundaries and enemy spawn points; radar antenna arrays outside the site creak in the blizzard.
+- W03 Player Identity and Current Mission Motivation: The player is a station defender at Frost Anchor Station (radar operator and rifleman); backup power will only last until dawn—hold the core and position, waiting for the first aurora.
+- W04 Failure cost and ending expression: Failure = Core pierced by corrosive entities, station sinks into the ice field (C03 failure imagery); Victory = Snowstorm subsides, aurora spreads across the sky (C03 victory imagery).
+- W05 Narrative Source: Polar Corrosives = corrosive biomass awakening from deep ice layers; Charger Type = vanguard most sensitive to core heat (slender body, urgent movements); Radar Pulse = periodic scanning by station-mounted radar (information source in low-light snowfields); Magazine Drop = remaining capacity of the station's supply system. All original, using no commercial work names or designs.
+- W06 Visual Style and Color Materials: Realistic blizzard scene with polar night blue-black base; Main Colors = Polar Night Blue #1A2B3C, Blizzard White #DCE6EA, Alert Red #C43B2F, Radar Cyan #3FD2C7, Rusted Iron #6E5A4A; Materials include snow-covered metal, ice crust, and worn radar alloy.
+- W07 Environmental Atmosphere and Sound Language: Blizzards howling and radar hum as base—sound language is "firearm mechanics + corrosive creaks/hisses + blizzard backdrop"; all sound effects delivered per §9 F06 frozen list.
+- W08 Storytelling Approach: Opening video (C01) establishes the Polar Night Siege → Wave alert videos (C02) convey the pacing of increasing pressure wave by wave → Settlement video (C03) concludes; story serves only as packaging and pacing, without altering any mechanics or numerical values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: First-person; FOV 75 (adjustable 65–85); mouse controls view, no camera follow latency compensation; boundary = circumscribed rectangle of the arena.
+- F02 Key Action Camera Changes: Camera jumps up when firing (recoil, first shot 0.4°, cumulative max 1.2° for continuous fire, returns in 0.1 seconds) + crosshair spread (expands with continuous fire, recovers 0.3 seconds after stopping fire); red warning at screen edges when core is hit; camera remains static during victory (aurora as main visual element). Settings provide "Camera Shake On/Off" (turning off does not affect judgment and values).
+- F03 Input and Latency: See I07 (≤100ms); recoil and spread belong to the presentation layer.
+- F04 Permanent Environmental Effects: Snowstorm particles (density slightly increases with waves), snow-covered ground reflection, rotating silhouette of radar antenna, core breathing light. Permanent effects are purely presentational and do not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Fire | Muzzle flash + camera jump + crosshair spread | Rifle gunshot + casing drop sound | End of shooting frame |
+| Hit (body/limbs) | White hit marker | Hit confirmation sound | 0.2 seconds |
+| Headshot Hit | Red hit marker + kill burst point | Headshot highlight sound | 0.2 seconds |
+| Kill Enemy | Kill marker + enemy fall/shatter effect | Kill confirmation sound | Animation end |
+| Reload | Full reload animation (eject magazine—load—chamber three stages) | Three-stage reload sound | Complete in 2.0 seconds or interrupt |
+| Fire Empty | No ammo response (crosshair shake) | Empty click | Instant |
+| Radar Pulse | Cyan pulse ring spreading from core + HUD enemy markers for 2 seconds | Radar scan sound | Fade out after 2 seconds of marking |
+| Enemy Breach (Touch Core) | Screen edge warning on core hit + core HP bar flashes red | Alarm sound | 0.5 seconds |
+| Player Hit | Damage direction indicator + red glow at screen edges | Dull hit sound | 0.3 seconds |
+| Wave Start | Wave banner (icon + text) + (from Wave 2) C02 alarm video | Alarm sound | Banner 2 seconds |
+| Victory | Settlement light effect + aurora gradually appears | Victory sound once | Enter panel |
+| Failure | Screen desaturation + red light extinguishes | Low-pitched failure sound | Enter panel |
+
+- F06 Key Sound Effect List (12 one_shot tracks + 1 ambient loop, all frozen requirements): Rifle gunshot, casing drop, hit confirmation, headshot highlight, kill confirmation, three-stage reload sound, empty click, radar scan sound, alarm sound (shared source for core hit and wave start, triggered separately), player hit dull sound, victory sound, failure sound; Ambient loop: Polar snowstorm (permanent, muted on pause, fades out 0.5 seconds on settlement, no popping at seams). Mixing priority: Alarm sound and radar scan sound > Gunshot/Headshot/Kill > Reload/Empty/Hit > Ambient snowstorm (snowstorm never masks alarm and radar sounds). No voiceover requirements (dialogue presented as text).
+- F07 VFX Information and Occlusion Constraints: Radar pulse ring and HUD enemy markers are informational VFX, must be clearly distinguishable (markers distinguish normal/charger types with pin styles); hit marker and headshot marker must be distinguishable; muzzle flash and snowstorm particles must not occlude crosshair, core, and spawn point directions; core HP bar flashing must not be occluded by effects. Hidden states must not be leaked by effects (radar markers only show living enemies).
+- F08 Audio-Visual Sync: Hit marker sound and marker same frame; headshot highlight sound and burst point same frame; alarm sound and core hit/wave banner same frame; radar scan sound and pulse ring spread same frame.
+- F09 Screen Shake: Firing recoil (camera jump, see F02), small shake for 0.15 seconds when core is hit; settings can disable (disabling does not affect judgment and values).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Defense HUD (all items in I06) → Victory Settlement (Time/Hit Rate/Restart/Return) → Failure Settlement (Reason/Restart/Return) → Pause Panel (Continue/Restart/Return/Settings); Key status icons combined with text (Wave n/5, Remaining Enemies, Radar Status), not relying solely on color distinction; Window loses focus automatically pauses (consistent with I05).
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Polar Night Siege (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per game, before entering defense battle from title for the first time
+  - Content and Character Scene: Panoramic view of Frost Anchor Station in polar night blizzard, radar antenna rotating within the snow curtain; shadows of Corroded Entities swarm toward the station from the horizon, a station defender loads the last magazine into their rifle slung on their back, the core's cyan glow illuminates amidst the blizzard
+  - Asset correspondence: Station defender hands/rifle, radar core, snowfield arena and in-game models/textures share source design
+  - Skippable: Esc/Enter to skip → Directly enter Wave 1 defense battle; Natural completion → Enter Wave 1 defense battle
+  - State consistency: No game timer advances during playback; this game starts from the initial state of Wave 1
+- C02 Wave Alert (Event, 4 seconds, 1280×720@24fps)
+  - Trigger timing: At each wave_start event from Wave 2 onwards (same video asset reused per wave, skippable)
+  - Content and Character Scene: Green scan line sweeps one full circle on radar screen, enemy cluster signal points light up batch by batch at the edges; red alarm lights rotate inside the cabin, station defender pulls bolt action; camera quickly cuts to silhouettes of a new batch of Corroded Entities on the blizzard boundary line
+  - Asset correspondence: Radar core, corrosive entities, snowfield boundaries share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly start this wave (enemy spawning proceeds as usual); Natural completion → Start this wave
+  - State consistency: Wave timer and radar cycle freeze during playback, enemy spawning delayed until playback ends/skip instant
+- C03 Dawn Aurora (Ending, 9 seconds, 1280×720@24fps, shared dual imagery for win/loss)
+  - Trigger Timing: Once per run, when V01 or V02 is established, before the corresponding settlement panel appears
+  - Content and Character Scene: Victory imagery = after clearing Wave 5, blizzard subsides, first aurora light breaks through the horizon and spreads over the radar station, core's cyan glow breathes calmly; Defeat imagery = core bursts into dark red disintegration, alarm lights extinguish one by one, snowfield returns to silence, only wind remains
+  - Asset correspondence: Radar station core, snowfield arena share source with in-game models
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State consistency: Only triggers after actual V01/V02, consistent with actual game progress
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: Rifle shooting and location-based damage differences (34/68/24), ammo economy and reload interruption, five-wave intensity curve, charger corrosive entities (from Wave 3, rush core, HP 60/move speed 3.6), radar pulse periodic scanning (mark for 2 seconds every 8 seconds), core defense, win/loss settlement and one-click restart.
+- N02 Process and interface capabilities included in this test case: Title, defense battle, inter-wave supply, victory settlement, failure settlement (distinguish reasons), pause (including auto-pause on loss of focus), settings, restart.
+- N03 Presentation capabilities included in this test case: C01–C03 videos, §9 F04–F09 all event feedback and sound effects (including recoil/hit marker/headshot marker/three-stage reload/pulse ring/core warning), polar night snowstorm theme presentation layer.
+- N04 Input scope: Keyboard and mouse are complete input methods (WASD/Mouse/LMB/R/Esc/Enter); Controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio scope: §9 F06 frozen sound effect list (12 one_shot + 1 ambient loop) + polar snowstorm ambient sound; no voiceover requirements (dialogue presented as text).
+- N06 Presentation Layer Freedom: Decorative styling, color details, particle parameters, and timbre choices not frozen in §9 are generation freedoms, borne by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A04]
+
+- A01 `images/corrosion_creature.jpg` → Image-to-3D input and appearance reference for normal polar corrosive entity.
+- A02 `images/radar_core.jpg` → Image-to-3D input and interactive object appearance reference for radar station core device.
+- A03 `images/rifle.png` → Image-to-3D input and first-person weapon model reference for individual rifle.
+- A04 `images/radar_station.png` → Scene art and layout reference for Frost Anchor Station snowfield defense arena.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H1}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (radar scan → fire hit → wave settlement → supply → next wave); reload/ammo/location damage/radar pulse/charger are all within the shooting defense system: radar pulse is an information layer preview (within H1 limit), charger is a change in enemy composition within the wave, neither constitutes a cross-system causal chain; multiple enemies concurrent within a wave but rules are isomorphic (B1); only in-game wave progress is retained (P1). New videos/feel/VFX are presentation layer, do not change difficulty tier"
+  downgrade_boundary: "Fixed to a single wave and removing location differences and radar pulse still remains S (simpler)"
+  upgrade_boundary: "If wave results change enemy composition/rules of subsequent waves, or introduce build-economy cross-system chains, upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: corrosion_crawler, charger_corrosion_sprinter, radar_core_device, service_rifle, ammo_mag_pickup, radar_antenna_mast, snow_barrier_wall, guard_lamp_post, fp_gloved_hands. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 1 item; covers action: polar_radar_deploy.
+- video/audio/mechanic/UI: 3/13/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

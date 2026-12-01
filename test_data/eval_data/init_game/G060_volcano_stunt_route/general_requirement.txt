@@ -1,0 +1,302 @@
+# Volcanic Terrain Stunt Route｜Aerial Combo Stunt Long-Form Mechanics Input Specification
+
+```yaml
+case_id: G060
+base_case_id: G060
+title: Volcanic Terrain Stunt Route
+category: Sports / Rhythm / Physics
+tier: L-Regular
+engine: ue5
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1060
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: Volcanic Terrain Stunt Route; Version: mechanics-v3 (2026-10-11 completeness revision: added road surface and lava terrain rules, world setting, presentation feedback, four videos, and positive-scope checklist); Runtime engine: **Unreal Engine 5.x** (spec, rubric, and asset task JSONL engine fields kept consistent); Input method: keyboard and mouse.
+- Originality boundary: All names, routes, skaters, actions, copy, and art in this work must be original; do not use the names, skaters, venues, or action naming of any commercial work.
+- Rule Priority: Global values and rules in this document > Mechanics Chapter > Route Examples > Generator Free Additions; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S07]
+
+- S01 Type: Segment-target-based stunt sports route. Capabilities included in this test case: Three frozen route stages and checkpoints, 6-action aerial combos, landing balance QTE, dual-route forks, road surface and lava terrain rules, segment targets and final rating, four-level video (training/high-risk/recovery/settlement).
+- S02 Core Loop in One Sentence: Accelerate and jump → Aerial combo actions → Landing balance judgment → Combo settlement → Segment progression → Final rating.
+- S03 Flow: Stage 1 (Volcano Gentle Slope: Basic combos, target 3000 points) → Stage 2 (Lava Ramp: High-risk combos, target 6000 points) → Stage 3 (Volcano Crater Extreme: Final rating sprint, target 10000 points) → Three-stage final rating settlement.
+- S04 Minimum Complete Flow: Jump, action commands, balance judgment, combo chain display, segment settlement, final rating, and restart must all exist with real entry points.
+- S05 Failure recovery entry points: falling returns to the segment checkpoint (combo reset to zero, segment score retained); if a segment misses the target, that segment can be restarted; after the overall evaluation, 1-key restart of the whole route; Esc to pause.
+- S06 Coupling edges of this round at a glance: combo chain system→scoring system (chain multiplier changes action values); landing balance system→combo chain system (falling resets the chain to zero); road surface system→gliding system (volcanic ash friction and lava falls change propulsion and risk).
+- S07 Cross-stage structure and state retention: three segments advance in order; each segment's score, longest chain, and fall count accumulate across segments and are retained until the overall evaluation; after advancing past a segment checkpoint, in-segment score cannot be rolled back.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full Cycle: Startup and title → segment one → segment two → segment three → three-segment overall evaluation → restart/return. The six elements of each stage are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Title
+  - input: System startup and loading complete (triggering party: system); player presses Enter/clicks "Start Training"
+  - precondition: Build passes startup and the route is frozen per seed=1060
+  - state_change: Enter the "title" state; on first entry, trigger the training video per §10 C01
+  - feedback: Title screen presented per §9 F10 (three-segment objectives and rating explanation)
+  - next_actions: Enter "segment one"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Segment One (Volcanic Gentle Slope)
+  - input: WASD to move, Space to jump, J/K/L aerial actions, R to reset after a fall, Esc to pause (triggering party: player)
+  - precondition: Segment one loading complete
+  - state_change: Basic combos and balance judging settle per G02–G04; snow-and-grass mixed road surface friction is the baseline value
+  - feedback: Snow trails, combo chain, and landing feedback presented per §9 F05
+  - next_actions: Segment-end settlement ≥3000 → "segment two" (below that, segment restart entry point)
+  - outcome: Segment score and fall count accumulate across segments
+- S08 Segment Two (Lava Jump)
+  - input: Same as S07 ＋ fork route selection (triggering party: player)
+  - precondition: Segment one target achieved
+  - state_change: Volcanic ash road surface friction ×0.85; the fork between the main-route big jump vs the side-route mechanism belt takes effect; stepping into a lava pool causes an immediate fall
+  - feedback: Lava splatter, ash trails, and high-risk route hints
+  - next_actions: Segment-end settlement ≥6000 → "segment three"
+  - outcome: Segment score accumulates; checkpoint registered
+- S09 Segment Three (Crater Extreme)
+  - input: Same as S08 (triggered by: player)
+  - precondition: Segment two target achieved
+  - state_change: The lava belt is wider and wind disturbance is stronger; overall-evaluation sprint settlement
+  - feedback: Lava red glow and extreme atmosphere
+  - next_actions: Segment-end settlement ≥10000 → "three-segment overall evaluation" (play C04 first)
+  - outcome: Rated per G05
+- S10 Three-Segment Overall Evaluation
+  - input: Enter＝restart whole route / Esc＝return to title (triggering party: player)
+  - precondition: All three segments have achieved their targets
+  - state_change: Enter the "overall evaluation" state; simulation frozen
+  - feedback: The overall evaluation panel shows each segment score, total score, longest chain, fall count, and rating (gold/silver/bronze/not achieved)
+  - next_actions: Restart (full clear) or Return
+  - outcome: Settle per V01
+- S11 Pause and Checkpoint Recovery
+  - input: Esc to pause (triggering party: player); R to reset after a fall (triggering party: player)
+  - precondition: Currently gliding in a segment
+  - state_change: Pause freezes gliding, the QTE window, and timing; after a fall, R immediately returns to the nearest checkpoint (or automatically after 2 seconds)
+  - feedback: Pause panel (Continue/Restart Segment/Restart Full Route/Settings); upon resuming, trigger checkpoint recovery video per §10 C03 (triggerable on every resume, but limited to once per segment per game).
+  - next_actions: Continue gliding
+  - outcome: Checkpoint semantics (in-segment score retained)
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified scale: Score in points, angle in degrees, time in game simulation seconds (frozen when paused).
+- G02 Action library and values (values frozen in this package): 6 aerial actions — ollie 200, grab 300, 360 spin 400, flip 500, 540 spin 600, combined 720 spin 800; action commands: J/K/L correspond to three groups (J ollie/grab alternating, K 360/540 progression, L flip/720 by charge).
+- G03 Combos and multiplier (values frozen in this package): aerial chained actions form a combo chain; chain length 1＝multiplier 1.0, 2＝1.2, 3＝1.5, 4 and above＝2.0 (cap 2.0 to prevent divergence); combo score＝Σ action score×chain multiplier; landing interval ≤2 seconds and standing stable → chain maintained; falling or timeout → chain breaks and resets to zero.
+- G04 Landing Balance (frozen values for this pack): landing posture deviation <20° stands firm automatically; ≥20° triggers the balance QTE (1-second window, 3-key sequence, pre-generated by seed); all QTE inputs correct = stand firm, 1 mistake = fall; fall → downed 2 seconds → segmented checkpoint recovery with the combo chain reset to zero.
+- G05 Segment targets and overall evaluation (values frozen in this package): segment target lines 3000/6000/10000 points; only achieving the target unlocks the next segment; overall evaluation ratings — three-segment total score ≥30000 gold, ≥20000 silver, ≥12000 bronze, otherwise not achieved (≥2 rating branches); the overall evaluation includes corrected display: fall count and longest chain are shown as rating correction items (does not change the total score).
+- G06 Route and checkpoints (values frozen in this package): each segment 400 m, 1 checkpoint every 100 m; 1 fork per segment — main-route big jump (high-risk high-score window) vs side-route mechanism belt (stable score, low risk); segment results accumulate independently; falling within a segment returns to the nearest checkpoint to continue.
+- G07 Judging and independent oracle (values frozen in this package): combo oracle — ollie ＋ 360 spin two-chain necessarily scores (200＋400)×1.2＝720 points; three-chain plus grab necessarily scores (200＋400＋300)×1.5＝1350 points; balance oracle — deviation 19° necessarily auto-stabilizes, 21° necessarily triggers QTE; save oracle — after segment settlement, restarting that segment does not retain earned points, and whole-route state and previous segment scores are unchanged; any deviation is FAIL. fixed_seed=1060 freezes the QTE sequence and the jump-platform wind disturbance.
+- G08 Road surface and terrain (values frozen in this package): the three segments' road surface materials and rules — segment one grass-snow mix (friction baseline 1.0, gliding leaves snow trails); segment two volcanic ash ground (friction ×0.85, glides farther, and when slipping on landing the HUD shows "Slippery Ground" and leaves ash trails); segment three lava belt (stepping into a lava pool is judged ＝ immediate fall back to checkpoint, accompanied by lava splatter and heat-wave feedback; lava pool positions are frozen by seed and marked on the ground with red light warnings); snow trails/ash trails are presentation layer (fade over 45 seconds) and do not participate in judging.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and mouse: W/A/S/D＝move; Space＝jump; J/K/L＝aerial actions; press the prompted key within the QTE window; R＝immediately return to checkpoint after a fall; Esc＝pause; on the settlement screen Enter＝continue, R＝restart.
+- I02 Input semantic boundaries: action commands are invalid when not airborne; key presses outside the QTE window are invalid; input is invalid during pause/settlement; input is invalid within 2 seconds of being down after a fall.
+- I03 No gamepad requirement; current combo chain, chain multiplier, segment score, checkpoint, posture deviation hint, and road surface state must be persistently displayed.
+- I04 Input priority: pause and settlement states block all gameplay input; QTE keys take priority within the QTE window; multiple inputs in the same frame settle in the order jump→action→QTE.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI must display: combo chain and multiplier, segment score and target line, checkpoint progress, posture deviation hint, road surface state (snow/ash/lava warning), fall count; see the rubric for the HUD cross-reference.
+- I07 Input latency targets: jump/action key press to on-screen feedback ≤ 50 milliseconds (critical to action feel); QTE key sampling ≤ 30 milliseconds.
+
+## 5. Route and Content List [L01–L04]
+
+- L01 Generated Objects: Skater 1 (original design), Volcano Three-Stage Route (gentle slope/lava ramp/volcano crater), ramps and trap sections, lava pools and warning markers, 12 checkpoints, combo chain and multiplier HUD, segment settlement and final rating panels.
+- L02 Level: a single three-segment volcanic route (each segment 400 m, each containing 1 fork); the QTE sequence, jump-platform wind disturbance, and lava pool positions are frozen by seed=1060 with no random expansion.
+- L03 Target objects/interactables/scenes/UI objects: the UI elements referenced in §3–§9 of this spec (title/HUD/segment settlement/overall evaluation/pause/video playback layer) and interactables exist by category and can be entered at runtime; quantities and attributes follow L01/L02 and the G series.
+- L04 Frozen requirements vs implementation defaults vs generation freedom: values and quantities explicitly written in this spec are frozen requirements; volcanic decorations and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation default values must be explicitly labeled and conform to the core mechanics.
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Aerial actions and combos (main mechanic)
+  - input: Action command string
+  - precondition: In the air (after jumping, before landing)
+  - state_change: Aerial chained actions → combo chain extends → score multiplied (cap 2.0)
+  - observable: Combo chain events and chaining timing (EVENT_SEQUENCE)
+  - invalid_case: Non-aerial action commands are rejected with no side effects
+  - recovery: Landing or falling ends the chain
+- M02 Combo decay
+  - input: Landing interval (system)
+  - precondition: Landed and standing stable
+  - state_change: Landing interval >2 seconds or falling → chain breaks, decays and resets to zero
+  - observable: Chain-break event and decay coefficient
+  - invalid_case: Standing stable within 2 seconds keeps the chain
+  - recovery: Jump again to build a chain
+- M03 Landing balance
+  - input: Landing posture (system) ＋ QTE input
+  - precondition: Moment of landing
+  - state_change: Small deviation auto-stabilizes; large deviation QTE → stabilize or fall
+  - observable: Balance judging event and result delta
+  - invalid_case: Key presses outside the QTE window are invalid
+  - recovery: Falling goes through M04
+- M04 Fall reset
+  - input: Fall (system)／R (player)
+  - precondition: A fall has occurred or currently down
+  - state_change: Short-term prone for 2 seconds (or press R to immediate) → recover at segment checkpoint → clear combo, retain segment score
+  - observable: Reset event and chain-clear assertion
+  - invalid_case: Input is invalid within 2 seconds of being down
+  - recovery: Recover immediately at the checkpoint
+- M05 Segment targets and overall evaluation
+  - input: Segment endpoint (system)
+  - precondition: Reaching the segment-end settlement line
+  - state_change: Segment target achieved → unlock next segment → three-segment total score settlement rating
+  - observable: Segment settlement event and rating branch
+  - invalid_case: Segment restart entry point when the target is not achieved
+  - recovery: Segment restart clears that segment's score and retains previous segments
+- M06 Road surface and terrain
+  - input: Gliding contact surface change (system)
+  - precondition: While gliding
+  - state_change: Switch friction per G08 (1.0/×0.85); lava pool contact → immediate fall; ash-surface landing slip hint
+  - observable: `surface_change` event (including road surface type and friction coefficient), `lava_hit` fall event
+  - invalid_case: Non-lava contact is not misjudged
+  - recovery: Falling returns to the checkpoint
+
+Cross-stage consequence table (at least 1 explicit A→B→C chain, early state observable in later stages):
+
+- K01 Stage A (segment one accumulates base score and longest chain, segment settlement written to disk) → Stage B (segment two high-risk chains amplify score on top of existing action proficiency, segment score accumulates independently) → Stage C (the overall evaluation is determined jointly by the three-segment cumulative total score and rating correction items; segment one's score is still observable at the endgame); verification method=cross-stage backtracking probe: segment one settlement snapshot → segment two scoring ledger → overall evaluation reconciliation.
+- K02 Stage A (segment one's fall count of 2 and chain-clear records written to disk) → Stage B (segment two balance QTE tolerance −20% (high-risk segment) and higher long-chain maintenance requirements) → Stage C (the overall evaluation correction displays the cumulative fall count and longest chain, and the final rating presents early records); verification method=fall count ledger → segment two tolerance cross-reference → overall evaluation correction item cross-reference.
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=combo chain system → to_system=scoring system; changed_state=chain length changes the multiplier (1.0/1.2/1.5/2.0), making the same action worth different values; verification method=three-way cross-reference of chain length events→multiplier→scoring ledger.
+- E02 from_system=landing balance system → to_system=combo chain system; changed_state=falling resets the chain to zero, standing stable maintains the chain; verification method=cross-reference chain state under the two states of falling/standing stable.
+- E03 from_system=road surface system → to_system=gliding and risk system; changed_state=volcanic ash friction ×0.85 changes gliding distance and the landing slip hint, and lava contact causes an immediate fall that changes propulsion and route choice; verification method=cross-reference gliding distance differential between the two road surfaces and lava fall events.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All three segments meet targets and total score ≥12000 → At least Bronze final rating settlement (displays segment scores, total score, longest chain, fall count, and rating).
+- V02 Failure Condition: Any segment fails to meet target and uses up segment checkpoint continue rights (5 consecutive falls force segment settlement) → Restart that segment; Total score <12000 → Not Met settlement.
+- V03 Recovery Semantics: Fall returns to nearest checkpoint (combo reset, segment score retained); Segment target missed allows restarting that segment (segment score reset, previous segment scores retained); One-click full route restart after final rating (full clear, seed reproduction).
+- V04 persistent_state: cross-segment persistence (segment results and overall evaluation retained across segments; checkpoint advancement does not roll back in-segment score; restarting the whole route fully clears).
+- V05 persistent_state lifecycle: current action-level state settles immediately; current round-level state (segment score/fall count/longest chain) is retained within the round; cross-segment state persists per V04; no cross-round retention (restart fully clears).
+- V06 Soft-lock and unreachable handling: no soft-lock — three-level recovery: checkpoint reset, segment restart, whole-route restart; lava falls always return to the checkpoint.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Fictional extreme sports era; "Ash Peak" is an active volcano recently entering dormancy, and the Ash Descent League has established stunt sport certification routes across its three terrain segments.
+- W02 Scene Location: Ash Peak three-segment route—Volcano Gentle Slope (grass-snow mixed slope), Lava Jump Platform (volcanic ash zone and lava pools), Crater Extreme (wide lava band and strong wind disturbances).
+- W03 Player Identity and Current Task: The player is an athlete seeking "Ash Peak Certified Skater" status; Current task: Complete aerial combos and landing balance on the three-segment route to achieve Gold-level certification with total score.
+- W04 Failure cost and ending expression: segment target not achieved ＝ that segment restarts (certification halted copy); upon completing three segments, C04 presents the rating certification scene (gold/silver/bronze branches).
+- W05 Narrative Source: 6 moves = League Certified Move Library; Checkpoints = Sentry posts established by league slope guards; Mechanism zones = Training devices for stable scoring; Lava pools = The uncooled heartbeat of Ash Peak. All original.
+- W06 Visual Style and Color Materials: Stylized realistic volcanic terrain; Primary colors = Rock Black (#3A3632 series) + Lava Orange-Red (#E0562A series) + Snow White-Grey (#D8D8D2 series); Materials primarily volcanic ash, pumice, residual snow, and glowing lava.
+- W07 Environmental Atmosphere and Sound Language: Low rumbling active volcano—constant geothermal airflow sounds and distant muffled magma roars; Sound effect language consists of "jump kick-off snow + wind line sweep + landing thud + lava hiss", all sound effects delivered per §9 F06 frozen list.
+- W08 Story Presentation Method: Training video (C01) introduces certification and move library → High-risk route video (C02) appears upon first selecting the main road big jump platform → Checkpoint recovery video (C03) appears after falling and resetting → Settlement video (C04) concludes based on rating; story serves only as packaging and does not alter mechanism values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and camera: third-person over-the-shoulder follow (distance 4.5 meters, height 2 meters), smooth interpolation 0.08 seconds, horizontal mouse rotation; during high-speed gliding the camera pulls back slightly 10% (enhancing the sense of speed); camera bounds ＝ the route's playable area; on fall and reset the camera settles at the checkpoint.
+- F02 Key-action camera changes: slight upward tilt of 3° at the instant of takeoff; slight 0.15-second shake at the instant of landing on a high-multiplier combo (≥1.5); red light wash on the camera plus 0.2-second medium-amplitude shake at the instant of a lava fall; no slow motion.
+- F03 Input and latency: see I07 (actions ≤50 milliseconds, QTE ≤30 milliseconds).
+- F04 Persistent environmental effects: geothermal airflow distortion, floating volcanic ash, distant pulsing red lava glow, reflected light on residual snow; does not occlude the ramps or the lava warning markers.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Accelerating glide | Snow/ash skid trails dragged out＋speed-line particles | Wind-line whoosh (strengthens with speed) | Stops immediately on slowing |
+| Takeoff | Snow-kick particles＋camera tilts up | Snow-kick thud | Airborne achieved |
+| Aerial action | Action afterimage (0.3 seconds)＋action name popup | Action whoosh (tiered) | Action completed |
+| Combo upgrade | Chain badge lights up a tier＋multiplier digit bounces | Chain scale ascends | Completed |
+| Landing steady | Snow-mist ring＋posture-correction micro-animation | Landing thud | 0.3s |
+| QTE trigger | Prompt key sequence pops up＋posture warning frame | QTE ticking (window loop) | Stand firm or fall |
+| Fall | Rider tumbles＋snow/ash mist bursts up | Fall thud＋berm whistle | 2-second downed period ends |
+| Lava fall | Lava splash red light＋camera red wash | Lava hiss＋short alarm tone | Reset completed |
+| Surface switch | HUD surface status icon switches (snow/ash/lava)＋`surface_change` | Ground friction sound tiered | State persists |
+| Checkpoint passed | Post light comes on＋checkpoint progress +1 | Post bell | Steady on |
+| Section target met | Section-end banner＋target score freezes | Target fanfare | Enters the next section fade-out |
+| Section target missed | Grey banner＋section restart entry highlighted | Low prompt tone | Enters section settlement |
+| Overall certification | Certification stand unfolds＋rating badge (gold/silver/bronze/not met) | Certification fanfare | Enters the overall panel |
+
+- F06 Key sound effect list: snow kick, wind line, action whoosh, chain scale, landing thud, QTE ticking, fall thud, berm whistle, lava hiss, short alarm tone, ground friction (snow/ash tiers), post bell, target fanfare, low prompt tone, certification fanfare; ambient: geothermal airflow＋distant magma rumble (constant loop); loop start/stop: wind line starts and stops with gliding, QTE ticking starts and stops with the window, ambient starts with route load and fades out 0.5s with settlement; no voice-over requirement.
+- F07 VFX informational and occlusion constraints: the chain badge and multiplier, the posture-deviation warning frame, the surface status icon and the lava red-light warning carry gameplay information (all with text labels); snow-mist/ash-mist particles ≤ 50 per frame and do not occlude the ramps, the QTE sequence, or the lava warning markers.
+- F08 Audio-visual sync: the landing thud syncs with the landing frame; the chain scale syncs with the chain-length event frame; the lava hiss syncs with the lava_hit event frame.
+- F09 Screen shake: high-multiplier landing 0.15-second small amplitude; lava fall 0.2-second medium amplitude; the settings screen provides 「camera shake on/off」 (off does not affect judgment).
+- F10 Front-end interface: title (start training/rating explanation/settings/exit) → HUD (combo chain and multiplier, section score and target line, checkpoint, posture deviation, surface state, fall count) → section settlement (section score/target status/section restart/continue) → overall (each section score/total score/longest chain/fall count/rating/restart/return) → pause panel (resume/section restart/full-route restart/settings); key states carry icons＋text (surface, chain badge, warning) and are not distinguished by color alone; the window auto-pauses on focus loss.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Route training (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger timing: before first entering section 1 from the title, 1 time per match
+  - Content and character scene: morning at Ember Peak, the certified rider takes the number board from the berm keeper, and the first ramp on the gentle slope emerges between residual snow and volcanic ash
+  - Asset correspondence: Ember Peak, rider, ramps share the same source design as the in-game models
+  - Skippable: Esc/Enter skip → go directly to section 1; play naturally to the end → same
+  - State consistency: no timer advances during playback; entry state＝section 1 start point
+- C02 High-risk route (Event, 8 seconds, 1280×720@24fps)
+  - Trigger timing: briefly inserted when the main-route big-ramp fork is first chosen, 1 time per match
+  - Content and character scene: the camera climbs to the top of the big ramp and looks down over the lava pool, and in the heat-wave distortion the lights of the distant side-route gadget belt join into a steady-score line
+  - Asset correspondence: ramp, lava pool, gadget belt consistent with the game
+  - Skippable: Esc skip → go directly to gliding on the main route; play naturally to the end → same
+  - State consistency: the fork selection state is unchanged
+- C03 Checkpoint Recovery (Transition, 5 seconds, 1280×720@24fps)
+  - Trigger timing: briefly inserted after each fall reset (1 time per section per match)
+  - Content and Character Scene: Under the light of a slope guard post, the skater brushes off snow/dust from their body and stands up, with the checkpoint flag unfurling in the wind
+  - Asset correspondence: checkpoint post, flag, rider consistent with the game
+  - Skippable: Esc skip → return directly to gliding; play naturally to the end → same
+  - State consistency: after recovery the state matches the checkpoint snapshot (section score retained, chain reset to zero)
+- C04 Three-section completion settlement (Ending, 12 seconds, 1280×720@24fps, final frame varies by rating)
+  - Trigger timing: after the three-section overall review is established and before the overall panel, 1 time per match
+  - Content and character scene: the certification stand unfolds in the crater's morning light; the final frame follows the rating—gold (gold badge＋the league map fully lit)/silver/bronze (corresponding color badge)/not met (grey badge＋「try again」lettering)
+  - Asset correspondence: certification stand, badge, Ember Peak consistent with the game
+  - Skippable: Esc/Enter skip → go directly to the overall panel; play naturally to the end → same
+  - State consistency: the rating variant matches the real overall review
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: 6-action aerial combos and chain multiplier, landing balance QTE, dual-route fork, surface friction and lava terrain rules, three-tier checkpoint recovery, per-section targets and overall rating.
+- N02 Flows and interfaces included in this test case: title, three-section advance, section settlement and overall review, pause (including auto-pause on focus loss), section restart and full-route restart.
+- N03 Presentation capabilities included in this test case: training/high-risk/recovery/settlement videos (C01–C04), all event feedback and sound effects of §9 F04–F09, and the active-volcano atmosphere.
+- N04 Input scope: keyboard＋mouse (WASD/Space/J/K/L/QTE/R/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio scope: the §9 F06 frozen sound effect list＋geothermal ambient sound; no voice-over or background music track requirements.
+- N06 Presentation-layer freedom: volcanic decoration, color-detail, and particle parameters not frozen in §9 are generator freedom borne by L04 and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (certified rider, lava ramps and gadget belt, bird's-eye views of the three routes, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (with full generation prompts) and managed as pending prerequisite dependencies, so the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C2, persistence: P3, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [persistence]
+  rationale: "Cross-section long dependency: K01 (section 1 score→amplified in section 2→overall reconciliation) and K02 (section 1 fall count→section 2 QTE tolerance −20%→corrected presentation in the overall review), two A→B→C chains; each section's score, longest chain, and fall count persist across sections (P3); three coupling edges of chain multiplier→scoring, balance→chain, surface→gliding (C2); real-time gliding physics concurrent with the QTE (B2); three-tier recovery of checkpoint/section restart/full restart (R2); the newly added surface and lava rules still belong to the in-match terrain system, so it is not raised to Stress"
+  downgrade_boundary: "Removing cross-section accumulation and rating (each section independent with no overall review) downgrades it to M"
+  upgrade_boundary: "Evaluate L-Stress when multi-route parallel time pressure or multiplayer synchronized ranking is added"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 3 (text-to-3D 2, image-to-3D 1); the object task assets are: stunt_rider_yan, big_launch_ramp, steadiness_gantry. Each item allows only one object; composites must be split into independent tasks.
+- motion: 3; covered actions: ride_idle, jump_tuck, sp_trick.
+- video/audio/mechanic/UI: 4/13/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

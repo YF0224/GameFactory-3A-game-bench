@@ -1,0 +1,267 @@
+# "The Mountain Village Post Office's Lost Item Commissions" | Task State Closure Mechanic Input Specification
+
+```yaml
+case_id: G051
+base_case_id: G051
+title: The Mountain Village Post Office's Lost Item Commissions
+category: RPG / Narrative / Social
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1051
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work title: "The Mountain Village Post Office's Lost Item Commissions"; version: mechanics-v3 (2026-10-11 integrity revision: added clue chains, delivery boundaries, item uniqueness, post-commission narrative state, world setting, presentation feedback, video and positive scope lists); runtime engine: **Three.js (WebGL)** (spec, rubric, and asset task JSONL engine fields kept consistent); input method: keyboard and mouse.
+- Originality boundary: all names, characters, scenes, dialogue, and art in this work must be original; no names, characters, insignia, designs, or lines from any commercial work may be used.
+- Rule priority: global values and rules in this document ＞ mechanic chapters ＞ area instances ＞ generator free supplements; unspecified values may be used as explicitly labeled configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-area light-task RPG (dialogue acceptance → search → delivery). Capabilities included in this test case: Three parallel commissions, clue chains and direction hints, conditional delivery and confirmation boxes, one-time rewards, post-commission narrative states, opening/search/settlement videos.
+- S02 Core Loop in One Sentence: Dialogue acceptance → Search/Pickup → Condition check → Delivery → Reward → Completion state.
+- S03 Flow: free exploration of the mountain village area → talk to the commission NPC to accept → find the target item → return and deliver → claim reward; the three commissions may be done in any order, and a completion settlement appears after all are done.
+- S04 Minimum Complete Flow: Explorable area, commission dialogue, pickup interaction, delivery dialogue, reward issuance, completion settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: no hard failure state; soft locks must not exist (red line: at any moment progress can continue or a restart can be made via normal operations); one-click restart on the settlement screen.
+- S06 Differences from the Seed Card: the seed card's persistent_state is "task completion flags (persistent within the area)"; this package freezes it to current-session/run-only retention, fully cleared on restart (P0), with no cross-session save required.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full loop: startup and title → free exploration of the mountain village → accept commission → find the target item → return and deliver → completion settlement → restart/return. The six elements of each phase are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: the build starts and the area is generated per seed=1051
+  - state_change: Enter "Title" state; trigger opening video per §10 C01 on first entry
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: enter "Mountain Village Free Exploration"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Mountain Village Free Exploration
+  - input: WASD to move, E to talk/pick up/interact with clues, Tab for the task panel, Esc to pause (triggering party: player)
+  - precondition: the title screen has been completed
+  - state_change: enter an operable exploration state; the three commissions can be accepted freely
+  - feedback: interaction highlights and clue registration feedback presented per §9 F05
+  - next_actions: talk to the commission NPC → "Commission Acceptance"
+  - outcome: task state and clues recorded within the run
+- S08 Commission Acceptance
+  - input: E to talk ＋ select "Accept Commission" (triggering party: player)
+  - precondition: within dialogue distance of the commission NPC
+  - state_change: task not accepted→accepted; dialogue clues are automatically registered in the task panel
+  - feedback: task card flies into the panel ＋ acceptance confirmation sound
+  - next_actions: follow the clues to "Find the Target Item"
+  - outcome: the G04 state machine enters accepted/in progress
+- S09 Find the Target Item
+  - input: E to pick up the target item/interact with environmental clues (triggering party: player)
+  - precondition: the task has been accepted (picking up before acceptance is rejected with a prompt)
+  - state_change: the target item enters the task inventory; environmental clues are registered (a direction hint appears on the HUD); the goose is a live follower
+  - feedback: found popup and direction hint per §9 F05
+  - next_actions: return carrying the target item → "Return and Deliver"
+  - outcome: deliverable conditions are met step by step
+- S10 Return and Deliver
+  - input: E to talk ＋ the delivery confirmation box "Confirm/Cancel" (triggering party: player)
+  - precondition: conditions met (holding the target item/postmarks collected/goose followed into position)
+  - state_change: in progress→deliverable→completed; one-time reward granted; the commission NPC's thank-you branch unlocks
+  - feedback: delivery animation, reward credited, thank-you icon
+  - next_actions: all three commissions complete → "Completion Settlement" (play C03 first)
+  - outcome: Settle per V01
+- S11 Completion Settlement
+  - input: Enter = Restart / Esc = Return to Title (Trigger: Player)
+  - precondition: all three commissions are completed
+  - state_change: enter the "settlement" state; area interactions freeze
+  - feedback: the settlement panel shows total stamps and elapsed time; village entrance gathering decorations appear
+  - next_actions: Restart (full clear) or Return
+  - outcome: No cross-match writes
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: task state enum (not accepted/accepted/in progress/deliverable/completed); item and reward counts are integers; clue state enum (undiscovered/discovered).
+- G02 Commissions and Rewards (frozen values for this package): three commissions — ①"Grandmother's Old Thimble" (find 1 lost item, reward 50 stamps); ②"The Lost Geese" (recover 3 geese, reward 80 stamps); ③"The Long-Journey Parcel" (deliver after collecting 2 postmarks, reward 100 stamps). Rewards are granted once only; the stamp album only records and does not score separately.
+- G03 Time limit bandwidth (frozen value for this package): For each commission, 10 minutes from acceptance is the hint bandwidth (timeout only triggers UI prompt, does not result in failure, does not interrupt the task).
+- G04 State Transition Oracle: given the input sequence [talk to NPC1 to accept→pick up the thimble→return, talk and deliver→talk again to request delivery], the task state flow is uniquely determined as not accepted→accepted→in progress→deliverable→completed, and the second delivery request is rejected with no duplicate reward; any deviation is FAIL.
+- G05 Clue Chain (frozen values for this package): 2 clues per commission — ①dialogue clue (given by the commission NPC on acceptance, registered automatically); ②environmental clue (fixed hint objects in the area: thimble clue ＝ riverside washbasin, goose clue ＝ feather traces on the riverbank, parcel clue ＝ market postmark ink pad; registered by E interaction); after discovering the environmental clue the HUD shows a direction hint for that commission's target item (no hint if undiscovered); clues only guide and do not block the pickup check.
+- G06 Delivery Boundaries (frozen values for this package): wrong delivery ＝ giving the target item to a non-commission NPC → that NPC waves it off (prompt "This is not what I asked for"), the item is not consumed and there is no state change; repeated delivery ＝ delivery to a completed task is rejected (G04); withdrawal ＝ not possible after delivery confirmation (one-time); confirmation box ＝ "Deliver X?" confirm/cancel pops up before delivery.
+- G07 Target Item Uniqueness (frozen values for this package): 1 thimble, 3 geese, 2 postmarks are unique in the whole scene (cannot be duplicated, dropped, or destroyed); the goose is a live target (automatically follows the player when approached, and stops following once delivered to the client).
+- G08 Post-Commission Narrative State (frozen values for this package, in-run narrative layer): after each commission is completed its commission NPC's dialogue branch switches to thank-you lines and a thank-you icon is displayed above their head (icon ＋ text); when all are complete a "Post Office Thank-You Gathering" decoration appears at the village entrance (presentation before settlement); narrative state does not change any mechanic values or rewards.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: WASD ＝ move; E or left click ＝ talk/pick up/clue/delivery interaction; Tab ＝ task panel; Esc ＝ pause; Enter on the settlement screen ＝ restart.
+- I02 Input Semantic Boundaries: target items cannot be picked up before the task is accepted (prompt to accept first); repeated delivery after completion is rejected with no reward change; wrong delivery is rejected and consumes nothing; input is invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: pause and settlement states block all gameplay input; gameplay keys do not leak in while a dialogue/confirmation box is open.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI must display: task list and states, each commission's clue entries (undiscovered/discovered), stamp count, target item direction hint (after the environmental clue is discovered); see the rubric for the HUD comparison.
+- I07 Input Latency Targets: movement key to screen feedback ≤ 100 milliseconds (WebGL/HTML5 ≤ 150 milliseconds); interaction feedback ≤ 100 milliseconds.
+
+## 5. Area and Content List [L01–L04]
+
+- L01 Generated Objects: Player Character (Postman) 1, Quest NPCs 3 (Postmaster/Grandmother/Traveler), Target Objects (Thimble 1, Geese 3, Postmarks 2), Environmental Clue Objects 3 (Washbasin/Feather Traces/Postmark Ink Pad), several decorative villager NPCs, mountain village scene.
+- L02 Area: a single mountain village area (post office, village road, riverbank, back-mountain path); target item positions are frozen by seed=1051; the three commissions do not block each other.
+- L03 Target/Interactable/Scene/UI Objects: the interface elements referenced in §3–§9 of this spec (title/task panel/HUD/settlement/pause/video playback layer) and the interactables exist per category and can be entered at runtime; counts and attributes follow L01/L02 and the G series.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: values and counts explicitly written in this spec are frozen requirements; decorative designs and color schemes not frozen in §9 are generation freedoms and must not be evaluated as missing; implementation defaults must be clearly labeled and conform to the core mechanics.
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Task State Machine (main mechanic)
+  - input: dialogue acceptance/pickup/delivery
+  - precondition: the state machine's current state allows the operation (cannot pick up when not accepted, cannot roll back when completed)
+  - state_change: not accepted→accepted→in progress→deliverable→completed flows in order; illegal transitions are always rejected with no state change
+  - observable: every state change produces a task_state event (including task ID and before/after states)
+  - invalid_case: delivering without accepting, rolling back after completion, wrong delivery → rejected
+  - recovery: abandon the current commission and re-accept (state returns to accepted)
+- M02 Conditional Delivery
+  - input: delivery dialogue ＋ confirmation box
+  - precondition: conditions met (holding the target item/postmarks collected/goose followed into position)
+  - state_change: conditions met → complete and grant reward; not met → reject and indicate missing items; cannot be withdrawn after confirmation
+  - observable: delivery check events (including condition fields and results)
+  - invalid_case: missing conditions are rejected and nothing is consumed
+  - recovery: fulfil the conditions and retry
+- M03 One-Time Reward
+  - input: first delivery completion (system)
+  - precondition: this task has never granted a reward
+  - state_change: the reward is granted once and recorded; repeated deliveries cannot earn it again
+  - observable: reward ledger (only one grant record per task)
+  - invalid_case: repeated delivery causes no reward change
+  - recovery: none
+- M04 Clues and Narrative State
+  - input: environmental clue interaction (E)／commission completion (system)
+  - precondition: the corresponding commission is accepted (clue interaction); the task is completed (thank-you branch)
+  - state_change: clue undiscovered→discovered and the HUD direction hint is enabled; the commission NPC's dialogue branch switches to thanks ＋ thank-you icon
+  - observable: `clue_found` events (including commission ID and clue type), `npc_thanks` events
+  - invalid_case: interacting with environmental clues before acceptance has no effect (prompt to accept first)
+  - recovery: no side effects
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All three commissions completed → Completion settlement (displays total stamps and time used).
+- V02 Failure Conditions: No hard failure state (time limit only prompts; red line: soft locks must not occur).
+- V03 Recovery Semantics: Can abandon current commission and re-accept at any time (state returns to accepted, clues retained); one-click restart on settlement screen.
+- V04 persistent_state: none (fully cleared on restart; task completion flags, clues, and rewards are retained only within the run, see §1 and the seed card differences).
+- V05 persistent_state lifecycle: current action-level state settles immediately; current run-level state (tasks/clues/stamps) is retained within the run and cleared on restart; no cross-run retained state.
+- V06 Soft Lock and Unreachable Handling: no permanent soft locks — target items are unique with frozen positions and cannot be destroyed, and at any moment they can be completed or abandoned and re-accepted; all key targets can be reached through normal operations.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Setting: the slow-living era of a modern mountain village; mist-wrapped "Qingxi Village" has only one old post office, and the new postman's first day on the job falls during the busy autumn harvest.
+- W02 Scene Location: Qingxi Village—the post office, village roads, riverside washing stones, back mountain trails, and grain-drying market scenes connect into a single explorable area.
+- W03 Player Identity and Current Task: the player is the newly appointed young postman "A Yi"; current task: handle the lost-item commissions of three villagers, collect stamps' thanks, and complete everything before the evening gathering.
+- W04 Failure Cost and Ending Expression: this work has no failure state; abandoning or timing out is only expressed as a postponed commission (prompt text); when all are complete C03 presents the village entrance thank-you gathering.
+- W05 Narrative Source: each of the three commissions has a source — the grandmother's thimble (lost at the riverbank while washing clothes), the stationmaster's geese (startled and scattered onto the riverbank), the traveler's parcel (must collect two postmark receipts before it can be mailed); the environmental clue objects are the villagers' traces of life. All original.
+- W06 Visual Style and Color/Material: Hand-painted watercolor stylized village; Main colors = Warm Autumn Yellow (#E8C46B series) + Stream Cyan (#6FA8A0 series) + Post Office Dark Green (#3F6B4F series); Materials mainly wood, drying cloth, pebbles; Lighting is afternoon warm sun.
+- W07 Environmental Atmosphere and Sound Language: an autumn mountain village with fading cicadas — persistent stream water and wind over drying grain sounds; the sound language is "paper pages turning ＋ footsteps on gravel ＋ goose calls ＋ confirmation stamp", and all sound effects are delivered per the frozen list in §9 F06.
+- W08 Story Presentation Method: the opening video (C01) explains the postman's arrival → the first item found video (C02) as positive feedback → the gathering settlement video (C03) closes it out; the story is packaging only and does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and Camera: third-person over-the-shoulder follow (distance 3.5 meters, height 2 meters), smooth interpolation 0.1 seconds, horizontal mouse rotation; camera boundary ＝ village perimeter wall; during dialogue the camera pushes in slightly toward the NPC by 5%.
+- F02 Key Action Camera Changes: when a key target item is found the camera pushes in slightly by 5% (0.5 seconds) ＋ the target item highlights; no shake-type camera changes.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: flowing stream water and falling leaves, drying grain cloth fluttering, geese pacing on the riverbank (before acceptance); must not block interaction highlights or the HUD.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Dialogue Acceptance | Task card flies into the panel ＋ NPC nodding animation | Paper page turning sound ＋ acceptance confirmation sound | Dialogue ends |
+| Environmental Clue Discovery | Clue object highlight outline ＋ clue entry flies into the panel ＋ HUD direction hint enabled | "Ding" clue sound | Registration complete |
+| Target Item Pickup | Item pops into the task inventory ＋ progress +1 | Pickup ding | Complete |
+| Goose Flock Following | Geese waddle in a line following ＋ small flag icon overhead | One goose call | Following state persistent |
+| Delivery Confirmation Box | Confirmation box pops up ＋ item preview | Cue sound | Confirm/Cancel |
+| Delivery Success | Item handover animation ＋ reward number jumps up ＋ NPC waves in thanks | Stamp imprint sound ＋ upbeat note | Complete |
+| Wrong Delivery Rejection | NPC waves hand ＋ "This is not what I asked for" bubble | Short negative sound | 0.4s |
+| Reward Credited | Stamp icon flies to the counter | Crediting ding | Stops on arrival |
+| Commission Thanks | Thank-you icon above the NPC's head (icon ＋ text) | — | Persistent until restart |
+| All Complete | Village entrance gathering decorations unfold ＋ lanterns light up | Festive gathering sound | Fade out into settlement |
+
+- F06 Key Sound Effect List: paper pages turning, acceptance confirmation, clue ding, pickup, goose call, cue, stamp imprint, upbeat note, negative sound, crediting ding, festive gathering sound; ambient sounds: stream water ＋ autumn leaf wind (persistent loop) ＋ distant dog barking (occasional); looping sound start/end: ambient sounds start when the area loads and fade out over 0.5s at settlement; no voice-over required (dialogue is presented as text).
+- F07 VFX Informativeness and Occlusion Constraints: task cards and clue states carry task information; the direction hint arrow carries item-finding information; falling leaf particles ≤ 30 per frame and must not block NPC dialogue bubbles or interaction highlights.
+- F08 Audio-Visual Sync: the stamp imprint sound is frame-synced with the delivery completion frame; the clue ding is frame-synced with the registration frame; the acceptance confirmation sound is frame-synced with the task card entering the panel frame.
+- F09 Screen Shake: no shake requirement (light narrative task); no shake toggle provided.
+- F10 Front-End Interface: title (start/settings/exit) → HUD (task list mini cards, stamp count, direction hint) → task panel (three commission states, clue entries, abandon and re-accept) → delivery confirmation box → settlement (total stamps/elapsed time/restart/return) → pause panel (continue/restart/settings); key states carry icon ＋ text (clue discovered, thanks state), not distinguished by color alone; auto-pause when the window loses focus.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Opening Commission (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger timing: before first entering mountain village exploration from the title, once per match
+  - Content and character scene: Qingxi Village in the morning mist; the postman "A Yi" walks up the village road carrying his mailbag, three villagers wave at the post office door, and the old post office's wooden sign sways slightly
+  - Asset correspondence: mountain village, post office, postman, and commission NPCs share the same source design as the in-game models
+  - Skippable: Esc/Enter to skip → enter exploration directly; plays to the end naturally → the same
+  - State consistency: the timer does not advance during playback; entry state ＝ all three commissions not accepted
+- C02 First Item Found (Event, 6 seconds, 1280×720@24fps)
+  - Trigger timing: briefly inserted on the frame after the first target item pickup/found event (once per match)
+  - Content and character scene: the postman picks the old thimble out of a rock crevice at the riverbank and holds it up to the light, while the geese in the distance crane their necks to look
+  - Asset correspondence: thimble, riverbank, and postman are consistent with the in-game versions
+  - Skippable: Esc to skip → return to exploration and continue; plays to the end naturally → the same
+  - State consistency: only triggers after an actual pickup, and task progress is unchanged on return
+- C03 Thank-You Gathering (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger timing: after all three commissions are completed and before the settlement panel, once per match
+  - Content and character scene: lanterns light up one after another at the village entrance, villagers sit around the thank-you gathering, the grandmother puts on the thimble, the geese return to their pen, the traveler's parcel gets its stamps affixed, and the postman waves in greeting
+  - Asset correspondence: village entrance, lanterns, and the three commissions' target items are consistent with the in-game versions
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: three parallel commission state machine, dual dialogue/environmental clue chain with direction hints, conditional delivery with confirmation box, one-time rewards, wrong-delivery rejection, live target following, and post-commission thank-you narrative state.
+- N02 Flows and Interfaces Included in This Test Case: title, exploration, dialogue, task panel, delivery confirmation, settlement, pause (including auto-pause on focus loss), abandon and re-accept, and restart.
+- N03 Presentation Capabilities Included in This Test Case: opening/found/gathering videos (C01–C03), all event feedback and sound effects of §9 F04–F08, and the autumn mountain village atmosphere.
+- N04 Input Scope: keyboard ＋ mouse (WASD/E/Tab/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: the frozen sound effect list in §9 F06 ＋ stream water/autumn leaf ambient sounds; no voice-over or background music track requirements (dialogue is presented as text).
+- N06 Presentation Layer Freedom: village decorations, color detail, and particle parameters not frozen in §9 are generation freedoms, covered by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (postman "A Yi", the three commission villagers, thimble and geese, Qingxi Village scene, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including complete generation prompts), managed as pending prerequisite dependencies, and the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B0, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (accept→find item→deliver→reward); the three commissions are parallel instances of the same state machine, and the clue chain and narrative state are guidance/packaging layers that do not form a cross-system causal chain; no failure state, with the soft-lock red line and restart as recovery paths; the added presentation and videos do not change the difficulty tier"
+  downgrade_boundary: "Still S (simpler) if reduced to a single commission"
+  upgrade_boundary: "Upgrades to M if commission results change subsequent commission content/relationship values or are retained across areas"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 (text-to-3D 4, image-to-3D 2); the object task assets are: young_postman, granny_lin, postmaster, traveler_wen, goose_flock, silver_thimble. Only one object is allowed per item; composites must be split into separate tasks.
+- motion: 4; covered actions: idle, walk, run, hand_over.
+- video/audio/mechanic/UI: 3/8/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,287 @@
+# "Prism Calibration of the Coastal Lighthouse" | Light Path Puzzle Mechanism Input Specification
+
+```yaml
+case_id: G017
+base_case_id: G017
+title: Prism Calibration of the Coastal Lighthouse
+category: Puzzle / Investigation
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1017
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Prism Calibration of the Coastal Lighthouse"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Frozen three-group fixed layouts and coordinates, color symbol labels, group progression rules, performance feedback, video and positive range lists); Runtime Engine: **Three.js (WebGL)** (spec, rubric, and asset task JSONL engine fields must remain consistent); Input Method: Keyboard and Mouse.
+- Originality Boundary: Light path reflection is a public domain mechanism; all names, scenes, copy, and art in this work must be original, without using characters, level sets, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism Chapter > Puzzle Instances > Generator Free Supplements; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: Single-screen light path puzzle (mirror rotation + color synthesis + occlusion). Capabilities included in this test case: Three groups of frozen layout puzzles, 45° discrete rotation, dual-color synthesis, occlusion control, instant preview, group-level reset, inter-group progression, opening and settlement videos.
+- S02 Core Loop One-Liner: Observe light path → Rotate mirrors/open-close occluders → Preview and verify → Light all receivers → Next group.
+- S03 Flow: Title → Group 1 (Tutorial) → Group 2 (Synthesis) → Group 3 (Three-Mirror Chain) → Completion Settlement; each group can be reset with one key; completed groups can be replayed.
+- S04 Minimum Complete Flow: Title, three puzzle groups, completion settlement, group-level reset, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: One-key reset at the puzzle group level (R); no failure state, no lives/timer; restart available on the settlement screen.
+- Difference from Seed Card: The seed card's persistent_state is "Solved Group Progress"; this package is frozen to progress only within the current session, clearing everything upon restart (P0), with no requirement for cross-session saving.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Complete Loop: Launch & Title → Group 1 → Group 2 → Group 3 → Completion Settlement → Restart/Return. The six elements for each stage are as follows (referencing corresponding rules in spec §3–§7 and §9):
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; trigger opening video per §10 C01 on first entry
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Group 1"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Group 1 (Tutorial · Single Beam Straight Line)
+  - input: Tab/WASD/Click = Select mirror; Q/E = Rotate; R = Reset; Esc = Pause (Trigger: Player)
+  - precondition: Title completed (Group 1 unlocked by default)
+  - state_change: Enter "Group 1" state, load L02 Group 1 frozen layout
+  - feedback: Beam, rotation, and occlusion feedback presented per §9 F05/F06
+  - next_actions: R1 lit → "Group 2 Unlocked"
+  - outcome: Group 1 completion marker retained within session (see V04)
+- S08 Group 2 (Two-Color Synthesis)
+  - input: Same as S07 (Trigger: Player)
+  - precondition: All receivers in Group 1 lit (Group Progression Rule G05)
+  - state_change: Enter "Group 2" state, load L02 Group 2 frozen layout
+  - feedback: Same as above; two-color convergence display at synthesis nodes
+  - next_actions: R2 lit → "Group 3 Unlocked"
+  - outcome: Group 2 completion marker retained within session
+- S09 Group 3 (Three-Mirror Chain + Dual Occlusion)
+  - input: Same as S07 (Trigger: Player)
+  - precondition: All receivers in Group 2 lit
+  - state_change: Enter "Group 3" state, load L02 Group 3 frozen layout
+  - feedback: Same as above
+  - next_actions: R3 lit → "Completion Settlement"
+  - outcome: Group 3 completed → Trigger C02 → Settlement Panel
+- S10 Completion Settlement
+  - input: Enter = Restart / Esc = Return to Title (Trigger: Player)
+  - precondition: All receivers in all three groups have been lit simultaneously (V01)
+  - state_change: Enter "Completion Settlement" state; puzzle frozen
+  - feedback: Settlement panel displays total rotations and misoperation count
+  - next_actions: Restart (full clear) or Return to Title
+  - outcome: Settle per V01, no cross-session writing
+- S11 Pause
+  - input: Esc (trigger: player)
+  - precondition: In any puzzle group
+  - state_change: Pause overlay opens, interaction and light path states frozen
+  - feedback: Pause panel (Continue/Reset Current Group/Return to Title/Settings)
+  - next_actions: Esc or "Continue" → Return to current group
+  - outcome: Light path state remains consistent with pre-pause state after resuming (G04)
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Grid coordinates (column, row), origin (0,0) at top-left; mirror angles discrete **45°/step**, valid angles 0°–315° (8 steps), each mirror displays "Angle Value + Reflection Mapping Label" in UI (e.g., E→S); Beam colors = Red R, Blue B, Yellow Y (primary colors, geometric icons: R three stripes, B water ripples, Y starburst) and Purple P, Orange O, Green G (secondary colors, P triangle emblem, O square emblem, G circle emblem) — colors have both letters and icons, not distinguished by color alone (F10).
+- G02 Color Synthesis Table (frozen values in this package): Red + Blue = Purple; Red + Yellow = Orange; Blue + Yellow = Green; same-color superposition produces no new color. Receivers require specific colors (Group 1 any color, Group 2 Purple P, Group 3 Green G).
+- G03 Beam Propagation Rules (frozen values in this package): Beams propagate straight grid-by-grid from the light source; upon hitting a mirror at the current angle, turn 90° according to the "Reflection Mapping Label"; blocked immediately upon hitting a closed shutter; two beams of different primary colors converging at a synthesis node produce a secondary color and continue along the synthesis node's exit direction; full light path recalculated in the same frame (no propagation delay).
+- G04 Result State Oracle: Given the Group 2 frozen initial layout (light source facing East, mirrors A/B initial angles, shutter P2 closed), after the input sequence [Rotate Mirror A to E→S → Open Shutter P2 → Rotate Mirror B to E→N], the final receiver state is uniquely determined as "Purple receiver lit and only it is lit"; any deviation is FAIL. fixed_seed=1017 freezes the initial layouts of the three groups.
+- G05 Group Progression Rules (frozen values in this package): The "Next Group" button activates only after all receivers in Group N are lit; inter-group progression unlocks only the sequential next group; completed groups can be replayed at any time without affecting progress markers; the `group_unlocked` event must be observable.
+- G06 Pause and Randomness: Esc pauses, freezing interaction and light path; window blur automatically pauses; fixed_seed=1017 is used only for presentation-layer random streams and does not affect puzzle rules.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: Tab/WASD or Click = Select mirror/shutter; Q/E = Rotate Left/Right 45°; Space = Toggle selected shutter; R = Group-level reset; Esc = Pause; Enter = Confirm/Next Group.
+- I02 Input Semantic Boundary: Rotation/toggling is invalid when no object is selected; input is invalid during pause/settlement; rejected inputs do not change the light path and are not counted as misoperations.
+- I03 Mouse is optional; all operations can be completed using only the keyboard.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; gameplay keys do not pass through when panels are open; multiple inputs in the same frame are resolved in the order: Select → Rotate → Toggle.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 UI Must Display States: Current group number, rotation count for this group, completion markers for all three groups in the global panel, current angle and reflection mapping label of the selected object; see rubric for HUD comparison.
+- I07 Input Latency Target: Key press to light path recalculation visual feedback ≤ 100 ms (WebGL/HTML5 environment target ≤ 150 ms).
+
+## 5. Puzzle Groups and Content List [L01–L03]
+
+- L01 Generated Objects (fixed quantity per group, frozen values in this package): Group 1 = Light Source 1, Mirror 1, Receiver 1; Group 2 = Light Source 2, Mirror 2, Synthesis Node 1, Shutter 1, Receiver 1; Group 3 = Light Source 2, Mirror 3, Synthesis Node 1, Shutter 2, Receiver 1. Lighthouse scene decorations are presentation-layer elements.
+- L02 Frozen Layouts for Three Groups (Grid coordinates (column, row); angles expressed as "Initial Mapping → Solution Mapping"):
+
+Group 1 (8×7 grid, Tutorial · Single Yellow Beam):
+- Light Source S1: Yellow Y, (1,3), emitting East
+- Mirror M1: (5,3), Initial E→S (beam hits south wall) → Solution E→N (rotate 2 times)
+- Receiver R1: (5,1), Requirement = Any color
+- Light Path Solution: S1 travels East through (2,3)(3,3)(4,3) → M1 turns North → (5,2) → R1 (5,1)
+
+Group 2 (9×7 grid, Red+Blue synthesizes Purple):
+- Light Source S2a: Red R, (1,1), facing East; Light Source S2b: Blue B, (1,5), facing East
+- Mirror M2 (Mirror A): (3,1), Initial E→N → Solution E→S (Red travels South along column 3)
+- Mirror M3 (Mirror B): (3,5), Initial E→S → Solution E→N (Blue travels North along column 3)
+- Synthesis Node N1: (3,3), Exit facing East
+- Occluder P2: (5,3), Initially Closed (blocking), allows light when opened via Space
+- Receiver R2: (7,3), Requirement = Purple P
+- Light Path Solution: Red (1,1)→(2,1)→M2→(3,2)→N1 North Exit; Blue (1,5)→(2,5)→M3→(3,4)→N1 South Exit; Synthesized Purple → Eastward (4,3)→P2 (Open)→(6,3)→R2
+
+Group 3 (10×7 grid, Three-mirror chain + Dual occluders, Blue+Yellow synthesizes Green):
+- Light Source S3a: Blue B, (1,1), facing East; Light Source S3b: Yellow Y, (9,1), facing West
+- Mirror M4: (3,1), Initial E→N → Solution E→S; Mirror M5: (3,5), Initial S→W → Solution S→E; Mirror M6: (6,1), Initial W→N → Solution W→S
+- Shutter P3: (3,3), Initially Closed; Shutter P4: (6,4), Initially Closed
+- Synthesis Node N2: (6,5), Exit facing East
+- Receiver R3: (9,5), Requirement = Green G
+- Light Path Solution: Blue (1,1)→(2,1)→M4→(3,2)→P3 (Open)→(3,4)→M5→(4,5)(5,5)→N2 West Exit; Yellow (9,1)→(8,1)(7,1)→M6→(6,2)(6,3)→P4 (Open)→N2 North Exit; Synthesized Green → Eastward (7,5)(8,5)→R3
+- L03 Target Objects/Interactables/Scene/UI Objects: Interface elements referenced in spec §3–§9 (Title/HUD/Settlement/Pause/Video Playback Layer) and interactables exist by category and are accessible at runtime; quantities and attributes follow L01/L02.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Mirror Rotation (Primary Mechanism)
+  - input: Q/E (selected mirror)
+  - precondition: In puzzle group state with a selected mirror
+  - state_change: Angle steps discretely by 45° (0°–315° cycle) → Reflection mapping label updates → Light path instantly recalculated (G03)
+  - observable: Mirror angle state and `light_recompute` event (including before/after angle values)
+  - invalid_case: Q/E has no event side effects when nothing is selected; rejected during pause/settlement
+  - recovery: R group-level reset (see M05)
+- M02 Color Synthesis
+  - input: Two beams of different primary colors converge at a synthesis node (system)
+  - precondition: Two primary color beams reach the same synthesis node in the same frame
+  - state_change: Produce secondary color beam per G02 synthesis table; receiver lights up only when light color matches required color (including icon/letter label)
+  - observable: `synth` event (including fields for two primary colors and product color) and receiver match assertion
+  - invalid_case: Same-color superposition produces no new color (no synthesis event generated); mismatched color does not light up
+  - recovery: Blocking the path resets it
+- M03 Occlusion
+  - input: Space toggles selected shutter
+  - precondition: Selected shutter exists
+  - state_change: Closed → Light path broken (downstream all off); Open → Restored
+  - observable: `shutter` event (open/close) and downstream receiver extinguish/re-light linkage
+  - invalid_case: Pressing Space with no selected shutter is invalid
+  - recovery: Press Space again to restore
+- M04 Instant Preview
+  - input: Any rotation/toggle operation
+  - precondition: In puzzle group state
+  - state_change: Preview rendering and light path settlement complete in the same frame
+  - observable: Preview state = Final state assertion (sample comparison, tolerance 0)
+  - invalid_case: No independent failure state
+  - recovery：—
+- M05 Group-Level Reset and Global Restart
+  - input: R (group-level) / "Restart" on Settlement or Title (global)
+  - precondition: R available within puzzle group; Global restart available on Settlement/Title
+  - state_change: Group-level reset = current group's mirror angles/shutters/receivers revert to L02 initial values (lit receivers turn off), other groups and completion markers remain unchanged; Global restart = all three groups fully cleared, returning to Group 1
+  - observable: `group_reset`/`full_reset` events (including reset scope field)
+  - invalid_case: Group-level reset must not clear progress of other groups
+  - recovery: Two-level recovery semantics as defined in V03
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All receivers in the three puzzle groups are lit according to their required colors → Completion Settlement (displays total rotations and mistake count).
+- V02 Failure Condition: No failure state, no lives or timer (mistakes are counted but not penalized).
+- V03 Recovery Semantics: R = One-click reset for current group (mirror angles/occluders/receivers return to initial values, completion markers retained); "Restart" on settlement screen = Full global clear — the two levels of recovery semantics are not confused.
+- V04 persistent_state: None (restart fully clears all data; solved group progress advances only within the session, see §1 and seed card differences).
+- V05 persistent_state lifecycle: Current action-level state is settled immediately; current match-level state (group completion markers/rotation counts) is retained within the match and cleared on restart; no cross-match persistent state.
+- V06 Soft-lock and unreachable handling: No permanent soft-locks—any state resulting from accidental operations can be recovered via R group-level reset; all key objectives are achievable through normal operations.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Fictional coastline of "Mist Tide Bay," an era where steam and optics coexist; the prism array of the century-old lighthouse "White Tide Tower" has become misaligned due to sea fog erosion, endangering night shipping routes.
+- W02 Scene Location: The prism calibration room at the top of White Tide Tower—three groups of prism arrays (Tutorial Group/Synthesis Group/Main Mirror Chain Group) are arranged in a ring along the tower room.
+- W03 Player Identity and Current Mission: The player is "Ting," an apprentice lighthouse keeper; current mission: calibrate all prisms before nightfall to relight White Tide Tower.
+- W04 Failure Cost and Ending Expression: This work has no failure state; if calibration is abandoned (return to title), the settlement text expresses "The tower light remains dark"; completing calibration presents C02 showing the coastline relit.
+- W05 Narrative Sources: Mirrors = brass calibration mirrors inside the tower; Shutters = moisture-proof gates; Synthesis nodes = crystal prisms at the tower core; Receivers = beacon lamp bases. All objects and characters are original.
+- W06 Visual Style and Color/Material: Stylized low-polygon + hand-painted texture; Main Colors = Twilight Blue-Grey (#3E5C76 series) + Brass Gold (#C9A227 series); Beams are high-saturation emissive materials; Materials are primarily brass, wet rock, and glass.
+- W07 Environmental Atmosphere and Sound Language: Twilight tower room filled with sea fog—ambient sounds of waves and foghorns persist; sound effect language consists of "mechanical clicks + glass harmonics + beacon confirmation tones," all sound effects delivered according to the §9 F06 frozen list.
+- W08 Storytelling Method: Opening video (C01) explains the lighthouse letter and mission → three groups of puzzles with increasing difficulty carry the process → settlement video (C02) and settlement panel conclude; story serves only as packaging and does not change mechanical values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Fixed orthographic top-down view (90°), entire layout of the current group visible on screen; two-step zoom via scroll wheel (1.0×/1.35×), anchored to the puzzle group center; no panning; camera boundary = bounding rectangle of the current group grid plus 8% margin; zoom does not affect hit detection.
+- F02 Key Action Camera Changes: Upon group completion, the camera slightly zooms out by 5% (for 1.5 seconds) then returns; no shaking camera effects.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: Dust particles in the tower room, flowing sea fog outside the window (low-frequency loop, does not obstruct light path grids or HUD).
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Mirror Rotation | Mirror frame highlight + angle label pulse | Brass click sound | Stops immediately upon reaching position |
+| Beam On/Off | Beam glow extends/cuts off instantly, fine light dust emits at break points | Low hum when on (persistent during conduction) / silence when off | Same frame as light path state |
+| Shutter Open/Close | Gate drop/lift animation 0.3s | Gate mechanical sound | Animation complete |
+| Synthesis Success | Dual-color converging rotating particles + secondary color label pop-up | Glass harmonic sound | Fades out as beam leaves node |
+| Receiver Lit | Corresponding color ring lights up + letter/icon emblem pops up | Beacon confirmation tone | Remains lit until state change |
+| Color mismatch | Receiver gray ring flashes 1 time | Short negative tone | Ends at 0.3s |
+| Group Complete | Entire group light bands illuminate + "Next Group" button activates | Rising prompt tone | Fades out upon entering next group |
+| Global Complete | Tower light beam shoots skyward with particles | Settlement sound | Stops upon entering settlement |
+
+- F06 Key Sound Effect List: Click, gate, harmonic, confirmation, negative, group complete, settlement; Ambient sounds: Waves (persistent loop) + Foghorn (once every 45 seconds); Loop start/end: Waves start with title entry, fade out over 0.5s with settlement; no voiceover required.
+- F07 VFX Information and Occlusion Constraints: Beam color/thickness and receiver emblems convey gameplay information; dust and convergence particles ≤ 30 per frame, do not occlude mirror angle labels or light path grids.
+- F08 Audio-Visual Sync: Beam on/off and light path settlement occur in the same frame; receiver confirmation tone triggers on the lit event frame; gate sound starts and stops synchronously with animation.
+- F09 Screen Shake: No shake required (static puzzles); Settings interface placeholder for "Camera Shake On/Off" is not applicable, this option is not included.
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Group Selection Panel (three group cards + completion markers + locked state) → HUD (current group number, rotation count, selected object angle and mapping label) → Completion Settlement (total rotations/mistakes/restart/return to title); key states include icons + letter text (color labels, group completion markers), not relying solely on color distinction; Esc pauses menu (Continue/Reset Current Group/Return to Title/Settings); window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C02]
+
+- C01 Lighthouse Letter (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before first entry to Group 1 from title
+  - Content and Character Scene: Twilight sea surface, a letter blown by sea wind into White Tide Tower window; apprentice keeper "Ting" opens the letter, looks up to see the extinguished prism array; camera pushes toward the three groups of mirror arrays
+  - Asset Correspondence: Lighthouse tower room, brass mirrors, synthesis prisms share source design with in-game models
+  - Skippable: Esc/Enter to skip → directly enter Group 1; natural completion → enter Group 1
+  - State Consistency: No game timer advances during playback; entry state = all three groups incomplete
+- C02 Coastline Relit (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, after all three groups are completed, before settlement panel appears
+  - Content and Character Scene: White Tide Tower beam lights up layer by layer, sweeping across the sea surface, distant ships honk in response, "Ting" waves to the sea from the tower top
+  - Asset Correspondence: Lighthouse, light beams, sea surface share source with in-game scenes
+  - Skippable: Esc/Enter Skip → Directly enter settlement panel; Natural completion → Enter settlement panel
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: Three groups of frozen layout light path puzzles, 45° discrete rotation, dual-color synthesis, shutter control, instant preview, group-level reset, and inter-group sequential progression.
+- N02 Processes and Interfaces Included in This Test Case: Title, group selection (including locked state), three puzzle groups, completion settlement, pause (including auto-pause on focus loss), two-level reset (group/global).
+- N03 Presentation Capabilities Included in This Test Case: Opening and settlement videos (C01/C02), all event feedback and sound effects from §9 F04–F08, twilight lighthouse atmosphere.
+- N04 Input Scope: Keyboard + Mouse (Tab/WASD/Q/E/Space/R/Esc/Enter + click selection); no touch, controller, or multiplayer requirements.
+- N05 Audio Scope: §9 F06 frozen sound effect list + wave/foghorn ambient sounds; no voiceover or background music track requirements.
+- N06 Presentation Layer Freedom: Tower room decorations, color scheme details, and particle parameters not frozen in §9 are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; planned reference images (apprentice keeper, brass calibration mirror, White Tide Tower exterior, prism array scene, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including full generation prompts) as pending prerequisite dependency management, ensuring formal task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B0, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (observe → rotate → preview → light up → next group); synthesis/shutters are internal rules of the light path system, no cross-system causal chains; group-level reset is the only recovery path; added layout freezing, presentation, and videos do not change difficulty tier"
+  downgrade_boundary: "Removing color synthesis and shutters remains S (simpler)"
+  upgrade_boundary: "If puzzle solutions change subsequent puzzle rules or retain cross-group state, upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 3 items (text-to-3D 2, image-to-3D 1); object task assets are: brass_mirror, prism_node, receiver_lamp. Each item allows only one object; composite objects must be split into independent tasks.
+- motion: 1 item; covers action: prism_rotate_align.
+- video/audio/mechanic/UI: 2/7/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

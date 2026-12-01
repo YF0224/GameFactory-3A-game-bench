@@ -1,0 +1,1005 @@
+{
+  "game_id": "G044_robot_workshop",
+  "assets": {
+    "G044_cg_001": {
+      "assertions": []
+    },
+    "G044_cg_002": {
+      "assertions": []
+    },
+    "G044_cg_003": {
+      "assertions": []
+    },
+    "G044_scene_001": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G044_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_001",
+          "asset_name": "place_part",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Part placement thud with metallic snap-fit click, short and satisfying",
+          "duration_sec": 0.4,
+          "sample_rate": 48000,
+          "seed": 5441,
+          "trigger": "Place equipment/grid cell (placement flash same frame).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Part placement thud with metallic snap-fit click, short and satisfying",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_002",
+          "asset_name": "delete_part",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Part removal: ratchet unbolt and debris scatter, slightly longer than placement",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5442,
+          "trigger": "Delete equipment/grid cell (debris particles same frame).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Part removal: ratchet unbolt and debris scatter, slightly longer than placement",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_003",
+          "asset_name": "assemble_step",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Assembly step: brief mechanical press with grinding spark tail",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5443,
+          "trigger": "Processing step (sparks same frame).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Assembly step: brief mechanical press with grinding spark tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_004",
+          "asset_name": "assemble_complete",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Assembly complete: crisp spring-release clunk with bright confirmation tick",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5444,
+          "trigger": "Recipe complete (finished product lights up and bounces same frame).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Assembly complete: crisp spring-release clunk with bright confirmation tick",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_005",
+          "asset_name": "deliver_tick",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Delivery count tick: crate lands on slide rail with counting pylon beep",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5445,
+          "trigger": "Material enters delivery port (counter scrolls same frame).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Delivery count tick: crate lands on slide rail with counting pylon beep",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_006",
+          "asset_name": "jam_alert",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Jam alert: two urgent mid-tone pulses with low mechanical strain undertone, loopable every 5 seconds while jammed",
+          "duration_sec": 0.9,
+          "sample_rate": 48000,
+          "seed": 5446,
+          "trigger": "Local congestion highlight (red pulse same frame, repeatable during congestion).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Jam alert: two urgent mid-tone pulses with low mechanical strain undertone, loopable every 5 seconds while jammed",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_007",
+          "asset_name": "recovery_flush",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Recovery flush: pneumatic whoosh with items clearing and relay reset click, also used for line reset profile",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5447,
+          "trigger": "Clear downstream buffer/production line reset (corresponding visual effect same frame).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Recovery flush: pneumatic whoosh with items clearing and relay reset click, also used for line reset profile",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_008",
+          "asset_name": "victory_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Shift victory sting: bright industrial marimba and light machinery rhythm rising to proud finish",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5448,
+          "trigger": "V01 Deliver ≥ 20 units to win (C03 Victory Imagery).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Shift victory sting: bright industrial marimba and light machinery rhythm rising to proud finish",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_009",
+          "asset_name": "defeat_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Defeat sting: power-down low mechanical sigh with distant rain tail, also used for deadlock profile",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5449,
+          "trigger": "V02 Insufficient capacity/red line deadlock results in loss (C03 Failure Imagery).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Defeat sting: power-down low mechanical sigh with distant rain tail, also used for deadlock profile",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_010",
+          "asset_name": "workshop_amb_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless workshop ambience: distant rain on windows, faint radio static and idle machinery hum, no voices or music",
+          "duration_sec": 12,
+          "sample_rate": 48000,
+          "seed": 5450,
+          "trigger": "Full-cycle ambient loop (mute on pause, fade out on settlement)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless workshop ambience: distant rain on windows, faint radio static and idle machinery hum, no voices or music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G044_sfx_011": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G044_robot_workshop",
+          "task_id": "G044_sfx_011",
+          "asset_name": "conveyor_hum_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless conveyor hum loop with two load profiles: light empty roller rattle and heavier loaded rumble",
+          "duration_sec": 8,
+          "sample_rate": 48000,
+          "seed": 5451,
+          "trigger": "Conveyor belt operation ambient sound (two volume levels based on load).",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+        "general_requirement_sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless conveyor hum loop with two load profiles: light empty roller rattle and heavier loaded rumble",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G044_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G044_scene_001",
+      "game_id": "G044_robot_workshop",
+      "sources_sha256": "8c8a210eea196c0365ba1b215171915946cdf039c8fda02f03cb49e8f274f12e",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The scene is clearly not a maintenance workshop, or uses independent object displays, collage panels, or UI screenshots instead of a coherent workshop space.",
+              "id": "R01",
+              "pass_criterion": "Six views jointly present a coherent maintenance workshop space; the scene subject is the environment itself, rather than object displays or UI.",
+              "requirement": "Present the coherent environmental space of Rivet Bay Maintenance Workshop.",
+              "sources": [
+                {
+                  "quote": "Rivet-bay repair workshop scene",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Must generate a coherent playable space; no lower-half text, collage panels, object lineup, or UI allowed.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Views show only local areas, making it impossible to judge whether the whole constitutes a coherent workshop space."
+            },
+            {
+              "fail_criterion": "Ground is fully visible, but there is no grid, or the countable grid is clearly not 12 columns by 8 rows.",
+              "id": "R02",
+              "pass_criterion": "Visible ground grid can be clearly verified as 12 columns by 8 rows.",
+              "requirement": "Workshop floor uses a 12×8 grid.",
+              "sources": [
+                {
+                  "quote": "12x8 grid floor",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Workshop grid 12×8 (columns 1–12, rows 1–8).",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Occlusion, cropping, or perspective overlap makes it impossible to verify complete row and column counts."
+            },
+            {
+              "fail_criterion": "Ground is clearly visible, but there are no painted aisle markings.",
+              "id": "R03",
+              "pass_criterion": "Painted aisle markings are visible on the ground surface, rather than relying solely on physical barriers to define aisles.",
+              "requirement": "Grid floor includes painted aisle markings.",
+              "sources": [
+                {
+                  "quote": "with painted lane markings",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Ground surface details are indistinguishable, making it impossible to confirm the presence of painted markings."
+            },
+            {
+              "fail_criterion": "When the complete left boundary is visible, the number of ore chutes is not two, they are not set against the left wall, or their grid positions clearly deviate from (1,2) and (1,6).",
+              "id": "R04",
+              "pass_criterion": "There are two ore chutes against the left wall of the scene, and their positions can be verified via the ground grid as (1,2) and (1,6) respectively.",
+              "requirement": "Two wall-mounted ore chutes are arranged at specified left-edge grid positions.",
+              "sources": [
+                {
+                  "quote": "two wall ore chutes on the left edge",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Mining ports fixed at (1,2) and (1,6), outputting eastward.",
+                  "source": "task_json"
+                },
+                {
+                  "quote": "Mining port = Wall-mounted ore chute.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Left boundary is not fully displayed, or grid coordinate basis cannot be established, preventing verification of quantity and position."
+            },
+            {
+              "fail_criterion": "Chute discharge ends are clearly visible and explicitly face a non-east direction.",
+              "id": "R05",
+              "pass_criterion": "The visible discharge ends of both chutes face the grid east, i.e., from the left edge towards the workshop interior.",
+              "requirement": "Ore chute discharge direction is east.",
+              "sources": [
+                {
+                  "quote": "Mining ports fixed at (1,2) and (1,6), outputting eastward.",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Discharge end is occluded or the shape does not express direction, making it impossible to judge orientation from static images."
+            },
+            {
+              "fail_criterion": "Top space is fully displayed, but there are no hanging lamps, or only non-hanging lamps are used as substitutes.",
+              "id": "R06",
+              "pass_criterion": "Lamps hanging above the workshop are visible.",
+              "requirement": "Workshop includes ceiling-hung lamps.",
+              "sources": [
+                {
+                  "quote": "hanging lamps",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Ceiling pendant lamps and tool wall.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Top area is cropped or occluded, making it impossible to confirm the existence of pendant lamps."
+            },
+            {
+              "fail_criterion": "Wall is fully displayed, but no recognizable tool wall exists.",
+              "id": "R07",
+              "pass_criterion": "A recognizable tool storage or display area exists on the wall, readable as a tool wall.",
+              "requirement": "Workshop includes a tool wall.",
+              "sources": [
+                {
+                  "quote": "tool wall",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Relevant walls are not visible, or details are insufficient to distinguish a tool wall from ordinary wall decorations."
+            },
+            {
+              "fail_criterion": "Window surfaces are clearly discernible, but no rain streaks are seen, or the scene has no windows.",
+              "id": "R08",
+              "pass_criterion": "Workshop window surfaces show discernible rain streaks.",
+              "requirement": "Windows have rain streaks.",
+              "sources": [
+                {
+                  "quote": "rain-streak windows",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Window surface is too small, reflection is too strong, or it is occluded, making rain streaks indistinguishable."
+            },
+            {
+              "fail_criterion": "Area outside the window is clearly visible, but there is no town building skyline, or it clearly depicts an incompatible external environment.",
+              "id": "R09",
+              "pass_criterion": "Town building skyline located outside the workshop is visible through the windows.",
+              "requirement": "Outside the window presents a town skyline.",
+              "sources": [
+                {
+                  "quote": "with small-town skyline beyond",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Outside the window is a post-rain town skyline.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Outside the window is occluded, overexposed, or not covered by the fixed view, making the skyline unidentifiable."
+            },
+            {
+              "fail_criterion": "Clearly uses night scene, dim dramatic lighting, or visual design that significantly deviates from the clean engineering grid style.",
+              "id": "R10",
+              "pass_criterion": "Overall presentation is a clean engineering grid style under daylight illumination; ground grid and major environmental components are clearly readable in visual organization.",
+              "requirement": "Uses clean, readable engineering style daytime presentation.",
+              "sources": [
+                {
+                  "quote": "clean readable engineering daylight",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Clean engineering grid style.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Rendered lighting or exposure severely interferes with the scene's true color and style judgment, making design intent unconfirmable."
+            },
+            {
+              "fail_criterion": "Scene true colors are fully discernible, but the overall primary color scheme clearly deviates from steel blue, workshop gray, safety yellow, and warning red.",
+              "id": "R11",
+              "pass_criterion": "The overall color scheme uses steel blue and workshop gray as the primary base tones, with safety yellow and warning red incorporated into the scene's color palette; it is not required to precisely reverse-engineer color values from lit rendering pixels.",
+              "requirement": "Follows the specified workshop primary color scheme.",
+              "sources": [
+                {
+                  "quote": "Primary colors = Steel Blue #4A6B8A, Workshop Gray #8A9098, Safety Yellow #E8C84B, Warning Red #D9553F.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Strong color-cast lighting, monochrome rendering, or exposure issues make material true colors unidentifiable."
+            },
+            {
+              "fail_criterion": "Major metal components are clearly discernible but generally present an appearance of mirror chrome, plastic, or other clearly inconsistent materials.",
+              "id": "R12",
+              "pass_criterion": "Applicable steel environmental components in the scene present a matte steel appearance; do not impose rubber or finished metal materials from other independent assets onto this scene.",
+              "requirement": "Steel environmental components use matte steel material representation.",
+              "sources": [
+                {
+                  "quote": "Materials are matte steel, conveyor belt rubber, ore granules, and finished metal.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Material details, reflections, or lighting conditions are insufficient to distinguish matte steel from other surfaces."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static six-view images can only verify the visual environment; they cannot prove the separation of responsibilities between scene and engine logistics judgment, nor verify player placement behavior; they cannot be used to require pre-placed delivery ports or entire production lines in the scene.",
+          "requirement": "This asset provides only the visual shell; other layouts are arranged by the player, and logistics judgment is handled by the engine state machine.",
+          "sources": [
+            {
+              "quote": "visual shell only",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Remaining layouts are arranged by the player, delivery ports placed by the player; logistics judgment is constructed by the engine state machine, scene graph does not carry judgment.",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed static rendering cannot prove continuous motion of lamps or time-based operation of falling ore particles.",
+          "requirement": "Dynamic representation of slight swaying of pendant lamps and falling ore particles from chutes.",
+          "sources": [
+            {
+              "quote": "Slight swaying of pendant lamps.",
+              "source": "general_requirement"
+            },
+            {
+              "quote": "Falling ore particles from chutes.",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view images cannot verify camera locking, rotation/zoom limits, or actual display effects at specified resolution during game runtime.",
+          "requirement": "Runtime uses a fixed orthographic top-down camera and keeps the full grid visible.",
+          "sources": [
+            {
+              "quote": "Fixed orthographic top-down view, 12×8 grid fully visible; camera cannot rotate or zoom.",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Images can demonstrate styling, but cannot alone prove original source or exclude borrowing from all commercial works; creation source review is required.",
+          "requirement": "The workshop and its art styling follow original boundaries.",
+          "sources": [
+            {
+              "quote": "All names, equipment, materials, workshops, copy, and art in this work must be original; no names, characters, or stylings from commercial works may be used.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G044_robot_workshop",
+    "source": {
+      "path": "test_data/eval_data/init_game/G044_robot_workshop/general_requirement.txt",
+      "sha256": "d187cd598f0c626a7c0a7c1d3e6b6c2c71f0cc6fd732ea6e347b062367b40137"
+    },
+    "art_direction_verbatim": "- L01 Generated objects: Mine Chute 2 (frozen position), Conveyor Belt Tile (straight-through/split types), Assembly Bench, Delivery Port, Association Order Board 1 (C01/W04 settlement imagery), three materials (Iron Scrap/Gears/Bearings) and Torso Finished Product (original styling), Diagnostic Panel, Capacity Curve Panel.\n## 8. World Setting and Creation Baseline [W01–W08]\n- W01 World and Era Background: Original post-industrial town \"Rivet Bay\"—maintenance robots are helpers in every household; the old workshop at the town entrance takes maintenance orders from the Robot Association; the output per 600-second shift is the workshop's reputation.\n- W02 Scene Location: Rivet Bay Maintenance Workshop—12×8 grid workshop floor, left-side material transport wall (two mine chutes), overhead pendant lights and tool wall; outside the window is the town skyline after rain.\n- W03 Player Identity and Current Mission Motivation: The player is the workshop's new scheduling engineer, tasked with delivering 20 torsos within this shift using limited 14 instruction slots to retain the workshop's association certification.\n- W04 Cost of Failure and Ending Expression: Insufficient capacity or red-line deadlock = pendant lights extinguish, association badge revoked (C03 failure imagery); Target met = conveyor belts fully loaded with torsos queuing for exit, association badge illuminated (C03 victory imagery).\n- W05 Narrative Source: Iron Scrap/Gears/Bearings = three-stage process from raw material to finished parts; Torso = core skeleton order for maintenance robots; Mine Chute = wall-mounted material slide. All original, no commercial work naming.\n- W06 Visual Style and Color/Material: Clean engineering grid style; Main colors = Steel Blue #4A6B8A, Workshop Gray #8A9098, Safety Yellow #E8C84B, Warning Red #D9553F; Materials are matte steel, conveyor belt rubber, material granules, and finished metal.\n- W07 Environmental Atmosphere and Sound Language: Workshop ambient noise and distant rain as base; Sound effect language = place/delete, processing step, complete, blockage alarm, recovery, delivery count (F06 frozen list); Mixing priority: Blockage Alarm > Recovery/Delivery > Processing Step > Workshop Environment.\n- W08 Storytelling Method: C01 Order acceptance and line start introduce workshop and goals → Process feedback on blockage/expansion/restructuring carries orchestration rhythm → C03 Settlement dual imagery conclusion; Narrative serves only as packaging without changing numerical values.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: Clean engineering grid style; Main colors = Steel Blue #4A6B8A, Workshop Gray #8A9098, Safety Yellow #E8C84B, Warning Red #D9553F; Materials are matte steel, conveyor belt rubber, material granules, and finished metal.",
+    "palette_hex": [
+      "#4A6B8A",
+      "#8A9098",
+      "#E8C84B",
+      "#D9553F"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

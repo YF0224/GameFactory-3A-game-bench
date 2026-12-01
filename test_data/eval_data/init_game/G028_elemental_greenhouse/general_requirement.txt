@@ -1,0 +1,315 @@
+# "Elemental Defense of the Ice-Fire Greenhouse" | Elemental Stacking Tower Defense Mechanism Input Specification
+
+```yaml
+case_id: G028
+base_case_id: G028
+title: Elemental Defense of the Ice-Fire Greenhouse
+category: Tower Defense
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1028
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Elemental Defense of the Ice-Fire Greenhouse"; Version: mechanics-v3 (2026-10-11 Integrity Revision: absorbed ydg feedback—Frost Tower adds effective direct damage 4/shot, branch trigger unified to click-on-threshold towers, immunity semantics (no status application, no brittleness), no-attribute branch damage, kill attribution; added world setting, camera input, presentation feedback, cutscene videos, and positive scope list); Running Engine: **Godot 4.x (Windows Desktop Build)**—Reason for choice: Elemental states and particle effects fit Godot GPUParticles/shader, WebGL export for instant play delivery; Camera: Oblique top-down approx. 50°; Input: Keyboard & Mouse; Build Start: Open project in Godot 4.x and build Windows desktop package, run on Windows desktop or headless on local machine.
+- Originality Boundary: All names, towers, enemies, scenes, copy, and art in this work must be original, not using names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanics chapters > Level instances > Generator free supplements; Unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-map Element Tower Defense (Stacking + Immunity + Branches).
+- S02 Core Loop One-Liner: Build Towers → Element Status Stacking → Encounter Immunity Waves → Branch Upgrades to Counter → Adjust Defense Line.
+- S03 Flow: Opening Phase (Waves 1–3, all three tower types available) → Immunity Challenge Phase (Wave 4 Fire Immunity, Wave 6 Ice Immunity) → Branch Maturity Phase (Waves 7–8) → Resolution.
+- S04 Minimum complete flow: build screen, branch selection screen, immunity prompt, wave settlement, win/loss settlement, and restart must all exist and have genuine entry points.
+- S05 Failure Recovery Entry: Base HP reaches zero → Failure Settlement one-click restart (branch selection and hit count reset); Esc to pause.
+- S06 In-Match Coupling Boundary Overview: Elemental stacking changes damage calculation (Stacking System → Damage System); hit count triggers branches changing tower attributes (Counting System → Branch System).
+
+## 2. Complete Core Loop and Phases [S07–S14]
+
+Complete Loop: Main Menu → Start Match → Construction Phase ⇄ Enemy Wave Progression → Wave Settlement (total 8 waves, return to Construction Phase between waves) → Victory Settlement; Esc to pause in any gameplay phase; Base HP reaches zero immediately enters Failure Settlement. Six elements for each phase are as follows (referencing corresponding rules in this spec §3–§7):
+
+- S07 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main menu interface
+  - next_actions: Player clicks "Start" → S08
+  - outcome: No state side effects
+- S08 Start Match
+  - input: Player clicks "Start"
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Gold 150, Base HP 3, Wave Number 1, each tower hit count 0
+  - feedback: HUD displays initial values (see §4 I06)
+  - next_actions: Enter S09 Construction Phase
+  - outcome: Enter first wave build phase; no cross-match state (see §7 V05)
+- S09 Construction Phase (Before Each Wave)
+  - input: Player builds towers (key bindings per §4 I01/I02); Space to start wave early; Countdown reaches zero (system)
+  - precondition: Wave number determined; previous wave settled (first wave is match initialization)
+  - state_change: Enter Construction Phase, countdown 20 seconds (see §3 G07); Tower building takes effect immediately
+  - feedback: HUD displays countdown, next wave enemy count/single HP/immunity attribute (Fire/Ice/None, see §3 G07)
+  - next_actions: Space or countdown reaches zero → S10; Esc → S12
+  - outcome: Tower layout and hit counts retained until end of match
+- S10 Enemy Wave Progression
+  - input: System wave scheduling (fixed_seed=1028 spawn sequence, one every 1.0 seconds); Towers auto-engage; Click towers reaching threshold (cumulative hits ≥30) to pop up binary choice (does not block combat); Player can still build towers (does not pause enemies)
+  - precondition: Build phase ended (Space or countdown reached zero)
+  - state_change: Enemies move along route; Towers engage and count per §3 G04; Leaked enemies (reach base) → Base HP −1
+  - feedback: Hit feedback and effects (see §9 F05/F06); Gray "Immune" floating text for immune hits
+  - next_actions: Wave enemies cleared or all reach base → S11; Base HP reaches zero → S14; Esc → S12
+  - outcome: Kill gold credited; hit counts accumulated
+- S11 Wave Settlement
+  - input: System settlement
+  - precondition: Wave enemies cleared or all reached base
+  - state_change: Wave reward +30 (see §3 G03); Wave Number +1
+  - feedback: Gold number bounce (see §9 F05)
+  - next_actions: Wave Number < 8 → Return to S09; Wave Number = 8 → S13
+  - outcome: Progress advances; state retained
+- S12 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase S09/S10
+  - state_change: Freeze enemies, towers, wave scheduling, countdown, and all timers (see §3 G06)
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Continue" → Return to original phase; "Restart" → S08; "Return to Menu" → S07
+  - outcome: Upon resuming, all timing continues from freeze point, no side effects
+- S13 Victory Settlement
+  - input: System settlement
+  - precondition: Wave 8 ends and Base HP > 0 (see §7 V01)
+  - state_change: Display victory settlement (remaining Base HP and Gold)
+  - feedback: Victory Ending CG and full-screen effects (see §9 F05 and §10 C04)
+  - next_actions: Enter to Restart → S08; Return to Menu → S07
+  - outcome: Judged and settled per §7 V01/V03
+- S14 Failure Settlement
+  - input: System settlement
+  - precondition: Base HP reaches zero (instant defeat judgment in any wave, see §7 V02)
+  - state_change: Display defeat settlement
+  - feedback: Failure announcement and full-screen effects (see §9 F05 and W08 voiceover nodes)
+  - next_actions: Enter one-click restart → S08; Return to Menu → S07
+  - outcome: Judged and settled per §7 V02/V03 (full reset)
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Gold/HP are integers; tower range counted in grids, range determination based on Euclidean distance between grid centers ≤ range; time uses game simulation seconds (paused/frozen).
+- G02 Tower Base Types (Frozen values for this package): Three tower types available from start. Frost Tower (Cost 60, Range 2.5, Interval 1.5 seconds, Direct Damage 4/shot, Slow 30% for 2 seconds—direct damage enables Frost Tower kills); Flame Tower (Cost 70, Range 2.5, Interval 1.0 seconds, No direct damage on hit, Burn 5/sec for 3 seconds); Crystal Rock Tower (Cost 50, Range 3, Interval 1.0 seconds, Direct Damage 15/shot).
+- G03 Stacking Synthesis and Economy (Frozen values for this package): Slow + Burn acting on same enemy simultaneously → Triggers "Brittleness": Burn tick damage ×1.5 (5→**8**, rounded); Same-type status refreshes do not stack. Initial Gold 150; Kill +12, Wave Reward +30.
+- G04 Immunity Waves (Frozen values for this package): Wave 4 Vine Walkers **Fire Immune**—Flame hit damage 0 and **does not apply "Burn" status** (thus cannot participate in Brittleness), UI prompt; Wave 6 **Ice Immune**—Frost slow ineffective and **does not apply "Slow" status**, UI prompt; Direct damage and other-element damage calculated normally; Immune hits (damage 0) still count towards that tower's hit count.
+- G05 Upgrade Branches (frozen values in this package): Any tower with **cumulative hits ≥30** (applies to all tower types, including 0-damage hits from immunity waves) → Player clicks the tower to trigger a binary choice (HUD indicates readiness with a marker); the branch takes effect immediately and cannot be changed for the rest of the match:
+  - Frost Tower: Deep Cold (Slow 50%) or Ice Crystal Spike (Additional no-attribute direct damage 10/shot);
+  - Flame Tower: Magma Flow (Burn 8/second) or Deflagration (Hit adds untyped burst damage 20);
+  - Crystal Rock Tower: Shatter Crystal (Direct Damage +8, i.e., 15→23/hit) or Pierce Rock (On hit, deals equal direct damage to 1 other enemy within range on the line between the tower and the primary target).
+  - Additional damage from Ice Spike and Deflagration is untyped and cannot be blocked by immunity. Kill attribution: If an enemy dies upon receiving the last instance of damage, attribution goes to the tower that dealt that damage; burn ticks are attributed to the applying tower.
+- G06 Enemy Waves and Judgment (Frozen Values for this Package): Vine Walkers 8 waves—Count 4/5/6/6/7/7/8/8, HP 40/55/70/85/100/115/130/150, Move Speed 1 grid/sec; one enemy spawns every 1.0 seconds within the same wave; Base Health 3 (leak 1 enemy −1); towers default to attacking the enemy within range closest to the base; damage settles instantly (effective on hit frame, projectiles are visual layer only); fixed_seed=1028 freezes route and spawn sequence; Esc pauses and freezes enemies, towers, wave scheduling, and all timers.
+- G07 Build Phase Rules (Frozen Values for this Pack): 20-second countdown before each wave; press Space to start the wave early. During the build phase, the HUD displays the next wave's enemy count, individual HP, and immunity attributes (Fire/Ice/None).
+- Stacking/immunity/branch oracle: ① Flame Tower deals 0 damage per successive hit to wave 4 enemies, applies no burn, and shows a UI prompt; ② after a slow＋burn hit the burn tick＝8, with only a burn hit the tick＝5; ③ threshold reachability derivation: Crystal Rock Tower direct damage 15/hit, interval 1.0 second — killing all 15 enemies of waves 1–3 (HP 40/55/70) requires 4×3＋5×4＋6×5＝62 hits ≥30; under normal play, before wave 4 begins at least 1 tower's cumulative hits can reach 30 (a branch pops up after clicking); ④ Frost Tower direct damage 4/hit makes kill attribution hold for all tower types. Any deviation is FAIL.
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard/Mouse: Click build grid + tower type = Build Tower; Click existing tower = View attributes and hit count (towers cannot be sold or dismantled after construction); Click a tower that has reached the threshold (hits ≥30 and not yet branched) = Popup for binary choice; 1/2/3 = Quick select tower type; Space = Start wave early during build phase; Esc = Pause; Enter on settlement screen = Restart.
+- I02 Input Semantic Boundaries: Insufficient gold makes building invalid; Building on an occupied grid is invalid; Towers cannot be sold or dismantled after construction (only building and branching allowed); Clicking a threshold-reaching tower triggers a binary choice popup, which does not block combat while open (combat continues, choice takes effect when made); Input is invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI States That Must Be Displayed: Gold, Wave Number, Base Health (per §3 G01 scale); Build phase countdown, next wave enemy count/individual HP/immunity attributes (see §3 G07); Selected tower shows cumulative hit count; Enemies display current status icons above their heads (Slow/Burn/Brittle); Hovering over a build grid shows range circle and validity (Green/Red, see §9 F05); Threshold-reaching unbranched towers display a ready marker.
+- I07 Input latency target: Click-to-visual feedback ≤100 ms (desktop standard, P95, ≥30 samples/category).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: Three base tower types (each with two branch forms, totaling 9 tower forms), Vine Walkers (with visual indicators for immunity waves), Greenhouse Base 1, Build Grids 10; Greenhouse decorations are not frozen requirements.
+- L02 Level: Single greenhouse map (S-shaped route with 18 grids), route and spawn sequence frozen by seed=1028.
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements (menus/HUD/settlement panel/branch popups) and interactables referenced in this spec §3–§7 exist by category and are accessible at runtime; quantities and attributes follow corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; visual layer without given values (decorative shapes, color schemes, particles) is generation freedom, must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing counts as FAIL, adjudicated by T6).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Element Stacking Rules (Core Mechanic)
+  - input: Tower hit (system)
+  - precondition: Enemy does not have corresponding element immunity (immune enemies do not receive corresponding status, see §3 G04)
+  - state_change: Apply Slow/Burn status; Coexistence of Slow + Burn triggers "Brittle" ×1.5; Same-type refreshes do not stack
+  - output: Calculate tick damage per §3 G03 (formula in corresponding G entry)
+  - observable: Status application events and per-tick damage logs (including Brittle marker)
+  - invalid_case: Immune enemies do not receive corresponding status, damage is 0, no partial effects occur; Insufficient gold/duplicate occupation building is rejected per §4 I02 with no side effects
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Immunity and Resistance
+  - input: Hit on immune wave enemy (system)
+  - precondition: Enemy has corresponding immunity attribute (Wave 4 Fire Immunity / Wave 6 Ice Immunity)
+  - state_change: Corresponding element hit damage is 0, status is not applied, UI prompts "Fire Immunity"/"Ice Immunity"; Immune hits still count towards hit count
+  - output: Calculate per §3 G04 (0 damage event; other elements/direct damage proceed normally)
+  - observable: Immune hit 0 damage event + prompt + tower hit count +1
+  - invalid_case: Immunity produces no partial damage or partial status; No "semi-immunity" state exists
+  - recovery: Execute per §7 V03/V04
+- M03 Upgrade Branch
+  - input: Tower cumulative hits ≥30 (HUD ready marker, system) + Player clicks tower for binary choice
+  - precondition: Tower has not branched in this session (branching is irreversible within a session)
+  - state_change: Branch effects diverge immediately (attribute differential snapshot, see §3 G05)
+  - output: Calculate branch attributes per §3 G05 (including untyped additional damage)
+  - observable: branch_select event, before/after tower attribute comparison, hit count log
+  - invalid_case: Clicking an already branched tower does not trigger popup; Combat does not pause while popup is open
+  - recovery: Execute per §7 V03/V04
+- M04 Resistance Counterplay
+  - input: Player adjusts tower combination/branch
+  - precondition: Immunity attribute preview is visible (Build phase HUD and narrative broadcast, see §3 G07/§8 F05)
+  - state_change: Multi-element mixed defense restores effectiveness against immune waves (direct damage/other elements/untyped additional damage calculate normally)
+  - output: Calculate per §3 G04
+  - observable: Damage differential for the same wave before/after counterplay (fixed layout probe see rubric TC05)
+  - invalid_case: Pure element defense deals constant 0 damage to immune waves (due to rules, not an illegal state)
+  - recovery: Execute per §7 V03/V04
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Stacking System → to_system=Damage Calculation System; changed_state=Coexistence of Slow + Burn multiplies burn tick by 1.5 (Brittle); Verification method=Probes measure tick logs for "Burn Only" vs "Slow + Burn" states, comparing state_before/after (5 vs 8).
+- E02 from_system=Hit Count System → to_system=Branch System; changed_state=Tower cumulative hits ≥30 triggers binary choice branch, changing tower attributes (including untyped additional damage, allowing counterplay against immune waves); Verification method=Hit count log and attribute differential snapshots before/after branch_select.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: At the end of Wave 8 (all enemies in the wave are killed or have reached the base), if Base Health > 0 → Victory Settlement (display remaining base health and gold).
+- V02 Failure Condition: Base HP reaches zero (cumulative 3 missed enemies) → Failure Settlement (instant failure judgment in any wave).
+- V03 Recovery Semantics: One-click restart after failure/victory settlement (Enter); tower layout, gold, branch choices, hit count, and wave progress are fully reset.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives achievable via normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is final recovery outlet; judge unreachable cases as V02 failure semantics for settlement rather than infinite waiting.
+- V05 persistent_state Lifecycle: Current action-level states settle immediately; Current session-level states (tower layout/branch/gold/hit count/wave number) persist within the session and clear on restart; No cross-session persistence (full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The underground greenhouse "Four Seasons Dome" once used a constant-temperature system to simultaneously sustain both cold-zone and tropical species; a power supply incident caused the Frost Zone and the Furnace Zone to erode into each other, awakening the Vine Walkers from the out-of-control nursery, which surged toward the seed vault following the moisture.
+- W02 Scene Location: A single indoor greenhouse map—an S-shaped route of 18 tiles passes through the Frost Zone and Furnace Zone, with the Seed Vault (Greenhouse Base) located at the end of the route.
+- W03 Player Identity and Current Mission Motivation: The player is the Greenhouse Administrator; the central AI "Dome" requests the administrator to rebuild defenses before the vines arrive: resist 8 waves of Vine Walkers using combinations, overlays, and branch modifications of elemental towers.
+- W04 Failure Cost and Ending Expression: Seed Vault lost = Dome rupture (C04 failure imagery + failure broadcast); Survive 8 waves = Temperature stabilization, Mother Plant sprouts (C04 victory imagery).
+- W05 Narrative Sources: Frostspire = Condensation Mist Barrier, Blazespire = Furnace Vent, Crystalspire = Crystal Cluster Pillar, Vine Walker = Plant Guardians of the Out-of-Control Nursery, Seed Vault = Gene Ark of the Four-Seasons Dome. All original; do not use names from commercial works.
+- W06 Visual Style and Color Materials: Primary colors = Greenhouse Glass Cyan #7FB5A3, Furnace Orange #E0653A, Frost Blue #6FB7D9, Vine Green #4C8C4A; materials include glass dome, metal pipe framework, moist soil, and crystalline ice surface.
+- W07 Environmental Atmosphere and Sound Language: Base layer consists of greenhouse water vapor and mechanical operation; sound effect language = element hit/status application/brittle burst/immune deflection/branching light pillar/immune wave announcement (F06 Freeze List); mixing priority: Immune Wave Alert and Announcement > Brittle/Branching > Hit > Construction > Ambient Noise.
+- W08 Storytelling Method: Opening video (C01) explains Dome loss of control → Process videos (C02/C03) use "Furnace Zone Carbonization/Frost Zone Crystallization" broadcasts to preview immunity waves (≤2 lines of dialogue per node, skippable, game pauses when story interface opens) → Settlement video (C04) concludes with dual imagery; Narrative serves only as packaging and does not alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Oblique top-down approx 50°; WASD, arrow keys, or mouse edge panning; scroll wheel zoom 3 levels; camera does not go out of map bounds; F key returns to base.
+- F02 Key Operation Camera Changes: Base hit 0.25 seconds medium amplitude shake; other events do not shake (tower defense has frequent on-screen hits, full shake would blur); can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤100ms desktop P95); Frame stalls do not change timing standards.
+- F04 Persistent Environmental Effects: Dome vapor flow, Furnace Zone heat haze, Frost Zone snowfall, Pipe rack indicator light breathing. Purely presentational, not involved in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Frost Hit | Ice crystal burst + enemy covered in blue frost | frost_shot | Instant per hit |
+| Flame Hit | Enemy ignited with continuous flames | flame_shot | Instant per hit |
+| Burn Tick | Flames flicker + tick damage floating text | burn_tick | End of status |
+| Brittle Trigger | Ice and fire intertwine and explode + Flash "Brittle" icon | brittle_trigger | End of explosion |
+| Crystal Rock Hit | Rock crystal pierce + damage floating text | crystal_shot | Instant per hit |
+| Immune Hit | Gray "Immune" floating text, attack effect deflected (no damage effect played) | immune_deflect | Ends in 0.3 seconds |
+| Immune Wave Preview | Banner with Fire/Ice icon + broadcast | immune_wave_warning | Banner retracts |
+| Branch Selection | Light beam, tower changes form | branch_upgrade | Transformation complete |
+| Vine Death | Plant shatters and dissipates | vine_death | Dissipation complete |
+| Tower Placement | Landing bounce 0.2 seconds + dust | (Handled by F02) | Placement complete |
+| Enemy Hit | Flash white 0.08 seconds + damage floating text | (Handled by hit sound) | Ends in 0.08 seconds |
+| Enemy Reaches Base | Base flashes red + screen edge red glow + 0.25 seconds medium amplitude shake | base_hit | Flash ends |
+| Wave Start | Wave banner | wave_start | Banner retracts |
+| Victory/Defeat Settlement | Full-screen effects (dual imagery see C04) | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (13 one_shot + 1 ambient loop, all frozen requirements): frost_shot, flame_shot, burn_tick, brittle_trigger, crystal_shot, immune_deflect, immune_wave_warning, branch_upgrade, vine_death, base_hit, wave_start, victory_sting, defeat_sting; Ambient loop: greenhouse_ambience (Greenhouse vapor and mechanical operation background noise; mute on pause, fade out 0.5 seconds on settlement). Voiceover: Central AI "Dome" narration 5 lines (Opening/Before Wave 4/Before Wave 6/Victory/Defeat, W08 nodes, ≤2 lines each).
+- F07 VFX Information and Occlusion Constraints: Immunity markers, status icons (Slow/Burn/Brittle), range circles, and branch ready markers are informational VFX and must be clearly distinguishable; Particles must not occlude HUD and key base targets; Non-settlement full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Element hit sounds and hit effects on the same frame; Brittle sound and explosion on the same frame; Immune deflect sound and "Immune" floating text on the same frame; Branch sound and light beam on the same frame; Banner sound and banner on the same frame.
+- F09 Screen Shake: Medium amplitude for 0.25 seconds when the base is hit; cancel unfinished shake and effects upon pause/settlement; settings allow disabling (camera shake on/off; damage numbers on/off).
+- F10 Frontend Interface: Title (Start/Settings/Exit) → Build Phase HUD (Gold/Wave/Base Health/Countdown/Next Wave Enemy Count & Individual HP/Immunity Attributes/Branch Ready Marker, see I06) → Branch Binary Choice Popup (does not block combat) → Pause Panel (Continue/Restart/Return/Settings) → Settlement Panel (Remaining Base Health and Gold; Enter to Restart); Key status icons used with text; Window loses focus triggers auto-pause.
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Greenhouse Loss of Control (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before entering the match from the title screen for the first time (first wave build phase)
+  - Content and Character Scene: Panoramic view of underground greenhouse "Four Seasons Dome" — Frost Zone and Furnace Zone mists collide, Vine Walkers from the out-of-control nursery break through the soil, camera pushes towards the Seed Vault door
+  - Asset Correspondence: Vine Walkers, Greenhouse Base share source models with in-game assets
+  - Skippable: Esc/Enter to skip → Directly enter first wave build phase (broadcast lines still issued per W08 nodes or omitted with skip, rule effects unchanged); Natural completion → Enter first wave build phase
+  - State Consistency: Initial state is consistent after skipping or natural completion; No game timer advances during playback; Opening CG can be skipped again on restart
+- C02 Vine Carbonization (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: At the start of Wave 4 build phase, once per session (Fire Immunity Wave preview)
+  - Content and Character Scene: Steam from the furnace area sweeps over vine plants, branches carbonize into charred black crystal shells, and a banner with the fire immunity icon appears
+  - Asset Correspondence: Vine Walkers share source models with in-game assets
+  - Skippable: Esc/Enter to skip → Directly continue build phase; Natural completion → Continue build phase
+  - State Consistency: Build phase countdown and any game timers do not advance during playback
+- C03 Vine Crystallization (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: At the start of Wave 6 build phase, once per session (Ice Immunity Wave preview)
+  - Content and Character Scene: Cold air from Frost Zone spreads over vine plants, branches form blue-white ice crystals, banner displays Ice Immunity icon
+  - Asset Correspondence: Vine Walkers share source models with in-game assets
+  - Skippable: Esc/Enter to skip → Directly continue build phase; Natural completion → Continue build phase
+  - State Consistency: Build phase countdown and any game timers do not advance during playback
+- C04 Seed Vault Sprouting (Ending, 8 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory Imagery = Temperature stabilization, Seed Vault Mother Plant breaks soil and sprouts, warm light fills the dome; Failure Imagery = Dome glass ruptures, Seed Vault swallowed by vines, system offline
+  - Asset Correspondence: Greenhouse Base, Vine Walkers share source models with in-game assets
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Players can build three types of element towers and combine/stack them (M01), observe immunity previews and counter with mixed defenses (M02/M04), unlock branch modifications to tower attributes via cumulative hits (M03), reinforce defenses to survive 8 waves (V01).
+- N02 Flow and Interface Abilities: Main Menu, Build Phase, Enemy Wave Progression, Wave Settlement, Branch Popup, Immunity Prompt, Victory/Defeat Settlement, Pause (including auto-pause on focus loss), One-click Restart all have real entry points.
+- N03 Presentation Abilities: C01–C04 videos, F04 persistent environment, F05 event feedback table fully functional, F06 14 sound effects and 5 voice lines, F09 vibration and settings toggle.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (13 one_shot + 1 ambient loop); Voiceover consists of W08 five-node lines (≤2 lines per node).
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the style, color scheme, and proportions of corresponding assets, not gameplay layout (routes, build tiles, etc., are based on the frozen values in this spec); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluation must not add deduction items due to lack of references for N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_frost_tower.png | Frost Tower | 3D_object image_to_3d |
+| images/ref_flame_tower.png | Flame Tower | 3D_object image_to_3d |
+| images/ref_crystal_rock_tower.png | Crystal Rock Tower | 3D_object image_to_3d |
+| images/ref_vine_walker_tpose.png | Vine Walker | 3D_object image_to_3d |
+| images/ref_greenhouse_core.png | Greenhouse Base | 3D_object image_to_3d |
+| images/ref_scene_greenhouse.png | Greenhouse Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H1}
+  dominant_dimensions: [coupling]
+  rationale: "In-session multi-system coupling: Stacking→Damage, Hit Count→Branch form two reproducible A→B edges (C2); Tower/Branch/Count/Gold persist in-session (P1); Immunity wave preview visible, mixed defense and branch binary choice offer multi-strategy, failure restart restores (R2); Multi-tower multi-enemy concurrency (B2). hidden_state conservatively labeled H1 per ydg feedback channel: Immunity preview via C02/C03 broadcast + Build Phase HUD can reach H0 (preview implementation is a frozen requirement of this spec, evaluation checks against preview implementation)"
+  downgrade_boundary: "Removing stacking synthesis and immunity waves (pure direct damage tower defense) downgrades to S (approaching G026)"
+  upgrade_boundary: "If branch/element achievements persist cross-session and alter subsequent session rules, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 15 items (text-to-3D 10, image-to-3D 5); Object task assets are: frost_tower, flame_tower, crystal_rock_tower, vine_walker, greenhouse_core, deep_chill_form, ice_spike_form, magma_flow_form, burst_form, crystal_spike_form, piercing_form, wave_gate, build_pad, seed_vault_sprout, greenhouse_duct. Only one object allowed per item; Combined objects must be split into independent tasks.
+- motion: 4 items; Covering actions: move, attack, hit, death.
+- video/audio/mechanic/UI: 4/19/1/1 tasks respectively; If any item is 0, it must be explicitly marked N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

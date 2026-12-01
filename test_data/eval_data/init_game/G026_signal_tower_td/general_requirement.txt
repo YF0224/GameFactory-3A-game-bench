@@ -1,0 +1,277 @@
+# "Fixed Path Defense of the Canyon Signal Tower" | Tower Defense Mechanism Input Specification
+
+```yaml
+case_id: G026
+base_case_id: G026
+title: Fixed Path Defense of the Canyon Signal Tower
+category: Tower Defense
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1026
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Fixed Path Defense of the Canyon Signal Tower"; Version: mechanics-v3 (2026-10-11 Integrity Revision: absorbed ydg feedback—T10 tower defense caliber full set, slow tower 1.0 second single target, L02 precise 20 grids, range 3.0/3.1 boundary probe, assertion that grid is empty and rebuildable after sale; added world setting, camera input, performance feedback, cutscene video and positive scope list); Runtime Engine: **Three.js (WebGL)**—Reason for choice: Single-screen top-down tower defense delivered for instant play in browser, grid construction and wave logic implemented with manageable overhead via Three.js scene graph + DOM/HUD; Camera: Oblique top-down approx. 50° (supports pan/zoom); Input: Keyboard/Mouse (click to place/sell); Build Launch: Three.js project built as static Web page (Vite/ESBuild bundle or single-file HTML), run via local static server or directly opening index.html.
+- Originality Boundary: All names, towers, enemies, scenes, copy, and art in this work must be original, not using names, characters, or designs from any commercial works.
+- Rule Priority: Global values and rules in this document > Mechanics chapters > Level instances > Generator free supplements; Unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: Single fixed-route tower defense.
+- S02 Core Loop One-Liner: Place towers before wave → Towers auto-engage → Gold settlement → Reinforce defenses → Defend until final wave.
+- S03 Flow: Start → Pre-wave Build Phase → Enemy Wave Advance (Towers auto-engage) → Wave Settlement (Gold Reward) → Next Wave → Wave 5 Cleared → Victory Settlement.
+- S04 Minimum Complete Flow: Build interface, combat, wave settlement, win/loss settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: Base HP reaches zero → Failure settlement one-click restart (tower layout/gold/waves fully reset); Esc to pause.
+
+## 2. Complete Core Loop and Phases [S06–S13]
+
+Complete Loop: Main Menu → Start Match → Build Phase ⇄ Enemy Wave Advance → Wave Settlement (total 5 waves, return to Build Phase between waves) → Victory Settlement; Esc to pause in any gameplay phase; Base HP reaches zero immediately enters Failure Settlement. Six elements for each phase are as follows (referencing corresponding rules in this spec §3–§7):
+
+- S06 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main menu interface
+  - next_actions: Player clicks "Start" → S07
+  - outcome: No state side effects
+- S07 Start Match
+  - input: Player clicks "Start"
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Gold 100, Base HP 3, Wave Number 1
+  - feedback: HUD displays initial values (Gold/Wave Number/Base HP, see §4 I06)
+  - next_actions: Enter S08 Build Phase
+  - outcome: Enter first wave build phase; no cross-match state (see §7 V05)
+- S08 Build Phase (before each wave)
+  - input: Player builds/sells towers (per §4 I01/I02 key bindings); Space to start wave early; countdown reaches zero (system)
+  - precondition: Wave number determined; previous wave settled (first wave is match initialization)
+  - state_change: Enter build phase, 20-second countdown (see §3 G06); tower building/selling takes effect immediately
+  - feedback: HUD displays build phase countdown, next wave enemy count and individual HP (see §4 I06)
+  - next_actions: Space or countdown reaches zero → S09; Esc → S11
+  - outcome: Tower layout retained until end of match
+- S09 Enemy Wave Advance
+  - input: System wave scheduling (fixed_seed=1026 spawn sequence, one spawns every 1.0 seconds); towers auto-engage; player can still build towers (does not pause enemies)
+  - precondition: Build phase ended (Space or countdown reached zero)
+  - state_change: Enemies advance along fixed path; towers engage per §3 G04; leaked enemies (reach base) → Base HP −1
+  - feedback: Hit feedback and effects (see §9 F05/F06); leaked enemies cause base red flash + screen edge red glow
+  - next_actions: Wave enemies cleared or all reach base → S10; Base HP reaches zero → S13; Esc → S11
+  - outcome: Kill gold credited; leaked enemies deduct base HP
+- S10 Wave Settlement
+  - input: System settlement
+  - precondition: Wave enemies cleared or all reached base
+  - state_change: Wave reward +40 (see §3 G03); Wave Number +1
+  - feedback: Gold number bounce (see §9 F05)
+  - next_actions: Wave Number < 5 → return to S08; Wave Number = 5 → S12
+  - outcome: Progress advances; state retained
+- S11 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase of S08/S09
+  - state_change: Freeze enemies, towers, wave scheduling, countdown, and time scale (see §3 G05)
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Resume" → return to original phase; "Restart" → S07; "Return to Menu" → S06
+  - outcome: Upon resuming, all timing continues from freeze point, no side effects
+- S12 Victory Settlement
+  - input: System settlement
+  - precondition: Wave 5 ended and Base HP > 0 (see §7 V01)
+  - state_change: Display victory settlement (remaining Base HP and Gold)
+  - feedback: Victory full-screen effects (see §9 F05)
+  - next_actions: Enter to restart → S07; Return to menu → S06
+  - outcome: Judged and settled per §7 V01/V03
+- S13 Defeat Settlement
+  - input: System settlement
+  - precondition: Base HP reaches zero (instant defeat judgment in any wave, see §7 V02)
+  - state_change: Display defeat settlement
+  - feedback: Defeat feedback
+  - next_actions: Enter for one-click restart → S07; Return to menu → S06
+  - outcome: Judged and settled per §7 V02/V03 (full reset)
+
+## 3. Numerical Standards and Global Rules [G01–G06]
+
+- G01 Unified Scale: Gold/HP are integers; tower range counted in grids, range determination based on Euclidean distance between grid centers ≤ range; time uses game simulation seconds (paused/frozen).
+- G02 Tower Table (Frozen Values in This Package): Arrow Tower (Cost 50, ATK 10, Range 3, Interval 1.0s); Cannon Tower (Cost 80, ATK 30, Range 2, Interval 2.5s, Splash same tile); Slow Tower (Cost 40, ATK 0, Range 2, Interval 1.0s, Single target hit, Enemy move speed −50% for 2 seconds after hit).
+- G03 Enemy Wave Table (frozen values for this pack): 5 waves of canyon crawlers—count 6/8/10/12/14, HP per unit 40/60/80/100/120, movement speed 1 cell/second (0.5 after slow); 1 enemy of the same wave spawns every 1.0 second. Kill reward 10 gold/unit; clear bonus per wave +40; starting gold 100; base HP 3, −1 for each 1 enemy leaked.
+- G04 Engagement Rules (frozen values for this package): Towers default to attacking the enemy within range "closest to the base"; cannon splash deals half extra damage (15) to same grid; slow does not stack, only refreshes; damage settles instantly (effective on hit frame, projectile flight is visual only, does not affect settlement timestamp). DPS oracle examples: Arrow Tower 10/1.0＝**10/sec**; Cannon Tower 30/2.5＝**12/sec**; Arrow Tower single-kill first wave enemy (HP 40) requires 4 shots totaling 4 seconds.
+- G05 Pause, Time Scale, and Randomness: Esc pauses and freezes enemies, towers, wave scheduling, and all timers; T key toggles time scale between ×1/×2, with the scale uniformly applied to enemy movement speed, tower attack intervals, build phase countdowns, and status durations (pause takes precedence over time scale); fixed_seed=1026 freezes the enemy spawn sequence and spawn points within waves; damage follows a deterministic formula.
+- G06 Build Phase Rules (frozen values for this package): 20-second countdown before each wave, can press Space to start wave early; Build Phase HUD displays next wave enemy count and individual HP; countdown reaching zero automatically starts wave.
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard/Mouse: Click build grid + tower type button = build tower; click existing tower = view/sell (refund 60%); 1/2/3 = quick select tower type; Space = start wave early in build phase; T = toggle time scale ×1/×2; Esc = pause; Enter on settlement screen = restart.
+- I02 Input Semantic Boundaries: Insufficient gold makes building invalid; duplicate building on occupied grid invalid; can build anytime during combat (does not pause enemies); gameplay input invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI Must-Display State: Gold, Wave Number, Base HP (per §3 G01/G03 scale); Build Phase countdown and next wave enemy count/individual HP (see §3 G06); display range circle and build validity (green/red, see §9 F05) when tower type selected or hovering over build grid; current time scale (×1/×2).
+- I07 Input Latency Target: Click to visual feedback ≤150 milliseconds (WebGL standard, P95, ≥30 samples/category).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: 3 tower types, 1 Canyon Crawler enemy type (5-wave curve), 1 Signal Tower Base, 12 build grids; canyon decorations are non-frozen requirements.
+- L02 Level: Single S-shaped fixed path (20 grids long), 12 roadside build grids; enemy spawn point and path frozen by fixed_seed=1026.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements (menu/HUD/settlement panel) and interactables referenced in this spec §3–§7 exist by category and are accessible at runtime; quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; visual layer without given values (decorative shapes, color schemes, particles) is generation freedom, must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing counts as FAIL, adjudicated by T6).
+
+## 6. Mechanism Systems [M01–M03]
+
+- M01 Tower Building and Range (Core Mechanism)
+  - input: Player build/sell tower commands (per §4 I01 key bindings)
+  - precondition: Build requires gold ≥ cost and target build grid is empty; sell requires target grid has own tower
+  - state_change: Tower placed enters auto-engagement; upon sale, refund 60% and grid becomes empty for rebuilding
+  - output: Settle damage and slow per §3 G02/G04 (formulas see corresponding G entries)
+  - observable: Build/sell events (type/location/amount) and sequential attack events (target, damage, timestamp)
+  - invalid_case: Insufficient gold or duplicate building on occupied grid rejected per §4 I02 with no side effects; gameplay input invalid during pause/settlement
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Gold Economy
+  - input: Kill/wave settlement (system); build/sell (player)
+  - precondition: Kill confirmed or wave settlement occurs; build/sell command valid (see M01 precondition)
+  - state_change: Kill +10, Clear +40, Build deducts cost, Sell refunds 60%; No arbitrary increases/decreases
+  - output: Settle values per §3 G02/G03
+  - observable: Gold ledger reconciliation (each income/expenditure and balance)
+  - invalid_case: Building with insufficient gold rejected per §4 I02 and no cost deducted
+  - recovery: Execute per §7 V03/V04
+- M03 Waves and Leaks
+  - input: Wave scheduling (fixed_seed=1026 spawn sequence)
+  - precondition: Build phase ended (Space early start or 20-second countdown reaches zero, see §3 G06)
+  - state_change: Wave starts → enemy sequence spawns one every 1.0 seconds → wave ends when enemies cleared or all reach base; leak (reach base) → Base HP −1; reaches zero judges defeat (instant)
+  - output: Settle wave reward and win/loss per §3 G03 (see §7 V01/V02)
+  - observable: wave_start/wave settlement/leak events and Base HP ledger; spawn timestamp interval 1.0 seconds
+  - invalid_case: No enemies spawn while build phase not ended; wave scheduling frozen during pause
+  - recovery: Execute per §7 V03/V04
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: At the end of Wave 5 (when all enemies in the wave are killed or have reached the base), if Base HP > 0 → Victory Settlement (display remaining Base HP and Gold).
+- V02 Failure Condition: Base HP reaches zero (cumulative 3 enemies leaked) → Failure Settlement (instant failure judgment in any wave; if leaking an enemy causes Base HP to reach zero in the same frame as the final wave is cleared, failure judgment takes precedence).
+- V03 Recovery Semantics: One-click restart after Failure/Victory Settlement (Enter); tower layout, gold, wave number, and base HP are fully reset; no in-game saves (no replaying entire waves).
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives achievable via normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is final recovery outlet; judge unreachable cases as V02 failure semantics for settlement rather than infinite waiting.
+- V05 persistent_state Lifecycle: Current action-level state settled instantly; current match-level state (gold/tower layout/Base HP/wave number) retained within match, cleared on restart; no cross-match retention (full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The continent of the Silence Era relies on a chain of canyon beacon stations to maintain the last communication relays; as the Storm Season approaches, desert insect swarms gathering along electromagnetic lines begin migrating along the canyon, and the Three-Peak Relay Tower is the last link on the northern line.
+- W02 Scene Location: A single S-shaped wind-eroded channel in a dried-up canyon (20-tile fixed path), with the signal tower base guarding the end of the channel, and 12 rock platform build grids distributed along the sides of the path.
+- W03 Player Identity and Current Mission Motivation: The player is a tower defense engineer; during the last inspection before the Storm Season, insect swarms were found approaching—use arrow towers, cannon towers, and slow towers to establish a defensive line in the channel, holding the signal tower until the 5th wave of the storm passes.
+- W04 Cost of Failure and Ending Expression: Signal tower lost = northern line communication interrupted (C02 failure imagery: signal extinguished); hold 5 waves = signal full bars returned (C02 victory imagery: light pillar shooting to sky).
+- W05 Narrative Source: Canyon Crawler = desert beetles following electromagnetism (original creation); Arrow Tower = rock platform ballista, Cannon Tower = counterweight catapult, Slow Tower = condensation mist grid; Signal Tower Base = signal transceiver station of Three-Peak Relay Tower. All original, no commercial work names used.
+- W06 Visual Style and Color/Material: Desert military style; Primary Colors = Sand Gold #D8B96A, Rock Brown #8A7A66, Signal Cyan #3E9C8B, Alert Orange #E4762C; Materials are weathered rock, wooden ballista frames, canvas, and copper wire.
+- W07 Environmental Atmosphere and Sound Language: Canyon wind howl as base; sound effect language = build placement/tower fire/hit/leak alarm/wave banner (F06 frozen list); mixing priority: Base Alarm > Wave Banner > Hit > Build/Sell > Ambient Wind.
+- W08 Story Expression Method: Opening video (C01) explains insect swarm arrival and tower defense mission → process events (F05 effects and wave banners) carry Storm Season progression → settlement video (C02) concludes with dual imagery; narrative serves only as packaging, does not change values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Oblique top-down approx 50°; WASD, arrow keys, or mouse edge panning; scroll wheel zoom 3 levels; camera does not go out of map bounds; F key returns to base.
+- F02 Key Operation Camera Changes: Base hit 0.25 seconds medium amplitude shake; other events do not shake (tower defense has frequent on-screen hits, full shake would blur); can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤150ms WebGL P95); frame stalls do not change timing metrics.
+- F04 Persistent Environmental Effects: Canyon heat haze distortion, wind sand drift, signal tower top light breathing, flags fluttering. Purely visual layer, does not participate in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Tower Build Placement | Landing dust + landing rebound 0.2 seconds | tower_build | Placement complete |
+| Sell Refund | Tower frame fade out + gold flies to HUD | tower_sell | Ends in 0.3 seconds |
+| Arrow Tower Fire | Arrow trail + hit wood chips | arrow_shot | Instant per shot |
+| Cannon Tower Fire | Muzzle flash + impact explosion circle (circle size = same-grid splash range) | cannon_fire | Explosion circle ends |
+| Slow Tower Pulse | Blue pulse ring; ice-blue circle under slowed enemies | slow_pulse | Slow ends |
+| Enemy Hit | Hit flash white 0.08 seconds + damage floating text | crawler_hit | Ends in 0.08 seconds |
+| Enemy Death | Shatters into sand and dissipates | crawler_death | Dissipation complete |
+| Leak Reaches Base | Base red flash + screen edge red glow + 0.25 seconds medium amplitude shake | base_alarm | Flash ends |
+| Wave Start | Wave banner | wave_start | Banner retracts |
+| Win/Loss Settlement | Full-screen effects (dual imagery see C02) | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (11 one_shot + 1 ambient loop, all frozen requirements): arrow_shot, cannon_fire, slow_pulse, crawler_hit, crawler_death, base_alarm, wave_start, tower_build, tower_sell, victory_sting, defeat_sting; ambient loop: canyon_wind (canyon wind howl background noise; muted on pause, fades out 0.5 seconds on settlement; always lower than alarm sounds). No voiceover requirements.
+- F07 VFX Informativeness and Occlusion Constraints: Range circles, placement legality color blocks, splash explosion circles, and wave banners are informational VFX and must be clearly distinguishable (splash circle size = splash range of the same tile, for player verification); particles must not occlude the HUD or key base targets; non-settlement full-screen occlusion ≤ 0.5 seconds.
+- F08 Audio-Visual Synchronization: Hit sound and projectile trajectory on the same frame; pulse sound and pulse ring on the same frame; alarm sound and base red flash on the same frame; banner sound and banner on the same frame.
+- F09 Screen Shake: Medium amplitude for 0.25 seconds when the base is hit; cancel unfinished shake and effects upon pause/settlement; settings allow disabling (camera shake on/off; damage numbers on/off).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Build Phase HUD (Gold/Wave/Base HP/Countdown/Next Wave Enemy Count & Single HP/Time Scale, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Settlement Panel (Remaining Base HP and Gold; Enter to Restart); Key status icons combined with text; window loss of focus triggers auto-pause.
+
+## 10. Cutscene Videos [C01–C02]
+
+- C01 Signal Unextinguished (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before entering the match from the title screen for the first time (first wave build phase)
+  - Content and Character Scene: Panoramic view of the canyon, signal tower lights lighting up sequentially, crawler swarms pouring in from the valley mouth; camera sweeps over empty build tiles from wind-eroded rocks and stops at the signal tower base
+  - Asset Correspondence: Signal tower base, canyon crawlers, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → directly enter the first wave build phase; natural completion → enter the first wave build phase
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Canyon Echoes (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory Imagery = Signal light beam shooting into the sky, storm passing, flags unfurling; Defeat Imagery = Signal extinguished, insect swarm overflowing the base, lights going out
+  - Asset Correspondence: Signal tower base, canyon crawlers, and in-game models share the same source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities: Players can build three types of towers and sell them for refund (M01), gain kill and wave economy (M02), experience 5 waves of storm season progression (M03), and defend the signal tower to achieve V01.
+- N02 Flow and Interface Capabilities: Main menu, build phase, enemy wave movement, wave settlement, win/loss settlement, pause (including auto-pause on focus loss), and one-click restart all have real entry points.
+- N03 Presentation Capabilities: C01/C02 videos, F04 persistent environment, all rows of F05 event feedback table, F06 12 sound effects, F09 shake and settings toggle.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (11 one_shot + 1 ambient loop); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the style, color scheme, and proportions of corresponding assets, not gameplay layout (routes, build tiles, etc., are based on the frozen values in this spec); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluation must not add deduction items due to lack of references for N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_arrow_tower.png | Arrow Tower | 3D_object image_to_3d |
+| images/ref_canyon_crawler.png | Canyon Crawler | 3D_object image_to_3d |
+| images/ref_signal_tower_base.png | Signal Tower Base | 3D_object image_to_3d |
+| images/ref_scene_canyon.png | Canyon Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (build towers → engage → settle → reinforce → next wave); gold/towers/leaked enemies are all within the tower defense system, no cross-system causal chains; multiple towers and enemies concurrent but rules are isomorphic (B1); in-match tower layout persists (P1), restart clears"
+  downgrade_boundary: "Fixed 1 wave and single tower type still results in S (simpler)"
+  upgrade_boundary: "If element state stacking or branch upgrades change subsequent wave rules, upgrade to M (compare G028)"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: arrow_tower, canyon_crawler, signal_tower_base, cannon_tower, slow_tower, build_pad, arrow_bolt, cannon_shell, wave_gate. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 1 item; covers action: tower_build.
+- video/audio/mechanic/UI: 2/12/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,366 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G040_endurance_race",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G040_endurance_race/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G040_endurance_race/project/EnduranceBay.uproject",
+      "run_name": "gamefactory_G040_endurance_race_20261019_020427",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G040_endurance_race/gamefactory_G040_endurance_race_20261019_020427/pipeline/G040_endurance_race_whitebox"
+    },
+    "original_source_content_sha256": "134084c7d36c0cdaf791b818f00b28b1ba2be05b8639b8cc9008226c6c1ead41",
+    "source_content_sha256": "546ae622b0e27b5f19f1ccb184c46fb0576db4d4904f366861ef7aceb9085693",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G040_endurance_race/input.json",
+    "review_source_manifest_sha256": "71027b634cf967073b78bd825d18888d914180ab3d7200be814c959d7fc2c39a",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G040_endurance_race/rubric_whitebox/rubric.json",
+      "sha256": "9f8efb846082212ff80d93fce8ceedf377985041810e2c483dfdc221f5c53a10",
+      "contract_id": "G040_endurance_race.whitebox.endpoints-v2-candidate.3af3dbf532d4ebb560463980cb3ed80c5fa69beb52bf49727e925683bf21e525"
+    },
+    "gamefeel_id": "G040_endurance_race.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 215,
+            "line_start": 211,
+            "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+            "quote": "Rot.Yaw+=C.Slide>0?FMath::Sin(S.Elapsed*8)*18:0;"
+          },
+          {
+            "line_end": 200,
+            "line_start": 198,
+            "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+            "quote": "if(Active&&S.Cars[0].Slide>0)Value+=.08f*FMath::Sin(AudioPhase*5);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G03",
+          "F02",
+          "F05",
+          "F09"
+        ],
+        "priority": "P1",
+        "reason": "Slide-driven body yaw, the synthesized tire sound, and the slide_started-triggered 1.5-second camera feedback are implemented; the slip smoke is still missing. The complete BuildScene, Tick, HUD, and event callbacks have no smoke or equivalent placeholder drawing. Final particle assets are not required, but the required smoke feedback itself must still exist.",
+        "repair_goal": "Show replaceable smoke when slipping, reusing the existing body yaw and camera effect",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0019",
+        "verification_steps": [
+          "Drive normally and use Space at high speed to observe the triggerable slip presentation; the low-grip cornering event must be triggered separately through a normal race, checking the rear end, smoke, tire sound, and 1.5-second camera window, and re-check after turning off shake in settings."
+        ],
+        "requirement": "Placeholder sound acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequirement Row | Skid Event | Rear end swings + Smoke + Camera shake for 1.5 seconds | tire_squeal_loop peak | Loss of control ends after 1.5 seconds |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Add replaceable smoke white-box feedback on top of the existing slip state, starting and ending with the loss-of-control window."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0019"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G040_endurance_race/review.json",
+    "scope_notes": [
+      "All conclusions are static_only. This round only read the source and requirements; no files were modified, no engine, build, tests, recording, network access, or other models were run, and no repair, evaluation restoration, queue, or score operations were performed.",
+      "Workspace paths are all rooted at the repository root (the directory containing README.md). Only review_task.json's selected_project: initial_game_gen/gpt_sol6p1/G040_endurance_race/gamefactory_G040_endurance_race_20261019_020427/pipeline/G040_endurance_race_whitebox/EnduranceBay was reviewed; no later repair project was used. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "All 46 subchecks are covered in the frozen assertions' actual order, exactly one line each. G.s0015 is the event-table introduction sentence and G.s0010 is a mechanic reference rule, so neither was expanded into extra experience requirements.",
+      "The original general_requirement.txt, the rubric's structure and review basis, the complete in-task G sub-items, mechanic_contract, ui_contract, asset slots, scene manifest, placeholder registry, and related configuration and generation scripts were read. Declarations are used only to understand interfaces, not as implementation evidence.",
+      "Implementation evidence comes from the game's own G040Mechanic, G040Presentation, and project configuration. The default GameMode creating BayWorld, session event broadcast and subscription, native keyboard/mouse input, Canvas page drawing, procedural PCM output, and camera/vehicle updates in Tick were checked. The generic A3Game harness or verification drivers were not treated as actual player interaction.",
+      "Source location excluded caches such as Intermediate and Saved as implementation evidence; no implementation judgment was based on historical logs, screenshots, scores, or verification results. The task manifest has no game-specific .uasset/.umap requiring parsing; startup uses the engine Entry map and the game scene is constructed by native code.",
+      "IMPLEMENTED_STATIC only proves a static call chain exists and does not prove actual key response, readability, audio quality, latency, sync precision, feel, or completion. All verification_steps are real-play acceptance steps still to be executed and none were executed this round.",
+      "Thresholds such as low grip, low fuel, and reaching zero may be limited by the reachability of the formal 3-lap resource mechanic. They must be verified later through normal input; if unreachable, record a mechanic dependency block and do not fake triggers by writing state, internal RPC, or verification fixtures.",
+      "The white-box was not failed for lacking final animation, audio recordings, particles, or video files. The listed presentation gaps all refer to source code missing the requirement's explicit information semantics, recognizable placeholder presentation, or lifecycle; related duplicate citations locate the same problem and do not add rubric sub-items.",
+      "searches records only the rg queries actually executed and their root-relative scope; an empty array means that item was evidenced mainly through line-by-line context review of already-located source and does not claim extra searches were performed."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G040_endurance_race.vfx.0019.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0019",
+    "parent_gamefeel_id": "G040_endurance_race.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 14,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 13
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Show replaceable smoke when slipping, reusing the existing body yaw and camera effect",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "smoke"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 61,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 215,
+          "line_start": 211,
+          "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+          "quote": "Rot.Yaw+=C.Slide>0?FMath::Sin(S.Elapsed*8)*18:0;"
+        },
+        {
+          "line_end": 200,
+          "line_start": 198,
+          "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+          "quote": "if(Active&&S.Cars[0].Slide>0)Value+=.08f*FMath::Sin(AudioPhase*5);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G03",
+        "F02",
+        "F05",
+        "F09"
+      ],
+      "priority": "P1",
+      "reason": "Slide-driven body yaw, the synthesized tire sound, and the slide_started-triggered 1.5-second camera feedback are implemented; the slip smoke is still missing. The complete BuildScene, Tick, HUD, and event callbacks have no smoke or equivalent placeholder drawing. Final particle assets are not required, but the required smoke feedback itself must still exist.",
+      "repair_goal": "Add replaceable smoke white-box feedback on top of the existing slip state, starting and ending with the loss-of-control window.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0019",
+      "verification_steps": [
+        "Drive normally and use Space at high speed to observe the triggerable slip presentation; the low-grip cornering event must be triggered separately through a normal race, checking the rear end, smoke, tire sound, and 1.5-second camera window, and re-check after turning off shake in settings."
+      ],
+      "requirement": "Placeholder sound acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequirement Row | Skid Event | Rear end swings + Smoke + Camera shake for 1.5 seconds | tire_squeal_loop peak | Loss of control ends after 1.5 seconds |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Show replaceable smoke when slipping, reusing the existing body yaw and camera effect",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real slip start and its continuous state; end: the loss-of-control window ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G040_endurance_race.vfx.0019.camera_vfx_v1",
+    "effect_type": "smoke",
+    "trigger": "Real slip start and its continuous state",
+    "stop_condition": "The loss-of-control window ends",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G040_endurance_race",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G040_endurance_race/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G040_endurance_race/project/EnduranceBay.uproject",
+      "run_name": "gamefactory_G040_endurance_race_20261019_020427",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G040_endurance_race/gamefactory_G040_endurance_race_20261019_020427/pipeline/G040_endurance_race_whitebox"
+    },
+    "original_source_content_sha256": "134084c7d36c0cdaf791b818f00b28b1ba2be05b8639b8cc9008226c6c1ead41",
+    "source_content_sha256": "546ae622b0e27b5f19f1ccb184c46fb0576db4d4904f366861ef7aceb9085693",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G040_endurance_race/input.json",
+    "review_source_manifest_sha256": "71027b634cf967073b78bd825d18888d914180ab3d7200be814c959d7fc2c39a",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G040_endurance_race/rubric_whitebox/rubric.json",
+      "sha256": "9f8efb846082212ff80d93fce8ceedf377985041810e2c483dfdc221f5c53a10",
+      "contract_id": "G040_endurance_race.whitebox.endpoints-v2-candidate.3af3dbf532d4ebb560463980cb3ed80c5fa69beb52bf49727e925683bf21e525"
+    },
+    "gamefeel_id": "G040_endurance_race.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 151,
+            "line_start": 148,
+            "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+            "quote": "if(E==TEXT(\"collision_crash\"))ShakeTime=.3f;"
+          },
+          {
+            "line_end": 215,
+            "line_start": 215,
+            "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+            "quote": "if(S.Shake&&ShakeTime>0)Cam+=FVector(0,FMath::Sin(RealTime*75)*6,FMath::Cos(RealTime*64)*4);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G05",
+          "F05",
+          "F09"
+        ],
+        "priority": "P1",
+        "reason": "The collision-event-driven placeholder prompt sound and 0.3-second camera feedback are implemented and settable to off; collision sparks are still missing. The complete scene, Tick, HUD, and callbacks have no spark drawing at the collision position. Event object ownership and sound coverage are covered separately in G.s0045.",
+        "repair_goal": "Generate sparks at the actually contacting vehicle on collision, reusing the existing sound and camera feedback",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0023",
+        "verification_steps": [
+          "Adjust speed with W/S and change lanes with A/D to collide with the AI, observe the sparks at the contact position, the prompt sound, and the roughly 0.3-second camera feedback; re-check after turning off shake in settings."
+        ],
+        "requirement": "Placeholder sound acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequirement Row | Collision | Sparks + 0.3s medium vibration | collision_crash | Ends after 0.3 seconds |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Add replaceable spark white-box feedback positioned at the actually contacting vehicle for collisions."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0023"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G040_endurance_race/review.json",
+    "scope_notes": [
+      "All conclusions are static_only. This round only read the source and requirements; no files were modified, no engine, build, tests, recording, network access, or other models were run, and no repair, evaluation restoration, queue, or score operations were performed.",
+      "Workspace paths are all rooted at the repository root (the directory containing README.md). Only review_task.json's selected_project: initial_game_gen/gpt_sol6p1/G040_endurance_race/gamefactory_G040_endurance_race_20261019_020427/pipeline/G040_endurance_race_whitebox/EnduranceBay was reviewed; no later repair project was used. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "All 46 subchecks are covered in the frozen assertions' actual order, exactly one line each. G.s0015 is the event-table introduction sentence and G.s0010 is a mechanic reference rule, so neither was expanded into extra experience requirements.",
+      "The original general_requirement.txt, the rubric's structure and review basis, the complete in-task G sub-items, mechanic_contract, ui_contract, asset slots, scene manifest, placeholder registry, and related configuration and generation scripts were read. Declarations are used only to understand interfaces, not as implementation evidence.",
+      "Implementation evidence comes from the game's own G040Mechanic, G040Presentation, and project configuration. The default GameMode creating BayWorld, session event broadcast and subscription, native keyboard/mouse input, Canvas page drawing, procedural PCM output, and camera/vehicle updates in Tick were checked. The generic A3Game harness or verification drivers were not treated as actual player interaction.",
+      "Source location excluded caches such as Intermediate and Saved as implementation evidence; no implementation judgment was based on historical logs, screenshots, scores, or verification results. The task manifest has no game-specific .uasset/.umap requiring parsing; startup uses the engine Entry map and the game scene is constructed by native code.",
+      "IMPLEMENTED_STATIC only proves a static call chain exists and does not prove actual key response, readability, audio quality, latency, sync precision, feel, or completion. All verification_steps are real-play acceptance steps still to be executed and none were executed this round.",
+      "Thresholds such as low grip, low fuel, and reaching zero may be limited by the reachability of the formal 3-lap resource mechanic. They must be verified later through normal input; if unreachable, record a mechanic dependency block and do not fake triggers by writing state, internal RPC, or verification fixtures.",
+      "The white-box was not failed for lacking final animation, audio recordings, particles, or video files. The listed presentation gaps all refer to source code missing the requirement's explicit information semantics, recognizable placeholder presentation, or lifecycle; related duplicate citations locate the same problem and do not add rubric sub-items.",
+      "searches records only the rg queries actually executed and their root-relative scope; an empty array means that item was evidenced mainly through line-by-line context review of already-located source and does not claim extra searches were performed."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G040_endurance_race.vfx.0023.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0023",
+    "parent_gamefeel_id": "G040_endurance_race.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 14,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 13
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Generate sparks at the actually contacting vehicle on collision, reusing the existing sound and camera feedback",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 61,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 151,
+          "line_start": 148,
+          "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+          "quote": "if(E==TEXT(\"collision_crash\"))ShakeTime=.3f;"
+        },
+        {
+          "line_end": 215,
+          "line_start": 215,
+          "path": "test_data/eval_data/refinement/games/G040_endurance_race/project/Plugins/G040Presentation/Source/G040Presentation/Private/BayWorld.cpp",
+          "quote": "if(S.Shake&&ShakeTime>0)Cam+=FVector(0,FMath::Sin(RealTime*75)*6,FMath::Cos(RealTime*64)*4);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G05",
+        "F05",
+        "F09"
+      ],
+      "priority": "P1",
+      "reason": "The collision-event-driven placeholder prompt sound and 0.3-second camera feedback are implemented and settable to off; collision sparks are still missing. The complete scene, Tick, HUD, and callbacks have no spark drawing at the collision position. Event object ownership and sound coverage are covered separately in G.s0045.",
+      "repair_goal": "Add replaceable spark white-box feedback positioned at the actually contacting vehicle for collisions.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0023",
+      "verification_steps": [
+        "Adjust speed with W/S and change lanes with A/D to collide with the AI, observe the sparks at the contact position, the prompt sound, and the roughly 0.3-second camera feedback; re-check after turning off shake in settings."
+      ],
+      "requirement": "Placeholder sound acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Representation | Sound Effect | End Condition\nRequirement Row | Collision | Sparks + 0.3s medium vibration | collision_crash | Ends after 0.3 seconds |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Generate sparks at the actually contacting vehicle on collision, reusing the existing sound and camera feedback",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real collision event and vehicle position; end: the brief collision feedback ends and is recycled.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G040_endurance_race.vfx.0023.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real collision event and vehicle position",
+    "stop_condition": "The brief collision feedback ends and is recycled",
+    "particle_system_required": false
+  }
+]

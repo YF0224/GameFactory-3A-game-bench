@@ -1,0 +1,275 @@
+# "Drift Test in Rainy Night Cargo Yard" | Drift Scoring Mechanism Input Specification
+
+```yaml
+case_id: G037
+base_case_id: G037
+title: Drift Test in Rainy Night Cargo Yard
+category: Racing / Vehicle
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1037
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Drift Test in the Rainy Night Freight Yard"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Incorporated yyy feedback—added rainy night industrial yard world setting, frozen drift feel (counter-steering/handbrake/grip recovery/controllability after collision), puddles and streetlights, tire smoke and wet trace VFX, industrial ambient sound, settlement presentation and positive range list); Runtime Engine: **Three.js (WebGL)**—Reason for selection: Moderate implementation cost for single-scene vehicle drift physics, wet surface materials, particles (rain/water mist/tire smoke) and tire marks using Three.js + proprietary drift physics; browser-based instant play delivery; Target Build: Desktop browser static Web page (latest stable Chrome/Edge); Reference resolution 1920×1080 (1280×720 minimum usable); Camera: Third-person chase camera; Input: Keyboard and mouse; Build Launch: Three.js project built as a static Web page (bundled with Vite/ESBuild or single-file HTML), run via local static server or by directly opening index.html.
+- Originality Boundary: All names, venues, vehicles, copy, and art in this work must be original; do not use any names, vehicles, tracks, or brand logos from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Venue instances > Generator free supplements; unspecified values may serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D single-car timed drift scoring (rainy night enclosed industrial yard).
+- S02 Core loop in one sentence: Initiate drift via side-slip into corner → Accumulate score → Maintain combo → Handle interruptions from puddles/collisions → Settlement rating.
+- S03 Flow: Start Screen → C01 Opening → 3-second Countdown → 90-second Timed Drift → Settlement (Total Score/Rating) → Restart.
+- S04 Minimum complete flow: Start screen, playable driving, scoring HUD, settlement screen, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: One-click restart from settlement screen (instant session restart); R for instant session restart; Esc to pause.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Complete Loop: Main Menu → Countdown → Timed Drift (initiate drift → combo → interruption/puddle response) → Settlement → Restart/Return to Menu; Esc can pause at any drift stage. The six elements for each stage are as follows (referencing corresponding rules in spec §3–§7):
+
+- S06 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete (C01 can play before first entry)
+  - state_change: Display main menu (Start/Exit)
+  - feedback: Main Menu Interface (F10)
+  - next_actions: Click "Start" → S07
+  - outcome: No state side effects
+- S07 Countdown
+  - input: System enters after player clicks "Start"
+  - precondition: Main Menu completed, C01 finished or skipped
+  - state_change: 3-2-1 countdown (3 seconds); vehicle locked during countdown (G04/I02)
+  - feedback: Countdown numbers + rainy night environment (F04/F06)
+  - next_actions: Countdown reaches zero → S08
+  - outcome: 90-second scoring timer starts immediately when countdown ends
+- S08 Timed Drift (Main Gameplay Stage)
+  - input: Player driving (per §4 I01 key bindings: throttle/steering/handbrake)
+  - precondition: Countdown ends
+  - state_change: Score sampled per G02 when slip angle ≥15°; combo timer accumulates multiplier; collisions/drift breaks settled per M02–M04; entering puddles temporarily reduces grip
+  - feedback: Tire smoke/wet traces/splashes/combo banner (F05), see HUD in I06
+  - next_actions: 90 seconds exhausted → S09 or S10; Esc → S11
+  - outcome: Total score and maximum multiplier accumulation (V01/V02 criteria)
+- S09 Success Settlement
+  - input: System settlement (90 seconds exhausted and total score ≥5000)
+  - precondition: V01 holds true
+  - state_change: Display total score, maximum multiplier, collision count, success rating
+  - feedback: C03 settlement video (victory imagery) + settlement panel
+  - next_actions: Enter to restart → S06; Return to menu → S06
+  - outcome: Settled as victory per V01 criteria
+- S10 Failure Settlement
+  - input: System settlement (90 seconds exhausted and total score <5000)
+  - precondition: V02 holds
+  - state_change: Display total score and gap
+  - feedback: C03 settlement video (failure imagery) + settlement panel
+  - next_actions: Enter to restart → S06; Return to menu → S06
+  - outcome: Defeat settlement according to V02
+- S11 Pause
+  - input: Player presses Esc
+  - precondition: In all timing stages outside S07–S10
+  - state_change: Freeze vehicle, timer, and sampling (G04)
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc/Continue → return to original stage; Restart → S06
+  - outcome: After resumption, 90-second timer continues cumulatively from freeze point, no drifting
+
+## 3. Numerical Standards and Global Rules [G01–G04]
+
+- G01 Unified Scale: Time in seconds (millisecond precision); slip angle in degrees; vehicle speed in meters/second; score as integer.
+- G02 Scoring Formula (frozen values in this package): Sample every 0.1 seconds, score only when slip angle ≥15°; Single sample score = round(slip angle × vehicle speed / 40). Combo multiplier = 1.0 + 0.5 × floor(continuous drift seconds / 2), capped at **4.0**; multiplier applies to subsequent sample scores. Independent oracle examples: θ=30°, v=20 m/s → each sample round(30×20/40)=**15 points** (150 points/sec); after 6 seconds of continuous drift, multiplier = 1.0 + 0.5×3 = **2.5** (375 points/sec).
+- G03 Judgement (frozen values in this package): Time limit **90 seconds**; Target score **5000** (success if reached); Collision (hitting wall/cargo box) → current segment multiplier resets to 1.0, continuous drift timer clears, no point deduction for this collision; Wet surface grip coefficient **0.7** (easier to initiate drift).
+- G04 Pause and Randomness: Esc pauses and freezes vehicle, timer, and sampling; window loss of focus auto-pauses; fixed_seed=1037 freezes cargo box layout, positions of 8 streetlights, and positions of 3 puddles; this title has no probability checks.
+- G05 Feel Freezing (frozen values in this package): When handbrake (Space) is pressed, rear wheel grip −50% (drift initiation assist), instantly restores to 0.7 upon release; Wet surface grip in puddles 0.7→**0.55** (restores upon exit); Counter-steering correction—when slip angle >45°, releasing throttle + steering opposite allows vehicle to regain controllability within 1.0 second (grip recovery event); Throttle/steering response instantly recovers within 0.5 seconds after collision (collision does not clear controls); Input to visible steering feedback ≤100 milliseconds (I07).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: W/S = Throttle/Brake; A/D = Steering; Space = Handbrake drift initiation; R = Instant session restart; Esc = Pause; Enter on settlement screen = Restart.
+- I02 Input Semantic Boundary: Driving inputs are invalid during pause/settlement; rejected inputs produce no state change; R instant session restart clears all scoring states.
+- I03 Mouse used only for menus, not a frozen requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; gameplay keys do not interfere when panels are open; multi-inputs in the same frame are settled in the order declared by each mechanism in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window focus loss triggers auto-pause (G04).
+- I06 UI states that must be displayed: Total Score, Current Multiplier, Combo Drift Timer (seconds of continuous drift in current segment), Remaining Time, Collision Count, Current Side-slip Angle (reference threshold for drift initiation 15°).
+- I07 Input latency target: Key press to visible steering/vehicle feedback ≤100 milliseconds (desktop P95, ≥30 samples per input type).
+
+## 5. Arena and Content List [L01–L04]
+
+- L01 Generated objects: 1 original drift car, several cargo box/tire barrier groups (seed-placed), wall segments (site boundaries), 8 streetlights, 3 puddles (semi-transparent water planes), 1 scoring HUD and score sign decoration.
+- L02 Venue (frozen layout): Single rainy night industrial freight yard drift area **150×100 meters** open field; Cargo box obstacle arrangement, positions of 8 streetlights, and 3 puddles (each radius 4 meters) frozen by seed=1037; Surrounding walls are collision boundaries, cannot pass through; Wet concrete surface reflects across the map.
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements (menu/HUD/settlement panel) and interactables (wall/cargo box colliders, puddle trigger volumes, scoring samplers) referenced in spec §3–§7 exist by category and are accessible at runtime; Obstacle colliders are built from engine physics bodies, decorative models must not replace colliders; Quantities and attributes follow corresponding G·M entries.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Numerical values and quantities explicitly stated in this spec are frozen requirements; presentation-layer aspects without specified values (decorative styling, color schemes, particle parameters, timbre) are generation freedom and must not be evaluated as missing; implementation default values must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item by item per the F06 list; missing items count as FAIL).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Slip Angle Scoring (Core Mechanism)
+  - input: Driving operations (steering + throttle/handbrake, player)
+  - precondition: In S08 scoring stage (not paused/settling)
+  - state_change: Slip angle and vehicle speed → score per G02 formula every 0.1 seconds (only if slip angle ≥15°)
+  - output: Accumulate total score per G02
+  - observable: Slip sampling and score log (including θ, v, single score fields)
+  - invalid_case: Samples with θ<15° do not score and do not interrupt combo (see M02 for combo interruption rules); Sampling freezes during pause
+  - recovery: Re-initiating drift after break restarts accumulation (combo starts from 0)
+- M02 Combo Multiplier
+  - input: Continuous uninterrupted drift (system timer)
+  - precondition: Currently in drift state (θ≥15°)
+  - state_change: Multiplier +0.5 for every full 2 seconds of continuous drift, capped at 4.0; Drift interruption (angle drops below 15° or throttle released) → multiplier resets to 1.0, continuous drift timer clears
+  - output: Multiplier applies to subsequent sample scores (G02)
+  - observable: Multiplier state events and continuous drift timer
+  - invalid_case: Continuous drift timer does not accumulate during non-drift periods
+  - recovery: After interruption, re-initiating drift causes multiplier to climb again from 1.0
+- M03 Collision Interruption and Wet Surface Friction
+  - input: Collision detection (system); Wet surface contact (entire venue base)
+  - precondition: Vehicle is in a driving state
+  - state_change: Collision → current segment multiplier resets to 1.0, continuous drift clears, no point deduction, controls instantly recover within 0.5 seconds; Wet surface grip coefficient 0.7 continuously affects steering/braking
+  - output: Settle interruption per G03
+  - observable: Collision events (including position and object) and friction parameter deltas
+  - invalid_case: Grazing counts as collision (contact with speed >2 m/s); Static contact does not trigger interruption
+  - recovery: Controllable immediately after collision (G05), scoring resumes upon re-initiating drift
+- M04 Puddles and Handbrake
+  - input: Entering/exiting puddles (system triggers); Pressing/releasing handbrake (player)
+  - precondition: Vehicle is in a driving state
+  - state_change: Grip in puddles 0.7→0.55 (restores upon exit), water splashes; Rear wheel grip −50% when handbrake pressed (drift initiation assist), restores upon release
+  - output: Change vehicle physics parameters per G05
+  - observable: Puddle enter/exit events, splash events, handbrake state and grip parameter deltas
+  - invalid_case: Puddle trigger volume radius 4 meters (seed frozen), boundary sampling verifiable; Handbrake provides only braking without active drift initiation at high speeds on straight lines
+  - recovery: Exiting puddle or releasing handbrake instantly restores original grip
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success condition: Cumulative score ≥5000 within 90 seconds → Settlement judges win (displays total score, max multiplier, collision count, rating).
+- V02 Failure condition: 90 seconds elapsed and score <5000 → Settlement judges loss (displays gap); no vehicle destruction state.
+- V03 Recovery semantics: R instantly restarts the segment (clears score, timer, multiplier, collision count); one-click restart from settlement screen.
+- V04 persistent_state: None (fully cleared upon restart).
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—success can be achieved through normal drifting, or trigger V02 failure path to enter settlement; Restart from settlement screen is the final recovery outlet.
+- V05 persistent_state Lifecycle: Current action-level state settles instantly; Current match-level state (score/multiplier/timer) persists within match, clears on restart; No cross-match state (S-tier: full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Rainy season in the port city "Gray Tide City"—independent tuning shop "Night Gull Workshop" rents idle container freight yards every stormy night for closed drift tuning tests; the slippery ground on rainy nights is their natural tuning bench.
+- W02 Scene Location: Gray Tide City Freight Yard No. 7—150×100 meter enclosed field, containers and tire barriers arranged to outline drift zones, 8 elevated streetlights cut out light pools, 3 puddles reflect the lights; corrugated iron walls are hard boundaries.
+- W03 Player Identity and Current Mission Motivation: The player is a tuning driver for Night Gull Workshop, driving a rear-wheel-drive drift coupe to achieve a tuning report of over 5000 points in a 90-second closed test.
+- W04 Failure Cost and Ending Expression: Failure = "Tuning Failed"—workshop awning lights go out (C03 failure imagery); Success = workshop lights fully on, new record written on whiteboard (C03 victory imagery).
+- W05 Narrative Source: Drift car = rear-wheel-drive coupe made by Night Gull Workshop; Cargo boxes/tire barriers = leftover freight materials in the yard; Streetlights = port elevated sodium lamps; Puddles = low-lying areas with poor drainage. All original, no commercial work naming used.
+- W06 Visual Style and Color/Material: Rainy night industrial style; Main colors = Iron Blue #2E3A43, Sodium Lamp Orange-Yellow #F0B24A, Water Film Reflection Cyan #4B7C8C, Warning Orange #E4762C; Materials are wet concrete, rusted containers, puddle mirrors, and tire rubber.
+- W07 Environmental Atmosphere and Sound Language: Continuous rain and distant port machinery hum as base; Sound effect language = engine, tire friction, splashes, collisions, combo hints (F06 frozen list); Mixing priority: Countdown/Settlement > Combo hints > Collisions > Tires > Engine > Rain environment.
+- W08 Story Expression Method: C01 opening explains rainy night test mission → combo banners and tire trace water mist carry tuning progression during gameplay → C03 settlement dual imagery conclusion; Narrative serves only as packaging, does not alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person chase camera, follow distance 5.5 meters, height 2 meters, FOV 58°; Camera slightly lags behind car heading during drift (0.2 second delay) to emphasize slip angle; C key resets camera; Camera does not go outside walls; At 1920×1080 HUD does not obscure obstacles ahead of car, remains readable at 1280×720 (I06).
+- F02 Key Operation Camera Changes: Medium amplitude shake for 0.3 seconds on collision; Camera pushes in slightly by 0.3 meters (0.2 seconds) when multiplier increases by +0.5; Small raindrops stick to lens for 0.1 seconds when puddle splash hits camera; Settings allow disabling (F09).
+- F03 Input and Latency: See I07 (≤100ms P95); Frame stutter does not change sampling standards.
+- F04 Persistent Environmental Effects: Continuous moderate rain and ground raindrop ripples, wet concrete reflection across map, streetlight conical light pools and visible rain streaks, distant port machinery silhouettes; All purely presentational layer.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Countdown | 3-2-1 numbers enlarge | countdown_beep×3＋start_release | Start moment |
+| Drift Initiation (θ first ≥15°) | Rear tire smoke gradually rises + combo timer bar appears | tire_skid_loop starts | Drift break or settlement |
+| Combo Multiplier +0.5 | Multiplier number jumps + combo banner brightens one level | combo_up | Banner freezes |
+| Drift Break (θ drops/throttle released) | Tire smoke dissipates + combo bar retracts, multiplier number falls back to 1.0 | drift_break | New drift initiation |
+| Collision | Body sparks + 0.3 second medium amplitude shake + multiplier resets to 1.0 | collision_crash | Ends after 0.3 seconds |
+| Enter Puddle | Fan-shaped water splash + water trail lasts 2 seconds | puddle_splash | Exit puddle |
+| Handbrake Drift Initiation | Rear wheel lockup white smoke + slight nose dip | handbrake_click | Release handbrake |
+| Last 10 Seconds | Timer numbers flash orange-red | countdown_beep (urgent mode) | 90 seconds exhausted |
+| Settlement | C03 plays (dual imagery) + settlement panel | victory_sting / defeat_sting | Enter settlement panel |
+
+- F06 Key Sound Effect List (9 one_shot + 3 ambient loops, all frozen requirements): countdown_beep, start_release, combo_up, drift_break, collision_crash, puddle_splash, handbrake_click, victory_sting, defeat_sting; Ambient loops: rain_night_loop (rainy night background noise), drift_engine (engine pitch varies with speed), tire_skid_loop (slip friction varies with θ intensity). No voiceover requirements.
+- F07 VFX Information and Occlusion Constraints: Combo banners, multiplier numbers, and slip angle references are informational VFX, must be clearly distinguishable; Tire smoke/splashes must not obscure HUD and obstacles ahead; Rain streak density must not obscure streetlight pool boundaries; Non-settlement full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Drift initiation sound and tire smoke same frame; Multiplier sound and number jump same frame; Collision sound and sparks same frame; Splash sound and splash rise same frame.
+- F09 Screen Shake: Collision 0.3 seconds medium amplitude (amplitude 6 px equivalent); Puddle 0.1 seconds slight; Cancel unfinished shakes during pause/settlement; Settings allow disabling (camera shake on/off, damage number synonym switch reserved for score floating text).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Drift HUD (Total Score/Multiplier/Continuous Drift Timer/Time Remaining/Collision Count/Slip Angle, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Settlement Panel (Total Score, Success Gap, Max Multiplier, Collision Count, Rating; Enter to Restart); Key state icons combined with text; Window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Rainy Night Freight Yard (Opening, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, after clicking "Start" from title for the first time, before countdown
+  - Content and Character Scene: Overhead view of Yard No. 7 in heavy rain, streetlights lighting up one by one, drift car drives out of workshop awning between containers, camera circles the yard once and stops at start point
+  - Asset Correspondence: Drift car, cargo box obstacles, streetlights share source with in-game models
+  - Skippable: Esc/Enter skips → directly enters countdown; Natural completion → enters countdown
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Drift Combo (Event, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Inserted once when combo multiplier first reaches 2.0 in current match (picture-in-picture, does not interrupt operation), max once per match
+  - Content and Character Scene: Low-angle ground-following shot of tire water trace arcs on wet surface, tire smoke passes lens, streetlight pools split by car shadow
+  - Asset Correspondence: Drift car and wet surface material share source
+  - Skippable: Esc/Enter to skip → immediately return to driving view; natural completion → auto return
+  - State Consistency: Does not interrupt driving control; game timing progresses normally during playback (no pause, no bonus)
+- C03 Score Settlement (Ending, 6 seconds, 1280×720@24fps, dual imagery shared entry)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory imagery = workshop awning lights fully on, new record written on whiteboard, driver makes gesture; Failure imagery = awning lights off, whiteboard score washed away by rain, car shadow stops at edge of light pool
+  - Asset Correspondence: Drift car and workshop scene elements share source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Player can initiate drift scoring (M01), maintain combo to climb multiplier (M02), quickly recover control after puddles and collisions (M03/M04), aim for 5000 points in 90 seconds to succeed (V01).
+- N02 Flow and Interface Abilities: Main menu, countdown, timed drift, success/failure settlement, pause (including auto-pause on focus loss), one-click restart all have real entry points.
+- N03 Presentation Abilities: C01–C03 videos, F04 persistent environment, all rows of F05 event feedback table, F06 12 sound effects, F09 shake and settings switches.
+- N04 Input Scope: Keyboard is complete input method; Mouse is menu auxiliary; Gamepad/touch are presentational layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 Frozen Sound Effect List (9 one_shot + 3 ambient loops); no voiceover required.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportions of corresponding assets, not the site layout (obstacles/streetlights/puddles are based on the frozen values and seed in this spec L02); R conditions provide reference images in images/, N conditions have only text descriptions, and evaluation must not add penalty items for missing references in N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_drift_car_sketch.png | Night Gull Drift Car | 3D_object image_to_3d |
+| images/ref_tire_barrier_sketch.png | Cargo Container/Tire Barrier Group | 3D_object image_to_3d |
+| images/ref_scene_yard_night_sketch.png | Rainy Night Yard No. 7 | 3D_scene image_to_scene |
+
+Reference images are procedural concept sketches (1024×1024, no text; generation parameters and negative prompts see asset_tasks/racing_simulation/ref_images_manifest.jsonl), which can be diffused and repainted according to the manifest and overwritten in place.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (cornering sideslip → scoring → combo → interruption or settlement); scoring/multiplier/collision/puddles are all within the driving system, with no cross-system causal chain; sampling and timing are concurrent (B1); new puddles/handbrake/feel freezing are in-game rules and performance, not upgraded"
+  downgrade_boundary: "Still S after removing combo multiplier (simpler)"
+  upgrade_boundary: "If tire/vehicle state persists across segments and changes subsequent handling, upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: night_drift_car, freight_cargo_container, tire_stack_barrier, concrete_curb_barrier, metal_safety_rail, yard_street_lamp, yard_wall_section, puddle_pool, drift_scoreboard. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 1 item; covered action: handbrake_drift.
+- video/audio/mechanic/UI: 3/12/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

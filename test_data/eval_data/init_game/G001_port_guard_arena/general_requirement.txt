@@ -1,0 +1,296 @@
+# "Mechanical Guard Training Ground at the Abandoned Port" | Melee Attack and Defense Mechanism Input Specification
+
+```yaml
+case_id: G001
+base_case_id: G001
+title: Mechanical Guard Training Ground at the Abandoned Port
+category: Action / Competitive Combat
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1001
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Mechanical Guard Training Ground at the Abandoned Port"; Version: mechanics-v3 (2026-10-11 Integrity Revision: Added world setting, camera input, performance feedback, video and positive range list; Added stage upgrade process video C03); Runtime Engine: **Godot 4.x (Windows Desktop Build)**—Reason for selection: Controllable implementation cost for lightweight physics, hit impact performance, and guard state machine AI in a single Godot scene for a solo melee arena; WebGL export facilitates instant-play evaluation; Target platform: Desktop browser (Windows Desktop Build); Camera: Third-person follow (over-the-shoulder view, adjustable FOV 60–90); Input: Keyboard and Mouse; Build Launch: Open project in Godot 4.x and build Windows desktop package, run on Windows desktop or start headless locally. The mechanic/ui/pipeline task engine fields in this spec, rubric, and asset task JSONL remain consistent.
+- Originality Boundary: Public domain mechanics of close-quarters combat are reusable; all names, characters, scenes, copy, and art in this work are original, without using any characters, logos, designs, or lines from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Level instances > Generator free supplements; Unspecified values may serve as clearly marked configuration defaults and must not be disguised as established requirements of this document.
+- This document is used for game generation models, with the goal of outputting an actionable third-person melee training ground game; The existence of the document does not equal gameplay completion; static pages, class names, or demo videos cannot alone prove playability. This test case has no random gameplay content; fixed_seed=1001 only constrains the presentation layer random stream.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: 3D third-person melee combat, single player single arena. Capabilities included in this test case: three-hit light attack and cancel, invincibility frames on dodge, stamina economy, mechanical guard AI (windup warning/stun/knockdown), two-stage training flow, timed settlement, opening/stage upgrade/settlement videos, hit feedback presentation layer.
+- S02 Core loop in one sentence: Observe guard windup → move in close → three-hit combo → cancel recovery with dodge → loop output until guard is knocked down.
+- S03 Flow: Title Screen → Enter Training Ground (play C01 before first entry) → Training Stage One (single guard) → Stage Upgrade (all guards activated) → Victory/Failure Settlement (play C02 before victory panel) → Restart or Return to Title.
+- S04 Minimum complete flow: Title, Training Ground, Victory Settlement, Failure Settlement, and Restart all exist with real entry points.
+- S05 Failure Recovery Entry: The failure/timeout settlement interface provides "Restart Match" (full reset, including guard resurrection and timer reset); Esc pause at any time allows continue/restart/return to title.
+
+## 2. Complete Core Loop and Stages [S06–S12]
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Build is launchable and resources are loaded
+  - state_change: Enter "Title" state; Trigger opening video according to §10 C01 on first start
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: Enter "Training Stage One"
+  - outcome: No cross-match state written
+- S07 Training Stage One (Single Guard Warm-up)
+  - input: WASD movement, LMB light attack, Space dodge, Esc pause (trigger: player)
+  - precondition: Stage one starts, Guard #1 activated, Guards #2/#3 in idle dummy state
+  - state_change: Settle each input according to §6 M01–M05; Stamina, combo segments, and guard HP update in real time
+  - feedback: Hit feedback according to §9 F05 (hit stop/vibration/flash white/sparks/knockback); Charge warning according to F05 warning line
+  - next_actions: Guard #1 HP0 → training_phase_up event → "Training Stage Two"
+  - outcome: Guard remains in fallen model after falling, does not resurrect
+- S08 Training Stage Two (Three Guards in Arena)
+  - input: Same as S07 (trigger: player); Guard AI driven by system
+  - precondition: training_phase_up triggered, Guards #2/#3 activated and resume patrol
+  - state_change: Three guards settled independently; Stage continues until all guards' HP reaches zero
+  - feedback: Play stage upgrade video according to §10 C03 at the moment of training_phase_up (once per match), then arena warning lights turn green; Rest same as S07
+  - next_actions: All guards HP0 → "Victory Settlement"; Player HP0 or 180s timeout → "Failure Settlement"
+  - outcome: Judged according to §7 V01/V02, same-frame conflicts according to §3 G07
+- S09 Victory Settlement
+  - input: Enter=Restart / Esc=Return to Title (trigger: player)
+  - precondition: V01 holds (all three guards down)
+  - state_change: Enter "Victory Settlement"; Play settlement video according to §10 C02 before panel appears (once per match)
+  - feedback: Settlement panel displays time used, remaining HP, highest combo segment
+  - next_actions: Restart (full reset) or return to title
+  - outcome: No cross-match state written
+- S10 Failure Settlement
+  - input: Enter=Restart / Esc=Return to Title (trigger: player)
+  - precondition: V02 holds (HP0 or timeout, panel notes reason)
+  - state_change: Enter "Failure Settlement", gameplay frozen
+  - feedback: Failure panel notes "Knocked down by stamina depletion" or "Training timeout"
+  - next_actions: Restart this match
+  - outcome: This match's state cleared, no cross-match side effects
+- S11 Pause
+  - input: Esc (trigger: player)
+  - precondition: In training ground state
+  - state_change: Pause overlay opens, guard AI, stamina recovery, and countdown all frozen
+  - feedback: Pause panel (Continue/Restart/Return to Title/Settings)
+  - next_actions: Esc or "Continue" → Return to training ground
+  - outcome: State after resumption is field-by-field identical to before pause (§3 G05); Window loss of focus automatically pauses
+- S12 Settings
+  - input: Mouse click (trigger: player)
+  - precondition: Title or pause interface
+  - state_change: Open settings panel
+  - feedback: Provides "Camera Shake On/Off" and "Hit Stop On/Off" (turning off does not affect any judgment values)
+  - next_actions: Return to previous interface
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: Arena is XZ plane metric, origin=arena center; State variables=Player HP/Stamina/Combo Segment, Each Guard HP/AI Phase, Training Stage, Countdown. HUD state see I06.
+- G02 Character Values: Player HP100, ATK100, DEF20, Move Speed 4.0 m/s, Stamina Max 100; Guards ×3 (same specs): HP120, ATK80, DEF10, Move Speed 3.2 m/s, Attack Coefficient 0.8.
+- G03 Damage Formula: Damage = max(1, round(ATK × Coefficient × 100/(100+DEF))). Oracle: Light attack segment 1 (0.7) vs Guard = 64; Segment 3 (1.2) vs Guard = 109; Guard attack (0.8) vs Player = 53.
+- G04 Combo and Cancel: Light attack three-segment coefficients 0.7/0.85/1.2, cast intervals 0.38/0.42/0.62s, hit radii 2.5/2.5/3.0m, hit facing cosine ≥0.3; If time since last segment >0.9s, revert to segment 1; Can cancel with Space dodge starting 0.15s into recovery. Combo decay: nth hit on the same guard within a 2s window deals damage ×0.85^(n−1), lower limit ×0.5; Oracle: Three-segment double hit = round(109×0.85)=93, triple hit = 79.
+- G05 Pause and Simulation Time: Esc pause freezes all gameplay simulation and 180s countdown; Does not advance during settlement/menu/video playback; Window loss of focus automatically pauses; No state drift after resumption.
+- G06 State Transition Oracle (Independently Verifiable): Initial Player HP100/Guard HP120; Input [LMB] hits segment 1 → Event flow `hit(player→guard, dmg=64)`, Guard 120→56; If guard is in windup, simultaneously produces `interrupt(windup)`. Any deviation is FAIL.
+- G07 Priority and Same-Frame Adjudication: When "Guard Hit Frame Hit" and "Player Dodge Invincibility Frame" coexist in the same frame, settle hit frame first, dodge invincibility makes damage=0 (G08); Player HP and 3rd Guard HP reach zero in the same frame → Failure takes priority (failure before success); If countdown reaches zero at the instant the last hit is already in the hit frame → That hit is still settled before judging timeout.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Key Bindings: WASD=Move; LMB=Light Attack (press repeatedly to advance three segments); Space=Dodge; Esc=Pause/Close Panel; Enter=Confirm/Restart.
+- I02 Input Semantic Boundary: Attacks outside hit radius/with insufficient facing cosine=Whiff (has swing animation and whoosh sound, no hit feedback, does not advance combo); Dodge rejected with no displacement when stamina is insufficient; Gameplay keys are all rejected with no side effects when panels are open.
+- I03 Keyboard+Mouse is the complete input method; Menus can be operated with keyboard only or mouse only.
+- I04 Input Priority: Pause/Settlement state blocks gameplay input; Same-frame multi-input order=Pause > Dodge > Attack.
+- I05 Focus and Loss of Focus: Click canvas to capture input focus; Window loss of focus automatically pauses (independent of G06).
+- I06 UI Mandatory States: Player HP, Stamina Bar, Current Combo Stage (1/2/3), Each Guard's HP, Training Phase (One/Two), Countdown (180s countdown).
+- I07 Input Latency Target: Key press to visual feedback ≤ 100 milliseconds (frame stutter belongs to the presentation layer and does not alter the I07 timing definition).
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated Objects: Trainer (player, humanoid) x1, Mechanical Guard (humanoid) x3, Walled Arena x1, Container Cover x4, Gantry Crane Silhouette x1, Training Dummy x2, Warning Light Pole x4. Models can be procedurally generated or based on reference images.
+- L02 Arena frozen layout (code block):
+
+```text
+40m × 40m walled arena, origin=center
+Guard initial positions (ID/Coordinates/Facing):
+  G1 (−6, 0, −6) Facing player spawn point
+  G2 ( 7, 0, −5) Idle dummy state (not activated in Stage One)
+  G3 (−7, 0,  6) Idle dummy state (not activated in Stage One)
+Player spawn (0, 0, 8)
+Container Covers 4: (−14,0,0) (14,0,0) (0,0,−14) (0,0,14)
+Initial distance between any two guards ≥10m
+```
+
+- L03 Targets/Interactables/Scene/UI Objects: Interface elements referenced in §3–§9 (Title/Training HUD/Victory/Failure/Pause/Settings panels, Video playback layer) and interactables exist by category and are accessible at runtime; Quantity and attributes based on corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values explicitly stated in this spec are frozen requirements; Decorative styles, color details, and particle parameters other than §9 F04 are generation freedom and must not be evaluated as missing; Implementation default values must be clearly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Light Attack Three-Stage Combo and Cancel (Core Mechanic)
+  - input: LMB (Triggered by: Player)
+  - precondition: In training arena state and not in menu phase; advance combo stage only if time since previous stage ≤0.9s
+  - state_change: When hit detection succeeds (radius 2.5/2.5/3.0m, facing cosine ≥0.3), calculate damage per G03 and apply combo decay per G04; recovery starts at 0.15s and can be canceled by Space
+  - observable: `swing(seg)` / `hit(seg, dmg)` / `whiff(seg)` events and Guard HP snapshots
+  - invalid_case: Outside radius or insufficient facing → `whiff`, no damage, no combo advancement
+  - recovery: Interrupt >0.9s automatically resets to first stage; whiff does not interrupt already advanced combo stages
+- M02 Dodge and Invincibility Frames
+  - input: Space (Triggered by: Player)
+  - precondition: Stamina ≥15
+  - state_change: Displace 4m (completed within 0.3s), Stamina −15, invincible for first 300ms (damage taken during this period = 0)
+  - observable: `dodge` event and displacement trajectory
+  - invalid_case: Insufficient stamina → rejected, no displacement, no deduction
+  - recovery: Stamina regenerates at 12/s (starting 0.5s after attack/dodge, cap 100)
+- M03 Mechanical Guard AI
+  - input: System-driven every frame (Triggered by: System)
+  - precondition: Guard is alive and activated
+  - state_change: Enter attack sequence when distance to player ≤2m: windup 0.6s (charging light cone + charging sound, see F05) → hit frame → recovery 0.4s; hit stun 0.3s (interrupts windup/recovery, does not interrupt hit frame); HP 0 → knocked down and removed from AI list
+  - observable: `windup(g)` / `strike(g, dmg=53)` / `stagger(g)` / `down(g)` events
+  - invalid_case: Player leaves 2m range during hit frame → this attack misses
+  - recovery: Knocked-down guards do not revive; idle guards activate after `training_phase_up`
+- M04 Training Phase Transition
+  - input: Guard #1 HP 0 (Triggered by: System)
+  - precondition: Currently in Phase 1
+  - state_change: Trigger `training_phase_up`; Guards #2/#3 activate and enter patrol mode; play phase upgrade video per §10 C03 at trigger moment (once per match, countdown frozen during playback)
+  - observable: Event stream and arena warning lights turning green (F05); C03 playback start/end events
+  - invalid_case: Repeated triggers rejected (once per match only)
+  - recovery: Reset to Phase 1 on restart
+- M05 Stamina Economy
+  - input: Dodge/Attack consumption (Triggered by: Player action)
+  - precondition: In training ground state
+  - state_change: Dodge −15; Attack consumes no stamina (frozen scope for this test case); regenerate 12/s after 0.5s of idleness
+  - observable: Stamina bar HUD and `stamina_change` event
+  - invalid_case: Dodge rejected when stamina <15
+  - recovery: Natural regeneration to cap 100
+- M06 Win/Loss and Restart
+  - input: All three guards down / Player HP 0 / 180s timeout (Triggered by: System judgment)
+  - precondition: In training ground state
+  - state_change: V01/V02 judgment enters corresponding settlement; same-frame conflicts resolved per G07
+  - observable: `win` / `lose(reason)` events
+  - invalid_case: Subsequent judgments after settlement rejected (once per match)
+  - recovery: Restart = full reset (Player/Guards/Phase/Timer/Combo)
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All three guards reach 0 HP → Victory Settlement, displaying time elapsed, remaining HP, and highest combo stage.
+- V02 Failure conditions: Player HP 0 (note the semantics of "knocked down due to stamina depletion") or 180s timeout (note timeout) → Failure settlement; if occurring in the same frame as victory, defeat takes precedence per G07.
+- V03 Recovery semantics: One-click restart from the settlement screen = full reset (guards respawn at initial positions, stage resets to one, timer resets to 180s, combo counter clears); Esc pause can be resumed; all recovery does not require loading a save file.
+- V04 persistent_state: None (full clear on restart, no cross-match unlocks or collectibles).
+- V05 persistent_state lifecycle: Action-level states settle instantly; in-match states (HP/Stamina/Phase/Timer) persist within match, cleared on restart; no cross-match persistent states.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—guards will not get stuck in unattackable states; players can normally dodge out of encirclement; unreachable judgments settle per V02 semantics rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The seventh year after the Storm Era, Rust Port—an abandoned deep-water dock. The distant Erosion Fleet once angered the mechanical guards sleeping here; now, the guards regard anyone who approaches as an invading enemy.
+- W02 Scene Location: Rust Port Container Training Ground, surrounded by gantry crane silhouettes and walls, with perennial sea fog.
+- W03 Player Identity and Current Mission Motivation: The player is the heir to the territory defender of the port's former owner, returning to Rust Port to reclaim the territory; they must first pass the trial of the mechanical guard training ground to prove themselves worthy of this land.
+- W04 Cost of Failure and Ending Expression: Failure = failure to uphold the territorial legacy, training interrupted; see §10 C02 for ending expression—after all guards are down, warning lights turn green, and the defender stands in the center of the arena, clenching their fist to swear an oath.
+- W05 Narrative Source: Mechanical Guards = the awakened form of the port's old automated defense system; Training Ground = the test left by the former owner for their heir; Containers and Dummies = leftover port supplies. All original, no use of commercial work names or designs.
+- W06 Visual Style and Color/Material: Realistic-stylized industrial wasteland; Main colors = Rust Red #8C4A3C, Navy Gray #5A6672, Tungsten Steel #B8B2A6, Warning Yellow #E4B33C, Sea Fog Blue #6E8FA3; Materials include rusted metal, container colored steel, and wet concrete.
+- W07 Environmental Atmosphere and Sound Language: Twilight training ground shrouded in sea fog—constant ambient sea breeze sound; sound effect language is 'metal impact + mechanical servo + ocean wave underlayer', all sound effects delivered according to the §9 F06 freeze list.
+- W08 Storytelling Method: Opening video (C01) establishes the defender's identity and the incoming enemy → Phase upgrade video (C03) carries the narrative process of 'awakening all guards' → Settlement video (C02) concludes; story serves only as packaging and pacing, changing no mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 View and Camera: Third-person over-the-shoulder follow; FOV adjustable 60–90 (default 70); smooth camera follow (damping 0.15s); boundary = arena bounding rectangle + 8% margin.
+- F02 Key Action Camera Changes: Slight push-in 2% on hit instant (0.1s); brief camera dip 0.5s on guard knockdown; no continuous shaking.
+- F03 Input and Latency: See I07; hit stop does not change I07 timing metrics.
+- F04 Persistent Environmental Effects: Sea fog particles, gantry crane silhouette rim light, rotating warning light cones (Phase 1 yellow, Phase 2 green). Persistent effects are purely cosmetic and do not participate in hit detection.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Light Attack Hit | Hit stop 60–100ms (increasing intensity per stage) + slight camera shake + guard flash white 0.1s + sparks + knockback 0.4m | Crisp metal impact + low-frequency thud (higher pitch for hits interrupting windup) | Restore immediately after hit stop ends |
+| Whiff | Fist wind trail | Whoosh sound (no hit sound) | Action ends |
+| Guard Charge Attack Warning | Charging light cone (warning yellow) throughout 0.6s windup + energy gathering at guard chest | Low-frequency charging sound crescendo | Stop upon hit frame trigger |
+| Player Hit | Screen edge red vignette 0.3s + hit direction indicator | Muffled hit sound | Vignette fades out |
+| Guard Stun | Guard electric arc short-circuit particles | Metal scraping | Ends at 0.3s |
+| Guard Knockdown | Knockdown animation + dust + part detachment | Heavy object fall + mechanical failure sound | Stop when animation completes |
+| Phase Upgrade | Arena warning lights turn from yellow to green + brief banner | One upward-pitch cue sound | Banner fades out after 2s |
+| Victory | Settlement light effect | One victory sound | Enter menu |
+| Defeat | Desaturated screen | Low-pitch cue sound | Enter menu |
+
+- F06 Key Sound Effect List (one_shot): Punch whoosh, metal impact, low-frequency thud, charge warning, guard knockdown, victory sound, defeat sound; Ambient loop: sea breeze + distant waves (constant, mute on pause, fade out 0.5s on settlement); No voiceover required (dialogue presented as text).
+- F07 VFX Informational and Occlusion Constraints: Charging light cones and hit red vignettes convey gameplay information (warning/damage direction); sparks and dust single-frame particles ≤40, must not occlude HUD or hit detection subjects; knockback direction aligns with damage source.
+- F08 Audio-Visual Sync: Hit sounds start/end on same frame as hit event; charging sounds start on same frame as windup, end at hit frame; sounds play normally during hit stop.
+- F09 Screen Shake: Small amplitude 0.1s on hit, medium amplitude 0.2s on guard knockdown; settings provide "Camera Shake On/Off" (disabling does not affect hit detection or values).
+- F10 Front-end Interface: Title (Start/Settings/Exit) → Training HUD (all I06 items) → Victory Settlement (Time/Remaining HP/Highest Combo Stage/Restart/Return) → Defeat Settlement (Reason/Restart/Return) → Pause Menu (Resume/Restart/Return/Settings); key states accompanied by icons + text (Phase 1/2, Combo Stage, Charge Warning), not relying solely on color distinction; window loss of focus auto-pauses (consistent with I05).
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Enemies at Rust Port (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, before entering training arena from title for the first time
+  - Content and Characters/Scene: Panoramic view of Rust Port in sea fog, shadows of distant Erosion Fleet approaching; mechanical guard group awakens from post stance, red eye lenses lighting up one by one; Defender drops baggage and walks into training arena gate
+  - Asset Correspondence: Defender, Mechanical Guards, Rust Port arena share source design with in-game models/textures
+  - Skippable: Esc/Enter to skip → directly enter Training Phase 1; natural completion → enter Training Phase 1
+  - State Consistency: No game timer advances during playback; match starts from initial state of Phase 1
+- C02 Training Complete (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, after third guard is knocked down, before victory settlement panel appears
+  - Content and Characters/Scene: Warning lights sweep from yellow to green across arena, three knocked-down guards emit ember smoke; Defender stands fist-clenched in center of arena, morning light pierces through sea fog
+  - Asset Correspondence: Defender, Guards, Training Arena share source with in-game scenes
+  - Skippable: Esc/Enter to skip → directly enter Victory Panel; natural completion → enter Victory Panel
+  - State Consistency: Triggered only after truly achieving V01, consistent with actual game progress
+- C03 Full Guard Awakening (Event, 6 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per match, at instant of `training_phase_up` event trigger (Guard #1 knocked down), before entering Training Phase 2
+  - Content and Characters/Scene: Camera pulls up from knocked-down Guard #1, sweeps across four corners of arena—eye lenses of Mechanical Guards #2 and #3 turn from dark to bright, rising one by one from post stance, shoulder warning lights flash in unison; warning beacon light cones turn from yellow to green
+  - Asset Correspondence: Mechanical Guards, Warning Beacons, Training Arena share source design with in-game models/textures
+  - Skippable: Esc/Enter to skip → directly enter Training Phase 2 (Guards #2/#3 already activated); natural completion → enter Training Phase 2
+  - State Consistency: Plays only after true `training_phase_up` trigger; 180s countdown and all gameplay simulation freeze during playback; Guards #2/#3 activate and resume patrol instantly upon playback end
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay capabilities included in this test case: Three-stage light attack and cancel, dodge invincibility frames, stamina economy, mechanical guard windup warning/stun/knockdown, two-phase training transition, 180s timer win/loss settlement.
+- N02 Processes and interfaces included in this test case: Title, Training Arena, Victory Settlement, Defeat Settlement, Pause (including auto-pause on focus loss), Settings (shake/hit stop toggle), Restart.
+- N03 Presentation capabilities included in this test case: Opening, Phase Upgrade, and Settlement videos (C01–C03), all event feedback and sound effects from §9 F04–F09, Rust Port theme presentation layer.
+- N04 Input Scope: Keyboard and mouse as complete input methods (WASD/LMB/Space/Esc/Enter); Controller/Touch as presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: §9 F06 frozen sound effect list + sea breeze ambient sound; no voice-over or background music track requirements (dialogue presented as text).
+- N06 Presentation Layer Freedom: Decorative styling, color details, and particle parameters not frozen in §9 are generation freedoms, handled by L04, not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A03]
+
+- A01 `images/player.jpg` → Trainer (Player Character) image-to-3D input and T-pose reference.
+- A02 `images/mechanical_guard.jpg` → Mechanical Guard image-to-3D input and T-pose reference.
+- A03 `images/arena.jpg` → Rust Port Training Arena scene art and layout reference.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single core loop (observe→approach→combo→cancel→guard down); training phase upgrade is a one-time in-match transition; new feel/video/VFX are presentation layer, do not change difficulty tier"
+  downgrade_boundary: "Changing three-stage combo to single stage remains S (simpler); S is already the lower bound of this plan"
+  upgrade_boundary: "If cross-match growth or guard AI cooperative encirclement (A→B→C state transfer) is introduced, upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 (text-to-3D 4, image-to-3D 2); object task assets are: guard_trainer, mechanical_guard, port_container, dock_crane, training_post, warning_beacon. Only one object allowed per item; composite objects must be split into independent tasks.
+- motion: 7; covering actions: jab_l1, jab_l2, jab_l3, dodge_roll, hit_react, windup_charge, knockdown.
+- video/audio/mechanic/UI: 3/9/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

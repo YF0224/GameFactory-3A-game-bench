@@ -1,0 +1,1195 @@
+{
+  "game_id": "G036_salt_flat_timetrial",
+  "assets": {
+    "G036_cg_001": {
+      "assertions": []
+    },
+    "G036_cg_002": {
+      "assertions": []
+    },
+    "G036_cg_003": {
+      "assertions": []
+    },
+    "G036_salt_flat_timetrial_obj_005": {
+      "assertions": []
+    },
+    "G036_scene_001": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G036_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_001",
+          "asset_name": "countdown_beep",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Clean electronic countdown beep, rising pitch per second, short decay",
+          "duration_sec": 0.4,
+          "sample_rate": 48000,
+          "seed": 5361,
+          "trigger": "Countdown 3-2-1 with one beep per second (F05)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Clean electronic countdown beep, rising pitch per second, short decay",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_002",
+          "asset_name": "start_release",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Race start release chime with a low engine-friendly tone and short swell",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5362,
+          "trigger": "Start instant (GO signal)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Race start release chime with a low engine-friendly tone and short swell",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_003",
+          "asset_name": "gate_pass",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Checkpoint pass confirmation blip with a bright ping tail, telemetry flavor",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5363,
+          "trigger": "Pass through segmented timing gates in order (same frame as gate light strip flashing cyan)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Checkpoint pass confirmation blip with a bright ping tail, telemetry flavor",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_004",
+          "asset_name": "gate_miss",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Missed-gate warning tone, two quick descending notes with slight distortion",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5364,
+          "trigger": "Out-of-order/skipping gate passage (missed gate warning)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Missed-gate warning tone, two quick descending notes with slight distortion",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_005",
+          "asset_name": "offroad_rumble",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Loose salt crust rumble with granular scrape and low thud, vehicle leaving track",
+          "duration_sec": 1.2,
+          "sample_rate": 48000,
+          "seed": 5365,
+          "trigger": "Vehicle out of bounds enters judgment zone (same frame as desaturation)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Loose salt crust rumble with granular scrape and low thud, vehicle leaving track",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_006",
+          "asset_name": "reset_woosh",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Fast position reset whoosh with a soft teleport shimmer tail",
+          "duration_sec": 0.7,
+          "sample_rate": 48000,
+          "seed": 5366,
+          "trigger": "R resets to the most recently passed timing gate",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Fast position reset whoosh with a soft teleport shimmer tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_007",
+          "asset_name": "timeout_alarm",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Time-out alarm with three urgent pulses and a dark low tail",
+          "duration_sec": 1.5,
+          "sample_rate": 48000,
+          "seed": 5367,
+          "trigger": "Total time limit of 720 seconds exhausted (timeout results in loss)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Time-out alarm with three urgent pulses and a dark low tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_008",
+          "asset_name": "victory_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Victory sting with bright salt-flat airy chords and a rising finish",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5368,
+          "trigger": "V01 Settlement (victory imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Victory sting with bright salt-flat airy chords and a rising finish",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_009",
+          "asset_name": "defeat_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Defeat sting with muted low strings and a soft distant wind tail",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5369,
+          "trigger": "V02 Settlement (timeout/failure imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Defeat sting with muted low strings and a soft distant wind tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_010",
+          "asset_name": "salt_flat_wind",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless dry salt-flat wind ambience with subtle distant telemetry hum, steady direction, no voices or music",
+          "duration_sec": 12,
+          "sample_rate": 48000,
+          "seed": 5370,
+          "trigger": "Full-cycle ambient loop (mute on pause, fade out on settlement)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless dry salt-flat wind ambience with subtle distant telemetry hum, steady direction, no voices or music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G036_sfx_011": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G036_salt_flat_timetrial",
+          "task_id": "G036_sfx_011",
+          "asset_name": "prototype_engine",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless heavy prototype engine loop at mid load suitable for runtime pitch modulation by speed, no manufacturer identity",
+          "duration_sec": 8,
+          "sample_rate": 48000,
+          "seed": 5371,
+          "trigger": "Full-cycle driving loop (pitch changes with speed, I07 delay specification)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+        "general_requirement_sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless heavy prototype engine loop at mid load suitable for runtime pitch modulation by speed, no manufacturer identity",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G036_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G036_scene_001",
+      "game_id": "G036_salt_flat_timetrial",
+      "sources_sha256": "c856d0fed9a009d94f3fc62bcb74ddb8e35e4e20e5301dcd9a183a597296e165",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The venue is not a white salt flat, or the main line clearly appears as asphalt, dirt, or other road surfaces, or appears as a mirror-like water surface rather than a matte white salt surface.",
+              "id": "R01",
+              "pass_criterion": "The scene is identifiable as a white salt flat test track, with the main line showing the matte white sheen texture of compacted salt plates.",
+              "requirement": "Depict the white salt flat venue and the matte white surface of the compacted salt plate main line.",
+              "sources": [
+                {
+                  "quote": "Bright daytime white salt-flat proving ground",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "compacted salt plate main line with matte white sheen",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The salt surface or main line road surface is indistinguishable in the six views, or exposure makes its color and surface texture impossible to judge."
+            },
+            {
+              "fail_criterion": "The main line is clearly broken, is an open route, or does not form a loop.",
+              "id": "R02",
+              "pass_criterion": "A continuous closed loop route can be identified along the main line contour; absolute length is not used as an image criterion.",
+              "requirement": "The main line forms a closed loop.",
+              "sources": [
+                {
+                  "quote": "4 km closed loop",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Key sections of the route are obscured or out of view, making it impossible to confirm if it is closed."
+            },
+            {
+              "fail_criterion": "There is no outer line path, or both the outer line and main line clearly show the same compacted surface, lacking visible distinction of a loose salt crystal band.",
+              "id": "R03",
+              "pass_criterion": "An identifiable outer line path exists around the main line, with a surface characterized by a loose salt crystal band, visually distinct from the compacted main line.",
+              "requirement": "Set up a loose salt crystal outer line.",
+              "sources": [
+                {
+                  "quote": "a shorter loose salt-crystal outer line",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The outer line area is obscured, or the rendering scale is insufficient to identify its road surface features."
+            },
+            {
+              "fail_criterion": "The comparable outer line path is clearly equal in length to or longer than the corresponding main line path.",
+              "id": "R04",
+              "pass_criterion": "Between the corresponding fork and merge points, the outer line path is discernibly shorter than the main line path; metric length verification from the image is not required.",
+              "requirement": "The outer line is shorter than the corresponding main line segment.",
+              "sources": [
+                {
+                  "quote": "a shorter loose salt-crystal outer line",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Forks, merge points, or the complete path are not visible; perspective and occlusion make reliable comparison of the relative lengths of the two routes impossible."
+            },
+            {
+              "fail_criterion": "When the route and related positions can be fully inspected, fewer or more than eight telemetry gate positions are identifiable.",
+              "id": "R05",
+              "pass_criterion": "Eight telemetry gate positions can be distinguished and counted in the scene; these gates are not required to have runtime trigger volumes.",
+              "requirement": "Provide eight telemetry gate positions.",
+              "sources": [
+                {
+                  "quote": "8 telemetry gate spots",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Part of the track is obscured, or gate markings are insufficient to individually identify and count them."
+            },
+            {
+              "fail_criterion": "The horizon area can be fully inspected but lacks measurement towers, or tower-like structures are clearly placed as foreground subjects rather than horizon facilities.",
+              "id": "R06",
+              "pass_criterion": "Tower-like structures identifiable as being for measurement or observation purposes exist near the horizon.",
+              "requirement": "Place measurement towers on the horizon.",
+              "sources": [
+                {
+                  "quote": "survey tower and maintenance sheds on the horizon",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The horizon is not visible, or distant facilities are too small or obscured to identify whether they are towers."
+            },
+            {
+              "fail_criterion": "The horizon area can be fully inspected but lacks maintenance sheds, or sheds are clearly located only in the foreground.",
+              "id": "R07",
+              "pass_criterion": "Identifiable maintenance shed buildings exist near the horizon, with no additional constraints on specific quantity or architectural details.",
+              "requirement": "Place maintenance sheds on the horizon.",
+              "sources": [
+                {
+                  "quote": "survey tower and maintenance sheds on the horizon",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Relevant distant views are obscured or resolution is insufficient to identify sheds."
+            },
+            {
+              "fail_criterion": "Fully inspectable distant views lack mountains, or mountains clearly appear as towering walls close to the track rather than distant low hills.",
+              "id": "R08",
+              "pass_criterion": "Low mountain silhouettes appear in the distance, maintaining a clear depth hierarchy with the main salt flat.",
+              "requirement": "Depict distant low hills.",
+              "sources": [
+                {
+                  "quote": "low mountains far away",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The six views do not show effective distant views, or distant views are obscured or cropped such that judgment is impossible."
+            },
+            {
+              "fail_criterion": "The overall appearance is clearly night, dusk, or overcast soft light, lacking the visual characteristics of bright noon sunlight.",
+              "id": "R09",
+              "pass_criterion": "The scene presents bright daylight, with lighting having the distinct light-dark relationships of strong noon sun, rather than low-angle morning/evening light or diffuse overcast light.",
+              "requirement": "Use bright daylight with strong noon lighting.",
+              "sources": [
+                {
+                  "quote": "Bright daytime",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "harsh noon light",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Fixed rendering uses display lighting unrelated to asset scene lighting, or exposure is abnormal, making it impossible to judge the designed day/night and lighting state."
+            },
+            {
+              "fail_criterion": "The scene is presented as object arrangement, collage panels, or text in the lower half, or UI mixed into the scene as display content.",
+              "id": "R10",
+              "pass_criterion": "Salt flats, roads, and distant facilities constitute a coherent space, rather than object display or collage; scene content contains no text in the lower half or UI.",
+              "requirement": "The scene uses coherent spatial expression, not text panels, collages, object arrangements, or UI displays.",
+              "sources": [
+                {
+                  "quote": "Scene: 1 unit; must generate a coherent playable space, without lower-half text, collage panels, object lineups, or UI.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "View cropping is insufficient to judge spatial organization, or it is impossible to distinguish whether on-screen text/UI comes from the assets themselves or an external viewer."
+            },
+            {
+              "fail_criterion": "The main and outer lines clearly lack a fork-and-merge structure; or when gate order can be reliably identified, the fork is clearly not located between the fourth and fifth gates.",
+              "id": "R11",
+              "pass_criterion": "The main and outer lines form a fork and re-merge; when gate order can be reliably identified, the fork is located between the fourth and fifth gates.",
+              "requirement": "The main/outer line fork is set between the fourth and fifth timing gates and re-merges.",
+              "sources": [
+                {
+                  "quote": "Fork between gates 4–5: Main line (500m compacted salt plate) / Outer line (450m loose band)",
+                  "source": "task_json"
+                },
+                {
+                  "quote": "Merge at the fork",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Fork or merge positions are obscured, or gate order cannot be reliably identified, preventing confirmation that it is located between the fourth and fifth gates."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view rendering lacks a credible metric scale, unable to prove absolute route length; closed-loop structure and relative lengths of main/outer lines are separately included in visual inspection.",
+          "requirement": "Track total length approx. 4 km, fork main line 500 m, outer line 450 m.",
+          "sources": [
+            {
+              "quote": "Closed loop approx. 4 km in total length",
+              "source": "task_json"
+            },
+            {
+              "quote": "Main line (500 m compacted salt plate) / Outer line (450 m loose band)",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Whether judgment objects are constructed by engine procedures and whether the scene carries runtime judgment belong to implementation responsibility and runtime behavior, which static images cannot prove; absence shall not be judged due to lack of trigger volumes in the visual shell.",
+          "requirement": "This scene provides only the visual shell; timing gate trigger volumes, out-of-bounds judgment, and reset points are constructed by engine program objects.",
+          "sources": [
+            {
+              "quote": "visual shell only",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Timing gate trigger volumes, out-of-bounds judgment, and reset points are constructed by engine program objects; the scene graph does not carry judgment",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Seed reproduction and precise layout require generation configuration or a determined layout baseline, which cannot be proven from six-view static images; seed specification conflicts are listed separately in conflicts.",
+          "requirement": "Timing gate positions, forks, loose band extents, and landmark positions are frozen according to the specified seed.",
+          "sources": [
+            {
+              "quote": "Positions of 8 segmented timing gates, fork between gates 4–5 (main line 500 m compacted salt plate / outer line 450 m loose band), loose band extents, and landmark positions are frozen by seed=1036",
+              "source": "task_json"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        "The task JSON seed is 4361, while layout_constraints require \"frozen by seed=1036\", and general requirement also requires fixed_seed=1036. The two seed specifications are inconsistent, and no determined layout is provided for static image verification; therefore, precise gate positions, loose band extents, and landmark coordinates corresponding to a specific seed are not included in checks."
+      ]
+    },
+    "G036_salt_flat_timetrial_obj_005": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G036_salt_flat_timetrial_obj_005",
+      "game_id": "G036_salt_flat_timetrial",
+      "sources_sha256": "ad9d4cc227ad7bda911f47d0d8251b1314cebd037a4bfbf96968df596903a79f",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "Relevant structures are fully visible, but the windsock is not mounted on the pole, or the main body cannot be identified as a windsock.",
+              "id": "R01",
+              "pass_criterion": "The visible windsock is supported by a pole, forming a pole-mounted windsock.",
+              "requirement": "The asset appears as a windsock mounted on a pole.",
+              "sources": [
+                {
+                  "quote": "Pole-mounted orange-and-white striped wind sock",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The mounting area is occluded, cropped, or has insufficient resolution, making it impossible to confirm the support relationship."
+            },
+            {
+              "fail_criterion": "A full view confirms the absence of the pole or windsock, or the presence of multiple poles or multiple windsocks.",
+              "id": "R02",
+              "pass_criterion": "The six-view synthesis confirms one pole and one windsock; connecting components such as swivels are not counted as additional windsocks or poles.",
+              "requirement": "There is exactly one pole and one windsock in the visible composition.",
+              "sources": [
+                {
+                  "quote": "single object set of one pole and sock",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The asset is not fully framed, or overlapping parts make the quantity unconfirmable."
+            },
+            {
+              "fail_criterion": "The connection area is fully visible, but the ring-shaped swivel component is missing.",
+              "id": "R03",
+              "pass_criterion": "A ring-shaped swivel component is identifiable within the mounting connection structure.",
+              "requirement": "A visible swivel structure is present.",
+              "sources": [
+                {
+                  "quote": "with pivot ring",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The connection area is occluded or too small to determine whether a swivel exists."
+            },
+            {
+              "fail_criterion": "The bag body is fully visible, but lacks orange or white, or the two colors do not form stripes.",
+              "id": "R04",
+              "pass_criterion": "The surface of the windsock clearly displays alternating orange and white stripes.",
+              "requirement": "The windsock uses an orange-and-white striped color scheme.",
+              "sources": [
+                {
+                  "quote": "orange-and-white striped wind sock",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, occlusion, or image quality makes it impossible to judge the color and stripe distribution."
+            },
+            {
+              "fail_criterion": "The bag shape is fully visible, but lacks a tapered convergence, or is replaced by an obviously complex form.",
+              "id": "R05",
+              "pass_criterion": "The main body of the windsock is a simple cone, tapering from a wider end to a narrower end.",
+              "requirement": "The windsock has a simple conical main body.",
+              "sources": [
+                {
+                  "quote": "simple cloth cone",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Occlusion, cropping, or overlapping views make it impossible to judge the main body shape."
+            },
+            {
+              "fail_criterion": "The bag body clearly appears as a thick, solid, hard component, lacking a fabric appearance.",
+              "id": "R06",
+              "pass_criterion": "The visible form or surface appearance of the bag body conveys a fabric look; fine weave textures or complex folds are not required.",
+              "requirement": "The conical bag body has a fabric appearance.",
+              "sources": [
+                {
+                  "quote": "simple cloth cone",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Simplified modeling, lighting, or resolution is insufficient to distinguish between fabric and hard materials."
+            },
+            {
+              "fail_criterion": "In views that fully display the asset, the main silhouette is cluttered or difficult to recognize, requiring reliance on local details to identify the windsock.",
+              "id": "R07",
+              "pass_criterion": "When viewing the six views as a whole, the windsock can be identified without zooming into local details, and the main outer silhouette is simple and clear.",
+              "requirement": "The silhouette is simple and clear, with recognizability from a distance.",
+              "sources": [
+                {
+                  "quote": "readable from distance",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Only partial frames are available, or the display scale and occlusion make it impossible to judge the recognizability of the overall silhouette."
+            },
+            {
+              "fail_criterion": "The main modeling uses dense, complex geometric shaping, clearly violating the low-poly style.",
+              "id": "R08",
+              "pass_criterion": "The main form is significantly simplified, presenting a low-poly style with simple geometric segments.",
+              "requirement": "The overall design adopts a low-polygon style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "View scale or occlusion makes it impossible to discern the degree of simplification of the main geometric forms."
+            },
+            {
+              "fail_criterion": "The main surfaces are fully visible but generally appear as continuous smooth curved surfaces, lacking the required planar faceting effect.",
+              "id": "R09",
+              "pass_criterion": "Flat planar facets and the faceting effect between them are visible on the main surfaces.",
+              "requirement": "The surface presents a visual effect of flat faceting.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or resolution makes it impossible to discern facet boundaries and shading changes."
+            },
+            {
+              "fail_criterion": "Fine surface details such as dense weave textures, tiny scratches, or fine engravings are visible.",
+              "id": "R10",
+              "pass_criterion": "The surface remains simple, using large blocks of color and faceting for expression, without fine, detailed surface decorations.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image blur or surface occlusion makes it impossible to distinguish whether details are truly absent or just not displayed."
+            },
+            {
+              "fail_criterion": "Visible text or patterns contain recognizable names of commercial works or brand logos.",
+              "id": "R11",
+              "pass_criterion": "Text and patterns visible in the six views do not contain recognizable names of commercial works or brand logos.",
+              "requirement": "Visible surfaces do not use names of commercial works or brand logos.",
+              "sources": [
+                {
+                  "quote": "No names of commercial works, vehicles, tracks, or brand logos are used.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Suspected names or logos exist but are unrecognizable due to being too small, blurry, or occluded."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "The six views can show the appearance orientation, but cannot prove which axis the asset coordinate system actually uses as the up direction.",
+          "requirement": "Assets adopt the coordinate convention with the Y-axis pointing upward.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static renders cannot prove that the actual triangle count or geometry has been minimized; the visible low-poly style is checked separately in checks, without adding numerical thresholds.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The six views can verify the number of visible components, but cannot prove the organization of the object set in the asset file or scene; nor can they be used to impose a single-mesh requirement.",
+          "requirement": "One pole and one windsock are delivered as a single object set.",
+          "sources": [
+            {
+              "quote": "single object set of one pole and sock",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed static views lack runtime wind direction information, making it impossible to verify whether the windsock actually indicates the correct wind direction.",
+          "requirement": "The windsock indicates wind direction during runtime.",
+          "sources": [
+            {
+              "quote": "Windsock indicates wind direction",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Visual inspection can only detect recognizable existing commercial logos and cannot prove the design source or originality process.",
+          "requirement": "Asset art must be original.",
+          "sources": [
+            {
+              "quote": "All names, tracks, vehicles, copy, and art in this work must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G036_salt_flat_timetrial",
+    "source": {
+      "path": "test_data/eval_data/init_game/G036_salt_flat_timetrial/general_requirement.txt",
+      "sha256": "aa08ad90d945e1815bac38c682b442013485044036f3214be27b699727d3f8a8"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creation Baseline [W01–W08]\n- W01 World and Era Background: The era of civilian speed trials on the near-future \"White-Eroded Salt Flats\"—the Geodetic Survey Bureau opens the dried salt lake test track for one week each year, allowing independent teams to challenge public timing records; beneath the salt crust lies a layer of not-yet-dry brine, and the fragile salt crystal zones can exact a lap-time penalty on reckless drivers at any moment.\n- W02 Scene Location: White-Eroded Salt Lake Test Track—main loop of white salt crust (4 kilometers) plus an outer zone of fragile salt crystals; distant low mountains, telemetry stations, and maintenance sheds dot the horizon; 8 segment timing gates and the start/finish arch are frozen by seed.\n- W03 Player Identity and Current Mission Motivation: The player is a test driver for the independent team \"Gray Falcon Squad,\" driving a self-built prototype experimental car to challenge this season's public lap record—completing two laps within the Gold Standard of 480 seconds.\n- W04 Cost of Failure and Outcome Expression: Time exceeded or invalid result equals \"Speed Trial Failed\"—the team's record wall remains empty (C03 Failure Imagery); finishing within the rating bandwidth means the record is posted on the wall and the telemetry station light strips illuminate (C03 Victory Imagery).\n- W05 Narrative Sources: Experimental car = enclosed cockpit, low-center-of-gravity prototype; segment timing gates = standard gantry telemetry gates of the Survey Bureau; fragile zone = salt crystal brine exudation zone; telemetry station = Geodetic Survey Bureau observation tower. All original, no commercial work names used.\n- W06 Visual Style and Color Materials: High-contrast white salt industrial style; primary colors = Salt White #F2F4EF, Graphite Gray #3A3F45, Telemetry Cyan #2FA8C7, Warning Orange #E4762C; materials include reflective salt crust ground, graphite car paint, metal gantries, and faded safety stripes.\n- W07 Environmental Atmosphere and Sound Language: Dry wind howls and salt surface dust fog form the base; sound effect language = engine, tires, gate-passing cues, countdown, settlement (F06 Frozen List); mixing priority: countdown/gate-passing cues > missed gate warning > engine > tires > wind environment.\n- W08 Storytelling Method: C01 Opening establishes Speed Trial Week and team goals → Progression conveyed through segment timing gate banners and dust fog effects → C03 Settlement dual imagery conclusion; narrative serves only as packaging and does not alter numerical values.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: High-contrast white salt industrial style; Main colors = Salt White #F2F4EF, Graphite Gray #3A3F45, Telemetry Cyan #2FA8C7, Warning Orange #E4762C; Materials include reflective salt plate ground, graphite car paint, metal gantries, and faded safety strips.",
+    "palette_hex": [
+      "#F2F4EF",
+      "#3A3F45",
+      "#2FA8C7",
+      "#E4762C"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

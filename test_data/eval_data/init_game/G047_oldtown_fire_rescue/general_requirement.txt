@@ -1,0 +1,283 @@
+# "Evacuation Rescue at the Old Town Fire Scene" | Fire Scene Rescue Mechanics Input Specification
+
+```yaml
+case_id: G047
+base_case_id: G047
+title: Evacuation Rescue at the Old Town Fire Scene
+category: Survival / Sandbox
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1047
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Evacuation Rescue at the Old Town Fire Scene"; Version: mechanics-v3 (2026-10-11 completeness revision: added trapped-person state machine, smoke move speed, route blockage prompts, world setting, presentation feedback, video and positive scope list; difficulty S→M re-check upgraded, rationale see §13); Runtime engine: **Unity 2022.3 (URP render pipeline)** (spec, rubric, and asset task JSONL engine fields kept consistent); Input method: keyboard and mouse.
+- Originality Boundary: all names, buildings, characters, copy, and art in this work must be original, and must not use the names, scenes, or designs of any commercial work.
+- Rule Priority: global values and rules in this document ＞ mechanics chapters ＞ building instances ＞ free additions by the generator; unspecified values may serve as clearly labeled configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: 3D third-person single-building fire rescue. Capabilities included in this test case: Frozen fire scene layout, discrete fire spread and smoke, water budget and spraying, demolition to clear paths, state machine for three trapped persons and carry rescue, route blocked prompts, opening/first rescue/settlement videos.
+- S02 Core Loop One-Liner: Enter fire scene → Control fire to clear path → Rescue trapped persons → Reach exit → Settlement.
+- S03 Flow: Mission Start (outside building) → Enter Fire Scene → Control Fire/Demolish to Advance → Rescue Trapped Persons One by One → Reach Exit with All Personnel → Settlement.
+- S04 Minimum Complete Flow: Mission Start, Controllable Movement and Jet Propulsion, 3 Trapped Survivors, Exit Evacuation, Settlement, and Restart must all be present with valid entry points.
+- S05 Failure Recovery Entry: one-key restart from failure settlement (the fire scene is reproduced by seed); Esc to pause.
+- S06 Brief Overview of This Run's Coupling Edges: firefighting resource system→fire system (water consumption extinguishes fire tiles and changes the fire tile set); fire system→smoke and player state (smoke limits vision/move speed and deducts HP); fire system→trapped person state (fire/smoke approaching triggers calls for help and panic).
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Complete loop: Launch and Mission Start → Enter the Fire Scene → Fire Control/Breaching Advance → Rescue Trapped People One by One → Bring Everyone to the Exit → Settlement → Restart/Return. The six elements for each stage are as follows (referencing corresponding rules in this spec §3–§7 and §9):
+
+- S06 Launch and Mission Start
+  - input: system startup and loading complete (trigger: system); player presses Enter/clicks "Dispatch"
+  - precondition: build can start and the fire scene has finished generating by seed=1047
+  - state_change: enter the "Mission Start" state (staging position outside the building); first entry triggers the C01 opening video per §10
+  - feedback: mission briefing (3 trapped people, water 100, time limit 300 seconds)
+  - next_actions: enter "Fire Scene Advance"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Entering the Fire Scene
+  - input: WASD to move, left click to spray, E to carry/put down, F to breach, Esc to pause (trigger: player)
+  - precondition: the player crosses the building entrance trigger
+  - state_change: enter the in-fire-scene advance state; fire and smoke advance by G03 time steps
+  - feedback: flame/smoke/heat wave presentation shown per §9 F05
+  - next_actions: control the fire and breach a path
+  - outcome: the fire tile set and rescued states advance within the run
+- S08 Fire Control/Breaching Advance
+  - input: left click to spray / F to breach (trigger: player)
+  - precondition: water >0 (spray); adjacent tile is a collapsed object (breach)
+  - state_change: fire tiles accumulate 20 units to be extinguished; collapsed objects cleared in 2 seconds; path reachability updated
+  - feedback: spray mist, embers, collapse warning (§9 F05)
+  - next_actions: reach the trapped person's position
+  - outcome: resource consumption and fire tile set changes are reconcilable
+- S09 Rescue One by One
+  - input: E to pick up the trapped person (trigger: player)
+  - precondition: distance to the trapped person ≤ interaction radius (can be picked up in any state)
+  - state_change: the trapped person becomes "Being Carried"; player move speed halved, spraying disabled
+  - feedback: carry icon, calls for help stop with the state
+  - next_actions: carry outside the exit and put down → that trapped person is rescued
+  - outcome: rescued count +1 (event verifiable)
+- S10 Bring Everyone to the Exit
+  - input: move to the exit trigger (trigger: player/system)
+  - precondition: all 3 trapped people rescued (outside the exit)
+  - state_change: triggers V01 victory → "Settlement" (play C03 first)
+  - feedback: all-evacuated banner and settlement panel
+  - next_actions: Restart or Return
+  - outcome: Settle per V01
+- S11 Settlement and Failure Judgment
+  - input: Enter＝restart / Esc＝return (trigger: player); 2 casualties / HP reaching zero / 300-second timeout (trigger: system)
+  - precondition: V01 or V02 achieved
+  - state_change: Enter "Settlement/Failure" state; Simulation frozen
+  - feedback: settlement shows elapsed time, remaining water, casualty count; a loss states the reason
+  - next_actions: restart (reproduced by seed) or return
+  - outcome: No cross-match writes
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: grid-based building plan; time uses game simulation seconds (frozen while paused); HP and water are integers.
+- G02 Values (frozen values for this package): player HP 100; contact with a fire tile −10 per second, smoke zone −2 per second, safe zone +1 per second (cap 100); the 3 trapped people each have HP 50 (contact with a fire tile −10 per second); casualty cap 1 person (the 2nd casualty is an immediate loss); water tank 100 units, spray 10 units per second, each extinguished fire tile consumes 20 units; clearing a collapsed object takes 2 seconds.
+- G03 Fire Spread (frozen values for this package): every 4 seconds a fire tile attempts to spread to an adjacent tile — if the adjacent tile is wood it ignites, if it is concrete/metal it does not burn; smoke tiles are generated by fire tiles and slowly diffuse to adjacent tiles. State transition oracle: given the initial fire tile set of seed=1047 (a single wooden fire tile), at the 4th second its adjacent wooden tile must ignite and the concrete tile does not burn, and the fire tile set is uniquely determined over time steps; any deviation is FAIL. Water conservation oracle: spraying to extinguish 5 fire tiles must consume 100 units (20/tile).
+- G04 seed and Timing: fixed_seed=1047 freezes the initial fire tiles, combustible material distribution, trapped person positions, and smoke diffusion; the run's time limit is **300 seconds** (timeout is a loss).
+- G05 Pause and Loss of Focus: Esc pauses and freezes fire spread, smoke, HP, and timer; window loss of focus automatically pauses; UI transitions do not advance state.
+- G06 Trapped Person State Machine (frozen values for this package): each trapped person's state＝calm → calling (triggered when a fire tile or smoke tile is within ≤2 tiles of them) → panicked (own HP <30 or standing in a smoke tile) → down (HP reaches zero); if not picked up within 10 seconds after going down, it counts as a casualty; calling and panicked are accompanied by an overhead icon (text labels "Calling/Panicked") and a call-for-help sound effect; any state can be picked up with E; carried outside the exit＝rescued; state transitions are one-way (except the rescued final state).
+- G07 Smoke Move Speed and Route Blockage (frozen values for this package): when the player is in a smoke tile move speed ×0.7 (when stacked with carrying-halving take the product ×0.35); route blockage judgment — after every fire tile/collapsed object change the system computes each unrescued trapped person's path to the exit, and if all paths are blocked by "fire tiles ＋ uncleared collapsed objects" then the HUD highlights "Route Blocked" and indicates the nearest clearable collapsed object (without automatically clearing a path); the loss conditions are unchanged (G02/G04).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: WASD＝move; hold left click＝spray to extinguish fire (cone toward the front 2 tiles); E＝pick up/put down trapped person; F＝breach adjacent collapsed object; Esc＝pause; on the settlement screen Enter＝restart.
+- I02 Input Semantics Boundary: spraying is invalid when water is 0; pressing F when not facing a collapsed object is invalid; while carrying a person move speed is halved and spraying is impossible; input is invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: pause and settlement states block all gameplay input; multiple inputs in the same frame settle in the order move→spray→breach→pick up/put down.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI Must Display: HP, water, remaining time, rescued count/3, trapped person state icons (calling/panicked/down), route blockage prompt; HUD cross-reference see rubric.
+- I07 Input Latency Targets: move/spray keypress to screen feedback ≤ 80 milliseconds; pick up/breach interaction feedback ≤ 100 milliseconds.
+
+## 5. Buildings and Content List [L01–L04]
+
+- L01 Generated Objects: player firefighter 1 (humanoid), trapped people 3 (original designs: elderly watchmaker/grocery clerk/apprentice youth), fire tiles and smoke tiles a number of each, collapsed objects 4 locations, exit 1; building decoration is a presentation layer.
+- L02 Building: a single old town brick-and-wood mixed building (about a 20×16 tile two-story plan: entrance hall, corridor, three rooms, backyard exit); initial fire tiles 3 locations, combustible material distribution, and trapped person positions frozen by seed=1047.
+- L03 Target/Interactive/Scene/UI Objects: the interface elements (mission briefing/HUD/settlement/loss/pause/video playback layer) and interactive objects referenced in this spec §3–§9 exist per category and can be entered at runtime; counts and attributes follow L01/L02 and the G series.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Discrete Fire Spread (core mechanic)
+  - input: system timer (seed driven)
+  - precondition: in the playing state (not paused/settlement)
+  - state_change: every 4 seconds fire tiles spread to adjacent combustible tiles (per G03 rules and the material table); smoke is generated by fire tiles and diffuses to adjacent tiles
+  - observable: fire tile ignition/extinguish events and per-time-step fire tile set snapshots (rules reproducible)
+  - invalid_case: non-combustible material tiles never ignite
+  - recovery: extinguishing fire (M03) changes the set
+- M02 Smoke Visibility and Movement
+  - input: entering the smoke zone (system)
+  - precondition: player or smoke tile position updated
+  - state_change: visibility decreases (view radius limited) ＋ HP −2 per second ＋ move speed ×0.7 (G07)
+  - observable: correlation between visibility state and player movement trajectory (sampling)
+  - invalid_case: recovery immediately upon leaving the smoke zone
+  - recovery: extinguishing fire reduces smoke sources
+- M03 Firefighting Resources
+  - input: left click to spray
+  - precondition: water >0
+  - state_change: water consumed at 10 units/second → a hit fire tile is extinguished after accumulating 20 units; limited resources require trade-offs
+  - observable: extinguishing events and water ledger (conservation, see G03 oracle)
+  - invalid_case: spraying is invalid at water 0
+  - recovery: no resupply (per-run budget system)
+- M04 Obstacle Clearing and Route Blockage
+  - input: F to breach
+  - precondition: adjacent tile is a collapsed object
+  - state_change: clear the collapsed object in 2 seconds → path opens; after every fire tile/collapsed object change recompute route blockage and update the prompt (G07)
+  - observable: path reachability change events and "Route Blocked" prompt events
+  - invalid_case: pressing F when not facing a collapsed object is invalid
+  - recovery: breaching a path clears the blockage
+- M05 Trapped Person State and Rescue
+  - input: fire/smoke approaching (system) / E to pick up and put down (player)
+  - precondition: the state machine transitions per G06; picking up requires distance ≤ interaction radius
+  - state_change: calm→calling→panicked→down one-way transition; picked up → being carried (move speed halved, spraying disabled); put down outside the exit → rescued
+  - observable: `npc_state` event (including NPC ID and states before/after), call-for-help sound effect and overhead icon, `rescued` event
+  - invalid_case: down for 10 seconds without being picked up → counts as a casualty; casualties reaching 2 → loss (V02)
+  - recovery: can be picked up and rescued in any state (within the 10-second down period)
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=firefighting resource system → to_system=fire system; changed_state=spraying to extinguish fire tiles shrinks the fire tile set and reduces spread origins; verification method=compare fire tile set snapshots at the 4th second before and after extinguishing (state_before/after).
+- E02 from_system=fire system → to_system=smoke and player state system; changed_state=fire tiles generate smoke tiles → player vision/move speed (×0.7) and HP consumption (−2/second) change in linkage; verification method=HP ledger and move speed sampling in two states, beside a fire tile / in a no-fire area.
+- E03 from_system=fire system → to_system=trapped person state system; changed_state=fire/smoke within ≤2 tiles of a trapped person triggers calling, a smoke tile or HP<30 triggers panicked; verification method=compare npc_state events before and after fire/smoke approach.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: All 3 trapped persons rescued and reach the exit with the player → Settlement (displays time elapsed, remaining water, casualties).
+- V02 Failure Condition: Casualties among trapped persons reach 2, player HP reaches zero, or 300 seconds timeout → Failure Settlement (specify reason).
+- V03 Recovery Semantics: One-click restart from failure settlement; fire scene reproduced according to seed (consistent initial fire grids, materials, trapped person positions, and smoke diffusion); no in-game saves.
+- V04 persistent_state: none (restart clears everything; in-run fire scene state advances only within this run).
+- V05 persistent_state lifecycle: current action-level state settles immediately; current run-level state (fire tiles/rescued/casualties) is retained within the run and cleared on restart; no state persists across runs.
+- V06 Soft Lock and Unreachability Handling: no permanent soft lock — the route blockage prompt guides clearing collapsed objects or controlling the fire to open a path; player death/timeout follows the V02 loss path rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Modern-era "Qinghuai Old Town"; an old wooden building catches fire due to aging electrical wiring on a winter night, and the Old Town Volunteer Fire Brigade arrives immediately.
+- W02 Scene Location: The "Dechang Hao" grocery store building in Qinghuai Old Town—a two-story brick-and-wood mixed structure with a lobby, corridor, three rooms, and a backyard exit.
+- W03 Player Identity and Current Mission: the player is a volunteer fire brigade member; current mission: control the fire, breach obstacles, rescue the 3 trapped residents inside the building, and evacuate everyone to the backyard exit.
+- W04 Failure Cost and Ending Expression: casualties over the limit/own collapse/timeout＝rescue failure (loss text per cause); on success C03 presents the old street night view with everyone evacuated and the fire gradually dying down.
+- W05 Narrative Source: each of the three trapped people has an identity and position source — the elderly watchmaker trapped at the workbench in the inner room, the grocery clerk trapped in the storage room behind the counter, the apprentice youth trapped at the attic stairwell; collapsed objects＝burned-down beams and shelves; water tank＝backpack water canister. All original.
+- W06 Visual Style and Color/Material: Stylized realistic night-time fire scene; primary colors = Charcoal Black (#1F1B18 series) + Fire Orange-Red (#E0562A series) + Water Mist Cyan-White (#9FB8C4 series); materials primarily feature charred wood, brick/stone, and water stain reflections; firelight is the sole main light source direction.
+- W07 Environmental Atmosphere and Sound Language: the old street in a night fire — persistent heat wave low hum and distant alarm bells; the sound language is "fire crackle ＋ water mist hiss ＋ calls for help ＋ alarm", and all sound effects are delivered per the §9 F06 frozen list.
+- W08 Story Expression Method: opening video (C01) establishes the disaster → first rescue video (C02) as a positive feedback node → settlement video (C03) closes; story only packages, it does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: third-person over-the-shoulder follow (distance 3.5 meters, height 2 meters), smooth interpolation 0.08 seconds; camera boundary＝building wall camera collision bodies; after restart the camera returns to the staging position outside the building; in smoke the camera sways slightly at low frequency (amplitude 0.02 meters).
+- F02 Key Operation Camera Changes: collapse warning 0.2-second medium shake; player hit 0.15-second small shake ＋ red flash; when picking up a trapped person the camera dips slightly 3°; no slow motion.
+- F03 Input and latency: See I07.
+- F04 Environmental Persistent Effects: flame flickering and embers drifting up, volumetric smoke rolling, faint night rain light outside the windows, exit green safety light; flames are dynamic light sources.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Spray to extinguish fire | Cone-shaped water mist in the front 2 tiles ＋ steam white smoke on fire tiles | Water pressure hiss (loop while held) | Release or water 0 |
+| Fire tile extinguished | Flames shrink and go out ＋ ember grey smoke | Extinguish hiss | Complete |
+| Fire spread | New fire tile ignition flash ＋ spark spatter | Wood cracking sound | Ignition complete |
+| Smoke tile expansion | Volumetric smoke shifting ＋ screen edges turning grey | Smoke low hum (smoke zone loop) | Leave or ventilate |
+| Breaching in progress | Collapsed object debris flying ＋ 2-second progress ring | Hammer thud ×2 | Clearing complete |
+| Collapse warning | Load-bearing beam red flash ＋ "Collapse Imminent" icon | Wood crack warning sound | Warning period ends |
+| NPC calling for help | "Calling" icon overhead ＋ waving animation | Calls for help voice (calling loop) | State change |
+| NPC panicked | "Panicked" icon overhead ＋ cowering animation | Urgent whimpering sound | State change |
+| NPC down | "Down" icon overhead ＋ falling to the ground | Calls for help stop | Picked up or counted as casualty |
+| Pick up/put down | Weighted rising action ＋ carry icon | Exertion grunt | Complete |
+| Rescued | Resident outside the exit turns and gestures ＋ count +1 | Rescue confirmation sound | Stays lit |
+| Hit | Screen red flash ＋ HP flicker ＋ small shake | Hit thud | 0.3s |
+| Route blocked | HUD red "Route Blocked" prompt ＋ nearest collapsed object highlighted | Low-frequency alarm sound | Clears as soon as resolved |
+| All evacuated | Exit banner ＋ fire scene wide shot fading to dark | Evacuation prompt sound | Enter settlement |
+
+- F06 Key Sound Effect List: water pressure hiss, extinguish hiss, wood cracking, hammer strike, wood crack warning, calls for help voice, whimpering, grunt, confirmation sound, hit, low-frequency alarm, evacuation sound; ambient sounds: heat wave low hum ＋ distant alarm bells (persistent loop); loop sound start/stop: calls for help start/stop with NPC state, smoke low hum starts/stops by zone, all muted when paused; no voice-over lines (calls for help are non-semantic human voice effects).
+- F07 VFX Informativeness and Occlusion Constraints: trapped person state icons and the exit safety light carry rescue information; the collapse warning red flash carries danger information; volumetric smoke does not occlude the HUD or the exit direction (the exit green light is visible through smoke); water mist particles ≤ 50 per frame.
+- F08 Audio-Visual Sync: wood cracking is frame-synced with the ignition frame; calls for help start on the frame the calling state is entered and stop on the frame the state is left; the confirmation sound triggers on the rescued event frame.
+- F09 Screen Shake: collapse warning 0.2-second medium amplitude, hit 0.15-second small amplitude; the settings screen provides "Camera Shake On/Off" (turning it off does not affect judgment).
+- F10 Front-end Interface: mission briefing (number of trapped people/water/time limit/dispatch) → HUD (HP, water, remaining time, rescued count/3, NPC state icons, route blockage prompt) → settlement (elapsed time/remaining water/casualty count/restart/return) → loss (cause stated/restart) → pause panel (Resume/Restart/Settings); key states come with icons ＋ text (calling/panicked/down/blocked) and are not distinguished by color alone; window focus loss auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Opening Disaster (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger timing: before entering the fire scene from the mission briefing for the first time, once per run
+  - Content and character scenes: winter night in Qinghuai old town, flames shoot from the windows of the "Dechang" wooden building, volunteer firefighters carrying water canisters rush into the alley entrance, calls for help come from inside the building
+  - Asset correspondence: old street, wooden building, firefighters share the same source design as the in-game models
+  - Skippable: Esc/Enter skips → goes directly to the staging position outside the building; playing through naturally → same
+  - State consistency: the 300-second countdown does not advance during playback; entry state＝0/3 rescued
+- C02 First Rescue (Event, 6 seconds, 1280×720@24fps)
+  - Trigger timing: briefly inserted on the frame after the first `rescued` event (once per run)
+  - Content and character scenes: the rescued resident looks back and gestures outside the exit, the team member wipes the mist off his mask and turns back into the building, firelight behind him reflected on the wet stone-slab road
+  - Asset correspondence: exit, backyard, residents consistent with the in-game versions
+  - Skippable: Esc skips → returns to the fire scene to continue; playing through naturally → same
+  - State consistency: triggered only after an actual rescued event, and rescue progress is unchanged upon return
+- C03 All Evacuated (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger timing: after all 3 trapped people are rescued and V01 is triggered, before the settlement panel, once per run
+  - Content and character scenes: the three residents and the team member look back at the gradually dying building from the backyard exit, the fire bell turns into a peace bell, the night grows quiet again
+  - Asset correspondence: old street, wooden building, exit consistent with the in-game versions
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: frozen fire scene, discrete fire and smoke spread, water budget spraying, breaching to open a path, the three trapped people's state machine and carry rescue, route blockage prompt, 300-second time limit and loss.
+- N02 Flow and Interface Included in This Test Case: mission briefing, fire scene advance, rescue, settlement and loss, pause (including focus-loss auto-pause).
+- N03 Presentation Capabilities Included in This Test Case: opening/first rescue/settlement videos (C01–C03), all event feedback and sound effects of §9 F04–F09, night fire old town atmosphere.
+- N04 Input Scope: keyboard ＋ mouse (WASD/left click/E/F/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: §9 F06 frozen sound effect list (calls for help are non-semantic human voice) ＋ heat wave/alarm bell ambient sounds; no semantic voice-over or background music track requirements.
+- N06 Presentation Layer Freedom: old street decoration, color scheme details, and particle parameters not frozen by §9 are generation freedom, handled by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (firefighter, three trapped residents, collapsed beams, old street wooden building exterior, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including complete generation prompts) and are managed as pending prerequisite dependencies, and the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "Upgrade rationale (S→M, 2026-10-11 re-check): this package's frozen mechanics contain three genuinely reproducible state transfer edges — ① firefighting resources→fire (E01, water consumption changes the fire tile set and spread); ② fire→smoke→player state (E02, vision/move speed ×0.7/HP −2/second in linkage); ③ fire→trapped person state (E03, calling/panicked triggered by approaching fire and smoke) — resources→environment→survival form an in-run causal chain necessary for gameplay (C2), exceeding the S boundary of 'a single system completing the objective'. Fire tiles/smoke are concurrent in timing but isomorphic in rules (B1); in-run state advance (P1); loss restart restores immediately (R1). The trapped person state machine is still an in-run rule and does not constitute L"
+  downgrade_boundary: "Deleting E02 (smoke does not change player state) and E03 (NPCs have no state machine and wait for rescue fixed) and making water not affect the fire tile set downgrades it to S"
+  upgrade_boundary: "If rescue results persist across levels and change subsequent missions, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 5 (text-to-3D 4, image-to-3D 1); object task assets are: volunteer_firefighter, watchmaker_elder, grocery_clerk, apprentice_boy, collapsed_beam. Only one object is allowed per item; composites must be split into separate tasks.
+- motion: 4; covered actions: idle, run, carry_npc, demolish_swing.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

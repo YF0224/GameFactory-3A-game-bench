@@ -1,0 +1,282 @@
+# “Rhythm Performance in the Mechanical Concert Hall” | Falling-Note Rhythm Judgment Mechanic Input Specification
+
+```yaml
+case_id: G057
+base_case_id: G057
+title: Rhythm Performance in the Mechanical Concert Hall
+category: Sports / Rhythm / Physics
+tier: S
+engine: three_js
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1057
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: “Rhythm Performance in the Mechanical Concert Hall”; version: mechanics-v3 (2026-10-11 completeness revision: added chart sections, unified touch/gamepad judgment, input latency red line, world setting, performance feedback, video and positive-scope list); runtime engine: **Three.js (WebGL)** (spec, rubric, and asset task JSONL engine fields kept consistent); input methods: keyboard, touch (HTML5), and gamepad (optional).
+- Originality boundary: all names, scenes, copy, and art in this work must be original; **audio must be original or public-domain tracks, and no music, recordings, or charts from any commercial work may be used**; no names, characters, emblems, designs, or lines from any commercial work may be used.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Scoremap instances > Generator free supplements; Unspecified values can serve as explicitly marked configuration defaults, not disguised as established requirements of this text.
+- This file is for the game generation model, with the goal of outputting a playable falling-note rhythm game; the existence of the document does not equal completed gameplay — static pages, class names, or demo videos cannot by themselves prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Falling-note single-chart rhythm game, single-player. Capabilities included in this test case: Three-movement charts (warm-up/theme/finale), four-lane two-type notes, tiered judgment windows, combo multipliers, health bar win/loss, audio-visual calibration, unified judgment pipeline across three devices, intro/outro/settlement videos.
+- S02 Core loop in one sentence: Notes fall → input within judgment window → hit rating → combo accumulation → settlement.
+- S03 Flow: Start screen → (optional) calibration → perform single chart → settlement (rating/score/max combo) → restart.
+- S04 Minimum complete flow: Start screen, performance, settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: when the health bar hits zero the player is immediately judged defeated and can restart directly; the settlement screen offers one-click restart; Esc pauses during play.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full Cycle: launch and start screen → calibration (optional) → performance (warm-up/theme/finale sections) → settlement → restart. The six elements of each stage are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Launch and Start Screen
+  - input: System launch and loading complete (triggered by: system); player presses Enter/clicks “Start Performance”
+  - precondition: Build can launch and charts/audio are loaded frozen per seed=1057
+  - state_change: Enter "Start Screen" state; trigger opening video per §10 C01 on first entry
+  - feedback: The start screen presents per §9 F10 (performance/calibration/settings/current input device icon)
+  - next_actions: Enter “calibration (optional)” or “performance”
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Calibration (Optional)
+  - input: Click along with 8 cue beats (triggered by: player)
+  - precondition: Entering calibration from the start screen
+  - state_change: Global compensation value is measured and takes effect immediately (G06)
+  - feedback: Each click shows Δt and the current median value
+  - next_actions: Return to the start screen or go directly to “performance”
+  - outcome: Compensation value is stored in settings (not in-match state)
+- S08 Warm-Up Section (0–15 seconds)
+  - input: D/F/J/K (or the four touch zones/gamepad face buttons) (triggered by: player)
+  - precondition: Performance started and current section = warm-up
+  - state_change: Tap-type notes only, low density; judgment/score/combo/health bar settle per G03–G05
+  - feedback: Beat lights and note judgment feedback per §9 F05
+  - next_actions: 15-second boundary → `section_change` → “theme section”
+  - outcome: Score and combo accumulate within the match
+- S09 Theme Section (15–70 seconds)
+  - input: Same as S08 (triggered by: player)
+  - precondition: Warm-up section ended
+  - state_change: All note types (tap + hold) advance per the chart
+  - feedback: Gears turn and lane lights pulse with the rhythm
+  - next_actions: 70-second boundary → `section_change` (“finale” prompt 2 seconds early) → “finale section”
+  - outcome: In-match state persists
+- S10 Finale Section (70 seconds – end of track)
+  - input: Same as S08 (triggered by: player)
+  - precondition: Theme section ended and the finale prompt has been displayed
+  - state_change: Density +50% versus the theme section, double notes appear, fall speed ×1.15 (G08); on first entry the finale performance video triggers per §10 C02 (once per match)
+  - feedback: Finale lights all come on with stronger hit feedback
+  - next_actions: Chart completed → “settlement” (C03 plays first); health bar hits zero → immediate defeat screen
+  - outcome: Determined per V01/V02
+- S11 Settlement and Restart
+  - input: Enter = Restart / Esc = Return to Start Screen (triggered by: Player)
+  - precondition: V01 (completed and met the target) or V02 (defeated/did not meet the target) reached
+  - state_change: Enter the “settlement” state; chart progression freezes
+  - feedback: The settlement panel shows rank, score, max combo, and Perfect/Good/Miss statistics
+  - next_actions: Restart (chart/health bar/combo/score fully reset, calibration value retained) or return
+  - outcome: No cross-match writes
+
+## 3. Numerical Standards and Global Rules [G01–G08]
+
+- G01 Unified Scale: time is in milliseconds; score, combo, and health bar are numeric values; the health bar percentage caps at 100 and bottoms at 0.
+- G02 Chart and Lanes: 1 track in total (90–120 seconds long, original or public-domain audio); 4 falling lanes (mapped to D/F/J/K); two note types: tap and hold; the chart is timeline data (note time, lane, type, hold duration) generated frozen by fixed_seed=1057, and under the same seed the chart is item-by-item reproducible; total notes ≥ 80 (recommended distribution: 64 taps, 16 holds).
+- G03 Judgment Windows (by time difference Δt = input moment − note moment, after G06 calibration compensation): |Δt| ≤ 50 milliseconds → PERFECT; 50 < |Δt| ≤ 120 milliseconds → GOOD; |Δt| > 120 milliseconds or not pressed → MISS.
+- G04 Score and Combo Multiplier: a single judgment is PERFECT=300, GOOD=150, MISS=0; a hold is judged once at the head and once at the tail, each counting as one score event. Multiplier m = 1 + 0.02 × min(combo, 50) (cap 2.0), **valued at the current combo count before the hit, with combo+1 after the hit; MISS resets to zero**. Independent oracle example: 10 consecutive PERFECTs from the start, the k-th scores 300×(1+0.02×(k−1)), totaling 300×(10+0.02×45) = **3270**, of which the 1st is 300. Settlement reconciliation: total score = sum of per-note weighted values, tolerance 0.
+- G05 Health Bar: starts at 70%; PERFECT +2%, GOOD +0.5%, MISS −8%; no further increase after reaching the 100 cap; reaching zero → immediate defeat.
+- G06 Audio-Visual Offset Calibration: a calibration flow is provided in settings — click along with 8 cue beats, and the median of |Δt| is taken as the global compensation value (default 0); **judgment uses Δt = raw time difference − compensation value**; the calibration value can be re-measured at any time and takes effect immediately; calibration only changes the judgment time difference and the chart display offset, not the note moments themselves.
+- G07 Rating and Pause: Rating is based on score rate (total score / theoretical maximum score, where theoretical maximum score = total score for all PERFECTs): S ≥ 95%, A ≥ 85%, B ≥ 70%, C ≥ 60%, < 60% is Not Qualified; Esc pauses and freezes audio and chart progression, resuming with audio-visual synchronization; window loss of focus triggers automatic pause.
+- G08 Chart Sections (frozen values for this package): a single track in three sections — warm-up section (0–15 seconds, tap-type only, low density), theme section (15–70 seconds, all note types), finale section (70 seconds – end of track, density +50% versus the theme section, double notes appear, fall speed ×1.15); 2 seconds before entering the finale section the HUD shows a “Finale” prompt (icon + text); the section boundary event `section_change` is observable; sections do not change the G03–G05 judgment and scoring rules.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keys: D/F/J/K = judgment on the corresponding lane (press once for tap-type; hold until the end for hold-type); Esc = pause/resume; Enter on the settlement screen = restart.
+- I02 Input Semantic Boundaries: presses on empty lanes produce no judgment (no MISS counted, no combo added); releasing a hold midway triggers a break (M02); input is invalid during pause/settlement.
+- I03 No mouse gameplay requirements; menus can be fully operated via keyboard.
+- I04 Input Devices and Unified Judgment Pipeline (frozen values for this package): keyboard D/F/J/K; touch (HTML5 environment) four-zone taps mapped to D/F/J/K; gamepad (optionally enabled) face buttons A/B/X/Y mapped to D/F/J/K; all three device types feed into the **same judgment pipeline** (same Δt computation, same window tiers, same combo/score settlement); device switching takes effect immediately and the HUD shows the current device icon + text.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI Must Display: combo count, health bar, chart progress, current section name, judgment feedback (P/G/M icon + text), current input device; see the rubric for the HUD comparison.
+- I07 Input Latency Red Line (frozen values for this package): from judgment input to the corresponding rating feedback ≤ **50 milliseconds** (the rhythm-game feel red line); the settings screen displays the current audio-video offset compensation value; exceeding the red line is recorded as a defect (rubric D4 assertion).
+
+## 5. Chart and Content List [L01–L04]
+
+- L01 Generation Objects: Single chart 1 (timeline data, seed=1057 frozen), audio 1 (original or public domain), two note types (taps ≥ 64, holds ≥ 16), 4 tracks, mechanical concert hall scene and judgment line UI, three-section structure.
+- L02 Chart Structure: the first 10 seconds are a low-density warm-up section (tap-type only); the chart must pass the solvability self-check of “an all-PERFECT run can reach the theoretical maximum score”; holds do not overlap other notes on the same lane.
+- L03 Target Objects/Interactables/Scene/UI Objects: the interface elements referenced in §3–§9 of this spec (start screen/performance HUD/settlement/pause/video playback layer) and the interactables exist per category and can be entered at runtime; counts and attributes follow L01/L02 and the G series.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: values and counts explicitly written in this spec are frozen requirements; mechanical-hall decorations and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be clearly labeled and conform to the core mechanics.
+
+## 6. Mechanism System [M01–M06]
+
+- M01 Judgment Windows (main mechanic)
+  - input: Lane keys (unified keyboard/touch/gamepad pipeline)
+  - precondition: In the performance state and the lane has a note awaiting judgment
+  - state_change: The input is tiered into PERFECT/GOOD/MISS per the G03 windows
+  - observable: Per-note judgment events include the Δt field and tier, and the input device field
+  - invalid_case: Presses on empty lanes produce no judgment event
+  - recovery：—
+- M02 Hold Notes
+  - input: Hold down the corresponding lane key
+  - precondition: The hold head judgment has been resolved
+  - state_change: Head judgment (same as G03) → hold period → tail judgment; releasing midway → break (tail recorded as MISS, combo reset to zero)
+  - observable: Hold completion rate events, break events
+  - invalid_case: Holding after a head MISS produces no tail judgment
+  - recovery: Subsequent notes continue
+- M03 Audio-Visual Offset Calibration
+  - input: The 8 clicks in the calibration flow
+  - precondition: In the calibration flow
+  - state_change: Compensation value measured → global judgment time difference and display offset take effect
+  - observable: Judgment diff of the same input sequence before and after calibration
+  - invalid_case：—
+  - recovery: Re-measuring overwrites it
+- M04 Combo and Settlement
+  - input: Each judgment / settlement screen
+  - precondition: In the performance/settlement state
+  - state_change: Hits apply the G04 multiplier and score and accumulate combo; MISS resets to zero; settlement produces the score from the weighted sum and rating thresholds
+  - observable: Combo events, settlement reconciliation (tolerance 0), rating events
+  - invalid_case：—
+  - recovery: Restart fully resets
+- M05 Health Bar and Win/Loss
+  - input: Each judgment
+  - precondition: In the performance state
+  - state_change: Health bar changes per G05; reaching zero means immediate defeat; chart runs to the end → settlement rating
+  - observable: Health bar events, win/lose events and the settlement panel
+  - invalid_case：—
+  - recovery: Immediate restart on defeat
+- M06 Section Progression
+  - input: Chart time progression (system)
+  - precondition: Performance in progress
+  - state_change: Sections switch at the three G08 boundaries (density/double-note/fall-speed rules take effect); `section_change` event and the “Finale” prompt
+  - observable: Section boundary events, finale-section fall speed ×1.15 sampling, density comparison
+  - invalid_case: Section switching does not reset combo/health bar
+  - recovery：—
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Complete the entire chart (health bar does not reach zero) and achieve a settlement rating ≥ C (score rate ≥ 60%).
+- V02 Failure Condition: Health bar reaches zero (immediate failure), or chart is completed but score rate < 60% (settlement displays Not Qualified).
+- V03 Recovery Semantics: Immediate restart upon failure/not qualified; after restart, chart, health bar, combo, and score are fully reset (calibration values are retained as they belong to settings rather than in-game state).
+- V04 persistent_state: None (restart fully clears; best score may be displayed but is not an acceptance requirement, no cross-session save required).
+- V05 persistent_state lifecycle: current action-level state settles immediately; current match-level state (score/combo/health bar) is retained within the match and cleared on restart; no state is retained across matches.
+- V06 Softlock and Unreachable Handling: no softlock is set — defeat means immediate restart, and the chart is reproduced per seed; judgment input is always reachable.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: An alternate era driven by clockwork and steam, where the "Harmony Hall" is the heart of the city—a giant mechanical concert hall that chimes the time for the entire city every night.
+- W02 Scene Location: Solo stage of the Harmony Hall—four brass tracks hang down along the gear wall, with the judgment line being a row of pending reeds.
+- W03 Player Identity and Current Objective: the player is the apprentice tuner “Ling”; current objective: complete a solo on the night of the clock-hub calibration so that the hourly grand ensemble rings on schedule.
+- W04 Failure Cost and Ending Expression: health bar at zero = calibration interrupted and must be redone (defeat screen copy); on completion, C03 presents the grand ensemble's bells ringing together while the lights of the whole city answer.
+- W05 Narrative Source: the four lanes = the four reeds of the clock hub; double notes = harmony; the finale section = the closing movement of the calibration night; beat lights = the concert hall's breathing. All original.
+- W06 Visual Style and Color/Material: Mechanical beauty of brass and dark wood; Primary colors = Brass Gold (#B08D4F series) + Dark Walnut (#4A3A2C series) + Judgment Cyan (#57C9B8 series); Materials primarily brass, steam pipes, and frosted glass.
+- W07 Environmental Atmosphere and Sound Language: a concert hall humming with gears — constant mechanical operation sound; the sound language is “beat-light click + note burst + break thud + finale bell”, and all sound effects are delivered per the §9 F06 frozen list.
+- W08 Story Expression Method: the opening video (C01) establishes the calibration night → the finale-section video (C02) serves as the climax node → the settlement video (C03) closes with the hourly chime; the story is packaging only and does not change any mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and Camera: fixed front-facing stage view (performance UI full screen), no following; the judgment line bobs slightly with the low-frequency rhythm (amplitude ≤4 pixels, does not change the judgment position); camera bounds = the performance UI outer frame.
+- F02 Key-Action Camera Changes: when combo reaches 25/50 the stage lights briefly sweep (0.5 s); on entering the finale section all lights come on with a slight FOV change +5° (0.5 s); no slow motion.
+- F03 Input and Latency: see I07 (≤50 millisecond red line); judgment feedback and the note burst appear on the same frame as the judgment.
+- F04 Persistent Environmental Effects: the gear wall turns slowly, light steam mist, beat lights brighten and dim with the beat; none of these occlude the lanes or the judgment line.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| PERFECT | Note bursts in cyan light + judgment-line sparks + “P” pop-up | Crisp burst sound | 0.2s |
+| GOOD | Note scatters in yellow light + “G” pop-up | Softer burst sound | 0.2s |
+| MISS | Note turns gray and falls + judgment line flashes red + “M” | Low dull thud | 0.3s |
+| Hold Complete | Tail flame draws a light ribbon along the lane | Clear tail chime | Complete |
+| Hold Break | Light ribbon snaps and turns gray | Break thud | 0.3s |
+| Combo Tier Up | Combo number scales up and bounces + gear badge lights up | Combo click | Bounce complete |
+| Health Bar Change | Health bar moves smoothly + number ticks | Small increase/decrease sound | Movement complete |
+| Section Switch | Section-name banner (warm-up/theme/finale) + lighting change | Short transition bell phrase | Banner ends |
+| Finale Prompt | “Finale” icon + text shown 2 seconds early | Prompt bell | Enter finale section |
+| Double Note Hit | Both lanes burst in sync + harmony halo | Harmony burst sound | 0.2s |
+| Defeat | Lights drop suddenly + chart freezes | Detuned low hum | Enter defeat screen |
+| Completion | Chart-closing light ribbon + grand ensemble preview lighting | Finale bell | Enter settlement |
+
+- F06 Key Sound Effect List: burst sounds (P/G two tiers), tail chime, break thud, combo click, section-transition bell, prompt bell, harmony burst, detuned low hum, finale bell; ambience: gear hum + steam hiss (constant loop, low volume during performance); loop start/end: ambience starts with the start screen and fades out over 0.5s on settlement; no voice-over required.
+- F07 VFX Informativeness and Occlusion Constraints: judgment feedback (P/G/M) text + graphics carry judgment information on two channels; burst particles are ≤ 30 per frame and do not occlude adjacent lanes or the judgment line.
+- F08 Audio-Visual Sync: judgment sound effects sync with the judgment frame (aligned after compensation when affected by G06); the section-transition bell syncs with the `section_change` frame; the finale bell syncs with the completion frame.
+- F09 Screen Shake: micro amplitude for 0.05 s on MISS (can be disabled); the settings screen offers “Judgment Line Bob On/Off” and “Shake On/Off” (turning them off does not affect judging).
+- F10 Front-End UI: start screen (Performance/Calibration/Settings/Quit + current input device icon) → performance HUD (combo, health bar, progress, section name, judgment feedback, device icon) → settlement (rank/score/max combo/P-G-M statistics/restart/back) → defeat screen (immediate restart) → pause panel (Resume/Restart/Settings); key states come with icon + text (P/G/M, section name, device) and do not rely on color alone; the game auto-pauses when the window loses focus.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Opening Performance (Opening, 10 s, 1280×720@24fps)
+  - Trigger Timing: before first entering the performance from the start screen, once per match
+  - Content and Character/Scene: the Harmonia Hall shines with lights in the night; the apprentice tuner “Ling” steps onto the solo platform, the four brass lanes light up one after another, and the gear wall starts turning
+  - Asset Correspondence: Harmonia Hall, solo platform, and lanes share the same design source as the in-game scene
+  - Skippable: Esc/Enter to skip → goes straight into the performance (chart counts from 0 seconds); natural playback end → same
+  - State Consistency: no chart or timer advances during playback; entry state = warm-up section start
+- C02 Finale Section Performance (Event, 6 s, 1280×720@24fps)
+  - Trigger Timing: briefly inserted on first entering the finale section (70-second boundary `section_change` event), once per match
+  - Content and Character/Scene: stage lights all come on, the clock hub of the great hourly clock begins to rotate, and the dual-lane harmony reeds spring up side by side
+  - Asset Correspondence: clock hub, reeds, and stage match those in-game
+  - Skippable: Esc to skip → the finale section continues from the boundary point (chart advances per elapsed time; skipping does not rewind); natural playback end → same
+  - State Consistency: triggers only after a genuine section boundary; skipping does not change score/combo/health bar
+- C03 Performance Completion Settlement (Ending, 10 s, 1280×720@24fps)
+  - Trigger Timing: after V01 is achieved and before the settlement panel, once per match
+  - Content and Character/Scene: the grand ensemble's bells ring together, Harmonia Hall lights surge like a tide across the whole city, and “Ling” lowers her tuning hammer amid applause
+  - Asset Correspondence: Harmonia Hall, great clock, and character match those in-game
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State Consistency: the rank text matches the actual settlement
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities in This Test Case: three-section single-chart performance, four lanes with two note types, judgment window tiers, combo multiplier, health-bar win/loss, audio-visual calibration, unified keyboard/touch/gamepad judgment pipeline.
+- N02 Flows and UI in This Test Case: start screen, calibration, performance, settlement and defeat, pause (including auto-pause on focus loss), immediate restart.
+- N03 Presentation Capabilities in This Test Case: opening/finale/settlement videos (C01–C03), all event feedback and sound effects from §9 F04–F09, and the mechanical concert hall atmosphere.
+- N04 Input Scope: keyboard (D/F/J/K/Esc/Enter) + four touch zones + gamepad face buttons (optional, unified judgment pipeline); no multiplayer requirements.
+- N05 Audio Scope: the §9 F06 frozen sound effect list + original/public-domain tracks (source declarations traceable); no voice-over requirements.
+- N06 Presentation-Layer Freedom: mechanical-hall decorations, color detail, and particle parameters not frozen in §9 are generation freedom, covered by L04 and not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (apprentice tuner “Ling”, gear-wall stage, reed judgment line, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (with complete generation prompts) and managed as pending prerequisite dependencies, so the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (fall→judge→rate→combo→settle); judgment/multiplier/health bar are all internal rules of the same judgment system with no cross-system causal chain; chart timeline and judgment run concurrently (B1); immediate restart on defeat is the recovery path; the added sections, unified input pipeline, and performances are presentation/input layer and do not change the difficulty tier"
+  downgrade_boundary: "Removing holds and the health bar (pure tap judgment with unlimited retries) still yields S (simpler)"
+  upgrade_boundary: "If results persist across matches and unlock track difficulty rules or a multi-chart league, upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 2 (text-to-3D 1, image-to-3D 1); object task assets are: tuner_ling, chime_judgeline. Only one object is allowed per item; composites must be split into separate tasks.
+- motion: 2; covered actions: idle, strike_conduct.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

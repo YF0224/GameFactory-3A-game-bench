@@ -1,0 +1,280 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G050_aftermath_holdout",
+  "criteria": [
+    {
+      "id": "G050_aftermath_holdout.WB.C2.05.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Morning auto-save can be restored.\nTest Action: Normal generation of morning auto-save, continue playing, then load from the restore entry.\nPass Condition: Return to the true state of that morning save, and operations can continue after restoration."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.12.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Daily settlement consumes food per person.\nTest Action: When food is sufficient, let a known number of surviving residents normally complete a day.\nPass Condition: The food deducted for this meal equals the number of surviving residents who need to eat."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.13.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Outings always bring back food and materials.\nTest Action: Complete one outing and return through normal assignment.\nPass Condition: This collection includes 2 food items and 2 material items, and the final inventory matches the actual transaction log."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.14.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Craft rations using food and materials.\nTest Action: Progress normally to the next day when ration stockpiling is allowed, and craft once when inventory is sufficient.\nPass Condition: Deduct 1 food and 1 material, generating one stackable ration."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.15.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Critical residents without care die overnight.\nTest Action: Generate one critical resident through genuine gameplay, do not provide care, and pass the night normally.\nPass Condition: The resident dies and is permanently removed from assignable residents, with death records available for ending score deduction."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.16.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Level 1 fortification gap settles night raid losses.\nTest Action: Normally form fortifications 1 level below requirement, with sufficient food, staying residents, and no injury exemption, then pass the night.\nPass Condition: 2 food items are stolen this time, and one staying resident determined by seed increases injury level by 1."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.19.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Assign work by clicking residents and task cards.\nTest Action: Select a qualified resident, then click an available task card.\nPass Condition: The resident actually enters the selected task, and the final resident card matches the assignment status."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.20.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Click workbench to enter the real crafting process.\nTest Action: Enter via the workbench in the scene, select a currently craftable recipe, and craft once.\nPass Condition: Workbench click accesses crafting, actually deducts materials, and generates the corresponding product."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.21.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Press Enter at daily settlement to advance to the next stage.\nTest Action: Reach the daily settlement interface normally, press Enter once.\nPass Condition: Leave daily settlement and enter a valid next stage."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.24.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Pause blocks resident assignment.\nTest Action: Pause when residents are assignable, then attempt resident + task card operation, then resume.\nPass Condition: No assignment changes occur during pause, and status remains consistent after resuming."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.32.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Refuse care when no medicine is available.\nTest Action: Deplete medicine through genuine gameplay, then attempt to care for a resident with at least level 1 injury.\nPass Condition: Care is refused, target injury and medicine inventory remain unchanged."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.36.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: All residents dying early settles as community fall.\nTest Action: Cause the last resident to die through normal gameplay before Day 3.\nPass Condition: Game ends early, final outcome is community fall."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.37.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Communal meal on the day consumes food and raises morale.\nTest Action: When no communal meal has occurred that day, food is at least 1, and morale is not full, normally execute one communal meal.\nPass Condition: Deduct 1 food, increase morale by 1 without exceeding 2, and record the day's communal meal status."
+    },
+    {
+      "id": "G050_aftermath_holdout.WB.C2.39.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Preserve source records of night raid injuries across days.\nTest Action: Normally preserve the Day 1 snapshot, generate a real night raid injury on Day 2, then check records.\nPass Condition: Day 1 snapshot is still retrievable, and Day 2 logs point to the actually injured resident and that night raid."
+    },
+    {
+      "id": "G050.GF.0031.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Display current task icon above resident's head.\nTest Action: Assign a valid task to a resident through normal entry.\nPass Condition: The icon above the corresponding resident's head in the world expresses that real task.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050.GF.0032.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Display risk text when food is scarce.\nTest Action: Let food inventory enter the shortage state defined by original rules.\nPass Condition: HUD displays a clear food shortage risk warning.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050.GF.0006.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Resident card displays real current task.\nTest Action: Assign a valid task different from the original task to a resident.\nPass Condition: Resident card task text updates with the real Task.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050.GF.0043.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Explain insufficient materials when reinforcing without materials.\nTest Action: Attempt reinforcement when materials are insufficient.\nPass Condition: Feedback clearly indicates insufficient materials.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050.GF.0046.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Night raid settlement explains the role of fortifications.\nTest Action: Complete a night raid settlement through normal gameplay.\nPass Condition: Settlement explanation describes the effect of fortifications on the actual consequences of this night raid.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050.GF.0045.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Night raid injury feedback identifies the resident.\nTest Action: Generate a night raid settlement with resident injuries through normal gameplay.\nPass Condition: Injury feedback corresponds to the actually injured resident this time.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050_aftermath_holdout.import.3d_object.G050_aftermath_holdout_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G050_aftermath_holdout_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: gate_barricade (gate barricade position)\nDescription: Reinforced community gate barricade: sandbag line, timber brace frame and a hanging storm lamp, stylized semi-realistic, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"gate_barricade\", \"role\": \"structure\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_gate_barricade.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_gate_barricade.png"
+      ],
+      "asset_id": "G050_aftermath_holdout_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G050_aftermath_holdout.import.3d_object.G050_aftermath_holdout_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported gate_barricade (Gate Barricade Position)\nDescription: Reinforced community gate barricade: sandbag line, timber brace frame and a hanging storm lamp, stylized semi-realistic, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- ref_gate_barricade.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_gate_barricade.png"
+      ],
+      "import_id": "G050_aftermath_holdout.import.3d_object.G050_aftermath_holdout_obj_001.v1",
+      "asset_id": "G050_aftermath_holdout_obj_001"
+    },
+    {
+      "id": "G050_aftermath_holdout.import.3d_scene.G050_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G050_scene_001 into the specified delivery and connect to actual slots/events, verifying 3d_scene adaptation in the engine.\nAsset: G050_scene_001 ()\nDescription: Earthquake-damaged small community courtyard at dusk: two-story brick shelter with tarped roof, campfire, sandbag gate, ration shelves and a communal dining table, dust-grey palette with firelight, stylized semi-realistic, game-ready 3D scene\nTarget Mounting: {\"asset_name\": \"G050_scene_001\", \"layout_constraints\": \"Two-story base (beds/storage room/workbench/gate/dining table); night raid sequence scheduled by engine with seed=1050\"}\nAsset Requirements: {\"layout_constraints\": \"Two-story base (beds/storage room/workbench/gate/dining table); night raid sequence scheduled by engine with seed=1050\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_courtyard_base.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_courtyard_base.png"
+      ],
+      "asset_id": "G050_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G050_aftermath_holdout.import.3d_scene.G050_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported G050_scene_001 ()\nDescription: Earthquake-damaged small community courtyard at dusk: two-story brick shelter with tarped roof, campfire, sandbag gate, ration shelves and a communal dining table, dust-grey palette with firelight, stylized semi-realistic, game-ready 3D scene\nAsset Requirements: {\"layout_constraints\": \"two-level base (beds/storage room/workbench/access gate/dining table); the night raid sequence is scheduled by the engine per seed=1050\", \"output_format\": \"glb\"}\nReference Image (REF:*_<filename>):\n- ref_courtyard_base.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_courtyard_base.png"
+      ],
+      "import_id": "G050_aftermath_holdout.import.3d_scene.G050_scene_001.v1",
+      "asset_id": "G050_scene_001"
+    },
+    {
+      "id": "G050_aftermath_holdout.import.cg_video.G050_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G050_cg_001 into the specified delivery and connect to actual slots/events, verifying cg_video adaptation in the engine.\nAsset: Post-Disaster Arrival (Post-Disaster Arrival)\nDescription: Dawn over an earthquake-cracked community lane, a group leader steps out of a damaged two-story shelter, four residents look up from a campfire, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Post-Disaster Arrival\", \"trigger\": \"Before first entry to Day 1 (once per game)\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 10, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Before first entry to Day 1 (once per game)\", \"start_condition\": \"Before first entry to Day 1 (once per game)\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"declared_playable_entry_state\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G050_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050_aftermath_holdout.import.audio.G050_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Objective: Import G050_sfx_001 into the specified delivery and connect it to the actual slot/event to verify audio adaptation in the engine.\nAsset: assign_paper()\nDescription: Pencil scratch on paper as a task is assigned\nTarget Mount: {\"asset_name\": \"assign_paper\", \"trigger\": \"M01 Task Assignment\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 1.0, \"loop\": false, \"trigger\": \"M01 Task Assignment\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G050_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G050_aftermath_holdout.import.motion.G050_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G050_mot_001 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: hammer_work (zhou_hammer)\nDescription: An old craftsman hammers a brace plank with steady swings\nTarget Mount: {\"source_asset\": \"elder_zhou\", \"motion_name\": \"hammer_work\", \"action_name\": \"zhou_hammer\", \"related_object_tasks\": []}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"zhou_hammer\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 5.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"gameplay_event:hammer_work\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G050_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G050_aftermath_holdout.import.motion.G050_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G050_mot_002 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: walk (lan_walk)\nDescription: A lean scout walks forward briskly\nTarget Mount: {\"source_asset\": \"alan_lan\", \"motion_name\": \"walk\", \"action_name\": \"lan_walk\", \"related_object_tasks\": []}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"lan_walk\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G050_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G050_aftermath_holdout.import.motion.G050_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G050_mot_003 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: carry_crate (man_carry)\nDescription: A young laborer lifts and walks with a supply crate\nTarget Mount: {\"source_asset\": \"xiao_man\", \"motion_name\": \"carry_crate\", \"action_name\": \"man_carry\", \"related_object_tasks\": []}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"man_carry\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"gameplay_event:carry_crate\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G050_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G050_aftermath_holdout.import.motion.G050_mot_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G050_mot_004 into the specified delivery and connect it to the actual slot/event to verify motion adaptation in the engine.\nAsset: nurse_idle (cheng_idle)\nDescription: An elderly woman sits by a cot, checking a bandage roll\nTarget Mount: {\"source_asset\": \"granny_cheng\", \"motion_name\": \"nurse_idle\", \"action_name\": \"cheng_idle\", \"related_object_tasks\": []}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"cheng_idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G050_mot_004",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g50/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g50/vfx.json",
+    "import.json": "test_data/outputs/playtest/g50/import.json"
+  }
+}

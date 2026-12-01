@@ -1,0 +1,280 @@
+# "Random Rooms of the Dream Archive" | Room Progression Mechanism Input Specification
+
+```yaml
+case_id: G031
+base_case_id: G031
+title: Random Rooms of the Dream Archive
+category: Roguelite / Card / Auto-battler
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1031
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work title: "Random Rooms of the Dream Archive"; Version: mechanics-v3 (2026-10-11 integrity revision: incorporated ydg feedback—carving knife oracle correction (0 knives 5 hits/1 knife 4 hits/2 knives 3 hits), prize pool expanded to 5 items drawing 3 without replacement by seed, enemy attack intervals and distances completed, player invincibility for 0.5 seconds after being hit, healing capped at 100, seed visible and editable + two seed assertions, clear room then choose reward before opening door; added world setting, camera input, presentation feedback, cutscene videos, and positive scope list); Running engine: **Godot 4.x (Windows desktop build)**—Reason for choice: Top-down action and ink-wash dream style rendering fit well with Godot shader/GPUParticles, WebGL export allows instant play delivery; Camera: Top-down follow (look ahead 0.5 meters in movement direction, constrained within room, fade out/in 0.3 seconds when changing rooms); Input: Keyboard and mouse (WASD movement + Left Click/J swing); Build launch: Open project in Godot 4.x and build Windows desktop package, run on Windows desktop or headless locally.
+- Originality boundary: All names, enemies, scenes, copy, and art in this work must be original, not using any names, characters, or designs from commercial works.
+- Rule priority: Global values and rules in this document > Mechanism chapter > Room instances > Generator free supplements; unspecified values can serve as clearly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S05]
+
+- S01 Type: Single-run room progression light combat (top-down action).
+- S02 Core loop in one sentence: Enter room → Clear enemies → Open door and select reward → Next room → Death or clear.
+- S03 Flow: Start (seed fixes room order) → Progress through 6 rooms sequentially (Normal×4, Elite×1, Final Room×1) → Clear Final Room → Clear settlement.
+- S04 Minimum complete flow: Start screen, combat room, door opening and one-of-three reward selection, clear/death settlement, and restart must all exist with real entry points.
+- S05 Failure recovery entry: One-click restart on death settlement (fixed seed reproduces same room sequence); Esc to pause.
+
+## 2. Complete Core Loop and Stages [S06–S12]
+
+Full loop: Main Menu → Start Match → Room Combat → Reward Selection and Door Opening (Rooms 1–6 loop) → Clearance Settlement; Esc can pause at any gameplay stage; HP reaching zero immediately enters death settlement. The six elements for each stage are as follows (referencing corresponding rules in §3–§7 of this spec):
+
+- S06 Main Menu
+  - input: System startup, player confirms entry
+  - precondition: Program startup complete
+  - state_change: Display main menu (Start/Exit), display current seed, can input or randomize
+  - feedback: Main menu and seed input interface
+  - next_actions: Player clicks "Start" → S07
+  - outcome: No state side effects
+- S07 Start Match
+  - input: Player clicks "Start" (carries seed shown on interface; evaluation default fixed_seed=1031)
+  - precondition: Main menu is displayed
+  - state_change: Match initialization: Player HP 100, Room Number 1, determine room sequence and enemy configuration by seed
+  - feedback: HUD displays HP and room number progress (see §4 I06)
+  - next_actions: Enter S08 Room Combat
+  - outcome: No cross-match state (see §7 V05)
+- S08 Room Combat (Rooms 1–6)
+  - input: Player movement/swing (key bindings per §4 I01/I02); Enemy AI engagement (system)
+  - precondition: Room loaded (room_loaded event)
+  - state_change: Enemies die one by one as HP reaches zero; Player loses HP when hit (0.5 second invincibility window); All enemies in room cleared → Enter S09
+  - feedback: Hit feedback and effects (see §9 F05/F06); Giant shadow pre-cast ground red warning circle
+  - next_actions: All enemies in room cleared → S09; Player HP reaches zero → S12; Esc → S10
+  - outcome: Reward effects and HP persist across rooms (see §7 V05)
+- S09 Reward Selection and Door Opening
+  - input: Player selects 1 reward (E/Left Click)
+  - precondition: All enemies in room cleared; Door remains locked until selection is complete
+  - state_change: Draw 3 alternatives from 5-item prize pool without replacement by seed → Effects credited immediately upon selection → Door seal shatters and opens
+  - feedback: Reward light pillar and icon fly into HUD (see §9 F05)
+  - next_actions: Pass through door to next room → S08 (After clearing Room 6 → S11)
+  - outcome: Reward effects credited and persist across rooms
+- S10 Pause
+  - input: Player presses Esc
+  - precondition: In any gameplay phase of S08/S09
+  - state_change: Freeze combat and all timers
+  - feedback: Pause menu (Resume/Restart/Return to Menu)
+  - next_actions: Esc or "Resume" → return to original phase; "Restart" → S07; "Return to Menu" → S06
+  - outcome: No drift after resuming, no side effects
+- S11 Clearance Settlement
+  - input: System settlement
+  - precondition: Clear all enemies in final room (Room 6) (see §7 V01)
+  - state_change: Display clearance settlement (time taken and death count)
+  - feedback: Clearance full-screen effects (see §9 F05)
+  - next_actions: Enter to restart → S07; Return to menu → S06
+  - outcome: Judged and settled per §7 V01/V03
+- S12 Death Settlement
+  - input: System settlement
+  - precondition: Player HP reaches zero (instant loss in any room, see §7 V02)
+  - state_change: Display death settlement
+  - feedback: Death feedback
+  - next_actions: Enter one-click restart → S07 (seed reproduction); Return to menu → S06
+  - outcome: Judge and settle per §7 V02/V03 (clear all in-match states)
+
+## 3. Numerical Standards and Global Rules [G01–G05]
+
+- G01 Unified scale: HP/Damage are integers; Distance in meters; Time in game simulation seconds (frozen on pause).
+- G02 Combat values (frozen values in this package): Player HP 100 (cap 100), melee swing damage 20 (range 1.5 meters, interval 0.6 seconds), move speed 4; Player invincible for 0.5 seconds after being hit. Nightmare Crawler HP 30, damage 10, move speed 3, contact attack (distance 0.8 meters, interval 1.0 seconds) (3–4 in normal rooms); Nightmare Giant Shadow HP 90, damage 20, move speed 2.5, melee slam (pre-cast 0.5 seconds with ground red warning circle, distance 1.5 meters, interval 2.0 seconds) (1 in elite room + 2 crawlers). Damage = Attack − Target Armor (Armor is always 0 in this problem).
+- G03 Room sequence and rewards (frozen values in this package): Room sequence frozen by seed (Normal ×4 → Elite → Final Room); Current seed displayed on start screen, can input or randomize (evaluation default fixed_seed=1031). Must choose 1 reward after clearing room before opening door: Prize pool has 5 items, draw 3 alternatives without replacement by seed each time—Healing Crystal (+30 HP, capped at 100), Sharp Carving Knife (Attack +5, cumulative), Silent Pendulum (Next room enemy attack −20%, one-time), Swift Feather (Move speed +1, cumulative), Echo Amulet (Immune to next damage taken, one-time).
+- G04 Numerical oracle: Player deals 20 damage per hit to crawler (crawler dies in 2 hits: 30→10→0); Giant Shadow HP 90—0 knives (Attack 20) dies in 5 hits (90→70→50→30→10→0); 1 knife (Attack 25) dies in 4 hits (90→65→40→15→0); 2 knives (Attack 30) dies in 3 hits (90→60→30→0); Same seed double run room sequence and enemy configuration diff=0; Different seeds (e.g., 1031 and 2031) have different room sequences/enemy configurations/reward alternatives; Any deviation is FAIL.
+- G05 Pause and Death Clear: Esc pauses and freezes combat; upon death, in-game state (HP, rewards obtained, room progress) is completely cleared—difference in in-game state before and after restart is entirely empty (assertion).
+
+## 4. Controls and Input [I01–I06]
+
+- I01 Keyboard and mouse: WASD = Movement; Left Click/J = Swing; E = Pick up/Select reward; Esc = Pause; Enter on settlement screen = Restart.
+- I02 Input semantic boundary: Rapid clicks within 0.6 second swing interval are invalid (0.1 second input buffer see §9 F03); Rushing door while closed is invalid; Door remains locked until reward selected; Input invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay input; gameplay keys do not register when panels are open (following original I02 scope); multiple inputs in same frame settled in order declared by mechanisms in §6.
+- I05 Focus and Click-Through Rules: Clicking the canvas captures input focus; panel layers block click-through; window losing focus automatically pauses, not advancing game simulation.
+- I06 UI must display status: HP (scale cap 100), Room number/progress (per §3 G01 scale); Won reward icons (Attack/Move speed/Amulet/Pendulum status always visible and distinguishable); Current seed displayed on start screen and can be input.
+- I07 Input latency target: Operation to visual feedback ≤100 milliseconds (action game standard, P95, ≥30 samples/category).
+
+## 5. Room and Content List [L01–L04]
+
+- L01 Generated objects: 1 Player, Nightmare Crawlers and Giant Shadows (original designs), five types of reward items, doors and room decorations (decorations are not frozen requirements).
+- L02 Rooms: 6 single-screen rooms (10×8 meters), layout and enemy configuration frozen by seed; Normal rooms have 3–4 crawlers, elite room has 1 giant shadow + 2 crawlers, final room has 1 giant shadow + 3 crawlers.
+- L03 Target/Interactive/Scene/UI Objects: Interface elements (menu/HUD/settlement panel) and interactables referenced in this spec §3–§7 exist by category and are accessible at runtime; quantity and attributes subject to corresponding G·M entries.
+- L04 Frozen Requirements vs Implementation Defaults vs Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; visual layer without given values (decorative shapes, color schemes, particles) is generation freedom, must not be evaluated as missing; implementation defaults must be clearly marked and comply with core mechanics. Sound effects are frozen requirements (delivered item-by-item per F06 list, missing counts as FAIL, adjudicated by T6).
+
+## 6. Mechanism System [M01–M04]
+
+- M01 Seed Room Sequence (Core Mechanism)
+  - input: Start of match (interface seed; evaluation default 1031)
+  - precondition: Match initialization (S07)
+  - state_change: 6-room sequence, enemy configuration, and reward alternative sequence determined
+  - output: Determine room_loaded content per §3 G03
+  - observable: room_loaded event (room number, type, enemy list); Same seed double run diff=0; Different seeds have different room sequences/enemy configurations/reward alternatives
+  - invalid_case: Invalid seed input handled by system default randomization and displayed truthfully
+  - recovery: Recovery after failure/interruption/illegal state executes per §7 V03 recovery semantics and V04 soft-lock handling, producing no side effects outside frozen rules
+- M02 Clear Enemies to Open Door (Door State Machine)
+  - input: All enemies in room cleared (system) → Reward selection complete (player)
+  - precondition: Enemy count in room reaches zero
+  - state_change: Door Locked → (Must complete one of three options) → Open; entering the next room is allowed after the door opens
+  - output: Resolve door state and alternatives according to §3 G03
+  - observable: door_unlocked event and in-room enemy count log (including assertion that "door remains locked when reward is not selected")
+  - invalid_case: Rushing the door is invalid when reward is not selected (see §4 I02); door cannot open early when no enemies remain
+  - recovery: Execute per §7 V03/V04
+- M03 Reward Sampling
+  - input: Select one of three options (E/Left Click)
+  - precondition: After clearing the room (S09); alternatives are 3 items drawn without replacement from a pool of 5 based on seed
+  - state_change: Effects are applied immediately upon selection; healing is capped at 100; Carving Knife/Feather stacks accumulate; Charm/Pendulum enter pending trigger state
+  - output: Resolve effects according to §3 G03 (formulas see corresponding G clauses)
+  - observable: Alternative list events and effect application log (batch statistics for 5-item pool sampling can be verified)
+  - invalid_case: Duplicate selection is invalid; options outside the alternatives are invalid
+  - recovery: Execute per §7 V03/V04
+- M04 Death Reset
+  - input: Player HP reaches zero
+  - precondition: In combat phase (S08)
+  - state_change: Death resolution; upon restart, HP/rewards/room progress are fully cleared and reloaded based on seed
+  - output: Resolve according to §3 G05
+  - observable: death event; full difference in in-game state before and after restart is empty
+  - invalid_case: No death path if HP does not reach zero
+  - recovery: Execute per §7 V03/V04
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Clear all enemies in the Final Room (Room 6) → Clear settlement (display time and death count).
+- V02 Failure Condition: Player HP reaches zero → Death settlement (no timeout, immediate failure judgment in any room).
+- V03 Recovery Semantics: One-click restart after death/clear; seed reproduces same room order and enemy configuration (seed can be changed on start screen); no in-game saves.
+- V04 Soft-lock and Unreachable Handling: No permanent soft-locks—key objectives achievable via normal operations, or trigger V02 failure path to enter settlement; restart on settlement screen is final recovery outlet; judge unreachable cases as V02 failure semantics for settlement rather than infinite waiting.
+- V05 persistent_state Lifecycle: Current action-level state is resolved immediately; current run-level state (HP, acquired reward effects, room progress) **persists across rooms within the run**, cleared on death/restart; no cross-run persistence (full clear on restart).
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Dream Archive—a collection building storing "forgotten dreams"; nightmare erosion causes rooms in the archive to drift and reorder, with only the Archivist able to navigate the ink-black corridors.
+- W02 Scene Location: 6 single-screen archive rooms (10×8 meters)—Standard Archive Room, Elite Restricted Room, Final Room "Core Library"; layout and enemy configuration are frozen by seed.
+- W03 Player Identity and Current Mission Motivation: The player is the Archivist; an unarchived "First Dream" scroll has been dragged into the depths by nightmares—traverse randomly reordered rooms, repel eroding nightmare crawlers and giant shadows, and retrieve the First Dream dossier.
+- W04 Failure Cost and Ending Expression: Archivist swallowed by ink marks = Archive lost (C02 Failure Imagery); Retrieving the First Dream = Lights in the archive brighten sequentially (C02 Victory Imagery).
+- W05 Narrative Source: Nightmare Crawler = swarm of ink worms gnawing on words, Nightmare Giant Shadow = shadow condensed from deleted paragraphs, Reward Items = archive collections (Healing Crystal/Sharp Carving Knife/Silent Pendulum/Swift Feather/Echo Amulet), Sealed Door = seal of the Restricted Room. All original, no naming from commercial works.
+- W06 Visual Style and Color/Material: Ink-wash collection style; Main Colors = Ink Black #1A1B22, Paper White #EFEAE0, Nightmare Purple #6B5B95, Warning Red #C0392B; Materials = old paper, ink stains, brass bookshelves, and seals.
+- W07 Environmental Atmosphere and Sound Language: Silence of the archive and ink drops as base; sound language = swinging ink wind/hit ink splash/warning circle low hum/seal shattering/reward light pillar (F06 Frozen List); mixing priority: Giant Shadow Warning > Player Hit > Hit > Pickup/Door Open > Environmental Silence.
+- W08 Storytelling Method: Opening video (C01) introduces the archive and First Dream dossier → Process events (F05 effects and reward light pillars) convey erosion progression → Resolution video (C02) concludes with dual imagery; narrative serves only as packaging and does not alter values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Top-down follow player, looking ahead 0.5 meters in movement direction, constrained within room boundaries; fade out/in for 0.3 seconds when changing rooms.
+- F02 Key Action Camera Changes: Player hit causes 0.15 seconds of vibration and adds red vignette; Giant Shadow slam causes 0.25 seconds of vibration; can be disabled in settings (see F09).
+- F03 Input and Latency: See I07 (≤100ms action P95); swing has 0.1 second input buffer (pressing within 0.1 seconds before cooldown ends will execute swing when cooldown ends, without altering resolution).
+- F04 Persistent Environmental Effects: Floating dust, ink stains, breathing bookshelf shadows, faint glow of seals. Purely visual layer, not involved in judgment.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Swing | Arc trail | blade_swing | Instant per swing |
+| Hit Enemy | Ink splash + enemy knockback 0.3 meters and flash white + freeze frame 0.05 seconds + damage floating text | crawler_hit / shade_hit | End of 0.05 second freeze frame |
+| Giant Shadow Wind-up | Ground red warning circle (affects gameplay, mandatory) | (Visual carrier, no independent sound effect) | End of 0.5 second wind-up |
+| Giant Shadow Slam | Shockwave + 0.25 seconds vibration | shade_hit | Shockwave dissipates |
+| Player Hit | Red vignette + 0.15 seconds vibration | player_hurt | End of 0.15 seconds |
+| Low Health (HP≤30) | Permanent screen edge vignette | (Visual carrier) | HP recovers above 30 |
+| Enemy Death | Ink dissipation | crawler_death / shade_death | Dissipation complete |
+| Reward Alternatives | Three light pillars appear | room_clear | Selection complete |
+| Reward Selection | Light pillar + icon flies into HUD | reward_heal / reward_knife / reward_pendulum | Application complete |
+| Door Open | Seal shatters | door_unlock | Shattering complete |
+| Clear/Death | Full-screen effects (dual imagery see C02) | victory_sting / defeat_sting | Enter resolution panel |
+
+- F06 Key Sound Effect List (13 one_shot + 1 ambient loop, all frozen requirements): blade_swing, crawler_hit, shade_hit, crawler_death, shade_death, player_hurt, door_unlock, reward_heal, reward_knife, reward_pendulum, room_clear, victory_sting, defeat_sting; Ambient loop: archive_ambience (archive silence and ink drop background noise; mute on pause, fade out 0.5 seconds on resolution). No voiceover requirements.
+- F07 VFX Information and Occlusion Constraints: Giant shadow red warning circle, HP bar, reward icons, door locked/open status are informational VFX, must be clearly distinguishable; ink particles must not occlude player or door; non-resolution single full-screen occlusion ≤0.5 seconds.
+- F08 Audio-Visual Sync: Swing sound and arc light same frame; hit sound and ink splash freeze frame same frame; door open sound and seal shattering same frame; hit sound and vignette vibration same frame.
+- F09 Screen Shake: Player hit 0.15 seconds + Giant Shadow slam 0.25 seconds; pause/resolution cancels unfinished vibration and effects; settings can disable (camera shake on/off; damage numbers on/off).
+- F10 Front-end Interface: Title (Start/seed input/Settings/Exit) → Combat HUD (HP/Room Progress/Acquired Reward Icons, see I06) → Pause Panel (Continue/Restart/Return/Settings) → Resolution Panel (Clear: time and death count; Death: Enter to restart seed reproduction); key status icons combined with text; window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C02]
+
+- C01 Ink Archiving (Opening, 5 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per run, before first entry into match from title (loading Room 1)
+  - Content and Character Scene: Panoramic view of archive corridor—rooms in ink-black corridor drift and reorder, glimmer of First Dream dossier sinks into depths, Archivist lights hand lamp and enters corridor
+  - Asset Correspondence: Archivist, rooms, and in-game models share source
+  - Skippable: Esc/Enter to skip → directly enter Room 1; natural completion → enter Room 1
+  - State Consistency: Initial state consistent after skipping or natural completion; no game timer advances during playback
+- C02 Dossier Return (Ending, 6 seconds, 1280×720@24fps, shared entry for dual imagery)
+  - Trigger Timing: Once per match, after V01/V02 conditions are met and before the settlement panel appears
+  - Content and Character Scene: Victory Imagery = First Dream dossier returns to bookshelf, archive lights brighten sequentially; Failure Imagery = ink spreads over bookshelves, hand lamp extinguishes
+  - Asset Correspondence: Archivist, rooms, and in-game models share source
+  - Skippable: Esc/Enter to skip → Directly enter corresponding settlement panel; Natural completion → Enter corresponding settlement panel
+  - State Consistency: Triggers only after actual V01/V02; no game timing advances during playback
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Abilities: Player can advance through 6 rooms in seed order (M01), clear enemies, open doors, select rewards (M02/M03), build cross-room growth with accumulated rewards (V05), until clear (V01) or death restart (V02/V03).
+- N02 Flow and Interface Abilities: Start screen (seed inputtable), room combat, reward choose-one-of-three, clear/death resolution, pause (including auto-pause on focus loss), one-click restart all have real entry points.
+- N03 Presentation Abilities: C01/C02 videos, F04 persistent environment, all rows of F05 event feedback table, F06 14 sound effects, F09 vibration and settings switches.
+- N04 Input Scope: Keyboard and mouse are the complete input method; controller/touch are presentation layer extensions, not included in acceptance denominator.
+- N05 Audio Scope: F06 frozen sound effect list (13 one_shot + 1 ambient loop); no voiceover requirements.
+- N06 Presentation Layer Freedom: Non-frozen decorative styles, color schemes, particle parameters, and timbres are generation freedoms, handled by L04, and not evaluated as missing.
+
+## 12. Reference Image Binding [A01–A02]
+
+- A01 Binding Principle: Reference images only constrain the shape, color scheme, and proportion of corresponding assets, not gameplay layout (room arrangement, enemy positions, etc., are based on frozen values and seed in this spec); R conditions provide images/ reference images, N conditions have only text descriptions, evaluation must not add deduction items due to lack of reference images for N conditions.
+- A02 Binding Table (File → Object):
+
+| Reference Image | Bound Object | Usage |
+|---|---|---|
+| images/ref_archivist_tpose.png | Player (Archivist) | 3D_object image_to_3d |
+| images/ref_nightmare_shade_tpose.png | Nightmare Giant Shadow | 3D_object image_to_3d |
+| images/ref_nightmare_crawler.png | Nightmare Crawler | 3D_object image_to_3d |
+| images/ref_scene_room_normal.png | Normal Room Scene | 3D_scene image_to_scene |
+| images/ref_scene_room_elite.png | Elite Room Scene | 3D_scene image_to_scene |
+| images/ref_scene_room_final.png | Final Room Scene | 3D_scene image_to_scene |
+
+Reference image generation parameters (prompt/negative_prompt/seed) are in images/ref_images_manifest.jsonl.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [runtime_complexity]
+  rationale: "Single main loop (enter room → clear enemies → select reward → next room); room order/door/rewards are within the progression system, no cross-system causal chain; multi-enemy concurrent combat (B1); HP and acquired rewards persist across rooms within run (P1), cleared on death, reproduced on restart"
+  downgrade_boundary: "Fixed single room repeated waves remains S (simpler)"
+  upgrade_boundary: "If reward construction forms a cross-room growth system and changes subsequent room rules (e.g., deck), upgrade to M"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 3; must generate coherent playable spaces, no lower-half text, collage panels, object lineups, or UI.
+- object: 9 items (text-to-3D 6, image-to-3D 3); object task assets are: archivist, nightmare_shade, nightmare_crawler, healing_crystal, sharp_carving_knife, silent_pendulum, archive_door, swift_feather, echo_charm. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 10 items; covering actions: idle, run, melee_swing, hit_react, death, pickup, walk, attack, hit_react, death.
+- video/audio/mechanic/UI: 2/14/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

@@ -1,0 +1,27 @@
+{
+  "schema_version": "gamefactory3a.mechanic_contract.v1",
+  "contract_version": 1,
+  "gameplay_module": "RacingExample",
+  "state": [
+    {"name": "phase", "type": "EAAARacingGamePhase"},
+    {"name": "speed_kph", "type": "float"},
+    {"name": "nitro_percent", "type": "float"},
+    {"name": "is_boosting", "type": "bool"},
+    {"name": "is_handbraking", "type": "bool"},
+    {"name": "objective_text", "type": "string"}
+  ],
+  "events": [
+    {"name": "drive_started"},
+    {"name": "boost_started"},
+    {"name": "boost_stopped"},
+    {"name": "handbrake_started"},
+    {"name": "handbrake_stopped"},
+    {"name": "vehicle_reset"}
+  ],
+  "commands": [
+    {"name": "reset_vehicle"}
+  ],
+  "public_api_paths": [
+    "Source/RacingExample/Public/RacingMechanicContract.h"
+  ]
+}

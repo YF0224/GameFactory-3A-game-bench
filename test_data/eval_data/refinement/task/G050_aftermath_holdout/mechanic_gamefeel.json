@@ -1,0 +1,308 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.05.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "The morning autosave can be restored.",
+    "test_action": "Produce a morning autosave normally, keep playing, then load from the restore entry.",
+    "pass_condition": "It returns to that morning save's real state, and operations can continue after restoring.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 63
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.12.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "The daily settlement consumes food per resident.",
+    "test_action": "With sufficient food, let a known number of living residents complete one day normally.",
+    "pass_condition": "The food deducted for this meal equals the number of living residents who need to eat.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 64
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.13.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "Going out brings back a fixed amount of food and materials.",
+    "test_action": "Complete one outing and return through normal assignment.",
+    "pass_condition": "This haul contains 2 food and 2 materials, and the end-point inventory matches the actual ledger.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 65
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.14.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "Make dry rations from food and materials.",
+    "test_action": "Advance normally to the next day when dry-ration stockpiling is allowed, and craft once with sufficient inventory.",
+    "pass_condition": "1 food and 1 material are each deducted, producing 1 stockpiled dry ration.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 66
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.15.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "A critically ill, uncared-for resident dies overnight.",
+    "test_action": "Produce one critically ill resident through real play, provide no care, and let the night pass normally.",
+    "pass_condition": "That resident dies and is permanently removed from assignable residents, and the death record is used for the ending's deduction.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 67
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.16.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "A tier-1 fortification gap settles night-raid losses.",
+    "test_action": "Normally form a fortification 1 tier below the requirement, with sufficient food, resident guards present, and no injury exemption, then let the night pass.",
+    "pass_condition": "This time 2 food is stolen, and one seed-determined resident guard's injury increases by 1 tier.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 68
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.19.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "Click a resident and a task card to assign work.",
+    "test_action": "Select one eligible resident, then click one available task card.",
+    "pass_condition": "That resident actually enters the chosen task, and the end-point resident card matches the assignment state.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 69
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.20.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "Clicking the workbench enters the real crafting flow.",
+    "test_action": "Through the workbench entry in the scene, choose a currently craftable recipe and craft once.",
+    "pass_condition": "Clicking the workbench connects to crafting, actually deducts materials, and generates the corresponding product.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 70
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.21.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "Pressing Enter at the daily settlement advances to the next stage.",
+    "test_action": "Reach the daily settlement screen normally and press Enter once.",
+    "pass_condition": "Leave the daily settlement and enter a legal next stage.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 71
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.24.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "Pausing blocks resident assignment.",
+    "test_action": "Pause when residents can be assigned, then try the resident＋task card operation, then resume.",
+    "pass_condition": "No assignment change occurs during the pause, and the state stays consistent after resuming.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 72
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.32.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "Care is rejected when there is no medicine.",
+    "test_action": "Exhaust medicine through real play and try to care for a resident with an injury of at least 1 tier.",
+    "pass_condition": "Care is rejected, and the target's injury and the medicine inventory are unchanged.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 73
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.36.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "All residents dying early settles a lost holdout.",
+    "test_action": "Before day 3, cause the last resident to die through normal play.",
+    "pass_condition": "The game ends early, and the end-point ending is lost holdout.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 74
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.37.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "The shared meal that day consumes food and raises morale.",
+    "test_action": "When no shared meal has been held that day, there is at least 1 food, and morale is not full, perform one shared meal normally.",
+    "pass_condition": "Food is deducted by 1, morale increases by 1 without exceeding 2, and the day's shared-meal state is recorded.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 75
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G050_aftermath_holdout.WB.C2.39.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G050_aftermath_holdout",
+    "repair_goal": "The source record of night-raid injuries is retained across days.",
+    "test_action": "Normally retain the day-1 snapshot, produce one real night-raid injury on day 2, then check the record.",
+    "pass_condition": "The day-1 snapshot is still traceable, and the day-2 ledger points to the actually injured resident and that night raid.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 76
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G050.GF.0031.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G050_aftermath_holdout",
+    "category": "ui_state",
+    "repair_goal": "The current task icon is shown above the resident's head.",
+    "test_action": "Assign a legal task to one resident through the normal entry.",
+    "pass_condition": "The corresponding resident's in-world overhead icon expresses that real task.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 76
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G050.GF.0032.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G050_aftermath_holdout",
+    "category": "ui_state",
+    "repair_goal": "Risk text is shown when food is short.",
+    "test_action": "Bring the food inventory into the original rules' shortage state.",
+    "pass_condition": "The HUD shows a clear food-shortage risk prompt.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 77
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G050.GF.0006.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G050_aftermath_holdout",
+    "category": "ui_state",
+    "repair_goal": "The resident card shows the real current task.",
+    "test_action": "Assign a legal task to one resident that differs from the original task.",
+    "pass_condition": "The resident card's task text updates with the real Task.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 78
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G050.GF.0043.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G050_aftermath_holdout",
+    "category": "input_feedback",
+    "repair_goal": "When there are no materials to reinforce with, state that materials are insufficient.",
+    "test_action": "Try to reinforce with insufficient materials.",
+    "pass_condition": "The feedback clearly prompts insufficient materials.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 79
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G050.GF.0046.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G050_aftermath_holdout",
+    "category": "ui_guidance",
+    "repair_goal": "The night-raid settlement explains the fortification's role.",
+    "test_action": "Complete one night-raid settlement through normal play.",
+    "pass_condition": "The settlement explains the fortification's role in this actual night raid's consequences.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 80
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G050.GF.0045.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G050_aftermath_holdout",
+    "category": "event_feedback",
+    "repair_goal": "Night-raid casualty feedback identifies the resident.",
+    "test_action": "Produce a night-raid settlement with injured residents through normal play.",
+    "pass_condition": "The injury feedback can correspond to the residents actually injured this time.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 81
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

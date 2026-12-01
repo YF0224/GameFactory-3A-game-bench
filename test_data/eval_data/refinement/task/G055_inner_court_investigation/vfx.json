@@ -1,0 +1,373 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G055_inner_court_investigation",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/InnerCourtInvestigation.uproject",
+      "run_name": "gamefactory_G055_inner_court_investigation_20261017_034241",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox"
+    },
+    "original_source_content_sha256": "c40e098c1fc4893803b34ab30f0c52cd5d59c1a2568dac3c8b376ba8a482b6c0",
+    "source_content_sha256": "fa57265dbb67502c5ce90f34fb885f57b8bfa432ae9ba1c900b6bfe0bb4a2dd9",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G055_inner_court_investigation/input.json",
+    "review_source_manifest_sha256": "a9ff8325e41f4fc93afe89b9c0b2e51ef7e1dfdc4ff6118271c785fa477be16a",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G055_inner_court_investigation/citation_normalizations.json",
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G055_inner_court_investigation/rubric_whitebox/rubric.json",
+      "sha256": "457d8c6f8fc47afe12c743acbdf5ed9114e962bbfec9d10a56f564eee5d5d081",
+      "contract_id": "G055_inner_court_investigation.whitebox.endpoints-v2-candidate.cee1d8b6bd8538aa0a5ea93cbd8e10c74ed70a51352b94033b3307250bf5ad9d"
+    },
+    "gamefeel_id": "G055_inner_court_investigation.WB.G.04",
+    "gamefeel_name": "Event Feedback Table (Event → Manifestation → End Condition; all are frozen requirements; input and latency targets",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "mixed",
+        "evidence": [
+          {
+            "line_end": 366,
+            "line_start": 358,
+            "path": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.cpp",
+            "quote": "InputComponent->BindAction(TEXT(\"Interact\"), IE_Pressed, this, &AICInvestigationPlayerController::InteractPressed);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "Break-free or subdue action trigger and completion"
+        ],
+        "priority": "P1",
+        "reason": "The complete native input, character, patrol, and interaction branches have no break-free/subdue action feedback, and no afterimage, stagger, or cloth-muffled components or calls. Only the presentation gap is recorded here.",
+        "repair_goal": "Add an action afterimage on successful break-free or subdue, without changing guard or break-free rules",
+        "searches": [
+          {
+            "paths": [
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source"
+            ],
+            "query": "Route|AlertLevel|EvidenceIntegrity|RestartChapter|CompleteChapter|SetColor|SetLightColor|Timer"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0032",
+        "verification_steps": [
+          "Through normal approach, being controlled, or stealth operations enter the break-free/subdue condition and use the native keys the game prompts.",
+          "Observe the afterimage, the corresponding guard's stagger, and the sound, and check that the feedback ends when the action completes or is interrupted."
+        ],
+        "requirement": "Placeholder sound acceptance (actual game audio required; verify the following events/environmental roles and informational semantics; final timbre, recording, or mixing quality is not required): Table Fields | Event | Visual Manifestation | SFX | End Condition |\nRequired Row | Break Free/Subdue | Motion afterimage + guard stumble | Fabric and muffled thud | Action complete |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Once the break-free/subdue mechanic can be triggered, connect the action afterimage, guard stagger, and cloth-muffled placeholder feedback."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0032"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G055_inner_court_investigation/review.json",
+    "scope_notes": [
+      "All conclusions are static_only; no files were modified, no engine, build, tests, recording, network access, or other models were run, no subtasks were launched, and the evaluator, queues, or scores were not touched.",
+      "Only review_task.json's designated gamefactory_G055_inner_court_investigation_20261017_034241 frozen delivery was checked; no later repair project was read, and no historical logs, screenshots, or scores were used to prove implementation.",
+      "The original general_requirement.txt, the original rubric's 8 G assertions and all 49 binding.subchecks were checked; each frozen sub-item is output exactly once.",
+      "The check covers the delivered 4 .cpp, 2 .h, 3 .cs files, the project entry, input and engine configuration, as well as the mechanic/UI contracts, asset slots, placeholder registry, and scene manifest. Intermediate/Saved caches appearing in the file enumeration were not used as game source evidence.",
+      "The default map is /Engine/Maps/Entry, and DefaultEngine.ini specifies the native GameMode; WhiteboxAssembly.cpp wires up the native character, controller, and HUD, and StartPlay generates the scene procedurally. The frozen manifest's binary_engine_assets is empty, so there is no unparsed game .uasset/.umap from which to infer hidden implementation.",
+      "The audio-missing judgment combines a check of the complete runtime source, entry points, components, event consumers, configuration, and asset references; event names and audio slot declarations do not count as actual playback, and historical verification text in slots was not used to prove runtime results. Related audio sub-items share the implementation root cause.",
+      "searches records the rg queries actually executed and their root-relative scope; NEEDS_IMPLEMENTATION is based both on a complete read of the relevant source and on actual delivery references, and a keyword miss alone is not used to judge something missing.",
+      "IMPLEMENTED_STATIC only proves the input, state, and drawing chains exist; it does not mean actual keys work, text is readable, latency meets targets, or the game has been completed. verification_steps are all suggested acceptance steps for a later real client and were not executed this round.",
+      "See also a static build concern: InvestigationHUD.cpp line 92 references ICWhitebox::Indigo, but the namespace definition at line 7 of that translation unit does not declare Indigo; a definition of the same name exists in another .cpp. No compilation was run, and delivery build usability still requires independent verification.",
+      "G.s0017—G.s0021 retain their gameplay dependencies and are marked NOT_GAMEFEEL; G.s0024 is a feedback-table introduction title and adds no independent requirement. Mechanic gaps of later chapters, endings, costume changes, and non-lethal actions are not re-judged here; only the frozen presentation requirements are evaluated."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G055_inner_court_investigation.vfx.0032.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0032",
+    "parent_gamefeel_id": "G055_inner_court_investigation.WB.G.04",
+    "parent_context": {
+      "subcheck_count": 13,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "NEEDS_IMPLEMENTATION": 9,
+        "PARTIAL_IMPLEMENTATION": 2,
+        "UNDETERMINED": 1
+      },
+      "requirement_ids": [
+        "F05",
+        "F03"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Add an action afterimage on successful break-free or subdue, without changing guard or break-free rules",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "trail"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 86,
+    "source_subcheck_review": {
+      "category": "mixed",
+      "evidence": [
+        {
+          "line_end": 366,
+          "line_start": 358,
+          "path": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.cpp",
+          "quote": "InputComponent->BindAction(TEXT(\"Interact\"), IE_Pressed, this, &AICInvestigationPlayerController::InteractPressed);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "Break-free or subdue action trigger and completion"
+      ],
+      "priority": "P1",
+      "reason": "The complete native input, character, patrol, and interaction branches have no break-free/subdue action feedback, and no afterimage, stagger, or cloth-muffled components or calls. Only the presentation gap is recorded here.",
+      "repair_goal": "Once the break-free/subdue mechanic can be triggered, connect the action afterimage, guard stagger, and cloth-muffled placeholder feedback.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source"
+          ],
+          "query": "Route|AlertLevel|EvidenceIntegrity|RestartChapter|CompleteChapter|SetColor|SetLightColor|Timer"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0032",
+      "verification_steps": [
+        "Through normal approach, being controlled, or stealth operations enter the break-free/subdue condition and use the native keys the game prompts.",
+        "Observe the afterimage, the corresponding guard's stagger, and the sound, and check that the feedback ends when the action completes or is interrupted."
+      ],
+      "requirement": "Placeholder sound acceptance (actual game audio required; verify the following events/environmental roles and informational semantics; final timbre, recording, or mixing quality is not required): Table Fields | Event | Visual Manifestation | SFX | End Condition |\nRequired Row | Break Free/Subdue | Motion afterimage + guard stumble | Fabric and muffled thud | Action complete |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Add an action afterimage on successful break-free or subdue, without changing guard or break-free rules",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real native break-free or subdue result; end: cleared when the action ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G055_inner_court_investigation.vfx.0032.camera_vfx_v1",
+    "effect_type": "trail",
+    "trigger": "Real native break-free or subdue result",
+    "stop_condition": "Cleared when the action ends",
+    "particle_system_required": false
+  },
+  {
+    "game_id": "G055_inner_court_investigation",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/InnerCourtInvestigation.uproject",
+      "run_name": "gamefactory_G055_inner_court_investigation_20261017_034241",
+      "pipeline_task_root": "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox"
+    },
+    "source_content_sha256": "fa57265dbb67502c5ce90f34fb885f57b8bfa432ae9ba1c900b6bfe0bb4a2dd9",
+    "original_source_content_sha256": "c40e098c1fc4893803b34ab30f0c52cd5d59c1a2568dac3c8b376ba8a482b6c0",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G055_inner_court_investigation/input.json",
+    "review_source_manifest_sha256": "a9ff8325e41f4fc93afe89b9c0b2e51ef7e1dfdc4ff6118271c785fa477be16a",
+    "rubric": {
+      "path": "test_data/test_samples/G055_inner_court_investigation/rubric_whitebox/rubric.json",
+      "sha256": "457d8c6f8fc47afe12c743acbdf5ed9114e962bbfec9d10a56f564eee5d5d081",
+      "contract_id": "G055_inner_court_investigation.whitebox.endpoints-v2-candidate.cee1d8b6bd8538aa0a5ea93cbd8e10c74ed70a51352b94033b3307250bf5ad9d"
+    },
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "selection_id": "G055_inner_court_investigation.vfx.environment.candle_light.camera_vfx_v1",
+    "vfx_id": "G055_inner_court_investigation.vfx.environment.candle_light.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "requirement_effect",
+    "gamefeel_subcheck_id": "VFX.environment.candle_light",
+    "frozen_assertion_id": null,
+    "requirement_ids": [
+      "F04"
+    ],
+    "subcheck_reviews": [
+      {
+        "subcheck_id": "VFX.environment.candle_light",
+        "category": "fire_light",
+        "status": "PARTIAL_IMPLEMENTATION",
+        "reason": "SpawnLantern already creates a warm point light with fixed intensity 1800; StartPlay, SpawnScene, and the game Tick have no dynamic consumption chain for candlelight intensity/shadows. The complete character, interaction, and HUD paths also do not handle environmental light-and-shadow updates; the frozen manifest has no game uasset/umap. The gap is the frozen F04 dynamic light and shadow, so arbitrary flame particles or candle-flame wind puzzles must not be counted as VFX defects on this basis.",
+        "repair_goal": "Per F04, add the swaying light and shadow cast by candle flames, keeping the current lantern and night-scene lighting; do not additionally require flame particles or new candle-flame puzzle rules.",
+        "requirement": "- F04 Ambient environmental effects (frozen on the basis of §17.1): swaying lamp shadows (candle projection), screen backlit silhouettes, stirring paper pages, palace gate lamp outlines, night rain dripping from tiled eaves (rainy-night chapter), dust light shafts in secret passages; none may block key interactive objects (the §17.1 basis is retained).",
+        "requirement_ids": [
+          "F04"
+        ],
+        "evidence": [
+          {
+            "path": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.cpp",
+            "line_start": 523,
+            "line_end": 523,
+            "quote": "void AICInvestigationGameMode::SpawnLantern(const FVector& Location)"
+          },
+          {
+            "path": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.cpp",
+            "line_start": 533,
+            "line_end": 533,
+            "quote": "Light->SetIntensity(1800.0f);"
+          },
+          {
+            "path": "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.cpp",
+            "line_start": 478,
+            "line_end": 478,
+            "quote": "void AICInvestigationGameMode::Tick(float DeltaSeconds)"
+          },
+          {
+            "path": "test_data/eval_data/init_game/G055_inner_court_investigation/general_requirement.txt",
+            "line_start": 734,
+            "line_end": 734,
+            "quote": "- F04 Ambient environmental effects (frozen on the basis of §17.1): swaying lamp shadows (candle projection), screen backlit silhouettes, stirring paper pages, palace gate lamp outlines, night rain dripping from tiled eaves (rainy-night chapter), dust light shafts in secret passages; none may block key interactive objects (the §17.1 basis is retained)."
+          }
+        ],
+        "searches": [
+          {
+            "query": "candle|flame|smoke|wind|lamp|fire|fumes|Light|Tick|SpawnLantern",
+            "argv": [
+              "rg",
+              "-n",
+              "-i",
+              "--",
+              "candle|flame|smoke|wind|lamp|fire|fumes|Light|Tick|SpawnLantern",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/asset_slots.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/context_used.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/generation_plan.md",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/generation_report.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/input_task_catalog.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/mechanic_contract.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/meta.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/placeholder_registry.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/scene_manifest.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/ui_contract.json",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/.a3game-ue.json",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/InnerCourtInvestigation.uproject",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Config/DefaultEngine.ini",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Config/DefaultInput.ini",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation.Target.cs",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigationEditor.Target.cs",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.Build.cs",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.cpp",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.h",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InvestigationHUD.cpp",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InvestigationHUD.h",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/WhiteboxAssembly.cpp",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/WhiteboxPlaytest.cpp",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/validation/compiler_sample.txt",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/validation/public_client_launch_probe.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/validation/native_playtest/native_report.json"
+            ],
+            "paths": [
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/asset_slots.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/context_used.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/generation_plan.md",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/generation_report.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/input_task_catalog.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/mechanic_contract.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/meta.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/placeholder_registry.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/scene_manifest.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/ui_contract.json",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/.a3game-ue.json",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/InnerCourtInvestigation.uproject",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Config/DefaultEngine.ini",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Config/DefaultInput.ini",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation.Target.cs",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigationEditor.Target.cs",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.Build.cs",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.cpp",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InnerCourtInvestigation.h",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InvestigationHUD.cpp",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/InvestigationHUD.h",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/WhiteboxAssembly.cpp",
+              "test_data/eval_data/refinement/games/G055_inner_court_investigation/project/Source/InnerCourtInvestigation/WhiteboxPlaytest.cpp",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/validation/compiler_sample.txt",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/validation/public_client_launch_probe.json",
+              "test_data/outputs/initial_game_gen/gpt_sol6p1/G055_inner_court_investigation/gamefactory_G055_inner_court_investigation_20261017_034241/pipeline/G055_inner_court_investigation_whitebox/validation/native_playtest/native_report.json"
+            ],
+            "returncode": 0,
+            "matching_lines": 50
+          }
+        ],
+        "priority": "P1",
+        "mechanic_dependencies": [],
+        "runtime_verdict": "UNVERIFIED",
+        "verification_steps": [
+          "Enter the actual scene through the native entry, save continuous recordings before, during, and after the environmental effect appears; repeat the observation and verify pause-resume and exit cleanup."
+        ]
+      }
+    ],
+    "subcheck_count": 1,
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "New targeted static source inspection for this environment effect.",
+    "change_scope": [
+      "VFX.environment.candle_light"
+    ],
+    "repair_goal": "Per F04, add the swaying light and shadow cast by candle flames, keeping the current lantern and night-scene lighting; do not additionally require flame particles or new candle-flame puzzle rules.",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "fire_light"
+    ],
+    "effect_type": "fire_light",
+    "trigger": "The lantern/candle lighting in the actual night scene is effective",
+    "stop_condition": "Updates are managed with pause/resume and scene destruction, with no residue or occlusion of interactables",
+    "particle_system_required": false,
+    "scope_basis": "existing_frozen_requirement",
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "review_derivation": "New targeted manual source inspection by current Codex; not a Sol review or runtime finding.",
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 83,
+    "source_collect_role": "Project/version provenance only; environment finding is new.",
+    "source_subcheck_review": null,
+    "review_status": "REVIEWED_STATIC",
+    "acceptance_criteria": [
+      "Per F04, add the swaying light and shadow cast by candle flames, keeping the current lantern and night-scene lighting; do not additionally require flame particles or new candle-flame puzzle rules.",
+      "Trigger: the lantern/candle lighting in the actual night scene is effective; end: updates are managed with pause/resume and scene destruction, with no residue or occlusion of interactables.",
+      "Observe through the native entry; multiple triggers/pause/resume/exit leave no residue; keep continuous recordings and do not change gameplay judgment."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "continuous_video",
+      "scene_lifecycle_log"
+    ]
+  }
+]

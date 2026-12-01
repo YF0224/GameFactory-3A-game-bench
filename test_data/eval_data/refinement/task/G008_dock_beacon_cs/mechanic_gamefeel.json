@@ -1,0 +1,296 @@
+[
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.06.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "A new shield overrides the old shield.",
+    "test_action": "With a white-value shield already present, gain another layer through a legal ability.",
+    "pass_condition": "At the end point only the later shield remains; the two white values are not added together.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 1
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.08.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "The core drops when the core carrier dies.",
+    "test_action": "Carry the core and die from being hit through normal matches.",
+    "pass_condition": "The core lands near the death position and the character no longer carries it.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 2
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.09.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "If the core is not installed by the timeout, the defending side is judged the winner.",
+    "test_action": "With both sides still alive and the core not installed, let the round countdown run out.",
+    "pass_condition": "That round's settlement shows the defending side as the winner.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 3
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.11.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "Shooting consumes real ammunition.",
+    "test_action": "Obtain ammunition by purchase or round resupply, then fire legally once.",
+    "pass_condition": "Ammunition actually decreases, and the end-point HUD matches the inventory.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 4
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.12.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "A new round enters the buy phase.",
+    "test_action": "End one round normally and enter the next round.",
+    "pass_condition": "The next round is in the buy phase and the buy entry is usable.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 5
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.17.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "Revive a teammate within the rescue window.",
+    "test_action": "This round has a rescue charge; begin and finish an in-place rescue within the teammate's 12-second downed window.",
+    "pass_condition": "After the 4-second rescue completes the teammate can act again with HP 40, and this round's rescue charge is exhausted.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 6
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.18.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "Hunter's Instinct adds damage against low-HP enemies.",
+    "test_action": "Using the Tracker Hunter, deal one instance of damage to a legal enemy whose HP was below 50% before the hit.",
+    "pass_condition": "This settlement includes the additive 15% Hunter's Instinct bonus, and the end-point HP matches the settlement.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 7
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.19.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "The breaching hammer destroys doors or thin walls.",
+    "test_action": "With the Breacher's ability available, use the breaching hammer on one destructible object.",
+    "pass_condition": "That object settles 500 destruction damage and the ability enters an 8-second cooldown.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 8
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.20.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "The Blitzer gains a short speed boost after a knockdown.",
+    "test_action": "Use the Blitzer to knock down an enemy normally and observe the boost and its end.",
+    "pass_condition": "The boost window is 5 seconds, movement speed +20%, and it does not stack; after it ends the base movement speed is restored.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 9
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.mechanic_single.v1",
+    "selection_id": "G008_dock_beacon_cs.WB.C2.21.simple_v1",
+    "selection_kind": "mechanic",
+    "game_id": "G008_dock_beacon_cs",
+    "repair_goal": "Firing immediately removes marked camouflage.",
+    "test_action": "With this round's camouflage charge, activate camouflage and fire legally within the 8-second valid window.",
+    "pass_condition": "Camouflage is removed immediately after firing, the enemy HUD restores the real hostile marker, and the charge is consumed.",
+    "source_ref": {
+      "file": "repair_mechanic_selected100_collect.jsonl",
+      "line": 10
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0009.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "input_feedback",
+    "repair_goal": "Weapon recoil is presented when firing.",
+    "test_action": "After reloading, fire legally once and observe the gun body.",
+    "pass_condition": "The gun body recoils with this shot and returns to its baseline pose.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 11
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0010.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "event_feedback",
+    "repair_goal": "The body-hit marker lasts 0.15 seconds.",
+    "test_action": "Land one legal hit on the body and record the feedback.",
+    "pass_condition": "This body-hit marker retracts with a 0.15-second lifetime.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 12
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0014.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "input_feedback",
+    "repair_goal": "Reloading presents three distinguishable stages.",
+    "test_action": "Perform one full reload when the magazine is not full.",
+    "pass_condition": "This reload shows distinguishable magazine-out, loading, and chambering in order.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 13
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0018.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "ui_state",
+    "repair_goal": "Install progress is shown as a progress ring.",
+    "test_action": "Start and complete one install at a legal position.",
+    "pass_condition": "The progress ring updates with this real install progress through completion.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 14
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0003.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "ui_state",
+    "repair_goal": "Enemy intel displays a clear status symbol.",
+    "test_action": "Obtain one enemy-intel status permitted to be revealed through normal scouting.",
+    "pass_condition": "A status symbol consistent with that real enemy intel is shown beside the corresponding object.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 15
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0028.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "camera_shake_stability",
+    "repair_goal": "Hit camera shake distinguishes the direction of the incoming attack.",
+    "test_action": "Have the character take hits from the left and from the right separately.",
+    "pass_condition": "The two shakes' directions correspond to the actual incoming side respectively.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 16
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0032.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "ui_state",
+    "repair_goal": "Corresponding icons are shown beside the score.",
+    "test_action": "Start a match and look at the score bar.",
+    "pass_condition": "There are recognizable corresponding icons beside the score text.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 17
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0034.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "ui_guidance",
+    "repair_goal": "The next-step prompt updates after picking up the core.",
+    "test_action": "The player picks up the core from a non-carrying state.",
+    "pass_condition": "The HUD next-step prompt switches to the objective the carrier should currently perform.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 18
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  },
+  {
+    "schema_version": "repair.refine.gamefeel_single.v1",
+    "selection_id": "G008.GF.0035.simple_v1",
+    "selection_kind": "gamefeel",
+    "game_id": "G008_dock_beacon_cs",
+    "category": "input_feedback",
+    "repair_goal": "The rejection reason is shown when firing on an empty magazine.",
+    "test_action": "Empty the magazine and then try to fire once more.",
+    "pass_condition": "The interface clearly prompts insufficient ammunition.",
+    "source_ref": {
+      "file": "repair_gamefeel_camera_ui_selected100_collect.jsonl",
+      "line": 19
+    },
+    "runtime_verdict": "UNVERIFIED",
+    "score": null
+  }
+]

@@ -1,0 +1,964 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G035_rift_expedition",
+  "criteria": [
+    {
+      "id": "G035_rift_expedition.WB.C2.19.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Trader exchanges one rare card for 30 minerals.\nTest Action: Choose the path to pay 30 minerals at the trader when resources are sufficient.\nPass Condition: Deduct 30 minerals, obtain one Power Strike or Burn Bomb determined by seed."
+    },
+    {
+      "id": "G035_rift_expedition.WB.C2.22.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Power Strike consumes 1 energy to deal 10 base damage.\nTest Action: Normally obtain Power Strike and play the card against a legal enemy without additional damage modifiers.\nPass Condition: Energy deducted by 1, enemy takes 10 damage, end state matches this card play."
+    },
+    {
+      "id": "G035_rift_expedition.WB.C2.23.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Resolve poison and decay one layer at turn end.\nTest Action: Poison an enemy to 3 layers via real cards, then normally end the turn.\nPass Condition: Deal 3 poison damage at the end of this turn, layer count becomes 2."
+    },
+    {
+      "id": "G035_rift_expedition.WB.C2.41.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Supply contamination carries over to the next battle.\nTest Action: Normally choose a damaged supply point in Layer 1, then enter the next battle.\nPass Condition: Contamination marker remains, enemy base attack increases by 2 in the next battle."
+    },
+    {
+      "id": "G035.GF.0008.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Hovering over a card scales it to 1.15x.\nTest Action: Move the mouse over a visible card.\nPass Condition: The entire card scales up by 1.15x.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0009.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Highlight legal targets when dragging a card.\nTest Action: Drag a card with legal targets but do not release it yet.\nPass Condition: Legal targets show specific highlighting during dragging.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0010.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Card shakes left and right when cost is insufficient.\nTest Action: Attempt to use a card when cost is insufficient.\nPass Condition: The rejected card shakes left and right once.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0011.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Drawn cards fly into the hand.\nTest Action: Normally trigger a card draw.\nPass Condition: New card falls into hand with a visible flying animation.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0014.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_view",
+      "requirement": "Fix Target: Camera pans to the selected node after choosing a route.\nTest Action: Select a legal node on the route page.\nPass Condition: Camera pans along the selected route to that node.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0022.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_shake_stability",
+      "requirement": "Fix Target: Normal strike does not trigger Power Strike screen shake.\nTest Action: Execute one normal strike and one real Power Strike separately.\nPass Condition: Power Strike triggers screen shake, normal strike does not trigger the same screen shake.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0026.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_shake_stability",
+      "requirement": "Fix Target: Boss attack screen shake lasts 0.2 seconds.\nTest Action: Let the boss complete one actual attack and record the camera.\nPass Condition: Screen shake for this attack lasts 0.2 seconds before resetting.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0001.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Display Layer 2 open status across pages.\nTest Action: Switch existing pages after normally opening Layer 2.\nPass Condition: Layer 2 open marker remains visible on relevant pages.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0040.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Display block icon next to block value.\nTest Action: View the status bar after legally gaining block.\nPass Condition: A recognizable block icon appears next to the block value.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035.GF.0048.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Poison tick damage feedback indicates the affected enemy.\nTest Action: Normally poison one enemy and have one tick damage occur.\nPass Condition: This tick damage feedback clearly corresponds to the actually affected enemy.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0015.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect Goal: Crystal eruption upon successful mine gambling, using real gains, no additional income floating text\nAcceptance Criteria:\n- Crystal eruption upon successful mine gambling, using real gains, no additional income floating text\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real mine gambling success result; End: 1.2 seconds performance ends.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0018.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "smoke_glow",
+      "requirement": "Effect Goal: HUD marker attaches purple mist after contamination takes effect, subsequent really affected enemies glow purple\nAcceptance Criteria:\n- HUD marker attaches purple mist after contamination takes effect, subsequent really affected enemies glow purple\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Actual contamination state and corresponding enemy generation; End: Clears following real contamination state after mounting completes.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0019.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "glow",
+      "requirement": "Effect Goal: Rune ring rotates and save aura appears upon real save success\nAcceptance Criteria:\n- Rune ring rotates and save aura appears upon real save success\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real save success; End: Aura ends and recycles.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0020.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "flash",
+      "requirement": "Effect Goal: Play reverse flash after real load restore\nAcceptance Criteria:\n- Play reverse flash after real load restore\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real restore success; End: Flash ends.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0022.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "wave",
+      "requirement": "Effect Goal: Show blade light or shockwave on actual attack hit, does not handle camera shake and damage floating text\nAcceptance Criteria:\n- Show blade light or shockwave on actual attack hit, does not handle camera shake and damage floating text\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real strike or power strike hit; End: 0.3 second window ends.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0023.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "aura",
+      "requirement": "Effect Goal: Mount red aura when charge takes effect, no new skill or sound effect requirements\nAcceptance Criteria:\n- Mount red aura when charge takes effect, no new skill or sound effect requirements\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real charge event; End: Ends in 0.5 seconds.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0024.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "shield",
+      "requirement": "Effect Goal: Shield bubble appears when gaining block, does not change block value\nAcceptance Criteria:\n- Shield bubble appears when gaining block, does not change block value\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real block gain; End: Ends in 0.3 seconds.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0025.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect Goal: Show green bubbles for per-object poison resolution, consume real event instances\nAcceptance Criteria:\n- Show green bubbles for per-object poison resolution, consume real event instances\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real poison_tick for each object; End: This tick damage ends.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.vfx.0026.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "wave",
+      "requirement": "Effect Goal: Show shockwave during real boss attack, screen shake and freeze frame handled by Gamefeel\nAcceptance Criteria:\n- Show shockwave during real boss attack, screen shake and freeze frame handled by Gamefeel\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, do not directly write state or call gameplay functions.\n- Trigger: Real boss attack event; End: 0.3 seconds performance ends.\n- Effect binds to real object/location, multiple and concurrent triggers do not mix objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_009 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: rift_explorer (Player · Explorer)\nDescription: Rift explorer in a sealed teal exosuit with a cracked visor and a crystal-tipped staff, T-pose, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"rift_explorer\", \"role\": \"player\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_rift_explorer_tpose.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_rift_explorer_tpose.png"
+      ],
+      "asset_id": "G035_rift_expedition_obj_009",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_009.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported rift_explorer (Player · Surveyor)\nDescription: Rift explorer in a sealed teal exosuit with a cracked visor and a crystal-tipped staff, T-pose, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- ref_rift_explorer_tpose.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_rift_explorer_tpose.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_009.v1",
+      "asset_id": "G035_rift_expedition_obj_009"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_010.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_010 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: rift_stalker (Elite · Rift Stalker)\nDescription: Tall bipedal alien rift stalker with violet crystal growths and blade-like forearms, T-pose, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"rift_stalker\", \"role\": \"enemy_elite\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_010",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_010.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported rift_stalker (Elite · Rift Stalker)\nDescription: Tall bipedal alien rift stalker with violet crystal growths and blade-like forearms, T-pose, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_010.v1",
+      "asset_id": "G035_rift_expedition_obj_010"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_011.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_011 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: exchange_merchant (Exchange Merchant)\nDescription: Hooded four-armed alien merchant with a trade satchel and hanging crystal coins, T-pose, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"exchange_merchant\", \"role\": \"npc\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- exchange_merchant_ref.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "exchange_merchant_ref.png"
+      ],
+      "asset_id": "G035_rift_expedition_obj_011",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_011.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported exchange_merchant (Exchange Merchant)\nDescription: Hooded four-armed alien merchant with a trade satchel and hanging crystal coins, T-pose, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- exchange_merchant_ref.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "exchange_merchant_ref.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_011.v1",
+      "asset_id": "G035_rift_expedition_obj_011"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_012.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_012 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: rim_critter (Rim Critter)\nDescription: Small spiky alien rim critter with a glowing teal shell, non-humanoid, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"rim_critter\", \"role\": \"enemy_normal\"}\nAsset Requirements: {\"rig\": \"creature\", \"animation_strategy\": \"procedural hop + bite\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_012",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_012.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported rim_critter (Rim Critter)\nDescription: Small spiky alien rim critter with a glowing teal shell, non-humanoid, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"creature\", \"animation_strategy\": \"procedural hop + bite\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_012.v1",
+      "asset_id": "G035_rift_expedition_obj_012"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_013.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_013 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: core_leviathan (Boss · Core Leviathan)\nDescription: Massive crystalline leviathan emerging from a rift core, many glowing eyes, non-humanoid, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"core_leviathan\", \"role\": \"enemy_boss\"}\nAsset Requirements: {\"rig\": \"creature\", \"animation_strategy\": \"procedural sway/slam/roar\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_core_leviathan.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_core_leviathan.png"
+      ],
+      "asset_id": "G035_rift_expedition_obj_013",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_013.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported core_leviathan (Boss · Core Leviathan)\nDescription: Massive crystalline leviathan emerging from a rift core, many glowing eyes, non-humanoid, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"creature\", \"animation_strategy\": \"procedural sway/slam/roar\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- ref_core_leviathan.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_core_leviathan.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_013.v1",
+      "asset_id": "G035_rift_expedition_obj_013"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_014.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_014 into the specified delivery and connect it to actual slots/events, verifying the adaptation of the 3d_object in the engine.\nAsset: save_stone (Save Stone)\nDescription: Glowing monolith save stone with rotating rune rings, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"save_stone\", \"role\": \"interactable\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_save_stone.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_save_stone.png"
+      ],
+      "asset_id": "G035_rift_expedition_obj_014",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_014.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported save_stone (save stone) are correct.\nDescription: Glowing monolith save stone with rotating rune rings, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_save_stone.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture must be consistent with the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_save_stone.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_014.v1",
+      "asset_id": "G035_rift_expedition_obj_014"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_015.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G035_rift_expedition_obj_015 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: ore_crack (Fissure Gamble Mine)\nDescription: Glowing ore crack in the ground with violet crystal shards, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"ore_crack\", \"role\": \"event_prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_015",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_015.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported ore_crack (Crack Ore Vein)\nDescription: Glowing ore crack in the ground with violet crystal shards, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_015.v1",
+      "asset_id": "G035_rift_expedition_obj_015"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_016.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G035_rift_expedition_obj_016 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: damaged_supply_cache (Damaged Supply Cache)\nDescription: Damaged supply cache crate with leaking purple contamination, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"damaged_supply_cache\", \"role\": \"event_prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_016",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_016.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported damaged_supply_cache (Damaged Supply Cache)\nDescription: Damaged supply cache crate with leaking purple contamination, stylized alien sci-fi style, violet crystal and teal bioluminescence, original design, game-ready, PBR textures, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_016.v1",
+      "asset_id": "G035_rift_expedition_obj_016"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_017.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G035_rift_expedition_obj_017 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: card_strike (Strike)\nDescription: Single stylized game prop: a staff strike, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"card_strike\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_017",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_017.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported card_strike (Strike)\nDescription: Single stylized game prop: a staff strike, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_017.v1",
+      "asset_id": "G035_rift_expedition_obj_017"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_018.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G035_rift_expedition_obj_018 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: card_defend (Defend)\nDescription: Single stylized game prop: a raised energy barrier, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"card_defend\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_018",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_018.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported card_defend (Defend)\nDescription: Single stylized game prop: a raised energy barrier, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_018.v1",
+      "asset_id": "G035_rift_expedition_obj_018"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_019.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G035_rift_expedition_obj_019 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: card_power_strike (Power Strike)\nDescription: Single stylized game prop: a crystal-charged smash, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"card_power_strike\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_019",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_019.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported card_power_strike (Power Strike)\nDescription: Single stylized game prop: a crystal-charged smash, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_019.v1",
+      "asset_id": "G035_rift_expedition_obj_019"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_020.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Goal: Import G035_rift_expedition_obj_020 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: card_bulwark (Bulwark)\nDescription: Single stylized game prop: a thick crystal wall, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"card_bulwark\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_020",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_020.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported card_bulwark (Bulwark) are correct.\nDescription: Single stylized game prop: a thick crystal wall, alien sci-fi style, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it connects to slots and its position are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_020.v1",
+      "asset_id": "G035_rift_expedition_obj_020"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_021.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G035_rift_expedition_obj_021 into the specified delivery and connect it to actual slots/events to verify the adaptation of the 3d_object in the engine.\nAsset: card_energize (Charge)\nDescription: Single stylized game prop: energy surging into the explorer, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"card_energize\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_021",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_021.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported card_energize (Charge) are correct.\nDescription: Single stylized game prop: energy surging into the explorer, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it is connected to slots and its position are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_021.v1",
+      "asset_id": "G035_rift_expedition_obj_021"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_022.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G035_rift_expedition_obj_022 into the specified delivery and connect it to actual slots/events to verify the adaptation of the 3d_object in the engine.\nAsset: card_burn_shell (Burn Shell)\nDescription: Single stylized game prop: a burning shell leaving toxic fumes, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"card_burn_shell\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_022",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_022.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported card_burn_shell (Scorch Shell) are correct.\nDescription: Single stylized game prop: a burning shell leaving toxic fumes, alien sci-fi style no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Whether it is connected to slots and its position are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_022.v1",
+      "asset_id": "G035_rift_expedition_obj_022"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_023.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G035_rift_expedition_obj_023 into the specified delivery and connect it to actual slots/events to verify the adaptation of the 3d_object in the engine.\nAsset: node_battle (Battle (Stable))\nDescription: Single stylized game prop: crossed blades, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"node_battle\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_023",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_023.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_battle (Battle (Steady))\nDescription: Single stylized game prop: crossed blades, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_023.v1",
+      "asset_id": "G035_rift_expedition_obj_023"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_024.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G035_rift_expedition_obj_024 into the specified delivery and connect it to actual slots/events to verify the adaptation of the 3d_object in the engine.\nAsset: node_battle_rich (Battle (High Yield))\nDescription: Single stylized game prop: crossed blades with a gem, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"node_battle_rich\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_024",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_024.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_battle_rich (Battle (High Yield))\nDescription: Single stylized game prop: crossed blades with a gem, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_024.v1",
+      "asset_id": "G035_rift_expedition_obj_024"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_025.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G035_rift_expedition_obj_025 into the specified delivery and connect it to actual slots/events to verify the adaptation of the 3d_object in the engine.\nAsset: node_gamble (Rift Gamble Mine)\nDescription: Single stylized game prop: a glowing ore crack with dice, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"node_gamble\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_025",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_025.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_gamble (Crack Ore Vein)\nDescription: Single stylized game prop: a glowing ore crack with dice, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_025.v1",
+      "asset_id": "G035_rift_expedition_obj_025"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_026.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_026 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of the 3d_object in the engine.\nAsset: node_elite (Elite Battle)\nDescription: Single stylized game prop: a horned skull, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"node_elite\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_026",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_026.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_elite (Elite Battle)\nDescription: Single stylized game prop: a horned skull, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_026.v1",
+      "asset_id": "G035_rift_expedition_obj_026"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_027.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_027 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of the 3d_object in the engine.\nAsset: node_trader (Trader)\nDescription: Single stylized game prop: a merchant's balance, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"node_trader\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- trader_route_node_ref.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "trader_route_node_ref.png"
+      ],
+      "asset_id": "G035_rift_expedition_obj_027",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_027.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_trader (Exchange Merchant)\nDescription: Single stylized game prop: a merchant's balance, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- trader_route_node_ref.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "trader_route_node_ref.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_027.v1",
+      "asset_id": "G035_rift_expedition_obj_027"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_028.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_028 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of the 3d_object in the engine.\nAsset: node_supply (Damaged Supply Point)\nDescription: Single stylized game prop: a cracked crate with purple drip, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"node_supply\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_028",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_028.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_supply (Damaged Supply Cache)\nDescription: Single stylized game prop: a cracked crate with purple drip, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_028.v1",
+      "asset_id": "G035_rift_expedition_obj_028"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_029.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_029 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of the 3d_object in the engine.\nAsset: node_boss (Boss)\nDescription: Single stylized game prop: a large crystal eye, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"node_boss\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_029",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_029.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_boss (Boss)\nDescription: Single stylized game prop: a large crystal eye, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_029.v1",
+      "asset_id": "G035_rift_expedition_obj_029"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_030.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Objective: Import G035_rift_expedition_obj_030 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of the 3d_object in the engine.\nAsset: node_save_stone (Save Stone)\nDescription: Single stylized game prop: a monolith with runes, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"node_save_stone\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G035_rift_expedition_obj_030",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_030.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported node_save_stone (Save Stone)\nDescription: Single stylized game prop: a monolith with runes, alien sci-fi style, round badge, clean silhouette, no text. One asset only, centered three-quarter studio view, no card frame, no UI, no labels, no text, game-ready PBR., low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G035_rift_expedition.import.3d_object.G035_rift_expedition_obj_030.v1",
+      "asset_id": "G035_rift_expedition_obj_030"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_scene.G035_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Objective: Import G035_scene_001 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of the 3d_scene in the engine.\nAsset: G035_scene_001 ()\nDescription: Outer rift layer battle stage, alien canyon with teal glowing fungi and floating rocks, side view framing, game-ready 3D scene, original design\nTarget Mounting: {\"asset_name\": \"G035_scene_001\", \"layout_constraints\": \"side-on battle framing, clear foreground for hand UI\"}\nAsset Requirements: {\"layout_constraints\": \"side-on battle framing, clear foreground for hand UI\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_rift_outer.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_rift_outer.png"
+      ],
+      "asset_id": "G035_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_scene.G035_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G035_scene_001 () are correct.\nDescription: Outer rift layer battle stage, alien canyon with teal glowing fungi and floating rocks, side view framing, game-ready 3D scene, original design.\nAsset Requirements: {\"layout_constraints\": \"side-on battle framing, clear foreground for hand UI\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_rift_outer.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture must be consistent with the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_rift_outer.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_scene.G035_scene_001.v1",
+      "asset_id": "G035_scene_001"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_scene.G035_scene_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G035_scene_002 into the specified delivery and connect it to actual slots/events to verify 3d_scene adaptation in the engine.\nAsset: G035_scene_002 ()\nDescription: Elite fissure battle stage, narrow violet crystal fissure with pulsing light, side view framing, game-ready 3D scene, original design\nTarget Mounting: {\"asset_name\": \"G035_scene_002\", \"layout_constraints\": \"side-on battle framing; visibly deeper/darker than outer layer\"}\nAsset Requirements: {\"layout_constraints\": \"side-on battle framing; visibly deeper/darker than outer layer\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_rift_fissure.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_rift_fissure.png"
+      ],
+      "asset_id": "G035_scene_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_scene.G035_scene_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G035_scene_002() are correct.\nDescription: Elite fissure battle stage, narrow violet crystal fissure with pulsing light, side view framing, game-ready 3D scene, original design.\nAsset Requirements: {\"layout_constraints\": \"side-on battle framing; visibly deeper/darker than outer layer\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_rift_fissure.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture must be consistent with the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_rift_fissure.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_scene.G035_scene_002.v1",
+      "asset_id": "G035_scene_002"
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_scene.G035_scene_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G035_scene_003 into the specified delivery and connect it to actual slots/events to verify 3d_scene adaptation in the engine.\nAsset: G035_scene_003 ()\nDescription: Rift core boss arena, huge glowing crystal heart in a cavern, side view framing, game-ready 3D scene, original design\nTarget Mounting: {\"asset_name\": \"G035_scene_003\", \"layout_constraints\": \"side-on battle framing; boss scale\"}\nAsset Requirements: {\"layout_constraints\": \"side-on battle framing; boss scale\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_rift_core.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_rift_core.png"
+      ],
+      "asset_id": "G035_scene_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G035_rift_expedition.import.3d_scene.G035_scene_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G035_scene_003() are correct.\nDescription: Rift core boss arena, huge glowing crystal heart in a cavern, side view framing, game-ready 3D scene, original design\nAsset Requirements: {\"layout_constraints\": \"side-on battle framing; boss scale\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_rift_core.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture must be consistent with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_rift_core.png"
+      ],
+      "import_id": "G035_rift_expedition.import.3d_scene.G035_scene_003.v1",
+      "asset_id": "G035_scene_003"
+    },
+    {
+      "id": "G035_rift_expedition.import.cg_video.G035_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G035_cg_001 into the specified delivery and connect it to actual slots/events to verify cg_video adaptation in the engine.\nAsset: Descending Rift (Descending Rift)\nDescription: An explorer in a teal exosuit rappels down into a vast alien rift, glowing fungi and floating rocks below, violet crystals pulsing in the depths, stylized alien sci-fi style, violet crystal and teal bioluminescence, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Descending Rift\", \"trigger\": \"Once per match before entering the match from the title screen for the first time (Layer 1 route map expansion); Esc/Enter to skip -> directly enter route map; does not advance any game timer during playback\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 10, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match before entering the match from the title screen for the first time (Layer 1 route map expansion); Esc/Enter to skip -> directly enter route map; does not advance any game timer during playback\", \"start_condition\": \"Once per match before entering the match from the title screen for the first time (Layer 1 route map expansion); Esc/Enter to skip -> directly enter route map; does not advance any game timer during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter route map\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G035_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.import.cg_video.G035_cg_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G035_cg_002 into the specified delivery and connect it to actual slots/events to verify cg_video adaptation in the engine.\nAsset: Core Awakening (Core Awakening)\nDescription: Deep in a cavern a huge crystal heart cracks open and a massive crystalline leviathan with many glowing eyes emerges, stylized alien sci-fi style, violet crystal and teal bioluminescence, cinematic, original design, no text\nTarget Mounting: {\"asset_name\": \"Core Awakening\", \"trigger\": \"Once per match before loading the boss battle; Esc/Enter to skip -> directly enter boss battle; does not advance any game timer during playback\"}\nAsset Requirements: {\"cg_type\": \"Combat\", \"duration_sec\": 6, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match before loading the boss battle; Esc/Enter to skip -> directly enter boss battle; does not advance any game timer during playback\", \"start_condition\": \"Once per match before loading the boss battle; Esc/Enter to skip -> directly enter boss battle; does not advance any game timer during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter boss battle\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G035_cg_002",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.import.audio.G035_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G035_sfx_001 into the specified delivery and connect it to actual slots/events to verify audio adaptation in the engine.\nAsset: node_select ()\nDescription: Soft holographic map ping, no music, no voice\nTarget Mounting: {\"asset_name\": \"node_select\", \"trigger\": \"Route node selected (node lights up and camera pans along the route in the same frame)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 0.4, \"loop\": false, \"trigger\": \"Route node selected (node lights up and camera pans along the route in the same frame)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G035_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.import.audio.G035_vo_016.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G035_vo_016 into the specified delivery and connect it to actual slots/events to verify audio adaptation in the engine.\nAsset: Explorer · Log Start ()\nDescription: A calm explorer voice recording a log through a helmet radio\nTarget Mounting: {\"asset_name\": \"Explorer · Log Start\", \"trigger\": \"Opening node (C01 broadcast, once per match)\"}\nAsset Requirements: {\"audio_type\": \"dialogue\", \"duration_sec\": 3.0, \"loop\": false, \"trigger\": \"Opening node (C01 broadcast, once per match)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\", \"language\": \"Chinese\", \"speaker_id\": \"explorer\", \"emotion\": \"curious\", \"text\": \"Exploration log, day one. The rift is breathing.\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G035_vo_016",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G035_mot_001 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: idle (rift_explorer_idle)\nDescription: A person stands holding a staff upright, breathing steadily.\nTarget Mounting: {\"source_asset\": \"rift_explorer\", \"motion_name\": \"idle\", \"action_name\": \"rift_explorer_idle\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_009\", \"asset_name\": \"rift_explorer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_explorer_idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rift_explorer_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rift_explorer_tpose.png"
+      ],
+      "asset_id": "G035_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G035_mot_002 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: attack (rift_explorer_attack)\nDescription: A person thrusts a staff forward with both hands.\nTarget Mounting: {\"source_asset\": \"rift_explorer\", \"motion_name\": \"attack\", \"action_name\": \"rift_explorer_attack\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_009\", \"asset_name\": \"rift_explorer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_explorer_attack\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 2.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rift_explorer_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rift_explorer_tpose.png"
+      ],
+      "asset_id": "G035_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G035_mot_003 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: block (rift_explorer_block)\nDescription: A person plants a staff in front and braces.\nTarget Mounting: {\"source_asset\": \"rift_explorer\", \"motion_name\": \"block\", \"action_name\": \"rift_explorer_block\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_009\", \"asset_name\": \"rift_explorer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_explorer_block\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 2.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rift_explorer_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rift_explorer_tpose.png"
+      ],
+      "asset_id": "G035_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G035_mot_004 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: hit_react (rift_explorer_hit_react)\nDescription: A person staggers back from a hit.\nTarget Mounting: {\"source_asset\": \"rift_explorer\", \"motion_name\": \"hit_react\", \"action_name\": \"rift_explorer_hit_react\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_009\", \"asset_name\": \"rift_explorer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_explorer_hit_react\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"damage_or_reaction_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rift_explorer_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rift_explorer_tpose.png"
+      ],
+      "asset_id": "G035_mot_004",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G035_mot_005 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: death (rift_explorer_death)\nDescription: A person falls to the knees and collapses.\nTarget Mounting: {\"source_asset\": \"rift_explorer\", \"motion_name\": \"death\", \"action_name\": \"rift_explorer_death\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_009\", \"asset_name\": \"rift_explorer\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_explorer_death\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- ref_rift_explorer_tpose.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "ref_rift_explorer_tpose.png"
+      ],
+      "asset_id": "G035_mot_005",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G035_mot_006 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: idle (rift_stalker_idle)\nDescription: A person stands in a ready stance, shifting weight slightly, with blade-like arms raised.\nTarget Mounting: {\"source_asset\": \"rift_stalker\", \"motion_name\": \"idle\", \"action_name\": \"rift_stalker_idle\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_010\", \"asset_name\": \"rift_stalker\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_stalker_idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G035_mot_006",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G035_mot_007 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: attack (rift_stalker_attack)\nDescription: A person slashes forward with both bladed forearms and returns to the ready stance.\nTarget Mounting: {\"source_asset\": \"rift_stalker\", \"motion_name\": \"attack\", \"action_name\": \"rift_stalker_attack\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_010\", \"asset_name\": \"rift_stalker\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_stalker_attack\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 2.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_attack_or_defense_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G035_mot_007",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_008.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G035_mot_008 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: hit_react (rift_stalker_hit_react)\nDescription: A person flinches backward from a hit to the chest and recovers.\nTarget Mounting: {\"source_asset\": \"rift_stalker\", \"motion_name\": \"hit_react\", \"action_name\": \"rift_stalker_hit_react\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_010\", \"asset_name\": \"rift_stalker\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_stalker_hit_react\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"damage_or_reaction_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G035_mot_008",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G035_mot_009 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: death (rift_stalker_death)\nDescription: A person staggers, drops to the knees and collapses forward onto the ground.\nTarget Mounting: {\"source_asset\": \"rift_stalker\", \"motion_name\": \"death\", \"action_name\": \"rift_stalker_death\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_010\", \"asset_name\": \"rift_stalker\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"rift_stalker_death\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}",
+      "asset_kind": "motion",
+      "reference_images": [],
+      "asset_id": "G035_mot_009",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_010.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G035_mot_010 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: idle (exchange_merchant_idle)\nDescription: A person stands gesturing invitingly with both hands.\nTarget Mounting: {\"source_asset\": \"exchange_merchant\", \"motion_name\": \"idle\", \"action_name\": \"exchange_merchant_idle\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_011\", \"asset_name\": \"exchange_merchant\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"exchange_merchant_idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- exchange_merchant_ref.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "exchange_merchant_ref.png"
+      ],
+      "asset_id": "G035_mot_010",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G035_rift_expedition.import.motion.G035_mot_011.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G035_mot_011 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: trade (exchange_merchant_trade)\nDescription: A person bows slightly and hands over an object with both hands.\nTarget Mounting: {\"source_asset\": \"exchange_merchant\", \"motion_name\": \"trade\", \"action_name\": \"exchange_merchant_trade\", \"related_object_tasks\": [{\"task_id\": \"G035_rift_expedition_obj_011\", \"asset_name\": \"exchange_merchant\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"exchange_merchant_trade\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 2.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- exchange_merchant_ref.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "exchange_merchant_ref.png"
+      ],
+      "asset_id": "G035_mot_011",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g35/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g35/vfx.json",
+    "import.json": "test_data/outputs/playtest/g35/import.json"
+  }
+}

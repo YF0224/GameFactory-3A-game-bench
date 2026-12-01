@@ -1,0 +1,271 @@
+# "GGgame Courtyard Rock-Paper-Scissors Elimination Tournament" | Complete Design Document for Multiplayer Simultaneous Action Elimination Competition
+
+```yaml
+case_id: G003
+base_case_id: G003
+title: GGgame Courtyard Rock-Paper-Scissors Elimination Tournament
+category: Action / Competitive Combat
+tier: L-Regular
+engine: ue5
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 2
+fixed_seed: 1003
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: benchmark/test_case/GGgame_versus.md   # Source field only (provenance): Main text is fully self-contained, this file must not replace the main text
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "GGgame Courtyard Rock-Paper-Scissors Elimination Tournament" (Team test case GGgame low-spec version, source design input draft-20261003); Version: mechanics-v3 (2026-10-11 completeness revision: v3 chapter reordering, added world settings W01–W08, presentation feedback F01–F10, cutscene videos C01–C04 and positive scope list P01–P06; Frozen rule numbers S/G/A/N/V/D/I/M/K/L correspond semantically one-to-one with gggame-v1-full, no omissions); Running Engine: **Unreal Engine 5** — Reason for choice: 2–8 player simultaneous action rock-paper-scissors elimination tournament centers on server-authoritative settlement and multi-client session management; UE5's dedicated server/session framework and cutscene system can support the full elimination tournament process; Target platform Windows 64-bit desktop build (dual-end desktop clients); Camera: Top-down/oblique top-down fixed angle (supports panorama, rotation, zoom, find self); Input: Dual-end keyboard/mouse and touch; Build Launch: Package UE5 Windows client and dedicated server, then launch dual clients separately, or use delivered build package to launch.
+- **This file is a complete design document ready for game generation models**: All scope, rock-paper-scissors, action settlement, room records, timeout, character and scene rules are frozen in §§1–7, §§13–14 (Rule numbers S/G/A/N/V/D correspond one-to-one with source design input); Generation models need only read this package directory (this file + images/) to understand complete gameplay, requiring no external mechanism files.
+- Provenance registration: This file is fully migrated from team design input `GGgame.txt` (draft-20261003); Organized draft `benchmark/test_case/GGgame_versus.md` serves only as source field registration. In case of conflict between source draft and this file, this file prevails and differences are recorded (adjudication order see S05).
+- Nature: Multiplayer rock-paper-scissors + simultaneous action elimination game; Multiplayer rooms settled by server authority. Requirement descriptions do not represent implementation or acceptance; Existence of document does not equal gameplay completion.
+- Originality boundary: Title and mechanisms are original team content; Commercial reference directions for character appearance (R conditions) are recorded only in G003 seed card reference_policy and rubric header of this package, not in main text; Binding reference images see §13 L03, reference images do not grant skills or alter values (S05).
+- Historical runtime assets within package (runtime/, experimental/, package_checks.json) do not count as runtime evidence (D03).
+- Rule priority: New user confirmation > Rules determined in this file > Stated implementation conventions > Historical documents and reference images (S05).
+
+## 1. Scope, Priority and Complete Flow [S01–S09]
+
+- S01 Complete match acceptance for 2–8 players, allowing mix of humans and bots. Original rules do not specify upper player limit; Current service limit of 64 is an implementation constraint, not a rule law; 64-player check is for layout only, complete match and performance commitment based on 2–8 players.
+- S02 Uses top-down/oblique top-down small courtyard 3D + text status and operations. Mobile operable, can revert to text view if rendering unavailable; Movement expressed via command submission and result calculation, no free WASD collision combat required.
+- S03 Currently includes four characters in design: 002 GG Master, 007 Big Capitalist, 012 Electromagnetic Cannon, 023 Lightning Mage. Characters affect appearance only, do not change attributes/hands/steps/duration; Skills undefined, delivered per frozen scope.
+- S04 This round delivery focuses: Simultaneous action rock-paper-scissors elimination main loop (G02–G06), five basic actions (A01–A09), four frozen characters (V02–V05), unified small courtyard scene (V09) and 2–8 player room flow (N01–N03); Scope convergence criteria carried by §11 positive list P06.
+- S05 New user confirmations > determined rules in this requirement > stated implementation conventions > historical documents and reference images. Reference images do not confer skills or change values. List conflicts first, do not silently choose.
+- S06 Type positioning: 2–8 player simultaneous action rock-paper-scissors elimination competition (L-Regular, server-authoritative settlement); G003 slot requires 2 real clients, remaining seats filled by lobby bots. Gameplay focuses on rock-paper-scissors → action → elimination loop, narrative and atmosphere packaged by §8 World Settings and §10 Videos.
+- S07 Core Loop: Hide punch → Simultaneous reveal → Winner gains steps → Action/Queue execution (Pick up knife/Put on pants/Move/Take off pants/Cut) → Elimination → Next round → Last survivor wins.
+- S08 Minimum complete flow: Create/Join Room → Lobby add bots and select character → Host starts → Opening video C01 → Full-screen hand reveal (play encounter video C02 before first round hands) → Result display → Action phase → End-game settlement (play C04 before settlement panel) → Restart; Desktop and mobile retain exit entry (N01/V10).
+- S09 Failure recovery entry: Reconnect within grace period (Host 15/45 seconds, Member 75 seconds) restores identity and public status; Refresh restores identity and commands are not executed repeatedly; True exit revokes identity, treated as eliminated during match; Can start new match after match ends (N02/N03).
+
+## 2. Core Loop, Rock-Paper-Scissors and Global Value Standards [G01–G10]
+
+- G01 Each person starts in their own home, 1 pair of pants, max 3 pairs, no knife. Pants are count-based protection, not HP; 0 pairs still alive. Last surviving player wins.
+- G02 All living players hide hands, revealed simultaneously after all collected. One or three gestures result in draw; Two gestures judged by Rock beats Scissors, Scissors beats Paper, Paper beats Rock, there can be multiple winners.
+- G03 Each winner gets steps equal to number of losers; Normal losers get 0 steps.
+- G04 Losing 7 times consecutively grants 3 steps guarantee. Draws do not accumulate nor interrupt losing streak, winning resets streak; Triggering guarantee resets streak, multiple players can trigger simultaneously.
+- G05 Hand reveal independent full-screen; After win/loss, results displayed independently for 5 seconds, showing each person's hand type, win/loss, steps and guarantee; Draw displays for only 1 second then all re-guess, no action phase. Unrevealed hand types cannot be leaked to other players or bots.
+- G06 Steps do not carry over rounds. No global actor or seat order, those with steps operate simultaneously. Next round of rock-paper-scissors begins when all living players exhaust steps and actions/queue end; Current implementation has additional 1.1s inter-round transition, purely configurable presentation convention.
+- G07 Unified scale: Steps, pants count (0–3), losing streak count, character and action IDs are integers; Time is game simulation seconds; Result display 5 seconds, draw display 1 second, inter-round transition 1.1 seconds are configurable presentation conventions, do not alter settlement semantics (G05/G06).
+- G08 Step adjudication oracle (independently verifiable numerical examples): 2 Rock vs 1 Scissors = two winners each gain 1 step; 1 Paper vs 3 Rock = winner gains 3 steps; one player or three gestures present = draw, no one gains steps, no action phase entered; on the 7th consecutive loss = that player receives a guaranteed 3 steps and the consecutive loss counter resets; draws during this period do not interrupt the consecutive loss count. Any deviation is FAIL.
+- G09 Dual-end and authority: The server is the sole authority; clients only submit input intents; the difference in observation summaries of the same match facts between two real clients = 0 (identity/pants/knife/steps/queue/elimination/round phase). Single-machine dual-client simulation is for development diagnostics and evidence pre-checks only, and must not be used to generate formal evaluation PASS results.
+- G10 Seed and reproduction: fixed_seed=1003 is used for evaluation match injection (random streams for AI behavior and timeout random substitutions; exact boundaries of substitution distribution see N09); same seed and same operation sequence are reproducible; historical records and leaderboards are not included in the evaluation denominator.
+
+## 3. Actions and Resolution [A01–A09]
+
+- A01 Each action costs only 1 step: Pick up knife 1 sec, Put on pants 1 sec, Move 2 sec, Take off pants 3 sec, Cut 3 sec. Time cost replaces the old 1-second cooldown after action, with no additional stacking cooldown.
+- A02 Taking a knife and putting on pants can be performed at any location. The knife is held permanently; each put on/take off changes the count by 1, range 0–3. Illegal submissions such as full pants or already holding a knife are rejected and do not deduct steps.
+- A03 Movement can go from any home to any home; distance does not change step count or time cost. Enter independent outdoor space instantly upon start, arrive after 2 seconds; outdoor space does not share location with anyone, including other movers. Eliminated players' homes remain locations.
+- A04 Stripping and cutting require both parties to be at the same location. Cutting requires the actor to hold a knife and the opponent to have 0 pants; upon success, the opponent is eliminated, their actions, queue, and steps are cleared, and they cannot continue to punch/act. There are no damage values or multi-segment HP.
+- A05 Each person executes one action at a time; when busy, new instructions enter their own FIFO queue; other players are not locked, targets are not locked, and the executor can still be sneak-attacked.
+- A06 Reserve 1 step upon submission; queuing and initiation do not double-charge; cancellation of submitted operations is not provided. It is allowed to pre-schedule Take Knife → Move → Strip → Cut based on one's own existing queue; future states of other players are not guaranteed.
+- A07 Actions are settled based on real state at the moment of completion. Opponent moving, putting on pants, or being eliminated causes accepted actions to fail, but steps and time are still consumed, producing no success statistics. Example: If the target puts on pants before Cut completes, the Cut is invalid.
+- A08 Simultaneous completions are resolved sequentially: Take Knife > Move > Put On Pants > Strip Pants > Cut. Same type at the same moment follows the server reception sequence; the next item in the queue starts only after the entire batch is resolved. Different completion times must not be merged due to the same render frame. Animation cannot determine state.
+- A09 Endgame clears all incomplete actions. Order of kills is determined by A08; one cannot continue completing their own attack after being eliminated.
+- Same-moment resolution oracle (independently verifiable numerical examples, derived from A07/A08): Take Knife and Cut completed at the same moment must be resolved in the order Take Knife > Cut—Cut is invalid if the target already holds a knife or has put on pants before the Cut completes, but still consumes steps and time; two actions with different completion times must not be merged due to the same render frame. Any deviation is FAIL.
+
+## 4. Rooms, AI, and Records [N01–N09]
+
+- N01 Create/Join room, add AI in lobby, host start, return and exit entries. The host can only remove other members in the lobby, cannot kick during a match; kicked identities cannot reconnect.
+- N02 Host voluntary exit immediately ends the room; disconnection uses current grace periods: 15 seconds to reconnect after disconnect detection, 45 seconds heartbeat loss fallback, whichever expires first. Ordinary member accidental disconnect grace period is 75 seconds; true exit immediately revokes identity, treated as eliminated during a match.
+- N03 Refresh restores one's own identity and public status; repeated commands are not executed repeatedly. The server binds operator identity and does not accept client forgery of players, time, or resolution. AI can only read public status.
+- N04 Records track human play counts, wins/win rate, successful kills, successful pants-wearing counts; human-vs-AI matches are counted for humans, AI does not enter leaderboards. Starting with pants, failed or canceled actions do not count as pants-wearing.
+- N05 Usernames are aggregated after trimming leading/trailing whitespace, no account authentication; same-name seats count separately for participation. Ended/mid-closed participating matches count towards frequency; normal endings count wins only for the final survivor, host closing an ongoing room produces no winner. Completed kills/pants-wearing are retained even if leaving the room. Each match is recorded only once.
+- N06 Leaderboard conventions: Wins descending, play count ascending, username sorting; top 50 names supported with full username query. Public board displays game identity, not claiming account uniqueness.
+- N07 At the start of each Rock-Paper-Scissors round, a unified 20-second countdown begins; draws restart the timer. If all surviving players punch early, results are revealed immediately; upon expiry, only surviving players who have not punched are randomly assigned Rock/Paper/Scissors by the server, submitted choices are not overwritten. Resolution still follows G02–G05, timed-out players continue to participate with normal win/loss resolution.
+- N08 During the action phase, each player independently accumulates idle time, timing only when alive, having remaining steps, no executing action, and empty queue; upon reaching 15 seconds, discard remaining steps for the round; this does not affect executed/queued actions, nor directly eliminate. A new 15-second window starts when re-entering idle conditions; after losing steps, check G06 for eligibility to enter the next round.
+- N09 The following are implementation boundaries pending confirmation, not claimed as user-confirmed: Random substitution uses equal probability for three gestures and does not read others' hidden punches; invalid clicks do not reset idle time; refresh/disconnect does not reset server deadlines; the order of commands vs timeout events exactly at the deadline needs freezing.
+
+## 5. Characters, Actions, and Scene Design [V01–V11]
+
+- V01 Unified Japanese anime style (commercial art style baseline direction recorded in G003 seed card reference_policy.R, not included in this document body); historical ~5-heads-tall direction can serve as a proportion starting point, but old realistic references are not taken as the final unified art style. Close-up facial features are clear, game view silhouettes are distinguishable, materials and scenes are coordinated.
+- V02 GG Master: Brown short hair, green short Tang suit/jacket, off-white inner wear, red belt, three Rock-Paper-Scissors themed waist accessories, dark wide pants, and brown boots. `images/002_anime_front.png` is the new front reference; back/binding/animations are not guaranteed.
+- V03 Big Capitalist: Plump adult, curly mustache, top hat, short tailcoat, pocket watch chain, and striped pants; heavy silhouette. Old references only constrain identity/clothing, must be unified to V01 art style.
+- V04 Electromagnetic Cannon: Brown short hair with side hair clip, beige knitted vest, white short-sleeve shirt, dark gray pleated skirt, brown shoes, exposed legs and white slouch socks; no black tights, retain underlying sports shorts. No electric shock skills. (Commercial image reference direction see G003 seed card reference_policy.R)
+- V05 Lightning Mage: Black vertical hair, beard, blue and gold attire. Electrical effects are not baked into body geometry; no damage skills are granted based on appearance. Old references only constrain identity; art style follows V01. (For commercial image reference direction, see G003 Seed Card reference_policy.R)
+- V06 Permanent identity clothing is always retained; pants variation 0–3 is expressed only through independent outer markers and numbers. Character selection is in the lobby, locked at start; repeat selection is allowed, cannot distinguish same-name players by character appearance, retain player tags/selection hints.
+- V07 Action target set: Idle, Move, Take Knife, Put On Pants, Strip Pants, Cut, Eliminated, Win. Every character must cover these; actions can have personality but semantics and duration are the same. Use explicit action IDs to link states/events; adding skill actions in the future does not require rewriting the five basic rules; defined skills are added to the action denominator in subsequent rounds according to frozen standards.
+- V08 Idle does not continuously look down and shrug shoulders; movement gait and foot contact are natural, loops/transitions are smooth; clothing does not stretch/tear, wrists do not over-bend. Put on/strip expresses operation of outer markers, does not strip original clothing; after taking a knife, the prop is maintained, cut expresses clear non-bloody elimination. Action integrity cannot be faked by playing the same idle animation.
+- V09 Each player has an independent recognizable small courtyard, floor can be selected as movement destination; courtyards, roads, low walls, benches/flowers constitute a unified scene. Visual distance between homes does not increase movement cost, walls and decorations do not introduce door rules. Outdoor trajectories are for presentation only, do not create shared attack locations.
+- V10 Support panorama, rotation, zoom, and find self; name/pants/knife/action progress/queue/elimination information is clear. Multi-person labels in the same courtyard avoid overlap, distinguish target selection and movement destination. Desktop and mobile retain exit entries.
+- V11 Win/loss and action resolution have muteable short sound effects; failure feedback must not falsely report success. Sound clarity and audio-visual sync belong to Quality, correct event binding belongs to Gameness. Punching and result phases occupy the screen independently.
+
+## 6. Controls and Input [I01–I03]
+
+- I01 Dual-platform keyboard-mouse/touchscreen: Create room/join, punch (Rock/Paper/Scissors), five action commands (Pick Up Knife/Put On Pants/Move/Take Off/Cut), target and movement destination selection, find self, panorama/rotation/zoom, return/exit (N01/V10).
+- I02 Input semantic boundaries: Illegal submissions such as full pants/already holding knife/cutting without knife/target with non-0 pants are rejected and do not deduct steps (A02/A04); submitted operations enter the queue and execute per A05/A06 standards; mobile is operable, if rendering is unavailable revert to text view (S02).
+- I03 HUD must be persistently visible: Name, pants count, holding knife, action progress, queue, elimination info, punch countdown (20s), and idle step-loss warning (15s) (V10/N07/N08).
+
+## 7. Mechanism Systems and Acceptance Mapping [M01–M03]
+
+- M01 Mechanism family coverage (static layer)
+  - input: Fixed scripts and dual-end operation driven (triggered by: player/evaluation script)
+  - precondition: Buildable, room creatable (except D03/D04 boundaries)
+  - state_change: Run according to §1–§5 frozen rules—Rock-Paper-Scissors (G01–G06), actions and resolution (A01–A09), rooms and records (N01–N06), timeout (N07–N09), characters/actions/scenes (V01–V11)
+  - observable: Runtime events and state logs for each rule ID; file existence/static code does not count as evidence (D03)
+  - invalid_case: Illegal submissions rejected per A02/A04 without step deduction; forged resolution rejected per N03
+  - recovery: Reconnect/refresh within disconnect grace period restores public status (N02/N03); new match can start after match ends
+- M02 Complete match (dynamic layer)
+  - input: 2–8 player match (≥2 real clients + lobby AI fill) (triggered by: player)
+  - precondition: Room full and host has started
+  - state_change: Natural evolution of the complete chain: punch → gain steps → act → eliminate → endgame
+  - observable: Multi-round complete match logs (including multi-winners, guarantees, sneak attacks, idle step loss, substitutions); normal matches prove reachability, state fixtures used for precise boundaries
+  - invalid_case: Eliminated players continuing to act are rejected (A04/A09)
+  - recovery: Reconnect within disconnect grace period restores status (N02)
+- M03 Cross-client consistency and information boundaries (unique complexity source of this problem)
+  - input: Dual-end simultaneous operation + network perturbation (triggered by: player)
+  - precondition: Real dual-end session established
+  - observable: Dual-end match state summary difference = 0; unrevealed punches are not leaked to any end/AI; disconnect grace semantics are correct
+  - state_change: Server authoritative state → each end observation sync
+  - invalid_case: Client forgery of players/time/resolution is rejected by authority (N03)
+  - recovery: Reconnect within grace period restores public status (when formal multiplayer contract is not bound, record as local diagnostic / UNKNOWN per rubric)
+
+**Complexity Structure Declaration** (L-Regular Tier): ① Multi-player simultaneous action resolution—hidden moves revealed simultaneously, server-authoritative, consistent multi-client state; ② Real-time concurrency—multi-player FIFO queue parallelism, simultaneous actions resolved sequentially according to fixed priority, sneak attacks during busy periods; ③ Composite state—pants level 0–3, knife holding, queue status, eliminated status, losing streak, and idle timer stacking. **Dual Scenarios**: Scenario 1 = 2–8 player full match (real-device mixed); Scenario 2 = simultaneous conflict situations (simultaneous multi-action completion, dual-end concurrent submission, disconnection and reconnection, allowing different situations within the same match).
+
+**Cross-Stage Consequence Table** (Main source of L-Regular tier complexity, at least one explicit A→B→C chain, early states remain observable in later stages; rewritten after strict review on 2026-10-08—"Records → Leaderboard → Schedule" reviewed as peripheral systems, no longer used as main basis, review records see rubric ambiguities):
+
+- K01 In-match round asset chain (core mandatory process): Phase A (Round N Rock-Paper-Scissors determines winner: winner gains steps per G03 → Action phase executes Put On Pants/Take Knife/Move/Strip Pants/Cut, A01–A09) → Phase B (Start state of Round N+1: Pants 0–3, holding knife, location, survivor set updated per Round N action results—G06 only clears steps, assets and survivor set persist across rounds) → Phase C (Available actions and win/loss changes in subsequent rounds: Only knife holders can Cut (A04), only 0-pants targets can be Cut, same-location determination decided by Round N movement results (A03/A04) → Final survivor wins (G01)); Retry retention = Reconnect/refresh within disconnect grace period restores public status and inter-round assets do not roll back (N02/N03); New match clear = Full clear upon match end (§14); Verification method = Cross-round backtracking probe—Record asset snapshot at end of Round N (pants/knife/location/survivor set) → Compare item by item at start and action phase of Round N+1, and construct success and failure cases for Cut based on "holding knife + 0 pants + same location" (A09 oracle).
+- K02 Consecutive loss guarantee chain (core mandatory process, intra-match inter-round): Phase A (Round N Rock-Paper-Scissors loss: In-match consecutive loss count +1 (G04); draws do not accumulate or interrupt, win resets) → Phase B (7th loss triggers guarantee: Gain 3 steps, count resets) → Phase C (Action phase available actions change in that round: Guaranteed steps allow executing 1-step action (A01), affecting this round's offense/defense and subsequent survival landscape); Retry retention = Count does not reset on reconnect within disconnect grace period (N02); New match clear = Reset upon match end (N04 records do not include consecutive loss item); Verification method = Continuously construct 7-round loss situations, double snapshots before and after guarantee trigger (steps 0→3) and action capability comparison (G08 oracle).
+- Records and Leaderboards (N04–N06) are **peripheral statistics** for cross-match persistence: Only for sorting display (N06), do not affect any match conditions or win/loss, not included in evaluation denominator per G10; recorded as additional persistence source for P2, do not bear L-Regular qualification.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: "Caiquan Alley" — a quiet courtyard neighborhood amidst the bustle, where neighbors follow a traditional game of deciding winners by Rock-Paper-Scissors, with winners gaining steps and knife-wielders able to "cut off" the losers' pants; GGgame Studio has turned this tradition into a courtyard league.
+- W02 Scene Location: The siheyuan arena in the center of Caiquan Alley — each player has an identifiable independent small courtyard, connected by low gray-brick walls and stone-paved paths, with benches and potted plants between courtyards; a reveal platform is set up in the center.
+- W03 Player Identity and Current Task Motivation: Players play as one of four contestants (GG Master / Big Capitalist / Electromagnetic Cannon / Lightning Mage), motivated to eliminate other opponents and become the "Fist King" of the alley; characters only affect appearance and punch personality animations, without changing rule values (V06).
+- W04 Failure cost and ending expression: Those eliminated by "Cut" trigger an elimination performance on the spot (shaking + comedic representation of pants flying out in a parabola); winners take the stage to receive audience cheers (§10 C04).
+- W05 Narrative Source: Pants = count protection under alley rules (losers lose pants, still alive at 0 pants); Knife = elimination right (can cut only if holding a knife and opponent has 0 pants, A04); Losing Streak Safety Net = care from alley elders for those on losing streaks (G04); Computer Slots = neighbors watching the match temporarily filling in (N01). All original, no use of commercial work names or designs.
+- W06 Visual Style and Color Materials: Unified Japanese animation style (V01); Main colors = Brick Red #B3574A, Blue-Tile Gray #6E7B8A, Courtyard Green #7FA46B, Reveal Gold #E8C559; Materials are gray brick, wooden benches, cloth curtains, and potted plants.
+- W07 Environmental Atmosphere and Sound Language: Contrast between the leisurely afternoon courtyard and the tension of the reveal moment — ambient alley/courtyard sounds persist (wind rustling plants + distant neighbor voices as background); exclusive short sound effects for punching, revealing, cutting, elimination, and victory, all delivered according to the §9 F06 freeze list; failure feedback and victory feedback are clearly distinct in auditory perception (V11).
+- W08 Story expression method: Opening video (C01) explains league and character introductions → Encounter video (C02) and skill performance video (C03) carry process rhythm → Resolution video (C04) concludes; story serves only as packaging and rhythm, does not change any mechanism values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and camera: Top-down/oblique top-down fixed position; supports panorama, rotation, zoom, and "find self" (V10); camera boundary = bounding rectangle of all small courtyards and roads + 5% margin.
+- F02 Key operation camera changes: Freeze frame for 0.4 seconds + impact lines (F05) at the moment of punch reveal; comedic performance of shaken victim + pants flying out in a parabola + short camera zoom-in when "Cut" hits; camera slowly pulls back to alley-courtyard panorama cheers at endgame victory. Settings provide "camera shake on/off" (off does not affect adjudication and values).
+- F03 Input and latency: Input to visual feedback ≤150 milliseconds (desktop client standard; I02 standard backed by server authoritative resolution).
+- F04 Persistent environmental effects: Swaying flowers/plants, fluttering curtains, pedestrian silhouettes at alley entrance, slight swaying of reveal stage lanterns. Persistent effects are purely presentation layer, do not participate in adjudication.
+- F05 Event Feedback Table (Event → Visual Effect → Sound Effect → End Condition, all frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Punch Submission | Selected gesture highlight | Selection confirmation sound | Submission complete |
+| Gesture Reveal | Freeze frame 0.4 seconds + impact lines + enlarged display of both punches | Reveal sound | Freeze ends, enter result display |
+| Result Display (with win/loss) | Winner highlight, floating step text | Winner step gain sound | Enter action phase after 5 seconds |
+| Draw | Draw banner + prompt for all to repunch | Draw sound | Repunch after 1 second |
+| Take Knife | Take knife action + knife flash | Take knife sound | Action ends in 1 second |
+| Put On/Strip Pants | Outer marker put on/strip animation (does not strip original clothing) | Put on/strip pants sound | Action duration ends |
+| Move | Departure—outdoor trajectory—arrival animation | Move sound | Arrive in 2 seconds |
+| Cut Hit | Victim shakes + pants fly out in parabola (comedic) + elimination performance | Fabric tear + comedic "whoosh" sound | Performance ends in 1.5 seconds |
+| Elimination | Character grays out + "Eliminated" sign performance | Elimination sound | Performance ends |
+| Victory (Last Survivor) | Panorama cheers + confetti | Victory sound | Enter resolution |
+| Defeat (Self Eliminated) | Screen desaturation + elimination prompt | Elimination sound (distinguishable from victory sound) | Enter spectate/resolution |
+
+- F06 Key sound effect list (10 one_shot + 1 ambient loop, all frozen requirements): Selection confirmation sound, reveal sound, winner step gain sound, draw sound, cut hit comedic sound (fabric + whoosh), take knife sound, put on/strip pants sound, move sound, elimination sound, victory sound; Ambient loop: Alley-courtyard ambient sound (wind brushing plants + distant neighborhood, persistent; fades out 0.5 seconds on pause/resolution, no popping at seams). Mixing priority: Punch countdown hint > Reveal/Elimination sound > Other action sounds > Ambient loop (ambient sound never obscures key information sounds). Voiceover scope: Narrator beats in three segments (see §10 and asset dialogue task), other dialogue presented as text. All sound effects can be muted (V11).
+- F07 VFX informativeness and occlusion constraints: Reveal freeze frame and impact lines are informational performances, must be clearly distinguishable; particles/floating text from pants flying out and elimination performances must not obscure HUD, labels, and punch buttons; unrevealed punches must not be leaked by any effects or UI (per G05/N03 standards).
+- F08 Audio-visual sync: Reveal sound and freeze frame start/end on same frame; cut hit sound and pants flying out on same frame; elimination sound and graying out performance on same frame.
+- F09 Screen shake: No screen shake during reveal freeze frame (freeze frame provides feedback); small shake for 0.15 seconds on cut hit; settings can disable (disable does not affect adjudication and values).
+- F10 Front-end interface: Create/Join → Lobby (add AI/select character/host start) → Punch full screen (20-second countdown) → Result display (5 seconds/draw 1 second) → Action phase HUD (all items in I03) → Endgame resolution → Restart; Key status icons + text used together (pants count, holding knife, eliminated, countdown), not relying on color alone; desktop and mobile retain exit entries (V10).
+
+## 10. Cutscene Videos [C01–C04]
+
+- C01 Alley Entrance Match Start (Opening, 8 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, when host starts match, before first round punch window opens
+  - Content and Character Scene: Panoramic view of Caiquan Alley in the afternoon, curtain drawn open, lanterns swaying; four contestants (GG Master / Big Capitalist / Electromagnetic Cannon / Lightning Mage) enter their respective courtyards one by one to make their appearance, Rock-Paper-Scissors totem on the reveal platform rotates
+  - Asset correspondence: Four characters, small courtyards, and reveal stage share source with in-game models/art style
+  - Skippable: Esc/touch button Skip → Directly enter first round punching; Natural finish → Enter first round punching
+  - State consistency: Punch countdown does not start during playback; 20-second countdown starts after playback ends
+- C02 Match Encounter (Event, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Once per match, when first round punch full screen appears
+  - Content and Character Scene: The screen expands to full view as fists are thrown, with silhouettes of contestants from each courtyard facing off and fist-type icons gathering at their fingertips; as the countdown numbers drop, the camera swiftly sweeps past each small courtyard.
+  - Asset correspondence: Character silhouettes, small courtyards share source with in-game
+  - Skippable: Skip → Directly enter punch operation (countdown proceeds normally); Natural finish → Enter punch operation
+  - State consistency: The countdown is frozen during playback; the 20-second countdown starts after playback ends
+- C03 One Cut Decides Victory (Event, 5 seconds, 1280×720@24fps)
+  - Trigger timing: Upon completion of the settlement for the first "Cut" hit event in each round, once per round
+  - Content and character scene: The knife-wielder steps forward menacingly, the blade flash freezes; the victim trembles in shock, their pants fly out over the courtyard wall in a parabolic arc (comedic); the full-screen camera briefly freezes then resumes
+  - Asset correspondence: Knife-wielder, victim, outer pants marker are sourced from the same origin as in-game assets
+  - Skippable: Skip → Proceed directly to the action phase (elimination settlement has taken effect); Natural completion → Proceed to the action phase
+  - State consistency: Triggered only after a real cut hit; queue timing is frozen during playback, elimination status is maintained, and the settlement sequence resumes instantly upon playback end
+- C04 Birth of the Fist King (Ending, 8 seconds, 1280×720@24fps, win/loss share dual imagery)
+  - Trigger timing: At the endgame (when the last survivor is determined), before the settlement panel appears, once per round
+  - Content and Character Scene: Victory imagery = Fist King ascends the reveal platform and raises both fists, confetti falls, everyone cheers, camera pulls back to panoramic view of the alley courtyards; Loss side = each eliminated player sneaks away in line with tails between their legs, curtain closes
+  - Asset correspondence: Winner, four characters, reveal platform are sourced from the same origin as in-game assets
+  - Skippable: Skip → Enter the endgame settlement panel directly; Natural completion → Enter the endgame settlement panel
+  - State consistency: Triggered only after a real endgame; no timers advance during playback
+
+## 11. Scope and Positive Capability List [P01–P06]
+
+- P01 Gameplay capabilities included in this test case: Players can simultaneously act to hide their rock-paper-scissors move (G02), gain steps based on win/loss after reveal (G03), use steps to perform five actions: take knife/wear pants/move/remove pants/cut (A01–A09), receive guaranteed steps during a losing streak (G04), eliminate opponents by cutting with "holding knife + 0 pants + same location" (A04), and win as the last survivor (G01); ties automatically trigger a re-guess (G05).
+- P02 Process and interface capabilities included in this test case: Create/join room, add bots and select characters in lobby, host starts game, full-screen move input and independent result screen, action phase HUD (I03), panorama/rotate/zoom/find self (V10), match history and leaderboard (N04–N06), reconnect and restore within disconnection grace period (N02/N03), endgame settlement and restart.
+- P03 Presentation capabilities included in this test case: C01–C04 videos, all event feedback and sound effects from §9 F04–F09 (reveal freeze/impact lines/pants flying out/elimination presentation/distinct elimination and victory sounds), atmosphere layer of the Tailor's Alley courtyard.
+- P04 Input scope: Dual-platform keyboard/mouse and touch screen as complete input methods (I01); fallback to text view when rendering is unavailable (S02).
+- P05 Audio scope: §9 F06 frozen sound effect list (10 one_shot + 1 ambient loop) + alley/courtyard ambient sounds + three segments of narration beats; all sound effects can be muted (V11).
+- P06 Scope convergence statement: This delivery focuses on the main loop of simultaneous-action rock-paper-scissors elimination, five basic actions, four frozen characters, unified small courtyard scene, and 2–8 player room flow; implementation may freely supplement presentation-layer content beyond the above, treated as generation freedom, not included in the acceptance denominator (borne by S04).
+
+## 12. Unfrozen Items and Delivery Status [D01–D05]
+
+- D01 The scope of the four characters is tentatively set according to the currently approved development scope, pending confirmation in this round; character expansion will follow the freezing criteria of subsequent rounds.
+- D02 Users have confirmed N07's 20-second random auto-move and N08's 15-second idle step loss. These are design requirements and have not yet modified the game implementation; the precise boundaries of N09 remain to be confirmed. Assets in the package do not prove that timeout logic has been implemented.
+- D03 Detailed models and animations for all characters have not completed artistic acceptance. Static characters in the package are existing runtime inputs; 'experimental' is merely a template, and V01–V08 cannot be considered complete based solely on file existence. Design drawings are not completed models.
+- D04 Complete 2–8 player matches, 64-player layout, and retention of original clothing have been confirmed by users. This package only provides design/assets and tests to be executed; the latest online deployment status was not verified in this round.
+- D05 3D assets continue to prioritize native skill/pipeline/operator/model/adapter. Report new capability gaps first; packaging does not constitute reconstruction, pipeline expansion, or authorization for paid calls.
+
+## 13. Content List [L01–L03]
+
+- L01 Scene: Independently identifiable small courtyard for each player + unified scene with roads/low walls/benches/flowers (V09); this round's scene focuses on the Tailor's Alley quadrangle arena (see scope convergence in P06/S04).
+- L02 Characters: 002 GG Master, 007 Big Capitalist, 012 Railgun, 023 Lightning Mage (affects appearance only, not attributes; V06–V08); eight action target sets (idle/move/take knife/wear pants/remove pants/cut/eliminated/victory, V07).
+- L03 Binding reference images (input reference only): `images/002_anime_front.png` (GG Master new version front), `images/007_identity_reference.png`, `images/012_identity_reference.png`, `images/023_identity_reference.png` (identity references for three characters), `images/ref_scene_courtyard_sketch.png` (small courtyard scene sketch, layout reference). Reference images do not guarantee back views/bindings/animations, nor do they confer skills or values (V02/S05); historical runtime assets (runtime/, experimental/) and package_checks.json are not included in generation input.
+
+## 14. Success, Failure, and Recovery (Summary Criteria; specific rules subject to numbered items in §1–§13)
+
+- Success conditions: All static layer rules (M01) are verifiable at runtime + 2–8 player complete match flow (M02) completes as expected + dual-platform match state summary consistency (G09/M03) + last survivor wins (G01).
+- Failure red lines: Client can forge players/time/settlement (N03); unrevealed move types leak (G05/N03); settlement order drifts at the same tick or animation determines state (A08); eliminated players continue to complete attacks (A04/A09).
+- Recovery semantics: Reconnect and restore identity and public status within disconnection grace period (N02: Host 15/45 seconds, Member 75 seconds); refresh restores identity and commands are not executed repeatedly (N03); true exit revokes identity, treated as eliminated during match (N02); match end state is cleared, match history is statistically independent per N04–N06 and not included in the evaluation denominator.
+
+## 15. Complexity Profile
+
+```yaml
+difficulty:
+  tier: L-Regular
+  complexity_profile: {coupling: C3, persistence: P2, recovery: R2, runtime_complexity: B2, hidden_state: H2}
+  dominant_dimensions: [persistence, coupling]
+  rationale: "Cross-phase long dependencies (intra-round inter-turn): Turn N actions → Turn N+1 starting assets/position/survivor set (K01) and losing streak count → guaranteed steps → action capability (K02), two A→B→C chains, observable in normal flow; cross-match persistence is limited to peripheral statistics like match history/leaderboard (P2 additional source, not primary basis for L, not in evaluation denominator); additional complexity sources: multi-player simultaneous action settlement and FIFO queue concurrency (B2), composite state stacking and server-authoritative multi-client consistency (C3), hidden move type information asymmetry (H2); disconnection grace period and multi-level reconnection recovery (R2). World settings/presentation/videos added in v3 are presentation-layer only and do not change the difficulty tier"
+  downgrade_boundary: "If each round resets independently (pants/knife/position/survivor set/losing streak not carried over between rounds, leaving only step economy), the cross-phase chain disappears, downgrading to M"
+  upgrade_boundary: "If rule breadth expands to a full set of parallel heterogeneous mechanisms and passes quota review, it can return to L-Stress"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 6 items (text-to-3D 4, image-to-3D 2); object task assets are: gg_master, rail_tycoon, rail_gunner, storm_mage, duel_knife, pants_layer_marker. Only one object allowed per item; combined objects must be split into independent tasks.
+- motion: 6 items; covering actions: rps_throw, grab_knife, eliminated_stagger, rps_throw, cut_slash, victory_cheer.
+- video/audio/mechanic/UI: 4/14/1/1 tasks respectively; if any item is 0, it must be explicitly marked as N/A in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

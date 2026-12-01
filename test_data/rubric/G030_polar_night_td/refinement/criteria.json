@@ -1,0 +1,450 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G030_polar_night_td",
+  "criteria": [
+    {
+      "id": "G030_polar_night_td.WB.C2.17.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Mining machines produce ore realistically after the grid is connected.\nTest Action: Build generators, utility pole chains, and mining machines within legal connection distances during the day, ensuring sufficient power supply.\nPass Condition: Mining machine is in a real powered state, producing 10 ore every 10 seconds; final ore amount matches production records."
+    },
+    {
+      "id": "G030_polar_night_td.WB.C2.11.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Shredder Beasts approach and bite down utility poles.\nTest Action: Enter an attack wave containing Shredder Beasts normally, keeping one reachable utility pole as the target.\nPass Condition: Shredder Beast actually approaches the utility pole, destroying it on the 3rd bite with 7 damage per second."
+    },
+    {
+      "id": "G030_polar_night_td.WB.C2.12.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Resume from the original day/night timer after pausing.\nTest Action: Press Esc to pause during the night, wait for a period, then choose to continue.\nPass Condition: Return to the same night phase, with the countdown continuing from the paused value."
+    },
+    {
+      "id": "G030_polar_night_td.WB.C2.16.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Map strictly uses 24×16 grid boundaries.\nTest Action: Start a game, check the four sides of the map, and attempt to issue build commands outside the boundary.\nPass Condition: Map has only 24 columns and 16 rows; buildings cannot be generated in out-of-bounds positions."
+    },
+    {
+      "id": "G030_polar_night_td.WB.C2.19.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Dragging changes real load priority.\nTest Action: Open the priority panel by pressing Tab, and drag one tower before another.\nPass Condition: The order in the end-panel and the actual priority list both update according to this drag action."
+    },
+    {
+      "id": "G030_polar_night_td.WB.C2.27.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Build inputs do not take effect while paused.\nTest Action: Pause when resources are sufficient and there is legal space; attempt one build, then continue.\nPass Condition: No new building is created, and no build cost is deducted; normal operation is possible after continuing."
+    },
+    {
+      "id": "G030_polar_night_td.WB.C2.41.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Utility pole damage and records persist to the next day.\nTest Action: Let a Shredder Beast destroy a utility pole on the second night, and survive normally until the third day.\nPass Condition: The utility pole remains damaged on the third day; repair records allow reviewing the destruction event of the same utility pole from the second night."
+    },
+    {
+      "id": "G030.GF.0019.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_shake_stability",
+      "requirement": "Fix Target: Camera shakes for 0.25 seconds when the core is hit.\nTest Action: Let the core actually get hit once, and record the camera.\nPass Condition: The camera shakes for 0.25 seconds following this hit and then resets.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030.GF.0001.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Permanently display the grid load bar.\nTest Action: Observe the grid HUD during normal gameplay and change the real load.\nPass Condition: The permanent load bar changes with the actual load.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030.GF.0012.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Powered-down buildings display a power-off icon.\nTest Action: Cut power to a powered building, then restore power.\nPass Condition: The building's power-off icon appears with this power cut and disappears upon restoration.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030.GF.0013.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix target: The load bar flashes red during overload.\nTest action: Cause the power grid to actually overload, then restore balance.\nPass condition: The load bar flashes red during the overload period and stops after balance is restored.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030.GF.0041.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix target: Preview attack range before construction.\nTest action: Select a building with an attack range and move the construction preview before placing it.\nPass condition: The range consistent with the building's actual attack range is visible before placement.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030.GF.0040.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix target: Display actual cost during selection for construction.\nTest action: Select a type of building but do not place it yet.\nPass condition: The actual cost of the building can be read before resources are deducted.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030.GF.0038.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_view",
+      "requirement": "Fix target: The F key actually centers the camera on the core.\nTest action: Move the camera away first, then press the native F key.\nPass condition: The camera actually moves to a position centered on the core.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030.GF.0043.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix target: The power pole destruction prompt identifies the corresponding object.\nTest action: Let enemies destroy a power pole through normal attacks.\nPass condition: The destruction prompt clearly identifies the actual power pole that was destroyed.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.vfx.0010.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect target: Generate snow dust when a real building is placed, with the particle phase freezing for a 0.2-second placement window.\nAcceptance criteria:\n- Generate snow dust when a real building is placed, with the particle phase freezing for a 0.2-second placement window.\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Successful real placement; End: Placement feedback ends and is recycled.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix up objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires particle system: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.vfx.0013.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "electric_sparks",
+      "requirement": "Effect target: Generate tripping electric sparks at the corresponding tower when it trips due to real overload, without modifying load calculation.\nAcceptance criteria:\n- Generate tripping electric sparks at the corresponding tower when it trips due to real overload, without modifying load calculation.\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Real overload trip; End: Ends when load is balanced or the object is destroyed.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix up objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires particle system: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.vfx.0014.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "electric_sparks",
+      "requirement": "Effect target: Continuously display electric sparks on power poles actually being bitten, without handling durability bars or health deduction.\nAcceptance criteria:\n- Continuously display electric sparks on power poles actually being bitten, without handling durability bars or health deduction.\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Real biting event and continuous state; End: Ends when biting stops or the power pole is destroyed.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix up objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires particle system: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.vfx.0016.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "electric_sparks",
+      "requirement": "Effect target: Display welding sparks during real repair, not replacing the effect with text stating that welding sparks have been triggered.\nAcceptance criteria:\n- Display welding sparks during real repair, not replacing the effect with text stating that welding sparks have been triggered.\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Real start and continuous state of native R repair; End: Ends when real repair is completed or interrupted.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix up objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires particle system: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.vfx.0017.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "trail_flash",
+      "requirement": "Effect target: Generate tracers and white flashes for each actual turret shot and hit, without modifying damage or floating text.\nAcceptance criteria:\n- Generate tracers and white flashes for each actual turret shot and hit, without modifying damage or floating text.\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Real turret shooting and hit results; End: Corresponding short-term feedback ends and is recycled.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix up objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires particle system: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.vfx.0019.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect target: Generate sparks when the core is actually hit, with camera shake handled by Gamefeel.\nAcceptance criteria:\n- Generate sparks when the core is actually hit, with camera shake handled by Gamefeel.\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Real core hit; End: Hit presentation window ends.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix up objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires particle system: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.vfx.0021.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "environment",
+      "requirement": "Effect target: Display aurora bands during natural day-night transitions with a 3-second lighting gradient, without changing the day-night mechanism.\nAcceptance criteria:\n- Display aurora bands during natural day-night transitions with a 3-second lighting gradient, without changing the day-night mechanism.\n- Triggered by delivering native input; save continuous frames before and after and compare with events/read-only states, without directly writing states or calling gameplay functions.\n- Trigger: Real day-night phase change; End: 3-second transition ends, preserving the environment according to the target phase.\n- Effect binds to real objects/positions; multiple and concurrent triggers do not mix up objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Preserve mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires particle system: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import target: Import G030_polar_night_td_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: hearth_core\nDescription: Settlement hearth core furnace with glowing ember heart, iron boiler shell and heat pipes, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget mount: {\"asset_name\": \"hearth_core\", \"role\": \"building\"}\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference images (REF:*_<filename>):\n- ref_hearth_core.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_hearth_core.png"
+      ],
+      "asset_id": "G030_polar_night_td_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture target: Correct surface textures and materials for imported hearth_core\nDescription: Settlement hearth core furnace with glowing ember heart, iron boiler shell and heat pipes, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference images (REF:*_<filename>):\n- ref_hearth_core.png\nEvaluation only: Textures/Materials: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and positioning are evaluated under import items, not here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_hearth_core.png"
+      ],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_001.v1",
+      "asset_id": "G030_polar_night_td_obj_001"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import target: Import G030_polar_night_td_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: generator\nDescription: Polar settlement steam generator with flywheel and frost-caked exhaust, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget mount: {\"asset_name\": \"generator\", \"role\": \"building\"}\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference images (REF:*_<filename>):\n- ref_generator.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_generator.png"
+      ],
+      "asset_id": "G030_polar_night_td_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture target: Correct surface textures and materials for imported generator\nDescription: Polar settlement steam generator with flywheel and frost-caked exhaust, reference image provided, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference images (REF:*_<filename>):\n- ref_generator.png\nEvaluation only: Textures/Materials: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and positioning are evaluated under import items, not here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_generator.png"
+      ],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_002.v1",
+      "asset_id": "G030_polar_night_td_obj_002"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import target: Import G030_polar_night_td_obj_003 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: frost_predator\nDescription: Frost predator beast drawn to heat, shaggy ice-crusted fur and ember-reflecting eyes, reference image provided, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget mount: {\"asset_name\": \"frost_predator\", \"role\": \"enemy\"}\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference images (REF:*_<filename>):\n- ref_frost_predator.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_frost_predator.png"
+      ],
+      "asset_id": "G030_polar_night_td_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture target: Correct surface textures and materials for imported frost_predator\nDescription: Frost predator beast drawn to heat, shaggy ice-crusted fur and ember-reflecting eyes, reference image provided, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference images (REF:*_<filename>):\n- ref_frost_predator.png\nEvaluation only: Textures/Materials: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and positioning are evaluated under import items, not here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_frost_predator.png"
+      ],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_003.v1",
+      "asset_id": "G030_polar_night_td_obj_003"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import target: Import G030_polar_night_td_obj_004 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: power_pole\nDescription: Frozen wooden power pole with copper line insulators and snow cap, grid relay prop with visible health, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget mount: {\"asset_name\": \"power_pole\", \"role\": \"mechanism\"}\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G030_polar_night_td_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture target: Correct surface textures and materials for imported power_pole\nDescription: Frozen wooden power pole with copper line insulators and snow cap, grid relay prop with visible health, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation only: Textures/Materials: Main color zones, surface patterns, material texture match reference images and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV distortion. Slot connection and positioning are evaluated under import items, not here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_004.v1",
+      "asset_id": "G030_polar_night_td_obj_004"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import target: Import G030_polar_night_td_obj_005 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: arrow_tower\nDescription: Polar sentry ballista tower with heated wind shield and bolt rack, powered turret, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget mount: {\"asset_name\": \"arrow_tower\", \"role\": \"building\"}\nAsset requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G030_polar_night_td_obj_005",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_005.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported arrow_tower are correct.\nDescription: Polar sentry ballista tower with heated wind shield and bolt rack, powered turret, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot integration and positioning are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_005.v1",
+      "asset_id": "G030_polar_night_td_obj_005"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G030_polar_night_td_obj_006 into the specified delivery and connect it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: slow_tower\nDescription: Frost-rune slow tower with rime crystal emitters and frost mist vents, powered turret, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"slow_tower\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G030_polar_night_td_obj_006",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_006.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported slow_tower (slow tower) are correct.\nDescription: Frost-rune slow tower with rime crystal emitters and frost mist vents, powered turret, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_006.v1",
+      "asset_id": "G030_polar_night_td_obj_006"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G030_polar_night_td_obj_007 into the specified delivery and connect it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: mining_rig\nDescription: Frozen ore mining rig with drill head, ore hopper and steam vent, powered production device, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"mining_rig\", \"role\": \"mechanism\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G030_polar_night_td_obj_007",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_007.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported mining_rig (Mining Rig) are correct.\nDescription: Frozen ore mining rig with drill head, ore hopper and steam vent, powered production device, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_007.v1",
+      "asset_id": "G030_polar_night_td_obj_007"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_008.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G030_polar_night_td_obj_008 into the specified delivery and connect it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: wire_shredder\nDescription: Cable-shredding rodent swarm beast with gnawing jaws, hunched frost-furred body and copper-wire nest quills, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"wire_shredder\", \"role\": \"enemy\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G030_polar_night_td_obj_008",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_008.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported wire_shredder (Wire Shredder) are correct.\nDescription: Cable-shredding rodent swarm beast with gnawing jaws, hunched frost-furred body and copper-wire nest quills, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_008.v1",
+      "asset_id": "G030_polar_night_td_obj_008"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G030_polar_night_td_obj_009 into the specified delivery and connect it to actual slots/events to verify 3d_object adaptation in the engine.\nAsset: repair_station\nDescription: Small frozen repair station with welding tools, spare pole segments and lantern, environment prop, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"repair_station\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G030_polar_night_td_obj_009",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_009.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported repair_station (Repair Station) are correct.\nDescription: Small frozen repair station with welding tools, spare pole segments and lantern, environment prop, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G030_polar_night_td.import.3d_object.G030_polar_night_td_obj_009.v1",
+      "asset_id": "G030_polar_night_td_obj_009"
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_scene.G030_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Goal: Import G030_scene_001 into the specified delivery and connect to actual slots/events, verifying 3d_scene adaptation in the engine.\nAsset: G030_scene_001 ()\nDescription: Polar night settlement seen from above: 24x16 frozen town grid with central glowing hearth core, wooden power lines crossing between buildings, four gate entrances at map edges, aurora band overhead, drifting snow\nTarget Mount: {\"asset_name\": \"G030_scene_001\", \"layout_constraints\": \"24×16 polar night settlement map; central hearth core; 4-direction entrances, 1 each (east/south/west/north); enemy travel path cells cannot be built on; attack script (night number/entrance/enemy count/path) frozen by seed=1030; collision and navigation are made in the mechanic stage per spec, the scene map does not replace the numeric level\", \"output_format\": \"glb\"}\nAsset Requirements: {\"layout_constraints\": \"24×16 polar night settlement map; central hearth core; 4-direction entrances, 1 each (east/south/west/north); enemy travel path cells cannot be built on; attack script (night number/entrance/enemy count/path) frozen by seed=1030; collision and navigation are made in the mechanic stage per spec, the scene map does not replace the numeric level\", \"output_format\": \"glb\"}\nReference Image (REF:*_<filename>):\n- ref_scene_settlement.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_settlement.png"
+      ],
+      "asset_id": "G030_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G030_polar_night_td.import.3d_scene.G030_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported G030_scene_001 ()\nDescription: Polar night settlement seen from above: 24x16 frozen town grid with central glowing hearth core, wooden power lines crossing between buildings, four gate entrances at map edges, aurora band overhead, drifting snow\nAsset Requirements: {\"layout_constraints\": \"24×16 polar night settlement map; central hearth core; 4-direction entrances, 1 each (east/south/west/north); enemy travel path cells cannot be built on; attack script (night number/entrance/enemy count/path) frozen by seed=1030; collision and navigation are made in the mechanic stage per spec, the scene map does not replace the numeric level\", \"output_format\": \"glb\"}\nReference Image (REF:*_<filename>):\n- ref_scene_settlement.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_settlement.png"
+      ],
+      "import_id": "G030_polar_night_td.import.3d_scene.G030_scene_001.v1",
+      "asset_id": "G030_scene_001"
+    },
+    {
+      "id": "G030_polar_night_td.import.cg_video.G030_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G030_cg_001 into the specified delivery and connect it to actual slots/events to verify cg_video adaptation in the engine.\nAsset: Polar Night Descends (Polar Night Descends)\nDescription: Panoramic view of North Furnace Town: Sun sinks below the horizon, blizzard rises, hearth core lights up the town center, power grid lights up sequentially, mayor closes the circuit breaker; no UI, no text, no cuts\nTarget Mounting: {\"asset_name\": \"Polar Night Descends\", \"trigger\": \"Once per match, before entering the match from the title screen for the first time (Day 1 Daytime Construction Phase); Esc/Enter to skip → directly enter Day 1 Daytime Construction Phase; playback does not advance any game timer; can be skipped again after restart\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 10, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match, before entering the match from the title screen for the first time (Day 1 Daytime Construction Phase); Esc/Enter to skip → directly enter Day 1 Daytime Construction Phase; playback does not advance any game timer; can be skipped again after restart\", \"start_condition\": \"Once per match, before entering the match from the title screen for the first time (Day 1 Daytime Construction Phase); Esc/Enter to skip → directly enter Day 1 Daytime Construction Phase; playback does not advance any game timer; can be skipped again after restart\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter Day 1 Daytime Construction Phase\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G030_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.import.audio.G030_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G030_sfx_001 into the specified delivery and connect it to actual slots/events to verify audio adaptation in the engine.\nAsset: generator_hum ()\nDescription: Steam generator steady hum with flywheel ticks\nTarget Mounting: {\"asset_name\": \"generator_hum\", \"trigger\": \"Power grid supply (same frame as connection glow)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 2.0, \"loop\": false, \"trigger\": \"Power grid supply (same frame as connection glow)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G030_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G030_polar_night_td.import.audio.G030_vo_019.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import target: Import G030_vo_019 into the specified delivery and connect it to the actual slot/event to verify audio adaptation in the engine.\nAsset: mayor_start()\nDescription: Resolute old mayor voice, gravelly and calm, Chinese, wind bed\nTarget mount: {\"asset_name\": \"mayor_start\", \"trigger\": \"Opening node (C01 broadcast, once per game)\"}\nAsset requirements: {\"audio_type\": \"dialogue\", \"duration_sec\": 4.0, \"loop\": false, \"trigger\": \"Opening node (C01 broadcast, once per game)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\", \"language\": \"Chinese\", \"speaker_id\": \"mayor_laoqian\", \"emotion\": \"tense\", \"text\": \"The polar night has begun. Guard the hearth, guard the power grid, and survive three nights.\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G030_vo_019",
+      "requires_temporal_evidence": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g30/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g30/vfx.json",
+    "import.json": "test_data/outputs/playtest/g30/import.json"
+  }
+}

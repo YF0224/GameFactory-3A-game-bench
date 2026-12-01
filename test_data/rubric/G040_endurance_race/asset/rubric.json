@@ -1,0 +1,3668 @@
+{
+  "game_id": "G040_endurance_race",
+  "assets": {
+    "G040_cg_001": {
+      "assertions": []
+    },
+    "G040_cg_002": {
+      "assertions": []
+    },
+    "G040_cg_003": {
+      "assertions": []
+    },
+    "G040_cg_004": {
+      "assertions": []
+    },
+    "G040_endurance_race_mot_001": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_001": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_002": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_003": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_004": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_005": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_006": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_007": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_008": {
+      "assertions": []
+    },
+    "G040_endurance_race_obj_009": {
+      "assertions": []
+    },
+    "G040_scene_001": {
+      "assertions": []
+    },
+    "G040_scene_002": {
+      "assertions": []
+    },
+    "G040_scene_003": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G040_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_001",
+          "asset_name": "start_light_beep",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Race start light beep sequence, one short tone per red lamp then a bright green release tone",
+          "duration_sec": 0.5,
+          "sample_rate": 48000,
+          "seed": 5401,
+          "trigger": "Starting lights red sequence illumination and green light start (F05)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Race start light beep sequence, one short tone per red lamp then a bright green release tone",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_002",
+          "asset_name": "lap_complete_chime",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Lap complete chime with two quick bright notes and short tail",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5402,
+          "trigger": "Lap completion (lap number banner, same frame as banner)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Lap complete chime with two quick bright notes and short tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_003",
+          "asset_name": "collision_crash",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Car-to-car collision impact, mixed metal crunch and carbon shatter, short and punchy",
+          "duration_sec": 0.8,
+          "sample_rate": 48000,
+          "seed": 5403,
+          "trigger": "Collision event (sparks and 0.3-second medium vibration same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Car-to-car collision impact, mixed metal crunch and carbon shatter, short and punchy",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_004",
+          "asset_name": "penalty_beep",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Penalty announcement beep, two firm descending tones for cut-track or unsafe overtake",
+          "duration_sec": 0.7,
+          "sample_rate": 48000,
+          "seed": 5404,
+          "trigger": "Corner-cutting penalty/overtaking penalty during safety car (penalty banner same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Penalty announcement beep, two firm descending tones for cut-track or unsafe overtake",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_005",
+          "asset_name": "radio_alert",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Team radio alert ping with switchable tone profiles: safety car yellow flag, green flag release and pit call reminder",
+          "duration_sec": 0.9,
+          "sample_rate": 48000,
+          "seed": 5405,
+          "trigger": "Safety car deployment/withdrawal (yellow/green flag corner icon same frame) and pit entry prompt (shared across F05 multi-gears)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Team radio alert ping with switchable tone profiles: safety car yellow flag, green flag release and pit call reminder",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_006",
+          "asset_name": "fuel_warning",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Low fuel warning tone, soft amber two-pulse alert suitable for repeating every 5 seconds",
+          "duration_sec": 0.6,
+          "sample_rate": 48000,
+          "seed": 5406,
+          "trigger": "Fuel <15% (HUD fuel gauge turns yellow and flashes same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Low fuel warning tone, soft amber two-pulse alert suitable for repeating every 5 seconds",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_007": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_007",
+          "asset_name": "pit_wrench",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Pit stop mechanic loop-ready burst: impact wrench bursts, jack clunk and fuel rig hiss in one take",
+          "duration_sec": 1.5,
+          "sample_rate": 48000,
+          "seed": 5407,
+          "trigger": "During overhead camera view of pit lane (tire change/refueling actions same frame)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Pit stop mechanic loop-ready burst: impact wrench bursts, jack clunk and fuel rig hiss in one take",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_008": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_008",
+          "asset_name": "victory_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Championship victory sting, bright coastal horns with rising finish and sea-breeze tail",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5408,
+          "trigger": "V01 Summit settlement (C04 victory imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Championship victory sting, bright coastal horns with rising finish and sea-breeze tail",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_009": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_009",
+          "asset_name": "defeat_sting",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Defeat sting, muted low brass with rain ambience tail, also used for retirement scene profile",
+          "duration_sec": 2.5,
+          "sample_rate": 48000,
+          "seed": 5409,
+          "trigger": "V02 Non-summit/retirement settlement (C04 corresponding imagery)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Defeat sting, muted low brass with rain ambience tail, also used for retirement scene profile",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_010": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_010",
+          "asset_name": "engine_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless endurance engine loop at mid load suitable for runtime pitch modulation by speed, no manufacturer identity",
+          "duration_sec": 8,
+          "sample_rate": 48000,
+          "seed": 5410,
+          "trigger": "Race-wide loop (pitch varies with speed; fades out when fuel reaches zero)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless endurance engine loop at mid load suitable for runtime pitch modulation by speed, no manufacturer identity",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_011": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_011",
+          "asset_name": "rain_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless rain on tarmac ambience with distant sea surf, no thunder, no voices",
+          "duration_sec": 12,
+          "sample_rate": 48000,
+          "seed": 5411,
+          "trigger": "Stage 2/3 full-environment loop (mute on pause)",
+          "required_by_spec": true,
+          "spec_ref": "F06,G09",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless rain on tarmac ambience with distant sea surf, no thunder, no voices",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G040_sfx_012": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G040_endurance_race",
+          "task_id": "G040_sfx_012",
+          "asset_name": "tire_squeal_loop",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Seamless tire squeal loop that ramps in during slides and hard cornering, peaks on loss-of-control events",
+          "duration_sec": 6,
+          "sample_rate": 48000,
+          "seed": 5412,
+          "trigger": "Skid event/sharp turn (smoke and camera shake same frame, loss of control peaks at 1.5 seconds)",
+          "required_by_spec": true,
+          "spec_ref": "F05,F06",
+          "loop": true,
+          "stop_condition": "pause_or_scene_exit",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+        "general_requirement_sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Seamless tire squeal loop that ramps in during slides and hard cornering, peaks on loss-of-control events",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G040_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_scene_001",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "89fe08af331b4c1ef4cb6d1d5a5b5dd6ecccbf0a222b9988a6b491d53a5879b0",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "id": "R01",
+              "requirement": "The scene presents the urban street circuit of Stage 1.",
+              "pass_criterion": "An urban street racing scene composed of recognizable roads in six views.",
+              "fail_criterion": "The visible scene is not an urban street circuit, e.g., only isolated vehicles or non-urban roads.",
+              "unverified_criterion": "Insufficient frame coverage to identify the scene type.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "Stage 1 city street circuit"
+                }
+              ]
+            },
+            {
+              "id": "R02",
+              "requirement": "The scene presents a dry, sunny afternoon state.",
+              "pass_criterion": "Visible roads show no rain/wetness, and lighting indicates a sunny daytime state.",
+              "fail_criterion": "Clearly presents rainy weather, wet roads, or nighttime state.",
+              "unverified_criterion": "Rendered lighting or road surface is insufficient to determine weather and time of day.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "dry sunny afternoon"
+                }
+              ]
+            },
+            {
+              "id": "R03",
+              "requirement": "The track visually forms a closed loop.",
+              "pass_criterion": "The view is sufficient to track the road, and the visible route connects end-to-end.",
+              "fail_criterion": "The route is clearly visible but ends in a dead end, or clearly does not form a loop.",
+              "unverified_criterion": "The six views do not cover enough of the route to confirm whether it is closed.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "closed loop"
+                }
+              ]
+            },
+            {
+              "id": "R04",
+              "requirement": "The track has guardrails.",
+              "pass_criterion": "Guardrails are visible along the road edges.",
+              "fail_criterion": "Road edges are clearly visible, but there are no guardrails.",
+              "unverified_criterion": "Road edges are occluded or out of view, making judgment impossible.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "barriers"
+                }
+              ]
+            },
+            {
+              "id": "R05",
+              "requirement": "The track has tire walls.",
+              "pass_criterion": "Protective walls made of tires are visible beside the track.",
+              "fail_criterion": "Track protective facilities are clearly visible, but there are no tire walls.",
+              "unverified_criterion": "Relevant road edges are not sufficiently displayed to make a judgment.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "tire walls"
+                }
+              ]
+            },
+            {
+              "id": "R06",
+              "requirement": "Old town building facades surround the track.",
+              "pass_criterion": "Building facades with old town characteristics are visible around the road.",
+              "fail_criterion": "Surrounding buildings are clearly visible, but lack old town characteristic facades.",
+              "unverified_criterion": "Building areas are out of view or lack sufficient detail for identification.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "old-town facades"
+                }
+              ]
+            },
+            {
+              "id": "R07",
+              "requirement": "The scene has grandstands.",
+              "pass_criterion": "Grandstand structures for spectators to watch the race are visible.",
+              "fail_criterion": "Scene facilities are clearly visible, but there are no grandstands.",
+              "unverified_criterion": "Facility areas are not sufficiently displayed to make a judgment.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "grandstand"
+                }
+              ]
+            },
+            {
+              "id": "R08",
+              "requirement": "The pit lane entrance has recognizable white visual markings.",
+              "pass_criterion": "An entrance from the track to the pit lane is visible, and the entrance has white visual representation.",
+              "fail_criterion": "The entrance is clearly visible but lacks white visual representation, or the clearly displayed channel layout contains no pit lane entrance.",
+              "unverified_criterion": "The area containing the entrance is out of view, or its color cannot be identified.",
+              "sources": [
+                {
+                  "source": "task_prompt",
+                  "quote": "white pit lane entry"
+                }
+              ]
+            },
+            {
+              "id": "R09",
+              "requirement": "The scene is presented as a coherent space, rather than mutually separated display fragments.",
+              "pass_criterion": "Visible roads and surrounding scenes are spatially continuous and connected.",
+              "fail_criterion": "The frame clearly consists of spliced scene fragments that are not interconnected.",
+              "unverified_criterion": "The view is insufficient to determine the spatial relationships between major scene parts.",
+              "sources": [
+                {
+                  "source": "general_requirement",
+                  "quote": "Must generate a coherent playable space"
+                }
+              ]
+            },
+            {
+              "id": "R10",
+              "requirement": "Scene rendering does not include interface elements.",
+              "pass_criterion": "No game interface elements covering the scene are seen in any of the six views.",
+              "fail_criterion": "Clear game interface elements appear in any view.",
+              "unverified_criterion": "Image is incomplete, preventing inspection of all visible frames.",
+              "sources": [
+                {
+                  "source": "general_requirement",
+                  "quote": "Must not appear: lower half text, collage panels, object lineup, or UI."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "requirement": "The track physical length is 2 km.",
+          "reason": "Fixed six-view static rendering cannot reliably measure track length.",
+          "sources": [
+            {
+              "source": "task_prompt",
+              "quote": "2 km"
+            }
+          ]
+        },
+        {
+          "requirement": "There are 12 corner sections per lap.",
+          "reason": "Static views cannot reliably cover the full lap, nor can section divisions be confirmed solely by appearance.",
+          "sources": [
+            {
+              "source": "task_prompt",
+              "quote": "12 corner sections"
+            }
+          ]
+        },
+        {
+          "requirement": "Each lap has 4 long-process checkpoints, 2 unpaved short sections, and the pit lane position follows the frozen layout.",
+          "reason": "The complete count and frozen positions require full track layout or runtime data verification; six-view static renders cannot reliably prove them.",
+          "sources": [
+            {
+              "source": "task_json",
+              "quote": "4 long-process checkpoints per lap, 2 unpaved short sections, and the pit lane position are frozen by seed=1040"
+            }
+          ]
+        },
+        {
+          "requirement": "The trigger volumes for entering the station, corner cutting, and checkpoint detection are constructed by engine program objects; the scene graph does not handle detection.",
+          "reason": "Determination volumes and their ownership cannot be verified through static rendering, and should not be treated as missing items in scene appearance.",
+          "sources": [
+            {
+              "source": "task_json",
+              "quote": "Determination volumes (pit entry triggers/corner-cutting/checkpoints) are constructed by engine program objects; the scene graph does not carry determination logic"
+            }
+          ]
+        },
+        {
+          "requirement": "Weather switches via a stage-level state machine.",
+          "reason": "A single set of static renders can check the current weather appearance but cannot verify dynamic state switching.",
+          "sources": [
+            {
+              "source": "task_json",
+              "quote": "Weather switches via a stage-level state machine"
+            }
+          ]
+        },
+        {
+          "requirement": "Delivery format is glb, with texture dimensions of 2048.",
+          "reason": "File formats and texture resolutions require checking asset files and cannot be proven from six-view static renders.",
+          "sources": [
+            {
+              "source": "task_json",
+              "quote": "\"output_format\": \"glb\", \"texture_size\": 2048"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_scene_002": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_scene_002",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "8b1d9e654d8de7186eb97621aac30d9d1cfd196f74aeac27715149b3f8d397d8",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The visible scene is clearly inland, a port operation area, or another non-coastal boulevard environment, lacking the identity features of a coastal road race track.",
+              "id": "R01",
+              "pass_criterion": "The scene is identifiable as a boulevard race track unfolding along the coast, with a clear spatial connection between the road and the coastal environment.",
+              "requirement": "Presents the scene identity of the Stage 2 coastal boulevard track.",
+              "sources": [
+                {
+                  "quote": "Stage 2 coastal boulevard circuit",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The fixed six views do not show the relationship between the road and the coastal environment, making it impossible to distinguish a coastal boulevard from a general road."
+            },
+            {
+              "fail_criterion": "The scene clearly exhibits sunny direct sunlight, night, or other weather states contradictory to overcast conditions after rain.",
+              "id": "R02",
+              "pass_criterion": "The sky and scene lighting present the visual state of an overcast day after rain, with no clearly contradictory weather manifestations.",
+              "requirement": "Presents an overcast atmosphere after rain.",
+              "sources": [
+                {
+                  "quote": "after-rain overcast",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The sky is not visible, and the rendered lighting is insufficient to determine the weather state."
+            },
+            {
+              "fail_criterion": "The main road surface is clearly not asphalt, or the pavement clearly appears dry without wet reflections.",
+              "id": "R03",
+              "pass_criterion": "The track surface is identifiable as wet asphalt and exhibits environmental or light reflections consistent with a wet road surface.",
+              "requirement": "The track surface uses wet, reflective asphalt material.",
+              "sources": [
+                {
+                  "quote": "wet reflective asphalt",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The road surface is too small, occluded, or affected by exposure in the view, making it impossible to identify the asphalt material and wet reflections."
+            },
+            {
+              "fail_criterion": "When the full route is visible, the road is clearly an open route, has breaks, or cannot loop back to itself.",
+              "id": "R04",
+              "pass_criterion": "The six views can jointly track the track route, confirming its continuous closure into a loop.",
+              "requirement": "The track has a closed-loop structure.",
+              "sources": [
+                {
+                  "quote": "closed loop",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Part of the route is outside the field of view or occluded, making it impossible to confirm the complete closure relationship; do not infer a closed loop solely based on the direction of road extension."
+            },
+            {
+              "fail_criterion": "When the full route and corner segments are identifiable, the number of verifiable corner sections is not 12.",
+              "id": "R05",
+              "pass_criterion": "The full track layout is visible, and 12 corner sections can be verified based on clear route turning segments.",
+              "requirement": "The track contains 12 corner sections.",
+              "sources": [
+                {
+                  "quote": "12 corner sections",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The full route cannot be seen, or continuous compound corners lack identifiable segment boundaries, making it unreliable to verify the number of corner sections."
+            },
+            {
+              "fail_criterion": "The road edge on the seaside is fully visible but lacks guardrails, or guardrails appear only in positions unrelated to the seaside.",
+              "id": "R06",
+              "pass_criterion": "Guardrails arranged along the road are visible on the seaside side of the road.",
+              "requirement": "Seaside guardrails are installed.",
+              "sources": [
+                {
+                  "quote": "sea-side guardrails",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The seaside edge of the road is not shown or is occluded, making it impossible to verify seaside guardrails."
+            },
+            {
+              "fail_criterion": "The relevant sky and coastal space are fully visible, but there are no flocks of seagulls, or the visible birds clearly do not match the appearance of seagull flocks.",
+              "id": "R07",
+              "pass_criterion": "Flocks of birds identifiable as seagulls are visible in the scene.",
+              "requirement": "The scene contains flocks of seagulls.",
+              "sources": [
+                {
+                  "quote": "gull flocks",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The birds are too small, occluded, or outside the fixed view range, making it impossible to confirm their species or flock behavior."
+            },
+            {
+              "fail_criterion": "When the full track surface can be verified, there are no unpaved short sections, or the number of identifiable independent unpaved short sections is not 2.",
+              "id": "R08",
+              "pass_criterion": "The full track surface is visible, confirming the presence of 2 unpaved short sections distinguishable from the paved surface.",
+              "requirement": "The track contains 2 unpaved short sections.",
+              "sources": [
+                {
+                  "quote": "2 unpaved short sections",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "The road surface is not fully displayed, or the material differences are insufficient to distinguish unpaved areas from wet surfaces, shadows, and other visual phenomena."
+            },
+            {
+              "fail_criterion": "The scene features explanatory text in the lower half, collage panels, object arrangement displays, or UI, replacing or mixing into the track space presentation.",
+              "id": "R09",
+              "pass_criterion": "The scene is presented as actual track environment space, without explanatory text in the lower half, collage panels, object arrangement displays, or UI.",
+              "requirement": "The scene does not use text panels, collages, object arrangement displays, or UI-style composition.",
+              "sources": [
+                {
+                  "quote": "Must not appear: lower half text, collage panels, object lineup, or UI.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The fixed view coverage is insufficient to rule out the presence of such non-scene content in unshown areas."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static renders lack reliable world units and path measurement bases, so they cannot prove the actual track length; the closed-loop structure is listed separately for visual inspection.",
+          "requirement": "The actual track length is 2 km.",
+          "sources": [
+            {
+              "quote": "2 km closed loop",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Frozen layout and seed consistency require layout data or program configuration verification; checkpoints are logical objects and their existence and function cannot be proven by decorations or static images.",
+          "requirement": "4 long-process checkpoints per lap, as well as track section and pit lane positions, follow the seed=1040 frozen layout.",
+          "sources": [
+            {
+              "quote": "Track 2 km, 12 corner sections per lap, 4 long-process checkpoints per lap, 2 unpaved short sections, and pit lane position are frozen by seed=1040",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Static images cannot prove what kind of program objects construct collision bodies, trigger bodies, and determination logic, nor can they prove that scene assets do not carry determination logic.",
+          "requirement": "This asset only serves as a visual shell; determination volumes are constructed by engine program objects.",
+          "sources": [
+            {
+              "quote": "visual shell only",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Determination volumes are constructed by engine program objects; the scene graph does not carry determination logic",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "The actual length of unpaved areas requires measurement using scaled scene data; static six views only check their visible count and surface type.",
+          "requirement": "Unpaved short sections are approximately 80 meters long.",
+          "sources": [
+            {
+              "quote": "2 unpaved short sections per segment (approx. 80 meters, position frozen by seed)",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_scene_003": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_scene_003",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "0a45266529ce72d4d09eeead327046ddcfa651cce9ba3ee5a1e1494d150dc1c9",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The scene is clearly presented as a non-port environment, or the main body is not an identifiable racing track space.",
+              "id": "R01",
+              "pass_criterion": "The scene as a whole is identifiable as a racing scene in a port environment, with a clear spatial relationship between the track surface and the port area environment.",
+              "requirement": "Presents the port track identity of Stage 3.",
+              "sources": [
+                {
+                  "quote": "Stage 3 night harbor circuit",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "View coverage is insufficient to judge the overall relationship between the track and the port environment; do not judge stage numbers or process order from static images."
+            },
+            {
+              "fail_criterion": "The scene clearly manifests as a daytime environment, lacking night-time visual features.",
+              "id": "R02",
+              "pass_criterion": "Environmental brightness, sky, or artificial lighting relationships clearly convey a night-time scene.",
+              "requirement": "The scene has a clear night-time atmosphere.",
+              "sources": [
+                {
+                  "quote": "night harbor circuit",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background, exposure, or rendered lighting makes day/night attributes unreliable to identify."
+            },
+            {
+              "fail_criterion": "The scene is clearly identifiable as a rain-free dry environment, with no identifiable rainfall manifestations.",
+              "id": "R03",
+              "pass_criterion": "Identifiable rainfall manifestations exist in the static frame, expressing a night-rain environment, rather than just dark pavement.",
+              "requirement": "Depicts night-time rainfall.",
+              "sources": [
+                {
+                  "quote": "night rain",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Static rendering fails to present discernible rain lines or rain curtains, making it impossible to distinguish between unimplemented rainfall and rainfall not captured by rendering."
+            },
+            {
+              "fail_criterion": "The relevant road surface is fully visible, but there is no standing water, or the standing water surface clearly lacks reflection manifestations.",
+              "id": "R04",
+              "pass_criterion": "Standing water is visible on the road, and its reflection of lights or the surrounding environment can be identified; ordinary dry road highlights are not used as substitutes for standing water.",
+              "requirement": "Road standing water has visible reflection manifestations.",
+              "sources": [
+                {
+                  "quote": "standing water reflections",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Standing water areas are occluded, too small, or have insufficient reflection viewing angles, making it impossible to judge standing water and its reflections."
+            },
+            {
+              "fail_criterion": "When the global route is fully visible, unconnected track endpoints clearly exist, preventing the formation of a closed loop.",
+              "id": "R05",
+              "pass_criterion": "A complete closed route with connected start and end points can be traced along the visible track surface.",
+              "requirement": "The track forms a closed loop in its visible structure.",
+              "sources": [
+                {
+                  "quote": "closed loop",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The route is occluded by buildings, cropping, or perspective, making it impossible to fully trace the closed loop from the six views."
+            },
+            {
+              "fail_criterion": "When the full route and corner segments are identifiable, the number of clearly verifiable corner sections is not 12.",
+              "id": "R06",
+              "pass_criterion": "The full route is visible and corner section boundaries are identifiable, allowing verification of 12 corner sections.",
+              "requirement": "The track has 12 corner sections.",
+              "sources": [
+                {
+                  "quote": "12 corner sections",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Route coverage is incomplete, or segment boundaries of continuous curves are unclear, making it unreliable to verify the quantity; do not set corner thresholds arbitrarily to segment them."
+            },
+            {
+              "fail_criterion": "The port area environment is fully visible, but container cranes are missing, or the shown equipment clearly lacks the recognizable silhouette of such port cranes.",
+              "id": "R07",
+              "pass_criterion": "Container cranes are visible in the port area, and their outer contours can be identified as silhouettes in the night scene.",
+              "requirement": "The port area has container crane silhouettes.",
+              "sources": [
+                {
+                  "quote": "container cranes silhouettes",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Distance cropping, occlusion, or excessive darkness makes it impossible to identify cranes and their contours."
+            },
+            {
+              "fail_criterion": "Dock-related areas are fully visible, but there are no identifiable dock lights.",
+              "id": "R08",
+              "pass_criterion": "Identifiable dock lighting exists in the port area and is associated with the night-time port environment.",
+              "requirement": "The port environment includes dock lights.",
+              "sources": [
+                {
+                  "quote": "dock lights",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Light fixtures or luminous areas are not visible, or it is impossible to distinguish dock lighting from irrelevant rendered light sources."
+            },
+            {
+              "fail_criterion": "Building areas in the scene are fully visible, but identifiable warehouse buildings are missing.",
+              "id": "R09",
+              "pass_criterion": "Warehouse buildings serving as part of the port environment are visible around the track.",
+              "requirement": "The port environment includes warehouses.",
+              "sources": [
+                {
+                  "quote": "warehouses",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Buildings are occluded or lack sufficient contour information, making it impossible to confirm whether they are warehouses."
+            },
+            {
+              "fail_criterion": "When the full track surface is fully visible and material zones are clear, the number of identifiable unpaved short sections is not 2.",
+              "id": "R10",
+              "pass_criterion": "2 unpaved short sections with clear visual distinction from the paved surface can be identified on the track.",
+              "requirement": "The track contains 2 unpaved short sections.",
+              "sources": [
+                {
+                  "quote": "2 unpaved short sections",
+                  "source": "task_json"
+                }
+              ],
+              "unverified_criterion": "Road surface coverage is incomplete, or standing water, lighting, and material manifestations make it unreliable to distinguish paved from unpaved areas."
+            },
+            {
+              "fail_criterion": "Presented as separated object displays, collage panels, or using text/UI to replace the continuous track scene.",
+              "id": "R11",
+              "pass_criterion": "The track and port area constitute a continuous 3D scene space, without text in the lower half, collage panels, object displays, or UI.",
+              "requirement": "Presented as a coherent 3D scene, not using text panels, collages, or object display forms.",
+              "sources": [
+                {
+                  "quote": "scene: 3; must generate coherent playable space, without text in the lower half, collage panels, object lineup, or UI.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Excessive cropping in the six views makes it impossible to judge overall spatial continuity or the presence of panel-style presentation; static images are not used to prove playability."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "The fixed six views lack reliable world scale and route measurement information, so they cannot prove the actual track length is 2 km.",
+          "requirement": "The actual track length is 2 km.",
+          "sources": [
+            {
+              "quote": "2 km closed loop",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Position freezing and random seed execution require layout data or runtime evidence; checkpoints are program determination objects and do not require visual shells to create additional visible markers. The visible count of unpaved areas is checked separately.",
+          "requirement": "Freeze corner, long-process checkpoint, unpaved short section, and pit lane positions according to the specified seed.",
+          "sources": [
+            {
+              "quote": "Track 2 km, 12 corner sections per lap, 4 long-process checkpoints per lap, 2 unpaved short sections, and pit lane position are frozen by seed=1040",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Slip determination lines are runtime mechanism parameters; static rendering cannot verify them, nor are they the implementation responsibility of this scene's visual shell.",
+          "requirement": "Standing water sections reduce the slip determination line by 10 km/h.",
+          "sources": [
+            {
+              "quote": "Standing water section slip determination line −10 km/h",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "This task only provides a visual shell; collisions, triggers, and other determination volumes are constructed by engine program objects and cannot be proven from images or require decorative models as substitutes.",
+          "requirement": "Scene visual shell and engine determination volume responsibilities are separated.",
+          "sources": [
+            {
+              "quote": "visual shell only",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Determination volumes are constructed by engine program objects; the scene graph does not carry determination logic",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "The visual representation of coherent space has been included in the inspection; actual driving passage, complete detours, and gameplay accessibility require in-engine operational verification.",
+          "requirement": "Scene space is playable.",
+          "sources": [
+            {
+              "quote": "Must generate a coherent playable space",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_endurance_race_obj_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_001",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "dea460f7ebed7210cbb23665f43c2997395c9d008f75235724ed7a5c4790d9c9",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The overall appearance is clearly presented as another vehicle type and cannot be identified as an LMP-style endurance prototype race car.",
+              "id": "R01",
+              "pass_criterion": "The overall shape is identifiable as an LMP-style endurance prototype race car, with a clear and coherent silhouette.",
+              "requirement": "Presents the identity and silhouette of an LMP-style endurance prototype race car.",
+              "sources": [
+                {
+                  "quote": "endurance prototype race car",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "No. 07 Endurance Race Car = White Sail Team's self-made LMP-style prototype",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The main body of the vehicle is cropped or occluded, making it impossible to determine the overall vehicle type and silhouette."
+            },
+            {
+              "fail_criterion": "The inspectable body surface does not have the number 07, or the number is clearly incorrect.",
+              "id": "R02",
+              "pass_criterion": "The number \"07\" is visible and identifiable on the vehicle body.",
+              "requirement": "The race car has the number 07.",
+              "sources": [
+                {
+                  "quote": "07 number",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Areas that might carry the number are occluded, or the image resolution is insufficient to identify the characters."
+            },
+            {
+              "fail_criterion": "The cockpit is clearly open, or lacks a closed cockpit structure.",
+              "id": "R03",
+              "pass_criterion": "The cockpit has an identifiable enclosed canopy structure.",
+              "requirement": "Uses an enclosed cockpit.",
+              "sources": [
+                {
+                  "quote": "enclosed canopy",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The cockpit area is occluded or its open/closed structure cannot be distinguished."
+            },
+            {
+              "fail_criterion": "The main body paint is clearly another color, or dark cyan is only used as a local accent.",
+              "id": "R04",
+              "pass_criterion": "The main body paint is dark cyan.",
+              "requirement": "Uses dark cyan as the main body paint.",
+              "sources": [
+                {
+                  "quote": "deep teal livery",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or color cast makes it impossible to reliably determine the inherent color of the vehicle body."
+            },
+            {
+              "fail_criterion": "Stripes are missing, or the stripes are clearly not white and do not express the White Sail theme.",
+              "id": "R05",
+              "pass_criterion": "The vehicle body has identifiable White Sail-themed white stripes.",
+              "requirement": "The livery includes White Sail-themed stripes.",
+              "sources": [
+                {
+                  "quote": "white sail stripe",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The stripe area is not visible, or lighting and resolution are insufficient to judge color and form."
+            },
+            {
+              "fail_criterion": "It can be confirmed that the number of wheels is not four, or the wheels merge together and cannot be individually identified.",
+              "id": "R06",
+              "pass_criterion": "Combining the six views confirms four mutually independent and individually identifiable wheels.",
+              "requirement": "Has four independent wheels.",
+              "sources": [
+                {
+                  "quote": "four separate wheels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Occlusion or cropping makes it impossible to confirm the total number of wheels and their independence."
+            },
+            {
+              "fail_criterion": "The position of the wheel axle center cannot be identified on the clearly visible wheels.",
+              "id": "R07",
+              "pass_criterion": "The axle center position of each wheel can be identified in the corresponding visible views.",
+              "requirement": "Wheel axle centers are visible.",
+              "sources": [
+                {
+                  "quote": "visible axle centers",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The axle center area is occluded, or image details are insufficient for confirmation."
+            },
+            {
+              "fail_criterion": "There is obviously no necessary gap between the tires and the adjacent body, or the gap is clearly unbalanced and inconsistent with real vehicle layout.",
+              "id": "R08",
+              "pass_criterion": "There is a visually reasonable gap between the tires and the adjacent body structures.",
+              "requirement": "Maintains reasonable wheel clearance.",
+              "sources": [
+                {
+                  "quote": "realistic wheel clearance",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The relevant proximity areas are not visible, making it impossible to distinguish real gaps from projection overlap."
+            },
+            {
+              "fail_criterion": "Visible parts have clear unintended penetration or surface intersection.",
+              "id": "R09",
+              "pass_criterion": "No unintended geometric interpenetration is seen in the areas inspectable from the six views.",
+              "requirement": "Visible geometry has no unintended interpenetration.",
+              "sources": [
+                {
+                  "quote": "no intersecting geometry",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Suspected interpenetration areas are occluded, or projection overlap cannot be ruled out by other views; internal hidden geometry is not judged based on this."
+            },
+            {
+              "fail_criterion": "The overall appearance is continuously smooth with high subdivision, lacking the required planar facet representation.",
+              "id": "R10",
+              "pass_criterion": "The vehicle overall presents a low-poly visual style, with identifiable planar facets on the surface.",
+              "requirement": "Adopts a low-poly style with planar facets.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendered lighting or image resolution makes it impossible to distinguish between facets and smooth surfaces."
+            },
+            {
+              "fail_criterion": "The vehicle body has obvious fine surface textures, engraved lines, or tiny decorative details.",
+              "id": "R11",
+              "pass_criterion": "The surface remains simplified without fragmented surface details; necessary numbers, stripes, and axle centers are still expressible.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image resolution or viewing distance is insufficient to determine if fine surface details exist."
+            },
+            {
+              "fail_criterion": "The asset clearly contains multiple vehicles, or replaces a single race car with a vehicle array or combination of multiple independent objects.",
+              "id": "R12",
+              "pass_criterion": "The six views display the same complete race car and its component parts.",
+              "requirement": "The asset content is a single vehicle.",
+              "sources": [
+                {
+                  "quote": "single centered vehicle",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image cropping or occlusion makes it impossible to confirm the full scope of the asset."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "This is a camera requirement for presentation; the fixed six views do not include the specified lateral three-quarter composition, which needs to be verified through dedicated presentation renders.",
+          "requirement": "Uses a clear lateral three-quarter presentation composition.",
+          "sources": [
+            {
+              "quote": "clean side three-quarter profile",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Centering and background belong to presentation render settings; these appearances in the fixed six views are produced by unified framing and staging and cannot be attributed to the model asset itself.",
+          "requirement": "The vehicle is centered during presentation and uses a pure studio background.",
+          "sources": [
+            {
+              "quote": "single centered vehicle on plain studio background",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static appearance cannot prove the use of a PBR material workflow, nor can it prove that the asset meets game usage conditions; material configuration and engineering validation need to be checked.",
+          "requirement": "Meets game usability and PBR material requirements.",
+          "sources": [
+            {
+              "quote": "game-ready PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Renders cannot prove the actual coordinate axis convention; model coordinates or export settings need to be checked.",
+          "requirement": "Adopts the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static renders cannot show the actual pivot position; model transforms and pivot data need to be checked.",
+          "requirement": "Pivot is located at the bottom of the model.",
+          "sources": [
+            {
+              "quote": "pivot at base",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Low-poly visual style does not prove that the actual triangle count is minimal; the original text also does not provide a quantity threshold that can be judged from the image; mesh data needs to be checked.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The six views can only show visible shapes and markings, and cannot prove the source of creation and the originality of all content; design and marking sources need to be verified.",
+          "requirement": "Artwork and related names, teams, and logos meet originality requirements.",
+          "sources": [
+            {
+              "quote": "All names, tracks, drivers, teams, copy, and artwork in this work must be original, and must not use any names, drivers, teams, or logos from commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_endurance_race_obj_002": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_002",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "b1b755a2b2ffb7eb9866781e6efbcca2825b17bc0596c77b48e1da02ca5d5e7c",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The visible vehicle body clearly belongs to a standard passenger car or another non-endurance prototype race car type.",
+              "id": "R01",
+              "pass_criterion": "The entire vehicle is identifiable as an endurance racing prototype, and the body type conforms to the player vehicle's LMP-style prototype setting.",
+              "requirement": "Uses an LMP-style endurance prototype race car body of the same class as the player vehicle setting.",
+              "sources": [
+                {
+                  "quote": "same body type as player endurance prototype",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "No. 07 Endurance Race Car = White Sail Team's self-made LMP-style prototype",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The vehicle body is occluded, cropped, or unclearly displayed, making it impossible to identify the vehicle type."
+            },
+            {
+              "fail_criterion": "The vehicle body is fully visible, but the overall design is obviously mild and leisurely, not showing an aggressive racing temperament.",
+              "id": "R02",
+              "pass_criterion": "The overall vehicle shape clearly conveys aggressiveness and a strong racing temperament.",
+              "requirement": "The overall design has an aggressive style.",
+              "sources": [
+                {
+                  "quote": "Aggressive endurance race car",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The viewing angle or occlusion is insufficient to present the overall shape, making it impossible to judge its design temperament."
+            },
+            {
+              "fail_criterion": "The vehicle body is mainly another color, or crimson is only used as a local accent.",
+              "id": "R03",
+              "pass_criterion": "The main color of the visible vehicle body is clearly crimson.",
+              "requirement": "The vehicle body uses crimson as the main color.",
+              "sources": [
+                {
+                  "quote": "in crimson red",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Strong colored lighting, exposure, or shadows make it impossible to reliably identify the inherent color of the vehicle body."
+            },
+            {
+              "fail_criterion": "The relevant vehicle body surfaces are fully visible, but lack the bird-shaped team emblem, or the emblem is clearly not black.",
+              "id": "R04",
+              "pass_criterion": "A black kite bird-shaped team totem emblem is clearly identifiable in the vehicle body livery.",
+              "requirement": "The livery includes a black bird-shaped team totem emblem.",
+              "sources": [
+                {
+                  "quote": "black kite emblem livery",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Kestrel/Albatross/Gull = Totem liveries of three AI teams",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Surfaces that might carry the emblem are occluded, or the pattern is too small or blurry to confirm the image and color."
+            },
+            {
+              "fail_criterion": "The car nose is fully visible, but the contour is obviously rounded and blunt, lacking a sharp, tapered shape.",
+              "id": "R05",
+              "pass_criterion": "The car nose has a clearly identifiable sharp, tapered contour.",
+              "requirement": "The car nose shape is sharp.",
+              "sources": [
+                {
+                  "quote": "sharp nose",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The car nose is occluded or the projection relationship is unclear, making it impossible to judge its contour."
+            },
+            {
+              "fail_criterion": "The rear of the car is fully visible, but there is no rear wing, or the rear wing is not significantly raised relative to the rear body.",
+              "id": "R06",
+              "pass_criterion": "The rear of the car has a rear wing that is significantly raised relative to the rear body.",
+              "requirement": "Equipped with a high-mounted rear wing.",
+              "sources": [
+                {
+                  "quote": "high rear wing",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The rear of the car or the height relationship of the rear wing is occluded, making it impossible to confirm whether the wing is high-mounted."
+            },
+            {
+              "fail_criterion": "When the relevant wheel positions are fully visible, the number of wheels is not four, or the wheel bodies merge together and cannot be identified as separate wheels.",
+              "id": "R07",
+              "pass_criterion": "Combining the six views confirms four wheels, and each wheel has a distinguishable independent wheel body shape.",
+              "requirement": "Has four mutually separate wheels.",
+              "sources": [
+                {
+                  "quote": "four separate wheels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Wheel position occlusion, cropping, or insufficient light and shadow make it impossible to confirm the total number of wheels and their separation relationship; static images are not used to judge whether they are independent meshes."
+            },
+            {
+              "fail_criterion": "The main volumes use complex, dense realistic geometric expression, not presenting a low-poly style.",
+              "id": "R08",
+              "pass_criterion": "The main volumes and curve transitions use obviously simplified, generalized low-poly shape expression.",
+              "requirement": "The entire vehicle adopts a low-poly design style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image clarity or occlusion is insufficient to identify geometric simplification features; actual triangle count cannot be inferred from appearance."
+            },
+            {
+              "fail_criterion": "The surface is fully visible, but generally appears as a continuous smooth curved surface, lacking flat facets and transitions between faces.",
+              "id": "R09",
+              "pass_criterion": "The visible surface presents flat facets, and the folding relationship between adjacent faces can be identified.",
+              "requirement": "The surface uses a planar facet representation method.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, material display, or image clarity makes it impossible to distinguish between planar facets and smooth curved surfaces."
+            },
+            {
+              "fail_criterion": "When the overall view is visible, the outer contour is disturbed by cluttered shapes, making it difficult to identify the shape relationships of the vehicle body and main components.",
+              "id": "R10",
+              "pass_criterion": "The overall vehicle outer contour is simple and clear, and the shape relationships of the vehicle body, wheel sets, and rear wing are easy to identify.",
+              "requirement": "Maintain a clear and simple outer contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background, occlusion, or cropping makes it impossible to reliably identify the overall vehicle outer contour."
+            },
+            {
+              "fail_criterion": "Fine surface carving, micro-textures, or small decorations can be clearly identified on the vehicle body.",
+              "id": "R11",
+              "pass_criterion": "The visible surface maintains a generalized expression, with no identifiable fine surface details.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image resolution, viewing distance, or lighting is insufficient to resolve surface details, making it impossible to confirm their absence based on this."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static renders cannot prove the asset's import configuration, runtime performance, or game integration usability.",
+          "requirement": "Asset reaches a delivery state suitable for game use.",
+          "sources": [
+            {
+              "quote": "game-ready",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static appearance cannot prove the actual use of a PBR material pipeline; the original text also does not specify metallicness, roughness, or specific material appearances that can be checked individually.",
+          "requirement": "Uses PBR materials.",
+          "sources": [
+            {
+              "quote": "PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view images cannot prove the asset file's coordinate axis convention.",
+          "requirement": "Uses the Y-axis-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The pivot belongs to asset transform data, and static appearance cannot prove its position.",
+          "requirement": "The pivot is located at the bottom of the asset.",
+          "sources": [
+            {
+              "quote": "pivot at base",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The actual triangle count and whether it has been minimized require checking geometric data; this cannot be inferred from a low-poly appearance.",
+          "requirement": "Minimize triangle count as much as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Only the six-view images of this asset are available, making it impossible to compare with the player car and other AI race cars; this asset will not be judged based on other assets that are not provided.",
+          "requirement": "The shape and livery of the Kestrel race car should be distinguishable from other competing vehicles.",
+          "sources": [
+            {
+              "quote": "4 vehicles (player car + 3 AI, with original shapes and liveries that are distinguishable)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Design originality and the source of names and patterns require creation or source documentation; static six-view images cannot fully prove this.",
+          "requirement": "The design and livery are original, and do not use names, drivers, teams, or logos from commercial works.",
+          "sources": [
+            {
+              "quote": "All names, tracks, drivers, teams, copy, and artwork in this work must be original, and must not use any names, drivers, teams, or logos from commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_endurance_race_obj_003": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_003",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "b687da1a977bd8524e878a18db832f1d63b05de263bf9da95317130be001b985",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The overall appearance clearly belongs to another vehicle category and cannot be identified as an endurance prototype race car.",
+              "id": "R01",
+              "pass_criterion": "The overall appearance is identifiable as an LMP-style endurance prototype race car, similar to the player car described in the text.",
+              "requirement": "Uses the same body type as the player's endurance prototype race car.",
+              "sources": [
+                {
+                  "quote": "same body type as player endurance prototype",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "No. 07 Endurance Race Car = White Sail Team's self-made LMP-style prototype",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The six views do not sufficiently display the overall body, making it impossible to determine the vehicle category."
+            },
+            {
+              "fail_criterion": "The body clearly uses a different primary color scheme, or lacks one of white or gray.",
+              "id": "R02",
+              "pass_criterion": "The body's primary colors are identifiable as white and gray.",
+              "requirement": "The race car uses a white and gray color scheme.",
+              "sources": [
+                {
+                  "quote": "in white-grey",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or occlusion makes the body color unreliable to identify."
+            },
+            {
+              "fail_criterion": "The livery area is fully visible but lacks the specified emblem, or clearly displays a different totem/lacks the broad wing shape.",
+              "id": "R03",
+              "pass_criterion": "An identifiable albatross wing-shaped emblem exists on the body livery, with broad visual characteristics.",
+              "requirement": "Features a livery with a broad albatross wing-shaped emblem.",
+              "sources": [
+                {
+                  "quote": "wide albatross wing emblem livery",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The surface where the emblem is located is not shown, or the pattern is too small or blurry to determine the theme and wing shape."
+            },
+            {
+              "fail_criterion": "The engine hood is clearly missing, or its overall form is sharp and blocky, lacking rounded features.",
+              "id": "R04",
+              "pass_criterion": "The overall shape of the engine hood is rounded; flat faceting is allowed to express rounded volumes.",
+              "requirement": "The engine hood has a rounded shape.",
+              "sources": [
+                {
+                  "quote": "rounded engine cover",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The engine hood area is occluded, or its overall shape cannot be identified from the six views."
+            },
+            {
+              "fail_criterion": "The rear clearly lacks a spoiler, or the spoiler is obviously exaggerated and oversized relative to the body.",
+              "id": "R05",
+              "pass_criterion": "There is a rear spoiler with restrained size and visual presentation.",
+              "requirement": "Features a moderate, restrained rear spoiler.",
+              "sources": [
+                {
+                  "quote": "modest rear wing",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The rear is insufficiently displayed, making it impossible to confirm the existence of a spoiler or judge its relative scale."
+            },
+            {
+              "fail_criterion": "Combining the six views clearly confirms that the number of wheels is not four, or the wheels merge into a continuous form that cannot be independently identified.",
+              "id": "R06",
+              "pass_criterion": "Combining the six views confirms four separately formed, independently identifiable wheels.",
+              "requirement": "Has four independently identifiable wheels.",
+              "sources": [
+                {
+                  "quote": "four separate wheels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Some wheels are occluded in all views, making it impossible to confirm the total count or independent formation; this does not imply whether mesh objects are separated."
+            },
+            {
+              "fail_criterion": "The main surfaces of the body present a continuous smooth curved appearance, lacking the required flat faceting.",
+              "id": "R07",
+              "pass_criterion": "The body is presented in a low-poly style with simplified blocks and identifiable flat faceting.",
+              "requirement": "Adopts a low-poly visual style with flat faceting.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Render size or lighting is insufficient to distinguish between flat faceting and smooth curves."
+            },
+            {
+              "fail_criterion": "Numerous fragmented protruding shapes make the vehicle's outline cluttered, making the boundaries of the main forms difficult to identify.",
+              "id": "R08",
+              "pass_criterion": "The vehicle's outline is clear and concise, and the shapes of the main forms are easy to identify.",
+              "requirement": "Maintain a clear and simple contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background, cropping, or occlusion prevents the vehicle's outline from being fully observed."
+            },
+            {
+              "fail_criterion": "The body surface clearly contains dense geometric carving or texture details.",
+              "id": "R09",
+              "pass_criterion": "The body surface remains simplified without fine surface carving; the required wing-shaped emblem itself is not considered a violation.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image clarity is insufficient to determine whether fine details exist on the surface."
+            },
+            {
+              "fail_criterion": "Visible liveries, text, or logos contain clearly identifiable names, drivers, teams, or logos from commercial works.",
+              "id": "R10",
+              "pass_criterion": "In the fully displayed visible text and logos, there are no identifiable names, drivers, teams, or logos from commercial works.",
+              "requirement": "Visible designs must not use names, drivers, teams, or logos from commercial works.",
+              "sources": [
+                {
+                  "quote": "Does not use any names, drivers, teams, or logos from commercial works.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "There are texts or logos that cannot be read clearly or whose attribution cannot be confirmed, making it impossible to judge compliance with requirements."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static renders cannot prove that materials use PBR implementation, nor confirm whether the asset meets game integration requirements; material, asset data, and in-engine usage must be checked. The original text did not specify specific material types, so no additional requirements for paint, metal, or rubber parameters are added.",
+          "requirement": "The asset meets game-ready PBR requirements.",
+          "sources": [
+            {
+              "quote": "game-ready PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed-view images cannot prove the up direction of the asset's coordinate system; model coordinate data must be checked.",
+          "requirement": "Adopts the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The model pivot position cannot be proven by appearance images; asset transform and pivot data must be checked.",
+          "requirement": "The pivot is located at the bottom of the asset.",
+          "sources": [
+            {
+              "quote": "pivot at base",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "A low-poly appearance cannot prove the actual triangle count or whether it has been minimized; mesh data must be checked, and the original text does not provide a threshold for minimization judgment.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Conservative driving, pit stop thresholds, braking timing, and overtaking conditions are runtime behaviors and cannot be verified through static six-view renders.",
+          "requirement": "The Albatross AI race car executes a conservative driving strategy.",
+          "sources": [
+            {
+              "quote": "Conservative endurance race car",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Albatross (Conservative): Pit stop threshold grip <50; braking point advanced by 10%; overtakes only when the car ahead is below 70% of its own speed.",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Appearance images can be used to identify obviously borrowed commercial logos, but cannot prove the creative source and full originality of the shape and livery; creation source documentation is required.",
+          "requirement": "The shape and livery of this asset are original.",
+          "sources": [
+            {
+              "quote": "Original shape and livery are distinguishable",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "It is impossible to judge whether this asset is distinguishable from other race cars based solely on its six views; corresponding displays of other race cars are needed for comparison.",
+          "requirement": "The shape and livery of this race car are distinguishable from other competing vehicles.",
+          "sources": [
+            {
+              "quote": "4 vehicles (player car + 3 AI, with original shapes and liveries that are distinguishable)",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_endurance_race_obj_004": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_004",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "adbf9612436d1ba68cca7611a41166617fc1b0eab39bdef7652c1c072f9f6e48",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The visible body clearly belongs to another vehicle type, or cannot constitute an endurance prototype race car.",
+              "id": "R01",
+              "pass_criterion": "The overall appearance is identifiable as an LMP-style endurance prototype race car, consistent with the body type of the player car.",
+              "requirement": "Uses an LMP-style body similar to the player's endurance prototype race car.",
+              "sources": [
+                {
+                  "quote": "same body type as player endurance prototype",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "No. 07 Endurance Race Car = White Sail Team's self-made LMP-style prototype",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The main structure of the body is occluded or cropped, making it impossible to identify the body type."
+            },
+            {
+              "fail_criterion": "The main body clearly uses other colors and does not reflect slate blue-gray.",
+              "id": "R02",
+              "pass_criterion": "The main body color is identifiable as slate blue-gray.",
+              "requirement": "The main body color is slate blue-gray.",
+              "sources": [
+                {
+                  "quote": "in slate blue-grey",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Color cast from lighting, exposure, or occlusion makes the main body color unreliable to identify."
+            },
+            {
+              "fail_criterion": "The visible livery area lacks the seagull logo, or the logo is clearly not a white seagull.",
+              "id": "R03",
+              "pass_criterion": "An identifiable white seagull logo exists on the body livery.",
+              "requirement": "Features a livery with a white seagull logo.",
+              "sources": [
+                {
+                  "quote": "white gull emblem livery",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The area where the logo is located is not visible, or the logo is too small or blurry to identify the pattern and color."
+            },
+            {
+              "fail_criterion": "The rear clearly lacks a spoiler, or the spoiler clearly does not match the qualitative description of medium height.",
+              "id": "R04",
+              "pass_criterion": "The rear has an identifiable medium-height spoiler; no numerical height standard is set.",
+              "requirement": "The rear is equipped with a medium-height spoiler.",
+              "sources": [
+                {
+                  "quote": "mid-height rear wing",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The rear is occluded, cropped, or the viewing angle is insufficient to judge the spoiler height."
+            },
+            {
+              "fail_criterion": "When fully verifiable, the number of wheels is not four, or the wheels are obviously merged and cannot be identified as four independent wheel bodies.",
+              "id": "R05",
+              "pass_criterion": "Combining the six views allows verification of four wheels, each with identifiable independent wheel body boundaries.",
+              "requirement": "Has four visually separated wheels.",
+              "sources": [
+                {
+                  "quote": "four separate wheels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Occlusion or cropping prevents full verification of the wheel count or wheel body boundaries."
+            },
+            {
+              "fail_criterion": "The overall shape clearly adopts complex, fine realistic processing and does not reflect a low-poly style.",
+              "id": "R06",
+              "pass_criterion": "The main forms of the race car are significantly simplified, presenting an overall low-poly visual style.",
+              "requirement": "The overall design adopts a low-polygon style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The visible range or render information is insufficient to identify the overall design style."
+            },
+            {
+              "fail_criterion": "The main surfaces present a continuous smooth curved effect, lacking the required flat faceting.",
+              "id": "R07",
+              "pass_criterion": "The main surfaces of the body present flat faceting, with identifiable transitions between faces.",
+              "requirement": "Surface uses flat faceting presentation.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, resolution, or occlusion is insufficient to distinguish between flat faceting and smooth surfaces."
+            },
+            {
+              "fail_criterion": "The outline is obviously fragmented and cluttered, making the main shape of the race car difficult to identify.",
+              "id": "R08",
+              "pass_criterion": "Under applicable views, the race car's outline is simple and clear, and the main shape is easy to identify.",
+              "requirement": "Maintain a simple and clear contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Cropping, occlusion, or blending of the subject with the background makes the outline unreliable to observe."
+            },
+            {
+              "fail_criterion": "The visible surface clearly contains fine surface details such as intricate textures and dense small engravings.",
+              "id": "R09",
+              "pass_criterion": "The surface remains simplified, with no fine surface details appearing.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image resolution or visible surface area is insufficient to determine whether fine details exist."
+            },
+            {
+              "fail_criterion": "The asset body clearly contains additional vehicles or other objects delivered independently.",
+              "id": "R10",
+              "pass_criterion": "The asset body consists of only one race car, with wheels, spoilers, etc., as components of this car; render backgrounds and display grounds are not counted as part of the body.",
+              "requirement": "This object task delivers only one race car.",
+              "sources": [
+                {
+                  "quote": "Only one object is allowed per item; combinations must be split into separate tasks.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "It is impossible to distinguish whether additions belong to the asset body or the render display environment, or the image does not fully display the body."
+            },
+            {
+              "fail_criterion": "Visible identifiers on the body clearly use names, drivers, teams, or logos from commercial works.",
+              "id": "R11",
+              "pass_criterion": "No names, drivers, teams, or logos from commercial works are found in the identifiable body text and logos.",
+              "requirement": "Visible body identifiers comply with the prohibition on using names and logos from commercial works.",
+              "sources": [
+                {
+                  "quote": "Does not use any names, drivers, teams, or logos from commercial works.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "There are suspicious texts or logos that cannot be read clearly or whose source cannot be confirmed, making it impossible to reliably judge compliance with requirements."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Balanced style belongs to runtime driving and AI behavior; static six views cannot prove this, nor can they derive additional shape requirements.",
+          "requirement": "The race car corresponds to the Gray Gull AI opponent with a balanced driving style.",
+          "sources": [
+            {
+              "quote": "Balanced endurance race car",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Gray Gull (Balanced)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "The actual triangle count requires reading mesh statistics and cannot be deduced from a low-poly appearance.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static images cannot prove that materials actually use a PBR workflow; material and resource data must be checked; no additional standards for metallic, roughness, or reflection intensity are added based on this.",
+          "requirement": "Uses PBR materials.",
+          "sources": [
+            {
+              "quote": "game-ready PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Game usability requires resource checks and in-engine verification, which static six views cannot prove.",
+          "requirement": "The asset reaches a game-ready engineering usable state.",
+          "sources": [
+            {
+              "quote": "game-ready",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The placement orientation in the render cannot prove the asset's local coordinate axis convention; resource coordinate data must be checked.",
+          "requirement": "Adopts the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Pivot position belongs to transform data and cannot be confirmed from ordinary static six views.",
+          "requirement": "The pivot is located at the bottom of the asset.",
+          "sources": [
+            {
+              "quote": "pivot at base",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Distinguishing from other race cars requires cross-asset comparison; the six views of this asset can only verify its own shape and livery.",
+          "requirement": "The shape and livery of this car should be distinguishable from other competing vehicles.",
+          "sources": [
+            {
+              "quote": "4 vehicles (player car + 3 AI, with original shapes and liveries that are distinguishable)",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Images can only check visible commercial work identifiers and cannot prove the creative source of the complete artwork; full originality requires source or production records.",
+          "requirement": "Complete originality of vehicle art and related naming.",
+          "sources": [
+            {
+              "quote": "All names, tracks, drivers, teams, copy, and art in this work must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_endurance_race_obj_005": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_005",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "fc8c5a71f8b2b9a01b43447e17cf42a271b38843e0fb4353d3cf9dda9ef9197b",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "Multiple vehicles appear, or independent asset entities unrelated to the vehicle appear.",
+              "id": "R01",
+              "pass_criterion": "The six views collectively display one race safety car as the sole subject; components attached to the car, such as wheels and roof light bars, belong to that car.",
+              "requirement": "The asset should be a single race safety car subject.",
+              "sources": [
+                {
+                  "quote": "race officials safety car",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Cropping or occlusion makes it impossible to confirm the number of vehicle subjects."
+            },
+            {
+              "fail_criterion": "The main body color is clearly not lemon yellow, or lemon yellow is used only for local accents.",
+              "id": "R02",
+              "pass_criterion": "The main body of the vehicle presents a clear lemon yellow color.",
+              "requirement": "The main body color of the safety car is lemon yellow.",
+              "sources": [
+                {
+                  "quote": "Lemon-yellow",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Safety Car = Race Lemon Yellow Guide Car",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or color cast is severe, making it impossible to reliably judge the inherent color of the vehicle body."
+            },
+            {
+              "fail_criterion": "The roof is clearly visible but lacks a light bar, or the light bar is placed only in other locations.",
+              "id": "R03",
+              "pass_criterion": "The roof has identifiable strip-shaped warning light components; flashing in a static image is not required.",
+              "requirement": "The safety car must have a roof light bar.",
+              "sources": [
+                {
+                  "quote": "roof light bar",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The roof is occluded or the components are too blurry to confirm the presence of a light bar."
+            },
+            {
+              "fail_criterion": "The inspectable areas of the vehicle body are clearly visible, but there are no identifiable warning stripes.",
+              "id": "R04",
+              "pass_criterion": "Identifiable warning stripes exist on the vehicle body; no additional restrictions on stripe color, direction, quantity, or position.",
+              "requirement": "The safety car must have warning stripes.",
+              "sources": [
+                {
+                  "quote": "caution stripes",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Patterns are obscured by occlusion, reflection, or resolution limits, making it impossible to determine if they are warning stripes."
+            },
+            {
+              "fail_criterion": "The overall appearance clearly belongs to another vehicle type, or the vehicle volume is obviously thin, failing to reflect a sturdy sedan silhouette.",
+              "id": "R05",
+              "pass_criterion": "Based on the six views, the subject is identifiable as a sedan, and the vehicle volume presents visual characteristics of being sturdy and stable.",
+              "requirement": "The vehicle should have a sturdy sedan silhouette.",
+              "sources": [
+                {
+                  "quote": "sturdy sedan silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Missing views, cropping, or occlusion make it impossible to judge the vehicle type and overall volume."
+            },
+            {
+              "fail_criterion": "It can be confirmed that the number of wheels is not four, or the wheel bodies are obviously merged with the vehicle body and cannot be identified as independent wheels.",
+              "id": "R06",
+              "pass_criterion": "After cross-checking across the six views, it can be confirmed that there are four wheels in total, and each wheel has a distinguishable wheel body shape.",
+              "requirement": "The vehicle must have four visually independent wheels.",
+              "sources": [
+                {
+                  "quote": "four separate wheels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Some wheels are always occluded, making it impossible to confirm the total number or independent wheel body shapes; do not judge whether the mesh is separated based on the image."
+            },
+            {
+              "fail_criterion": "The overall geometric modeling is complex with dense subdivision, lacking the generalization and simplification expected of a low-poly style.",
+              "id": "R07",
+              "pass_criterion": "The vehicle body and components are generalized using simplified geometric blocks, presenting a clear low-poly modeling style overall.",
+              "requirement": "The asset should adopt a low-poly design style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "View scale or occlusion makes it impossible to judge the degree of geometric simplification; do not infer the actual triangle count from this."
+            },
+            {
+              "fail_criterion": "Visible surfaces mainly exhibit continuous smooth curved transitions, lacking a clear sense of flat faceting.",
+              "id": "R08",
+              "pass_criterion": "Visible surfaces present flat facets and identifiable transitions between faces, having a clear sense of faceting.",
+              "requirement": "Surfaces should adopt a visual expression of flat faceting.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting is too flat, exposure is abnormal, or resolution is insufficient, making it impossible to distinguish between planar and curved surface features."
+            },
+            {
+              "fail_criterion": "The outer contour is obviously cluttered or fragmented, making the shapes of the main subject and attached components difficult to identify.",
+              "id": "R09",
+              "pass_criterion": "The vehicle outer contours in the six views are clear and concise, with identifiable shape boundaries for the main subject and attached components.",
+              "requirement": "The vehicle should maintain a clean and clear outer contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background blending with the subject, cropping, or occlusion makes the outer contour uninspectable."
+            },
+            {
+              "fail_criterion": "The vehicle surface obviously has fine textures, detailed engraving lines, or dense small decorations, forming a refined surface expression.",
+              "id": "R10",
+              "pass_criterion": "The surface remains simplified, without presenting fine engravings, dense textures, or dense micro-components; specified warning stripes are not considered violating details.",
+              "requirement": "The asset should not have fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Render scale is too small or the surface is blurry, making it impossible to determine if fine details exist."
+            },
+            {
+              "fail_criterion": "Identifiable commercial work names, driver names, team names, or logos appear on the vehicle body.",
+              "id": "R11",
+              "pass_criterion": "No identifiable commercial work names, drivers, teams, or logos exist in the inspectable vehicle markings; passing is also acceptable if no such markings are present.",
+              "requirement": "Visible text and logos must not use content from commercial works.",
+              "sources": [
+                {
+                  "quote": "Does not use any names, drivers, teams, or logos from commercial works.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "There is unreadable text, unidentifiable source logos, or marked areas are occluded, making it impossible to determine if restrictions are violated."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static rendering cannot prove that the actual material uses a PBR workflow, nor can it prove that the asset meets game runtime or integration conditions; this is not converted into a requirement for realism level.",
+          "requirement": "Implementation of PBR assets usable in games.",
+          "sources": [
+            {
+              "quote": "game-ready PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed six-view rendering cannot reliably prove the coordinate axis convention of the asset file; model coordinates or export settings need to be checked.",
+          "requirement": "Assets adopt the coordinate convention with the Y-axis pointing upward.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Pivot position is usually not displayed in rendering; object transform or pivot data needs to be checked.",
+          "requirement": "The pivot is located at the bottom of the asset.",
+          "sources": [
+            {
+              "quote": "pivot at base",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Images cannot prove the actual triangle count or degree of geometric optimization; the original text also did not provide a quantity threshold for this item in the prompt.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Currently only text requirements are provided, and reading reference images is prohibited; specific styling, color schemes, and proportions bound to reference images cannot be verified; no separate reference image similarity check is set up.",
+          "requirement": "Follow the styling, color scheme, and proportions bound to the reference image.",
+          "sources": [
+            {
+              "quote": "per reference image",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Reference images only constrain the shape, coloring, and proportions of corresponding assets",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Six views can only check for identifiable commercial logos and cannot prove the original source of the overall styling and art; complete originality requires supporting materials from the creation source.",
+          "requirement": "Asset styling and art must be original.",
+          "sources": [
+            {
+              "quote": "All names, tracks, drivers, teams, copy, and art in this work must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_endurance_race_obj_006": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_006",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "1d4a8152b128faa5a31ec8f1e4772837261aa08bd6be7cac801b991a5fd91e99",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The subject clearly belongs to another building type, or the appearance obviously lacks modular unit organization.",
+              "id": "R01",
+              "pass_criterion": "The subject is identifiable as a pit garage, and the building appearance presents an identifiable modular unit organization; the number of modules or bays is not limited.",
+              "requirement": "The subject is a modular pit garage.",
+              "sources": [
+                {
+                  "quote": "modular pit garages",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Pit Area = Prefab houses and tire walls along the seaside straight.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The main building is occluded or cropped, or the six views cannot identify its garage identity and modular organization."
+            },
+            {
+              "fail_criterion": "The relevant area is fully visible but lacks an awning, or the awning surface clearly appears as rigid panels rather than canvas.",
+              "id": "R02",
+              "pass_criterion": "The garage is attached with an identifiable canvas awning, and the awning surface has visual characteristics of flexible covering material.",
+              "requirement": "The garage is equipped with a canvas awning.",
+              "sources": [
+                {
+                  "quote": "canvas awnings",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The awning may be located in an occluded area, or the rendering cannot distinguish between canvas and rigid panels."
+            },
+            {
+              "fail_criterion": "The relevant area is fully visible, but there is no wall-like protective structure made of tires; merely scattered tires do not satisfy this requirement.",
+              "id": "R03",
+              "pass_criterion": "A tire wall composed of tires with a wall-like protective organization is visible.",
+              "requirement": "Includes a tire protective wall.",
+              "sources": [
+                {
+                  "quote": "tire barrier walls",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Pit Area = Prefab houses and tire walls along the seaside straight.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Areas that could contain a tire wall are not visible, or the tire organization is occluded and unidentifiable."
+            },
+            {
+              "fail_criterion": "The relevant area is fully visible, but there is no identifiable tire stacking structure.",
+              "id": "R04",
+              "pass_criterion": "Tire stacks formed by stacking tires are visible; the number of tires, stack height, or arrangement method is not limited.",
+              "requirement": "Includes tire stacks.",
+              "sources": [
+                {
+                  "quote": "tire barrier walls and stack",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The area where tires are located is occluded, making it impossible to determine if a stacking structure exists."
+            },
+            {
+              "fail_criterion": "In areas where inherent color can be judged, building panels obviously use other colors instead of white.",
+              "id": "R05",
+              "pass_criterion": "The base color of the building panels is identifiable as white; local discoloration caused by weathering does not affect the judgment.",
+              "requirement": "Building panels use white as the base color.",
+              "sources": [
+                {
+                  "quote": "white-steel panels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Color cast in lighting, overexposure, or shadows make it impossible to reliably judge the base color of the panels."
+            },
+            {
+              "fail_criterion": "Building panels clearly present material appearances inconsistent with steel plates, such as wood, brick/stone, or fabric.",
+              "id": "R06",
+              "pass_criterion": "Panels have an identifiable painted steel plate appearance, with panel surfaces and reflections supporting the steel plate material identity.",
+              "requirement": "Building panels present a steel plate material appearance.",
+              "sources": [
+                {
+                  "quote": "white-steel panels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Coating, lighting, or resolution make it impossible to distinguish steel plates from other panel materials."
+            },
+            {
+              "fail_criterion": "The panel is clearly visible and distinctly appears brand new, with no discernible signs of aging.",
+              "id": "R07",
+              "pass_criterion": "White steel plates identifiably present an aged state after use or weathering; specific aging patterns are not limited.",
+              "requirement": "The white steel plate has a weathered appearance.",
+              "sources": [
+                {
+                  "quote": "weathered white-steel panels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Panel display area or clarity is insufficient to distinguish between weathering and lighting changes."
+            },
+            {
+              "fail_criterion": "Trim areas are fully visible but lack teal trim, or the trim clearly uses other colors.",
+              "id": "R08",
+              "pass_criterion": "The building has identifiable teal trim, forming a color distinction with the white panels.",
+              "requirement": "The building is equipped with teal trim.",
+              "sources": [
+                {
+                  "quote": "teal trim",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Trim is occluded, too small, or lighting color cast makes its color indeterminable."
+            },
+            {
+              "fail_criterion": "The overall design clearly lacks the volumetric simplification and geometric abstraction required for low-poly styles.",
+              "id": "R09",
+              "pass_criterion": "The overall style of buildings and attached components is simplified, generalized low-poly; only judge the visible style.",
+              "requirement": "Overall adopts a low-poly visual style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Render distance, occlusion, or resolution is insufficient to identify the modeling style."
+            },
+            {
+              "fail_criterion": "Visible forms generally adopt continuous smooth transitions, lacking the required planar and faceted expression.",
+              "id": "R10",
+              "pass_criterion": "Visible forms are expressed with flat facets and clear folded surfaces, with identifiable faceting features at transitions.",
+              "requirement": "Surfaces adopt planar faceting expression.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or image clarity obscures surface transitions, making it impossible to distinguish between faceted and smooth expression."
+            },
+            {
+              "fail_criterion": "The outer contour is dominated by complicated, fragmented protrusions or decorations, making the main building blocks difficult to identify.",
+              "id": "R11",
+              "pass_criterion": "The outer silhouette visible across the six views is clear and concise, and the main building masses and attached components are easy to identify.",
+              "requirement": "Maintain a simple and clear outer contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The asset is cropped, occluded, or blended with the background, making it impossible to judge the complete outer contour."
+            },
+            {
+              "fail_criterion": "Visible surfaces have fine carving, dense tiny components, or fine texture detailing.",
+              "id": "R12",
+              "pass_criterion": "Surface treatment remains generalized, without fine surface detailing; generalized weathering color blocks may be retained.",
+              "requirement": "Does not contain fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Surface display scale or resolution is insufficient to confirm the existence of fine details."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "No reference image content is provided, and file reading is prohibited this time; styling, color scheme, and proportions bound to reference images cannot be verified, and no reference image similarity check is set up.",
+          "requirement": "Reference image correspondence.",
+          "sources": [
+            {
+              "quote": "per reference image",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Reference images only constrain the shape, coloring, and proportions of corresponding assets",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Six views of an independent building asset cannot prove its location beside the seaside straight; verification in the level is required; this does not require the building kit to include sea surface or track.",
+          "requirement": "Scene location of the seaside pit area.",
+          "sources": [
+            {
+              "quote": "Coastal pit lane building kit",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "The pit area is located beside the seaside straight.",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Static rendering can display material appearance, but cannot prove PBR material workflow, texture configuration, and actual usability of the asset in the game; resources and runtime environment need to be checked.",
+          "requirement": "Game usability and PBR material delivery.",
+          "sources": [
+            {
+              "quote": "game-ready PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view images cannot prove the coordinate axis convention of asset files; exported data or transformation information must be checked.",
+          "requirement": "Adopts the Y-up coordinate convention.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "A visible low-poly style does not prove the actual triangle count, nor does it prove that the face count has been minimized; mesh statistics and optimization results must be checked.",
+          "requirement": "Minimize triangle count as much as possible.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static appearance cannot prove the original sources of all designs, names, and art; complete verification requires design source and material records.",
+          "requirement": "Complete verification of original sources and usage restrictions for commercial works.",
+          "sources": [
+            {
+              "quote": "All names, tracks, drivers, teams, copy, and artwork in this work must be original, and must not use any names, drivers, teams, or logos from commercial works.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        "task_prompt requires delivering the garage, canopy, tire wall, and tire stacks as a \"single modular kit\"; general_requirement stipulates \"only one object per item; combinations must be split into independent tasks.\" These conflict on whether a combined kit is allowed as a single task delivery. The single-kit versus split-delivery approach is excluded from checks, but visibility requirements for each required component remain separately retained."
+      ]
+    },
+    "G040_endurance_race_obj_007": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_007",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "76933479019edafa44baeddd610415efbf01b0074a018e9bc3a1b3a71138143a",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The relevant area is fully displayed, but a jack is missing, or the equipment clearly does not belong to the floor jack category.",
+              "id": "R01",
+              "pass_criterion": "Equipment identifiable as a floor jack by its visible shape.",
+              "requirement": "Includes a floor jack.",
+              "sources": [
+                {
+                  "quote": "floor jack",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The equipment is occluded, cropped, or displayed too small to determine its type."
+            },
+            {
+              "fail_criterion": "The relevant area is fully displayed, but a refueling device or its attached hose is missing.",
+              "id": "R02",
+              "pass_criterion": "A refueling device with an attached hose is identifiable.",
+              "requirement": "Includes a refueling device with a hose.",
+              "sources": [
+                {
+                  "quote": "fuel rig with hose",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The area containing the refueling device or hose is not visible, making it impossible to confirm whether the equipment set is complete."
+            },
+            {
+              "fail_criterion": "The relevant area is fully displayed, but there are no stacked spare tires, the rack is missing, or the spare tire stack is clearly not placed on a rack.",
+              "id": "R03",
+              "pass_criterion": "Stacked spare tires are visible, and the stack is located on a rack.",
+              "requirement": "Includes a stack of spare tires placed on a rack.",
+              "sources": [
+                {
+                  "quote": "spare tire stack on rack",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Spare tires or the rack are occluded, making it impossible to judge the stacking state and support relationship."
+            },
+            {
+              "fail_criterion": "The relevant area is fully displayed, but an impact wrench is missing, the stand is missing, or the wrench is clearly not placed on the stand.",
+              "id": "R04",
+              "pass_criterion": "An impact wrench placed on a stand is identifiable.",
+              "requirement": "Includes an impact wrench placed on a stand.",
+              "sources": [
+                {
+                  "quote": "impact wrench on stand",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The wrench or stand is unclear, making it impossible to identify the tool type or placement relationship."
+            },
+            {
+              "fail_criterion": "The material is clearly displayed, but lacks a steel appearance, or the steel parts completely lack weathering and aging effects.",
+              "id": "R05",
+              "pass_criterion": "A steel appearance with signs of weathering and aging is visible in the equipment group.",
+              "requirement": "Represents the texture of weathered steel.",
+              "sources": [
+                {
+                  "quote": "weathered steel",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, occlusion, or image clarity is insufficient to judge steel texture and weathering effects."
+            },
+            {
+              "fail_criterion": "The material is clearly displayed, but no recognizable rubber appearance is present.",
+              "id": "R06",
+              "pass_criterion": "A rubber material appearance is identifiable in the equipment group.",
+              "requirement": "Represents rubber material.",
+              "sources": [
+                {
+                  "quote": "rubber",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Relevant surfaces are occluded or affected by lighting, making it impossible to judge rubber material representation."
+            },
+            {
+              "fail_criterion": "The overall form clearly adopts complex, detailed realistic sculpting, lacking the formal summarization characteristic of low-poly style.",
+              "id": "R07",
+              "pass_criterion": "The overall form uses simplified volumes and summarized shapes, exhibiting a clear low-poly visual style.",
+              "requirement": "Adopts low-poly design style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The main subject is incompletely displayed or the image is too small to judge the overall modeling style; actual face count is not inferred from the image."
+            },
+            {
+              "fail_criterion": "Surfaces are clearly displayed but mainly present as continuous smooth curves, lacking the required flat faceting features.",
+              "id": "R08",
+              "pass_criterion": "Visible surfaces appear as flat facets, with transitions between facets identifiable.",
+              "requirement": "Surface uses flat faceting presentation.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or clarity is insufficient to distinguish between flat faceting and smooth surfaces."
+            },
+            {
+              "fail_criterion": "The visible outer contour is noticeably cluttered, making the boundary of the main form difficult to identify.",
+              "id": "R09",
+              "pass_criterion": "The equipment's outer contour is clear and concise, with the boundary of the main form identifiable.",
+              "requirement": "Maintain a clear and simple contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Cropping, occlusion, or overlapping projections make it impossible to judge the main outer contour."
+            },
+            {
+              "fail_criterion": "Visible surfaces contain explicit fine textures, minute carvings, or dense decorations.",
+              "id": "R10",
+              "pass_criterion": "Surface representation remains summarized, with no visible fine surface details.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Image clarity is insufficient to judge surface details; absence of details cannot be determined solely due to reduced display size."
+            },
+            {
+              "fail_criterion": "Names, drivers, teams, or logos confirmed to originate from commercial works appear in visible text or markings.",
+              "id": "R11",
+              "pass_criterion": "No identifiable commercial work names, drivers, teams, or logos appear on visible surfaces.",
+              "requirement": "Visible decorations must not use names, drivers, teams, or logos from commercial works.",
+              "sources": [
+                {
+                  "quote": "Does not use any names, drivers, teams, or logos from commercial works.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "There are illegible or unattributable suspicious texts or patterns, or the relevant surfaces are not fully displayed."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view static renders cannot prove actual triangle counts or whether face counts have been minimized; visual low-poly style is checked separately, without adding face count thresholds.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static renders cannot prove the coordinate axis convention used in asset files; model coordinates or export settings need to be checked.",
+          "requirement": "Uses the Y-axis as the up axis.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static appearance cannot prove that the model can be correctly imported and actually used in a game engine; asset files and in-engine verification are required.",
+          "requirement": "Possesses actual usability as a game asset.",
+          "sources": [
+            {
+              "quote": "game-ready",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static renders can check material appearance but cannot prove the underlying use of a PBR material pipeline or correct material configuration.",
+          "requirement": "Implemented using PBR materials.",
+          "sources": [
+            {
+              "quote": "PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view images cannot prove creation source or originality; source records are required. Restrictions on visible commercial work identifiers are listed separately as visual checks.",
+          "requirement": "The asset art must be original.",
+          "sources": [
+            {
+              "quote": "Art must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        "Conflict in combined delivery method: task_prompt requires a \"single kit\" and explicitly lists multiple equipment items; general_requirement requires \"only one object per item; combinations must be split into independent tasks.\" The requirements for whether this task should be delivered as a whole or split cannot be reconciled; therefore, no determinable checks are set for total object count, merging method, or splitting method. Visual requirements for each required equipment item remain separately retained."
+      ]
+    },
+    "G040_endurance_race_obj_008": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_008",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "0840ab89aa853ec74b87727cbc9c91f39b1822b297755578f792568c98815ae0",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The asset is clearly not a starting light signal rack, or the light assembly lacks a supporting frame.",
+              "id": "R01",
+              "pass_criterion": "Identifiable as a signal light rack for use at the starting line, with the light assembly mounted on a supporting frame.",
+              "requirement": "The asset should be a starting line signal light rack.",
+              "sources": [
+                {
+                  "quote": "Start line light gantry",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Key structures are occluded or not clearly presented, making it impossible to identify the asset's purpose and light rack structure."
+            },
+            {
+              "fail_criterion": "The complete light assembly can be clearly verified, and the number of light housings is not five.",
+              "id": "R02",
+              "pass_criterion": "Five light housings can be clearly verified across the six views.",
+              "requirement": "The light rack should have five light housings.",
+              "sources": [
+                {
+                  "quote": "five red lamp housings",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Occlusion, overlap, or cropping makes it impossible to determine the total number of light housings."
+            },
+            {
+              "fail_criterion": "The body of any identifiable light housing is clearly non-red.",
+              "id": "R03",
+              "pass_criterion": "All five light housing bodies are red.",
+              "requirement": "Light housings should be red.",
+              "sources": [
+                {
+                  "quote": "red lamp housings",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or occlusion makes it impossible to judge the color of the light housing bodies."
+            },
+            {
+              "fail_criterion": "The main frame body is clearly another color and does not appear graphite dark gray.",
+              "id": "R04",
+              "pass_criterion": "The main frame body appears graphite, i.e., dark gray.",
+              "requirement": "The frame should be graphite colored.",
+              "sources": [
+                {
+                  "quote": "graphite steel frame",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or rendering conditions are insufficient to distinguish the inherent color of the frame."
+            },
+            {
+              "fail_criterion": "The frame clearly exhibits a material appearance inconsistent with steel, such as wood or rubber.",
+              "id": "R05",
+              "pass_criterion": "The frame has an identifiable steel metallic appearance.",
+              "requirement": "The frame should represent steel.",
+              "sources": [
+                {
+                  "quote": "steel frame",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Only a gray surface is visible, lacking sufficient material cues to judge a steel appearance."
+            },
+            {
+              "fail_criterion": "Any clearly observable light face contains non-blank content such as text, numbers, icons, or printed patterns.",
+              "id": "R06",
+              "pass_criterion": "All verifiable light faces are blank panels, with no text, numbers, icons, or printed patterns.",
+              "requirement": "Light faces should remain blank.",
+              "sources": [
+                {
+                  "quote": "blank lamp panels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Light faces are not visible or resolution is insufficient to confirm whether they are blank."
+            },
+            {
+              "fail_criterion": "Multiple light rack sets are presented, or independent props unrelated to the light rack are included.",
+              "id": "R07",
+              "pass_criterion": "The scene presents only one complete light rack asset, with light housings and frame constituting a single assembly.",
+              "requirement": "The visual delivery scope should be a single light rack object.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Cropping or occlusion makes it impossible to confirm the asset scope and the ownership of each component; images are not used to determine the object hierarchy within the file."
+            },
+            {
+              "fail_criterion": "The overall form clearly adopts complex, precise realistic expression, deviating from low-poly style.",
+              "id": "R08",
+              "pass_criterion": "The light rack is expressed using simplified geometric volumes, with a clear low-poly modeling style.",
+              "requirement": "The overall style should be low-poly.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering distance or occlusion makes it impossible to identify the degree of simplification in the overall form."
+            },
+            {
+              "fail_criterion": "Main visible surfaces present as continuous smooth curves, failing to exhibit the required planar faceting effect.",
+              "id": "R09",
+              "pass_criterion": "Main visible surfaces appear as flat facets, with faceted transitions identifiable between them.",
+              "requirement": "Surfaces should exhibit a planar faceting effect.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or resolution makes it impossible to identify surface faceting effects."
+            },
+            {
+              "fail_criterion": "The outer contour is disturbed by cluttered decorations or fragmented protruding structures, making the overall shape of the light assembly and frame difficult to identify.",
+              "id": "R10",
+              "pass_criterion": "The outer contour of the light assembly and frame is concise and clear, with the overall shape easily identifiable.",
+              "requirement": "The asset should have a concise and clear contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Background, cropping, or occlusion makes it impossible to judge the asset's own contour."
+            },
+            {
+              "fail_criterion": "Visible surfaces contain fine engravings, minute decorations, or other explicit fine surface details.",
+              "id": "R11",
+              "pass_criterion": "In views sufficient for observing surfaces, surface expression is concise, with no fine surface details.",
+              "requirement": "Fine surface details should not be added.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Views are too distant or resolution is insufficient to distinguish whether surfaces contain fine details."
+            },
+            {
+              "fail_criterion": "Clearly identifiable commercial work names, drivers, teams, or logos appear in visible markings.",
+              "id": "R12",
+              "pass_criterion": "No identifiable commercial work names, drivers, teams, or logos appear on checkable surfaces.",
+              "requirement": "Visible content of the asset must not use names, drivers, teams, or logos from commercial works.",
+              "sources": [
+                {
+                  "quote": "Does not use any names, drivers, teams, or logos from commercial works.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Markings are illegible, occluded, or their source cannot be confirmed, making it impossible to determine if they constitute prohibited commercial content."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static images cannot prove actual adoption of a PBR material workflow, nor can they verify whether the asset meets game usage and engine integration requirements; the visible appearance of steel is listed separately as a check item.",
+          "requirement": "The asset should meet PBR delivery requirements for game usability.",
+          "sources": [
+            {
+              "quote": "game-ready PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Actual triangle count and whether it has been minimized require checking model data and cannot be proven by six-view renders; the original text does not provide a face count threshold that can be added based on this.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Placement orientation in renders cannot prove that the model file uses the Y-axis as the up axis; coordinates and exported data need to be checked.",
+          "requirement": "The model should adopt the coordinate convention with the Y-axis pointing up.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Six views can only confirm visually whether it is a single light rack assembly, but cannot prove that the object organization in the file meets the single-object delivery requirement.",
+          "requirement": "Meets the single-object delivery requirement at the asset data level.",
+          "sources": [
+            {
+              "quote": "single object",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The appearance of blank light faces can be checked statically, but whether their material can be controlled at runtime requires material configuration or runtime testing.",
+          "requirement": "Light faces should support runtime material control.",
+          "sources": [
+            {
+              "quote": "blank lamp panels for runtime material control",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Sequential lighting and red-to-green transition are time-sequence behaviors after game integration; fixed static views cannot verify this, nor can they require the model to include built-in animation.",
+          "requirement": "Starting lights should exhibit behavior where red lights illuminate sequentially before turning green during operation.",
+          "sources": [
+            {
+              "quote": "Red lights illuminate sequentially → Green light",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "The six-view inspection can identify obvious commercial marks, but cannot prove the creative source and originality of the art design; additional evidence such as source records is required.",
+          "requirement": "The art design of this asset must be original.",
+          "sources": [
+            {
+              "quote": "All names, tracks, drivers, teams, copy, and art in this work must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G040_endurance_race_obj_009": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G040_endurance_race_obj_009",
+      "game_id": "G040_endurance_race",
+      "sources_sha256": "ce8954be430c4f06950c8a5e3aec9ceccc25053d1bb611d16432c0d222d3267e",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "It can be clearly confirmed that the subject is not a competition podium, the number of platforms is not three, or there is no stepped height difference between the platforms.",
+              "id": "R01",
+              "pass_criterion": "The subject is identifiable as a competition podium, and three platforms with stepped height differences can be counted.",
+              "requirement": "The podium has three platforms with stepped height differences.",
+              "sources": [
+                {
+                  "quote": "Race podium stage with three stepped platforms",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Platforms are occluded, cropped, or mutually obscured, making it impossible to determine the quantity or height difference relationship."
+            },
+            {
+              "fail_criterion": "Panels are missing when fully visible, or panels contain non-blank content such as text, logos, or sponsor patterns.",
+              "id": "R02",
+              "pass_criterion": "Panels are identifiable and remain blank, without sponsor content.",
+              "requirement": "Set up blank panels without sponsor content.",
+              "sources": [
+                {
+                  "quote": "sponsor-free blank panels",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The panel area is not visible, or the rendering clarity is insufficient to judge whether printed content exists."
+            },
+            {
+              "fail_criterion": "The decorative area is fully visible but lacks gold trim, or the trim is clearly another color.",
+              "id": "R03",
+              "pass_criterion": "Gold trim used to embellish the podium is visible.",
+              "requirement": "The podium features gold decorative trim.",
+              "sources": [
+                {
+                  "quote": "gold accent trim",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The trim is occluded, or lighting and reflections make its color unreliable to judge."
+            },
+            {
+              "fail_criterion": "The top area is fully visible but lacks a tabletop surface.",
+              "id": "R04",
+              "pass_criterion": "The top tabletop surface of the podium is identifiable in top-down and related side views.",
+              "requirement": "The podium has a top tabletop surface.",
+              "sources": [
+                {
+                  "quote": "confetti-ready top surface",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The top is occluded or not effectively displayed, making it impossible to confirm the tabletop structure."
+            },
+            {
+              "fail_criterion": "Multiple independent podiums are clearly presented, or other independent props separate from the podium are included.",
+              "id": "R05",
+              "pass_criterion": "Visually presents a single complete podium, with all platforms and panels belonging to this subject.",
+              "requirement": "Visually presents a single podium object.",
+              "sources": [
+                {
+                  "quote": "single object",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Framing or occlusion makes it impossible to determine the attribution of parts; rendering does not prove the number of objects in the project."
+            },
+            {
+              "fail_criterion": "The overall form uses a complex and refined modeling language, not reflecting a low-poly style.",
+              "id": "R06",
+              "pass_criterion": "The subject's form is clearly simplified, presenting an overall low-poly design style.",
+              "requirement": "The overall style is low-polygon.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The view scale or display method is insufficient to identify the overall modeling style."
+            },
+            {
+              "fail_criterion": "Visible surfaces mainly appear as continuous smooth curves, lacking the required flat faceting.",
+              "id": "R07",
+              "pass_criterion": "Visible surfaces present clear flat facets and faceted transitions.",
+              "requirement": "Surfaces use a flat-faceted representation method.",
+              "sources": [
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or material representation masks facet transitions, making it impossible to distinguish between flat faceting and smooth surfaces."
+            },
+            {
+              "fail_criterion": "The outer contour contains obviously cluttered forms, making the main body of the podium or the stepped structure difficult to identify.",
+              "id": "R08",
+              "pass_criterion": "The outer contour is clear and concise from all angles, making the main body of the podium and the stepped form easy to identify.",
+              "requirement": "The podium has a clean, clear outer contour.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The subject's contour is cropped, occluded, or confused with the background, making it impossible to judge the contour design."
+            },
+            {
+              "fail_criterion": "Visible surfaces contain clear fine carvings, tiny bumps and depressions, or fine texture decorations.",
+              "id": "R09",
+              "pass_criterion": "Visible surfaces remain simplified, without fine surface details.",
+              "requirement": "Do not add fine surface details.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendering resolution or viewing distance is insufficient to judge whether fine surface details exist."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static rendering cannot prove that materials use a PBR workflow, nor can it prove that assets meet game integration requirements; material configuration and actual integration verification are needed.",
+          "requirement": "Possesses PBR asset configurations suitable for games.",
+          "sources": [
+            {
+              "quote": "game-ready PBR",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Fixed viewpoints only show the final placement pose and cannot prove that the asset's local coordinates or export coordinates use Y-up.",
+          "requirement": "Assets adopt the coordinate convention with the Y-axis pointing upward.",
+          "sources": [
+            {
+              "quote": "Y-up",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Rendering cannot prove the actual triangle count or whether geometry has been minimized; mesh statistics and topology checks are required. The original text does not provide numerical thresholds for this check.",
+          "requirement": "Minimize the number of triangles.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The visible structure of the tabletop has been included in the check, but whether it can correctly support confetti effects requires effect integration or dynamic verification; this cannot be proven by static tabletop appearance, nor does it require the model to include confetti.",
+          "requirement": "The top tabletop is suitable for confetti effects.",
+          "sources": [
+            {
+              "quote": "confetti-ready top surface",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "The visual presentation of a single prop has been included in the check; whether it is indeed a single object in the project requires reading the scene hierarchy or asset structure.",
+          "requirement": "The number of asset objects in the project meets the single-object requirement.",
+          "sources": [
+            {
+              "quote": "single object",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static six-view rendering cannot prove the original source of the art styling; creation records or source material verification are required.",
+          "requirement": "Podium art must be original.",
+          "sources": [
+            {
+              "quote": "All names, tracks, drivers, teams, copy, and art in this work must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G040_endurance_race",
+    "source": {
+      "path": "test_data/eval_data/init_game/G040_endurance_race/general_requirement.txt",
+      "sha256": "86f658d2be46f020d45696a268a36c89304e027d844af77e6fcf50a3831be15e"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creative Baseline [W01–W08]\n- W01 World and Era Background: \"Huántāo Endurance Race\" — An annual three-day street endurance championship in the coastal city of Tāolán Bay, where independent teams and city highways jointly write endurance legends; only teams with fast tires, fuel efficiency, and patience can reach the top.\n- W02 Scene Location: Three stages of Tāolán Bay — Stage 1 through old town streets (dry afternoon), Stage 2 along the seaside boulevard (just after showers, wet ground reflections), Stage 3 night battle in the port area (night rain, lights, and puddles); the pit lane is located beside the coastal straight.\n- W03 Player Identity and Current Mission Motivation: The player is a signed driver for the independent team \"White Sail Team,\" driving the No. 07 endurance race car, competing against three AI teams with distinct styles (Red Kite/Albatross/Grey Gull) for the cumulative points championship across the three stages.\n- W04 Cost of Failure and Ending Expression: Not reaching the top = podium lights shine on others, No. 07 car parked in the rain (C04 failure imagery); Reaching the top = podium spray, team lifts the trophy (C04 victory imagery); Retiring = car pushed back to the pit lane, lights go out (C04 retirement imagery).\n- W05 Narrative Source: No. 07 endurance race car = White Sail Team's self-made LMP-style prototype; Red Kite/Albatross/Grey Gull = Totem liveries of the three AI teams; Safety Car = Race committee lemon-yellow guide car; Pit Lane = Portable cabins and tire walls along the coastal straight. All original, no commercial work names used.\n- W06 Visual Style and Color/Material: Urban endurance style with alternating sun and rain; Main colors = Tāolán Teal #2E6E7E, White Sail White #F2F4EF, Race Committee Gold #E8B84B, Warning Red #D9553F; Materials include asphalt wet-ground reflections, guardrail steel, tire wall rubber, and port night lights.\n- W07 Environmental Atmosphere and Sound Language: Sea breeze and port hum as the base, turning into rain curtains during the night rain segment; Sound effects language = engine, tires, pit wrenches, fuel pumps, penalty alerts, radio prompts (F06 freeze list); Mixing priority: Penalty/Alarm > Radio > Pit Stop > Engine > Rain Environment.\n- W08 Storytelling Method: C01 Race opening introduces the three stages and teams → C02/C03 Process events (pit stops/safety car and weather) carry the endurance rhythm → C04 Final imagery conclusion; Narrative serves only as packaging and does not change values.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: Urban endurance style with alternating sun and rain; Main colors = Tāolán Teal #2E6E7E, White Sail White #F2F4EF, Race Committee Gold #E8B84B, Warning Red #D9553F; Materials include asphalt wet-ground reflections, guardrail steel, tire wall rubber, and port night lights.",
+    "palette_hex": [
+      "#2E6E7E",
+      "#F2F4EF",
+      "#E8B84B",
+      "#D9553F"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

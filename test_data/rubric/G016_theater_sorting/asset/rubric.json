@@ -1,0 +1,959 @@
+{
+  "game_id": "G016_theater_sorting",
+  "assets": {
+    "G016_cg_001": {
+      "assertions": []
+    },
+    "G016_cg_002": {
+      "assertions": []
+    },
+    "G016_scene_001": {
+      "assertions": []
+    },
+    "G016_theater_sorting_obj_003": {
+      "assertions": []
+    }
+  },
+  "audio": {
+    "G016_sfx_001": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G016_theater_sorting",
+          "task_id": "G016_sfx_001",
+          "asset_name": "wood_slide",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Wooden crate sliding across worn stage boards, short dry creak, no music",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5161,
+          "trigger": "M01 push success",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G016_theater_sorting/general_requirement.txt",
+        "general_requirement_sha256": "680d9e3d01f22f5dc6150ee68136e8249417506f507047e90165175c2d72ac7f"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Wooden crate sliding across worn stage boards, short dry creak, no music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G016_sfx_002": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G016_theater_sorting",
+          "task_id": "G016_sfx_002",
+          "asset_name": "confirm_ding",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Bright small chime confirming a crate covers its goal marker",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5162,
+          "trigger": "M04 cover",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G016_theater_sorting/general_requirement.txt",
+        "general_requirement_sha256": "680d9e3d01f22f5dc6150ee68136e8249417506f507047e90165175c2d72ac7f"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Bright small chime confirming a crate covers its goal marker",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G016_sfx_003": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G016_theater_sorting",
+          "task_id": "G016_sfx_003",
+          "asset_name": "reject_buzz",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Short low mechanical buzz for an illegal move rejection",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5163,
+          "trigger": "I02 Invalid Input",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G016_theater_sorting/general_requirement.txt",
+        "general_requirement_sha256": "680d9e3d01f22f5dc6150ee68136e8249417506f507047e90165175c2d72ac7f"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Short low mechanical buzz for an illegal move rejection",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G016_sfx_004": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G016_theater_sorting",
+          "task_id": "G016_sfx_004",
+          "asset_name": "undo_whoosh",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Reversed-feeling short whoosh as a move is rolled back",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5164,
+          "trigger": "M02 undo",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G016_theater_sorting/general_requirement.txt",
+        "general_requirement_sha256": "680d9e3d01f22f5dc6150ee68136e8249417506f507047e90165175c2d72ac7f"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Reversed-feeling short whoosh as a move is rolled back",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G016_sfx_005": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G016_theater_sorting",
+          "task_id": "G016_sfx_005",
+          "asset_name": "victory_fanfare",
+          "audio_type": "sound_effect",
+          "sound_category": "one_shot",
+          "prompt": "Brief cheerful theater re-opening jingle with applause tail, no vocals",
+          "duration_sec": 1.0,
+          "sample_rate": 48000,
+          "seed": 5165,
+          "trigger": "V01 Level Clear",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G016_theater_sorting/general_requirement.txt",
+        "general_requirement_sha256": "680d9e3d01f22f5dc6150ee68136e8249417506f507047e90165175c2d72ac7f"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Brief cheerful theater re-opening jingle with applause tail, no vocals",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    },
+    "G016_sfx_006": {
+      "policy": {
+        "version": "audio_content_binary.validated.v2",
+        "speech_asr": "qwen3-asr-flash",
+        "non_speech_observer": "qwen3.8-omni-flash",
+        "judge": "gpt-6.1-sol",
+        "pass": 100,
+        "fail": 0,
+        "unrecognized": 0,
+        "api_error": null,
+        "speech_criterion": "semantic equivalence to original source_task.text, not exact orthography; incoherent or contradictory transcript fails",
+        "excluded_speech_requirements": [
+          "tone",
+          "emotion",
+          "prosody",
+          "voice identity",
+          "speaker timbre"
+        ],
+        "api_errors_are_not_recognition_failures": true,
+        "quality_is_separate": true,
+        "speech_endpoint": "DashScope workspace native API",
+        "sound_input": "WAV16k mono; system instruction; audio-only user; stream; reasoning_effort none;120s",
+        "old_invalid_scores_reused": false
+      },
+      "source": {
+        "task": {
+          "game_id": "G016_theater_sorting",
+          "task_id": "G016_sfx_006",
+          "asset_name": "theater_ambience",
+          "audio_type": "sound_effect",
+          "sound_category": "ambient_loop",
+          "prompt": "Quiet empty theater at night, faint hall hum, distant stage rigging creaks, no music",
+          "duration_sec": 30.0,
+          "sample_rate": 48000,
+          "seed": 5166,
+          "trigger": "Persistent ambient sound (starts from level load, fades out at settlement)",
+          "required_by_spec": true,
+          "spec_ref": "F06",
+          "loop": false,
+          "stop_condition": "natural_end",
+          "priority": "gameplay_critical",
+          "ducking": "none",
+          "sync_contract": "one_shot starts on trigger event frame; loop starts on state entry and stops per stop_condition"
+        },
+        "general_requirement": "test_data/eval_data/init_game/G016_theater_sorting/general_requirement.txt",
+        "general_requirement_sha256": "680d9e3d01f22f5dc6150ee68136e8249417506f507047e90165175c2d72ac7f"
+      },
+      "checks": [
+        {
+          "id": "R01",
+          "kind": "audible_content_matches_request",
+          "target": "Quiet empty theater at night, faint hall hum, distant stage rigging creaks, no music",
+          "pass": "Observed sound source/event and sequence semantically match the requested audible content.",
+          "fail": "Opposite meaning, substantially unrelated, incoherent, or unrecognized.",
+          "excluded": [
+            "engine trigger",
+            "runtime synchronization",
+            "unverifiable spatial metadata"
+          ]
+        }
+      ]
+    }
+  },
+  "cg": {},
+  "3d": {
+    "G016_scene_001": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G016_scene_001",
+      "game_id": "G016_theater_sorting",
+      "sources_sha256": "fdd060f6a7f234661030ae8ff484a3d4d435193a92220fa79e10e621c9105285",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "Subject is clearly outdoors, non-theater space, or presents modern theater design that is clearly inconsistent.",
+              "id": "R01",
+              "pass_criterion": "Recognizable as an indoor theater space with retro design features.",
+              "requirement": "Scene identity is interior of a retro theater.",
+              "sources": [
+                {
+                  "quote": "Vintage single-screen theater interior",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Indoor structure is obscured or incompletely displayed, making it impossible to identify spatial usage and era style."
+            },
+            {
+              "fail_criterion": "Scene is split into disjointed collage panels, object displays, or contains prohibited lower-half text areas or UI.",
+              "id": "R02",
+              "pass_criterion": "All areas form a coherent whole theater scene, with no text partitions, collage panels, object lineups, or UI.",
+              "requirement": "Adopts a coherent single-screen scene composition.",
+              "sources": [
+                {
+                  "quote": "single-screen theater interior",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Must generate a coherent playable space; no lower-half text, collage panels, object lineup, or UI allowed.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "None of the six views sufficiently display the overall spatial relationships, making it impossible to confirm whether areas are coherent."
+            },
+            {
+              "fail_criterion": "Clearly presents a daytime environment dominated by daylight natural light.",
+              "id": "R03",
+              "pass_criterion": "Environment presents the dark background and artificial lighting atmosphere of a nighttime theater.",
+              "requirement": "Theater has a nighttime environmental atmosphere.",
+              "sources": [
+                {
+                  "quote": "theater interior at night",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Rendered lighting covers the scene's original lighting, or lacks visual cues sufficient to distinguish day from night."
+            },
+            {
+              "fail_criterion": "Missing stage, or stage contains objects occupying the performance area such as characters or prop boxes.",
+              "id": "R04",
+              "pass_criterion": "Existence of a recognizable stage, with the stage performance area kept empty.",
+              "requirement": "Scene includes an empty stage.",
+              "sources": [
+                {
+                  "quote": "empty stage",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Stage area is obscured or not fully exposed, making it impossible to confirm if it is empty."
+            },
+            {
+              "fail_criterion": "Stage lacks curtains, or curtains are clearly depicted as thin, transparent drapes.",
+              "id": "R05",
+              "pass_criterion": "Stage has curtains, with fabric volume and drape shape presenting a sense of heaviness.",
+              "requirement": "Stage is equipped with heavy curtains.",
+              "sources": [
+                {
+                  "quote": "stage with heavy red curtains",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Curtain outline or fabric shape is insufficiently displayed, making it impossible to judge heaviness."
+            },
+            {
+              "fail_criterion": "Fully visible scene lacks backstage storage corridors, or contains only ordinary spaces unrecognizable as storage passages.",
+              "id": "R06",
+              "pass_criterion": "Corridor spaces identifiable as having backstage storage use.",
+              "requirement": "The scene contains visible backstage storage corridors.",
+              "sources": [
+                {
+                  "quote": "backstage storage corridor",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The suspected backstage area is obscured, making it impossible to determine its corridor structure or storage use."
+            },
+            {
+              "fail_criterion": "The fully visible audience area has no seats, or the seats do not reflect the use of an auditorium.",
+              "id": "R07",
+              "pass_criterion": "Seating areas belonging to the theater auditorium are visible.",
+              "requirement": "The scene contains visible auditorium seating.",
+              "sources": [
+                {
+                  "quote": "auditorium seats visible",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The audience area is not exposed or is obscured, making it impossible to confirm the presence of seats."
+            },
+            {
+              "fail_criterion": "Only uniform ambient lighting is present, or the main spotlight clearly presents a harsh, sharp lighting effect.",
+              "id": "R08",
+              "pass_criterion": "Locally focused spotlighting is visible, with soft transitions between light and shadow.",
+              "requirement": "The scene uses soft spotlights.",
+              "sources": [
+                {
+                  "quote": "visible in soft spotlight",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Fixed rendering does not preserve scene lighting, or the distribution and softness of illumination cannot be identified."
+            },
+            {
+              "fail_criterion": "The primary color scheme lacks warm wood tones or stage red, or the curtains are clearly non-red.",
+              "id": "R09",
+              "pass_criterion": "Warm wood tones and stage red constitute the primary color scheme, with red stage curtains; local accent colors are permitted.",
+              "requirement": "Uses a warm wood tone and stage red color scheme, with red curtains.",
+              "sources": [
+                {
+                  "quote": "warm wood and stage-red palette",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "heavy red curtains",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Warm wood tone (#C89B6D series) + Stage deep red (#8E2F3C series)",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Materials are not displayed, or lighting, exposure, or color cast makes the primary colors unreliable to identify."
+            },
+            {
+              "fail_criterion": "Wooden parts clearly appear as mirror-like, high-gloss plastic, or metallic, lacking a matte wood appearance.",
+              "id": "R10",
+              "pass_criterion": "Identifiable wooden parts have a wood texture, with surfaces primarily appearing matte.",
+              "requirement": "Wooden parts use a matte wood appearance.",
+              "sources": [
+                {
+                  "quote": "Materials are primarily matte wood, velvet curtains, and worn metal.",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Wooden surface resolution, lighting, or visibility is insufficient to determine material and gloss."
+            },
+            {
+              "fail_criterion": "Curtains clearly display materials inconsistent with velvet, such as plastic, metal, or transparent gauze.",
+              "id": "R11",
+              "pass_criterion": "Curtains have a soft fabric and velvet texture.",
+              "requirement": "Curtains use a velvet material appearance.",
+              "sources": [
+                {
+                  "quote": "Velvet curtains",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Curtain surface details or lighting are insufficient to distinguish velvet from other fabric materials."
+            },
+            {
+              "fail_criterion": "The overall style is clearly photorealistic or another visual style lacking hand-painted expression.",
+              "id": "R12",
+              "pass_criterion": "The scene overall has stylized shapes and hand-painted-style color, texture, or shading treatment.",
+              "requirement": "Uses a stylized hand-painted visual style.",
+              "sources": [
+                {
+                  "quote": "stylized hand-painted",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Only displays geometry or untextured views where the painting style cannot be identified."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Static six-view images cannot prove that assets can be imported into the engine and used normally in the game; file inspection and runtime verification are required.",
+          "requirement": "The scene meets game usability requirements and is adapted for the specified runtime engine.",
+          "sources": [
+            {
+              "quote": "game-ready 3D scene",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Runtime engine: **Three.js (WebGL)**",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "File format requires checking actual delivered files; renderings cannot prove this.",
+          "requirement": "Delivery format is glb.",
+          "sources": [
+            {
+              "quote": "\"output_format\": \"glb\"",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Texture size requires checking texture assets or file metadata; it cannot be inferred from rendering clarity.",
+          "requirement": "Meets the task setting of texture_size 2048.",
+          "sources": [
+            {
+              "quote": "\"texture_size\": 2048",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Theme background, video reference, and judgment grid responsibility allocation belong to scene integration and runtime logic, which static images cannot verify; this scene is not required to generate a judgment board based on this.",
+          "requirement": "The scene is used only for theme background and video reference, and does not carry judgment grids.",
+          "sources": [
+            {
+              "quote": "This scene is used only for theme background and video reference, and does not carry judgment grids.",
+              "source": "task_json"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view images can only show design appearance, not prove creation source or originality; additional evidence such as source records is required.",
+          "requirement": "Theater scenes and art design must be original.",
+          "sources": [
+            {
+              "quote": "All names, characters, scenes, copy, and art in this work must be original.",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "G016_theater_sorting_obj_003": {
+      "schema": "generated_per_asset_req.v1",
+      "task_id": "G016_theater_sorting_obj_003",
+      "game_id": "G016_theater_sorting",
+      "sources_sha256": "1d64d1d9428e13dd3b009a71bf8ee239cbc8b2d1cc3075ac3d197e46807de70f",
+      "policy": {
+        "version": "generated_req.v1",
+        "model": "gpt-6.1-sol",
+        "rubric_source": "full general_requirement.txt and exact priority task JSON prompt; generated without asset evidence",
+        "score_supported": "100 * PASS / (PASS + FAIL); null if denominator is zero",
+        "score_all_lower_bound": "100 * PASS / all_checks; UNVERIFIED is not a confirmed failure",
+        "coverage": "100 * (PASS + FAIL) / all_checks",
+        "comparison": "same frozen rubric across providers; report counts and coverage",
+        "req_vs_fidelity": "requirement checks are separate from DINO image similarity",
+        "static_limit": "metric units, rigging, physics, runtime behavior require additional evidence; do not infer from screenshots"
+      },
+      "dimensions": [
+        {
+          "id": "requirement_compliance",
+          "checks": [
+            {
+              "fail_criterion": "The main body lacks a ring, or appears as another shape not identifiable as a ring-shaped target marker.",
+              "id": "R01",
+              "pass_criterion": "A ring structure serving as the main body of the target marker can be identified.",
+              "requirement": "The target point marker uses a ring as its main body.",
+              "sources": [
+                {
+                  "quote": "floor inlay marker ring",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Target points are marked with a \"golden ring + 'Target' text label\".",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "The main body is obscured or cropped, making it impossible to determine if it has a ring structure."
+            },
+            {
+              "fail_criterion": "The ring appears as a vertical sign, tall pillar, or other form clearly inconsistent with a flat floor inlay.",
+              "id": "R02",
+              "pass_criterion": "In side view, the ring appears as a flat, low-profile floor inlay.",
+              "requirement": "The ring uses a flat floor inlay structure.",
+              "sources": [
+                {
+                  "quote": "Flat brass floor inlay marker ring",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The side profile is indistinguishable, making it impossible to determine the flat shape of the ring."
+            },
+            {
+              "fail_criterion": "The ring clearly appears to be made of wood, plastic, or other materials, or lacks the golden metallic look expected of brass.",
+              "id": "R03",
+              "pass_criterion": "The ring has an identifiable brass color and metallic texture; hand-painted representation is allowed.",
+              "requirement": "The ring presents the golden metallic look of brass material.",
+              "sources": [
+                {
+                  "quote": "brass",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "Golden ring",
+                  "source": "general_requirement"
+                }
+              ],
+              "unverified_criterion": "Lighting, exposure, or occlusion makes the color and material of the ring unidentifiable."
+            },
+            {
+              "fail_criterion": "Only a hollow ring or lamp housing is present, with no identifiable disc.",
+              "id": "R04",
+              "pass_criterion": "A disc-shaped solid or surface area can be identified in the marker.",
+              "requirement": "The marker includes a disc component.",
+              "sources": [
+                {
+                  "quote": "with a glowing warm-gold disc",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The area where the disc might be located is obscured, making its existence unconfirmable."
+            },
+            {
+              "fail_criterion": "The disc is clearly cold-colored or another non-warm gold color.",
+              "id": "R05",
+              "pass_criterion": "The primary color of the visible surface of the disc is warm gold.",
+              "requirement": "The disc is warm gold.",
+              "sources": [
+                {
+                  "quote": "warm-gold disc",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "The disc is not visible, or lighting and exposure make its true color indeterminable."
+            },
+            {
+              "fail_criterion": "The disc is clearly visible but appears only as a normally lit surface, without a glowing appearance.",
+              "id": "R06",
+              "pass_criterion": "The disc presents an identifiable glowing effect; it is not limited to whether this is achieved via material or hand-painting.",
+              "requirement": "The disc has a glowing appearance.",
+              "sources": [
+                {
+                  "quote": "glowing warm-gold disc",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Exposure or external lighting makes the disc's own glowing effect indistinguishable."
+            },
+            {
+              "fail_criterion": "All views show only the ring and disc, lacking an identifiable lamp housing.",
+              "id": "R07",
+              "pass_criterion": "The housing or casing structure of a stage light can be identified; specific unspecified lamp types are not required.",
+              "requirement": "The marker includes a stage light housing.",
+              "sources": [
+                {
+                  "quote": "stage-light housing",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Relevant structures are obscured, making it impossible to determine if they are lamp housings."
+            },
+            {
+              "fail_criterion": "The overall surface presentation is clearly realistic photography-style, lacking hand-painted stylized features.",
+              "id": "R08",
+              "pass_criterion": "Color blocks, shading, or material expression have a hand-painted stylized appearance; fine brushstrokes are not required.",
+              "requirement": "Assets use a hand-painted stylized representation.",
+              "sources": [
+                {
+                  "quote": "stylized hand-painted",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Insufficient surface display or rendering resolution makes the painting style indistinguishable."
+            },
+            {
+              "fail_criterion": "Main surfaces appear continuously smooth with high subdivision, lacking the required flat faceted features.",
+              "id": "R09",
+              "pass_criterion": "Main forms express a low-poly style through simplified planes and clear turns.",
+              "requirement": "The appearance uses a flat-faceted low-poly style.",
+              "sources": [
+                {
+                  "quote": "low-poly style",
+                  "source": "task_prompt"
+                },
+                {
+                  "quote": "flat faceted surfaces",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Lighting or display scale masks surface turns, making it impossible to determine if flat faceting is present."
+            },
+            {
+              "fail_criterion": "Cluttered small protrusions or chaotic configurations disrupt the main outline, making the marker shape difficult to identify.",
+              "id": "R10",
+              "pass_criterion": "The outer contours in all visible directions are simple and clear, making the main form easy to identify.",
+              "requirement": "The asset has a clear and simple outline.",
+              "sources": [
+                {
+                  "quote": "clean silhouette",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Cropping, occlusion, or background blending makes the outer contour unreadable."
+            },
+            {
+              "fail_criterion": "The surface has clear fine engravings, dense micro-textures, or other fine surface decorations.",
+              "id": "R11",
+              "pass_criterion": "The surface remains simplified, without fine surface details; large-block hand-painted shading and low-poly faceting are not considered violations.",
+              "requirement": "No fine details are added to the surface.",
+              "sources": [
+                {
+                  "quote": "no fine surface detail",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Insufficient surface display scale or clarity makes it impossible to judge whether fine details exist."
+            },
+            {
+              "fail_criterion": "Multiple independent target markers are presented, or accompanied by independent robots, boxes, scenes, or other assets.",
+              "id": "R12",
+              "pass_criterion": "Only one target point marker is presented, with the ring, disc, and lamp housing as components of that marker.",
+              "requirement": "This task presents only one complete target point marker object.",
+              "sources": [
+                {
+                  "quote": "Only one object is allowed per item; combinations must be split into separate tasks.",
+                  "source": "general_requirement"
+                },
+                {
+                  "quote": "Flat brass floor inlay marker ring with a glowing warm-gold disc and stage-light housing",
+                  "source": "task_prompt"
+                }
+              ],
+              "unverified_criterion": "Occlusion or cropping makes the number of objects and the attribution of parts indeterminable; mesh object count is not inferred from images."
+            }
+          ]
+        }
+      ],
+      "deferred_requirements": [
+        {
+          "reason": "Fixed six-view images can only evaluate low-poly appearance, not prove actual triangle count or whether face minimization is complete; mesh data inspection is required.",
+          "requirement": "The actual triangle count should follow minimization requirements.",
+          "sources": [
+            {
+              "quote": "minimal triangle count",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Static appearance cannot prove that textures and materials actually use a PBR workflow; material configuration and texture assets must be checked.",
+          "requirement": "Assets use PBR textures.",
+          "sources": [
+            {
+              "quote": "PBR textures",
+              "source": "task_prompt"
+            }
+          ]
+        },
+        {
+          "reason": "Game usability and engine compatibility require import and runtime verification, which cannot be proven by six-view static renderings.",
+          "requirement": "Assets are in a game-ready state and suitable for the specified Three.js runtime environment.",
+          "sources": [
+            {
+              "quote": "game-ready",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "Three.js（WebGL）",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Six-view images cannot prove design source or originality; creation source information outside the images is required.",
+          "requirement": "Asset design is original, not using names or shapes from commercial works.",
+          "sources": [
+            {
+              "quote": "original design",
+              "source": "task_prompt"
+            },
+            {
+              "quote": "All characters and objects are original, not using any names or shapes from commercial theater/robot works.",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "This requirement targets target point recognition and interface presentation in the game, where text can be provided by the UI layer. The original text does not explicitly require the text to be made on the model itself, and asset six-view images cannot confirm runtime labels.",
+          "requirement": "Target points in the game are equipped with a \"Target\" text label.",
+          "sources": [
+            {
+              "quote": "Target points are marked with a \"golden ring + 'Target' text label\".",
+              "source": "general_requirement"
+            },
+            {
+              "quote": "Target point gold ring + \"Target\" label",
+              "source": "general_requirement"
+            }
+          ]
+        },
+        {
+          "reason": "Triggering coverage events and observing time and state changes is required; fixed static rendering can only check glowing appearance, not verify event binding, duration, or state retention.",
+          "requirement": "When covered, the gold ring lights up for 0.3 seconds, and the lit state persists until the state changes.",
+          "sources": [
+            {
+              "quote": "Target point gold ring lights up for 0.3s",
+              "source": "general_requirement"
+            },
+            {
+              "quote": "Coverage state stays lit until change",
+              "source": "general_requirement"
+            }
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "game_style": {
+    "schema": "asset-game-style.v1",
+    "version": 1,
+    "game_id": "G016_theater_sorting",
+    "source": {
+      "path": "test_data/eval_data/init_game/G016_theater_sorting/general_requirement.txt",
+      "sha256": "680d9e3d01f22f5dc6150ee68136e8249417506f507047e90165175c2d72ac7f"
+    },
+    "art_direction_verbatim": "## 8. World Setting and Creation Baseline [W01–W08]\n- W01 World and Era Background: The small town of \"Mushun Town\" in the near future; the old \"Mushun Theater,\" abandoned for thirty years, will reopen tomorrow night; the only entity in town capable of completing preparations overnight is the theater's leftover storage organization robot.\n- W02 Scene Location: Inside Mushun Theater—Level 1 is the main stage area (curtains and spotlights), Level 2 is the backstage storage area (prop racks and cables), Level 3 is the auditorium (seats and boxes).\n- W03 Player Identity and Current Task: The player controls the organization robot \"Chumu\"; current task: push all prop boxes back to their stage marker positions before dawn so that opening lighting tests can proceed as usual.\n- W04 Cost of Failure and Ending Expression: Failure = inability to complete preparations before dawn (step budget exhausted), forcing a postponement of the opening; see §10 C02 for ending expression—the theater lights up again upon completion of all three levels, and the opening proceeds as scheduled.\n- W05 Narrative Source: Prop boxes = scenery boxes left over from past theater performances (hence the quantity increases with the area); Target points = storage positions marked out in gold by the stage lighting technician; Robot \"Chumu\" = an organization machine left behind by the theater's old mechanic before retirement. All characters and objects are original, not using any names or shapes from commercial theater/robot works.\n- W06 Visual Style and Color/Material: 2D hand-painted stylized top-down view; Primary colors = Warm wood tone (#C89B6D series) + Stage deep red (#8E2F3C series) + Target gold (#F2C14E); Materials are primarily matte wood, velvet curtains, and worn metal; The three levels are distinguished by theme color variants (stage leans toward red/gold, backstage leans toward gray/wood, auditorium leans toward blue/velvet).\n- W07 Environmental Atmosphere and Sound Language: Quiet nighttime theater—constant low hum ambient sound, dust beams (F04); Sound effect language is \"wood sliding sound + mechanical servo sound + lighting cue sound,\" with all sound effects delivered according to the §9 F06 freeze list.\n- W08 Story Expression Method: Opening video (C01) explains the task → Level theme variants carry process narrative → Settlement video (C02) and settlement panel conclude; Story serves only as packaging and pacing, without changing any mechanism values.",
+    "w06_verbatim": "- W06 Visual Style and Color/Material: 2D hand-painted stylized top-down view; Primary colors = Warm wood tone (#C89B6D series) + Stage deep red (#8E2F3C series) + Target gold (#F2C14E); Materials are primarily matte wood, velvet curtains, and worn metal; The three levels are distinguished by theme color variants (stage leans toward red/gold, backstage leans toward gray/wood, auditorium leans toward blue/velvet).",
+    "palette_hex": [
+      "#C89B6D",
+      "#8E2F3C",
+      "#F2C14E"
+    ],
+    "criteria": {
+      "visual": [
+        "Evaluate compatibility of shape/design language with the declared game art direction.",
+        "Evaluate visible palette and material appearance against W06. A single asset need not contain all palette colors.",
+        "Respect the source task art style; requested low-poly geometry is not itself a defect."
+      ],
+      "audio": [
+        "Evaluate only observed timbre, texture and acoustic language against W07.",
+        "Do not substitute task semantic correctness or intrinsic sound quality for style."
+      ]
+    },
+    "rating_anchors": {
+      "0": "clearly incompatible",
+      "1": "mostly incompatible",
+      "2": "mixed",
+      "3": "mostly consistent",
+      "4": "highly consistent"
+    },
+    "aggregation": "Holistic rating across applicable style criteria; score = 25 * rating. Insufficient evidence gives null, never a default score.",
+    "evidence_rules": [
+      "For neutral-light GLB renders, native lighting, dusk, world fog and atmosphere are unobservable. Never deduct for evaluator lighting or background.",
+      "For CG use observed native frames; unseen subjects cannot be scored.",
+      "For audio use only the blind observation; do not invent unheard acoustic properties.",
+      "Do not score task completeness, runtime functionality, or intrinsic technical quality as style."
+    ]
+  }
+}

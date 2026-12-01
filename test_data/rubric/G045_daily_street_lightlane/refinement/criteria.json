@@ -1,0 +1,634 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G045_daily_street_lightlane",
+  "criteria": [
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.09.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Low satiety halves stamina recovery.\nTest Action: Reduce satiety below 20 through normal consumption, then stop running to recover stamina under otherwise identical conditions.\nPass Condition: Recovery rate is half the normal value, and final stamina matches this rate."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.11.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Bench resting advances time and restores status.\nTest Action: Rest normally on a bench once when Energy is not full and Stress is sufficient.\nPass Condition: Game time advances by 30 minutes, with this active effect increasing Energy by +15 and reducing Stress by -10."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.12.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Buying a pack of indulgences grants 5 uses.\nTest Action: Buy a pack of indulgences from the store when cash is sufficient.\nPass Condition: Cash decreases by 120, inventory adds one pack with 5 uses."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.13.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Prepaid commission delivery settles only the balance.\nTest Action: Accept a commission supporting prepayment, receive 100 prepayment, then complete delivery normally.\nPass Condition: Delivery pays only the remaining reward, prepayment record is written off, and final total income equals the agreed reward."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.14.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Trust reaching 20 unlocks extra commissions.\nTest Action: Increase the corresponding NPC's trust to 20 through normal relationship events, then interact.\nPass Condition: The extra help/commission entry previously announced by that NPC is unlocked."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.15.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Returning borrowed items settles trust only once.\nTest Action: Normally borrow and return an item, then interact with that NPC again.\nPass Condition: The corresponding NPC's trust increases by 8, and repeated interactions do not settle this return again."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.17.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Sorting 8 pieces of trash settles cleaning wages.\nTest Action: Accept the day's cleaning work for free, find and correctly sort 8 pieces of trash, then deliver.\nPass Condition: Task is completed and 300 cash is received; the reward for this work cannot be claimed again on the same day."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.18.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Dismounting a bicycle uses a safe landing point.\nTest Action: Legally borrow a bike, ride to a wall, and execute dismount.\nPass Condition: The character lands at a nearby standable position, and neither the bicycle nor the character clips through the wall."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.20.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Knocking over an item increases attention only once.\nTest Action: Knock over a settleable item through normal movement, and wait for this response to end.\nPass Condition: Attention increases by only 10 this time."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.21.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Attention decays according to rules after escaping witness.\nTest Action: Leave the line of sight of all witnesses while having existing attention, keep running without new events.\nPass Condition: After 20 cumulative seconds without pausing simulation time, attention decreases by 2 points per second."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.26.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Rent is settled after normal payment on rent day.\nTest Action: Advance normally to Day 3 20:00, and choose to pay rent when cash is sufficient.\nPass Condition: Cash deducts the amount due, arrears become zero, and settlement occurs."
+    },
+    {
+      "id": "G045_daily_street_lightlane.WB.C2.38.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Rewards for the same quest are not issued repeatedly.\nTest Action: Complete a quest normally to claim the reward, then interact with the same quest again.\nPass Condition: The reward for the same quest ID is credited only once."
+    },
+    {
+      "id": "G045.GF.0007.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_view",
+      "requirement": "Fix Target: Road materials respond to day-night lighting.\nTest Action: Observe one real day-night cycle from a fixed camera position.\nPass Condition: Road surface brightness changes with real day-night lighting.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045.GF.0013.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Update objective hints after completing breakfast.\nTest Action: Complete breakfast-related conversation and purchase normally.\nPass Condition: HUD objective leaves the initial breakfast command and corresponds to the actual next step.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045.GF.0021.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Highlight the current interaction object.\nTest Action: Change the actually selected target between two interactable objects.\nPass Condition: Highlight switches with the currently truly selected object.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045.GF.0012.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Low life status displays prominent warning.\nTest Action: Let one life status drop to the low status range defined by original rules.\nPass Condition: That status shows a warning distinguishable from normal white text.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045.GF.0015.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Graphics settings can be switched and take effect.\nTest Action: Open settings, switch one graphics tier to another.\nPass Condition: The game's actual graphics configuration switches to the selected tier.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045.GF.0050.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Explain insufficient trust when rent extension is rejected.\nTest Action: Attempt to extend rent when other conditions are met but trust is insufficient.\nPass Condition: Rejection feedback explicitly states insufficient trust.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045.GF.0052.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Auto-save does not overwrite transaction success prompt.\nTest Action: Complete a purchase that triggers auto-save.\nPass Condition: This transaction completion and amount information can still be read by the player.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: cat_resident_player (Cat-beastfolk protagonist)\nDescription: Cat-beastfolk resident player, light-beige fur, teal-green short jacket, deep-blue shorts and orange crossbody satchel, clean symmetrical full-body front-facing T-pose, semi-realistic stylized game character, arms extended, feet visible, plain studio background, one character only, humanoid rig ready, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"cat_resident_player\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- A01_resident.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "asset_id": "G045_daily_street_lightlane_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported cat_resident_player (Cat-beastfolk protagonist) are correct.\nDescription: Cat-beastfolk resident player, light-beige fur, teal-green short jacket, deep-blue shorts and orange crossbody satchel, clean symmetrical full-body front-facing T-pose, semi-realistic stylized game character, arms extended, feet visible, plain studio background, one character only, humanoid rig ready, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- A01_resident.png\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture consistency with reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_001.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_001"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: street_bicycle (Neighborhood bicycle)\nDescription: Neighborhood bicycle per reference image: orange low-step frame, two dark wheels with clear axle hierarchy, beige front basket and dark saddle, frame-and-wheels relationship readable, game-ready PBR, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"street_bicycle\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- A02_bicycle.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A02_bicycle.png"
+      ],
+      "asset_id": "G045_daily_street_lightlane_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported street_bicycle (Neighborhood Bicycle)\nDescription: Neighborhood bicycle per reference image: orange low-step frame, two dark wheels with clear axle hierarchy, beige front basket and dark saddle, frame-and-wheels relationship readable, game-ready PBR, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- A02_bicycle.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A02_bicycle.png"
+      ],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_002.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_002"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_003 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: apartment_building\nDescription: Two-story apartment building per reference image: grey-blue main block with exterior corridor and stairs, orange front door, laundry lines and shared garbage spot, collision-friendly blocky silhouette, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"apartment_building\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- A03_apartment.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A03_apartment.png"
+      ],
+      "asset_id": "G045_daily_street_lightlane_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported apartment_building (Apartment Building)\nDescription: Two-story apartment building per reference image: grey-blue main block with exterior corridor and stairs, orange front door, laundry lines and shared garbage spot, collision-friendly blocky silhouette, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- A03_apartment.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A03_apartment.png"
+      ],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_003.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_003"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_004 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: convenience_store\nDescription: Neighborhood convenience store per reference image: teal-green awning sign, warm white doors and windows, visible shelves through glass, side parking spot, original branding-free facade, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"convenience_store\", \"role\": \"building\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- A04_store.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A04_store.png"
+      ],
+      "asset_id": "G045_daily_street_lightlane_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported convenience_store (Convenience Store Building)\nDescription: Neighborhood convenience store per reference image: teal-green awning sign, warm white doors and windows, visible shelves through glass, side parking spot, original branding-free facade, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- A04_store.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "A04_store.png"
+      ],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_004.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_004"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_005 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: maintenance_toolkit_set\nDescription: Street maintenance and odd-job toolkit set per reference image: toolbox, broom, trash picker, folded crate and small lost-item pouch props, everyday readable silhouettes, single kit, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"maintenance_toolkit_set\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- ref_toolkit_sketch.png",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_toolkit_sketch.png"
+      ],
+      "asset_id": "G045_daily_street_lightlane_obj_005",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_005.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported maintenance_toolkit_set (Maintenance Toolkit Set)\nDescription: Street maintenance and odd-job toolkit set per reference image: toolbox, broom, trash picker, folded crate and small lost-item pouch props, everyday readable silhouettes, single kit, game-ready PBR, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- ref_toolkit_sketch.png\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "ref_toolkit_sketch.png"
+      ],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_005.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_005"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_006 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: npc_housekeeper_neighbor (N01 Housework-Savvy Neighbor)\nDescription: Friendly middle-aged neighbor with housework apron, cloth headwrap and small cleaning caddy in hand, sturdy everyday silhouette distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"npc_housekeeper_neighbor\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_006",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_006.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Goal: Correct surface textures and materials for imported npc_housekeeper_neighbor (N01 Skilled-Housework Neighbor)\nDescription: Friendly middle-aged neighbor with housework apron, cloth headwrap and small cleaning caddy in hand, sturdy everyday silhouette distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, and material feel match the reference image and description; no missing textures (pure gray/pure white/pink default materials), wrong object mapping, or obvious UV errors. Slot connection and position are handled by the import check item, not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_006.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_006"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_007 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: npc_curious_neighbor (N02 Curious Neighbor)\nDescription: Young curious neighbor leaning slightly forward with round glasses and a shoulder satchel, energetic posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"npc_curious_neighbor\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_007",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_007.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported npc_curious_neighbor (N02 Curious Neighbor) are correct.\nDescription: A young curious neighbor leaning slightly forward, wearing round glasses and a shoulder satchel, with an energetic posture distinguishable from the player. Stylized low-poly, single character, Y-up axis, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_007.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_007"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_008.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_008 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: npc_stroll_partner (N03 Strolling Partner)\nDescription: Retired strolling elder with light windbreaker and walking cane, relaxed friendly posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"npc_stroll_partner\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_008",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_008.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported npc_stroll_partner (N03 Strolling Partner) are correct.\nDescription: Retired strolling elder with light windbreaker and walking cane, relaxed friendly posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_008.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_008"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_009 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: npc_illustrator (N04 Illustrator)\nDescription: Young illustrator with beret, sketchbook under one arm and ink-stained fingerless gloves, thoughtful posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"npc_illustrator\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_009",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_009.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported npc_illustrator (N04 Illustrator) are correct.\nDescription: Young illustrator with beret, sketchbook under one arm and ink-stained fingerless gloves, thoughtful posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_009.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_009"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_010.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_010 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: npc_landlord (N05 Landlord)\nDescription: Stern but kind landlord with buttoned vest, ledger book in hand and key ring at belt, composed posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"npc_landlord\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_010",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_010.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported npc_landlord (N05 Landlord) are correct.\nDescription: Stern but kind landlord with buttoned vest, ledger book in hand and key ring at belt, composed posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_010.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_010"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_011.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_011 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: npc_store_clerk (N06 Store Clerk)\nDescription: Convenience store clerk with striped apron, small name badge and handheld scanner pouch, welcoming posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"npc_store_clerk\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_011",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_011.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported npc_store_clerk (N06 Store Clerk) are correct.\nDescription: Convenience store clerk with striped apron, small name badge and handheld scanner pouch, welcoming posture distinguishable from player, stylized low-poly, single character, Y-up, pivot at base, humanoid rig ready, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"retarget\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_011.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_011"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_012.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_012 into the specified delivery and attach it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: environment_delivery_car (Environment Vehicle)\nDescription: Small old-town box delivery van with rounded cab, two visible axles and blank side panels, environment traffic only not player drivable, game-ready PBR, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Attachment: {\"asset_name\": \"environment_delivery_car\", \"role\": \"vehicle\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_012",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_012.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported environment_delivery_car (Environment Vehicle) are correct.\nDescription: Small old-town box delivery van with rounded cab, two visible axles and blank side panels, environment traffic only not player drivable, game-ready PBR, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"vehicle\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot attachment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_012.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_012"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_013.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_013 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: street_lamp_post (Block Street Lamp)\nDescription: Old-style street lamp post with warm lantern head and blank runtime-lit panel, curved arm and cast base, night lane landmark, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"street_lamp_post\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_013",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_013.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported street_lamp_post (block street lamp) are correct.\nDescription: Old-style street lamp post with warm lantern head and blank runtime-lit panel, curved arm and cast base, night lane landmark, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, material texture must match reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation items and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_013.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_013"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_014.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_014 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: riverside_park_bench (Riverside Park Bench)\nDescription: Wooden riverside park bench with slat backrest and armrests on small stone pads, rest interaction landmark, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"riverside_park_bench\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_014",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_014.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported riverside_park_bench (Riverside Park Bench) are correct.\nDescription: Wooden riverside park bench with slat backrest and armrests on small stone pads, rest interaction landmark, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), incorrect object mapping, or obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_014.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_014"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_015.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G045_daily_street_lightlane_obj_015 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_object in the engine.\nAsset: street_vending_machine (Commercial Street Vending Machine)\nDescription: Retro neighborhood vending machine with lit front panel, blank branding and coin slot, shopping street fixture, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"street_vending_machine\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G045_daily_street_lightlane_obj_015",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_015.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported street_vending_machine (Commercial Street Vending Machine) are correct.\nDescription: Retro neighborhood vending machine with lit front panel, blank branding and coin slot, shopping street fixture, game-ready PBR, single object, Y-up, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), incorrect object mapping, or obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G045_daily_street_lightlane.import.3d_object.G045_daily_street_lightlane_obj_015.v1",
+      "asset_id": "G045_daily_street_lightlane_obj_015"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_scene.G045_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G045_scene_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of 3d_scene in the engine.\nAsset: G045_scene_001 ()\nDescription: Lantern-lane old town street scene at dusk-to-night: low-poly cartoon residential street with apartment, convenience store, shopping street stalls, riverside park path, back alleys with crates and rooftops reachable by stairs, street lamps turning on one by one, warm evening light, visual shell only\nTarget Mounting: {\"asset_name\": \"G045_scene_001\", \"layout_constraints\": \"Six areas/20 interaction points/five cat-style shortcuts/apartment-convenience store route distance (walking 24–36 seconds, shortcut 14–22 seconds) based on frozen spec G02/W/M; colliders, interaction judgments, and sight rays are constructed by engine program objects, and the scene graph does not carry judgments\"}\nAsset Requirements: {\"layout_constraints\": \"Six areas/20 interaction points/five cat-style shortcuts/apartment-convenience store route distance (walking 24–36 seconds, shortcut 14–22 seconds) based on frozen spec G02/W/M; colliders, interaction judgments, and sight rays are constructed by engine program objects, and the scene graph does not carry judgments\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_street_night_sketch.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_street_night_sketch.png"
+      ],
+      "asset_id": "G045_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.3d_scene.G045_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G045_scene_001 () are correct.\nDescription: Lantern-lane old town street scene at dusk-to-night: low-poly cartoon residential street with apartment, convenience store, shopping street stalls, riverside park path, back alleys with crates and rooftops reachable by stairs, street lamps turning on one by one, warm evening light, visual shell only\nAsset Requirements: {\"layout_constraints\": \"Six areas/20 interaction points/five cat-style shortcuts/apartment-convenience store route distance (walking 24–36 seconds, shortcut 14–22 seconds) based on frozen spec G02/W/M; colliders, interaction judgments, and sight rays are constructed by engine program objects, and the scene graph does not carry judgments\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_street_night_sketch.png\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture must match reference images and descriptions; no missing textures (pure gray/pure white/pink default materials), incorrect object mapping, or obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_street_night_sketch.png"
+      ],
+      "import_id": "G045_daily_street_lightlane.import.3d_scene.G045_scene_001.v1",
+      "asset_id": "G045_scene_001"
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.cg_video.G045_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G045_cg_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of cg_video in the engine.\nAsset: Morning in Dengxin Lane (Morning in Dengxin Lane)\nDescription: Early morning street, street lights turning off one by one, convenience store opening, cat-beastfolk residents walking out of apartments, pedestrian and vehicle traffic starting to flow at intersections, no UI, no text, no editing\nTarget Mounting: {\"asset_name\": \"Morning in Dengxin Lane\", \"trigger\": \"Once per game, after clicking 'Start' on the title screen for the first time and before initial scene operations; Esc/Enter to skip → directly enter Day 1 08:00 operations; no game clock advances during playback\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 6, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per game, after clicking 'Start' on the title screen for the first time and before initial scene operations; Esc/Enter to skip → directly enter Day 1 08:00 operations; no game clock advances during playback\", \"start_condition\": \"Once per game, after clicking 'Start' on the title screen for the first time and before initial scene operations; Esc/Enter to skip → directly enter Day 1 08:00 operations; no game clock advances during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter Day 1 08:00 operations\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G045_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.audio.G045_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G045_sfx_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of audio in the engine.\nAsset: footstep ()\nDescription: Soft neighborhood footstep on asphalt, two light cloth-shoe taps suitable for alternating loop while moving\nTarget Mounting: {\"asset_name\": \"footstep\", \"trigger\": \"Moving/Running (steps synchronized with frames, two tempo levels)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 0.4, \"loop\": false, \"trigger\": \"Moving/Running (steps synchronized with frames, two tempo levels)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G045_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.motion.G045_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G045_mot_001 into the specified delivery and connect it to actual slots/events, verifying the adaptation of motion in the engine.\nAsset: resident_idle (Protagonist Idle)\nDescription: Cat-beastfolk resident idle: relaxed standing with slight breathing, tail sway and occasional head look around, loopable\nTarget Mounting: {\"source_asset\": \"cat_resident_player\", \"motion_name\": \"resident_idle\", \"action_name\": \"Protagonist Idle\", \"related_object_tasks\": [{\"task_id\": \"G045_daily_street_lightlane_obj_001\", \"asset_name\": \"cat_resident_player\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Protagonist Idle\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 5.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- A01_resident.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "asset_id": "G045_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.motion.G045_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G045_mot_002 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: resident_walk (Protagonist Walking)\nDescription: Casual neighborhood walking gait at 3 m/s pace, natural arm swing with tail counterbalance, in-place loopable\nTarget Mounting: {\"source_asset\": \"cat_resident_player\", \"motion_name\": \"resident_walk\", \"action_name\": \"Protagonist Walking\", \"related_object_tasks\": [{\"task_id\": \"G045_daily_street_lightlane_obj_001\", \"asset_name\": \"cat_resident_player\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Protagonist Walking\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- A01_resident.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "asset_id": "G045_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.motion.G045_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G045_mot_003 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: resident_run (Protagonist Running)\nDescription: Light jogging run at 5 m/s pace, energetic forward lean, tail trailing, in-place loopable\nTarget Mounting: {\"source_asset\": \"cat_resident_player\", \"motion_name\": \"resident_run\", \"action_name\": \"Protagonist Running\", \"related_object_tasks\": [{\"task_id\": \"G045_daily_street_lightlane_obj_001\", \"asset_name\": \"cat_resident_player\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Protagonist Running\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.5, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- A01_resident.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "asset_id": "G045_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.motion.G045_mot_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G045_mot_004 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: resident_jump (Protagonist Jumping)\nDescription: Small standing jump about 0.8 meter apex with anticipation, air tuck and landing recovery, tail flick\nTarget Mounting: {\"source_asset\": \"cat_resident_player\", \"motion_name\": \"resident_jump\", \"action_name\": \"Protagonist Jumping\", \"related_object_tasks\": [{\"task_id\": \"G045_daily_street_lightlane_obj_001\", \"asset_name\": \"cat_resident_player\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Protagonist Jumping\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_ability_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- A01_resident.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "asset_id": "G045_mot_004",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.motion.G045_mot_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G045_mot_005 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: resident_interact (Protagonist Interaction Action)\nDescription: Reaching out and interacting with an object: extend arm, small pick or press gesture, then settle back\nTarget Mounting: {\"source_asset\": \"cat_resident_player\", \"motion_name\": \"resident_interact\", \"action_name\": \"Protagonist Interaction Action\", \"related_object_tasks\": [{\"task_id\": \"G045_daily_street_lightlane_obj_001\", \"asset_name\": \"cat_resident_player\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Protagonist Interaction Action\", \"loop\": false, \"clip_type\": \"one_shot\", \"duration_sec\": 3.5, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- A01_resident.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "asset_id": "G045_mot_005",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G045_daily_street_lightlane.import.motion.G045_mot_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G045_mot_006 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: resident_ride_cycle (Protagonist Pedaling)\nDescription: Seated cycling pedal motion leaning slightly forward, hands on handlebar, tail flowing behind, in-place loopable\nTarget Mounting: {\"source_asset\": \"cat_resident_player\", \"motion_name\": \"resident_ride_cycle\", \"action_name\": \"Protagonist Pedaling\", \"related_object_tasks\": [{\"task_id\": \"G045_daily_street_lightlane_obj_001\", \"asset_name\": \"cat_resident_player\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Protagonist Pedaling\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- A01_resident.png",
+      "asset_kind": "motion",
+      "reference_images": [
+        "A01_resident.png"
+      ],
+      "asset_id": "G045_mot_006",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g45/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g45/vfx.json",
+    "import.json": "test_data/outputs/playtest/g45/import.json"
+  }
+}

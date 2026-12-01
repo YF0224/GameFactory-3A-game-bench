@@ -1,0 +1,605 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G020_tidal_glyphs",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/TidalGlyphs.uproject",
+      "run_name": "gamefactory_G020_tidal_glyphs_20261020_175636",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+    },
+    "original_source_content_sha256": "262095275e3cc1ae8da6724f4635f67f8e573883487097b53a04af4f09838b4a",
+    "source_content_sha256": "57c74c1a796b2ac299d2add63f29ef1af8e09569c8a3a7af3cac3fe20517afb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/input.json",
+    "review_source_manifest_sha256": "5ec2923cd3e7ab6232584d621e3a47185b3d3525560b56b795f874bdfa280f66",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/citation_normalizations.json",
+    "transport_assembly": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/transport_assembly.json",
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G020_tidal_glyphs/rubric_whitebox/rubric.json",
+      "sha256": "194499a9210162a3deb3613357059b25537699f590ce21d3261478baf32d11d2",
+      "contract_id": "G020_tidal_glyphs.whitebox.endpoints-v2-candidate.8f79f4a2b953a1ac48f20fbfd85a41bcb9c0e943e7641e99b498a15fdfda9194"
+    },
+    "gamefeel_id": "G020_tidal_glyphs.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements).",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 115,
+            "line_start": 111,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+            "quote": "if(Tag==TEXT(\"gate_0\")) Primitive->SetCollisionEnabled(State->Run.TideOpen?ECollisionEnabled::NoCollision:ECollisionEnabled::QueryAndPhysics);"
+          },
+          {
+            "line_end": 40,
+            "line_start": 40,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideMechanic/Private/TideState.cpp",
+            "quote": "M->TriggerCG(K,TEXT(\"whitebox_unbound_interface\"))"
+          }
+        ],
+        "mechanic_dependencies": [
+          "F05: mechanism opening feedback",
+          "G05: real opening event"
+        ],
+        "priority": "P1",
+        "reason": "The complete world Tick only toggles collision for the open state; there is no execution chain for the door body rising, light through the door gap, dust falling, or stone-door friction sound. The tide lock additionally emits an unbound cutscene interface, which cannot replace the in-game opening presentation. The conclusion is based on a complete related-path check of the world generation and update code, UI, generation scripts, and configuration, not merely a keyword miss.",
+        "repair_goal": "Add light transmission and falling dust when the stone door opens, reusing the original door body motion and passable state",
+        "searches": [
+          {
+            "paths": [
+              "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+            ],
+            "query": "rg -n 'OnEvent|AddLambda|AddUObject|AddDynamic|Audio|Sound|PlaySound|SpawnSound|USound|Quartz|FadeOut|FadeIn|Niagara|Particle|CameraShake|Sequence|Pulse|Flash|SetVisibility|SetHidden|SetRelativeLocation|SetVectorParameter|FocusTarget|FocusLabel|SetActorLocation|SetControlRotation|Run\\.Position|Run\\.Facing|LoadObject|LoadSynchronous|TriggerCG' Source tools Config asset_slots.json placeholder_registry.json ui_contract.json mechanic_contract.json scene_manifest.json"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0030",
+        "verification_steps": [
+          "After normally proving A, press E at the tide lock, and after skipping the white-box cutscene you can still observe the clear result of the door opening; press E at a moon gate whose conditions are met, and observe it rising slowly, light through the gap, dust falling, and hear the friction sound."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verifies the following events/environmental roles and information semantics; does not require final timbre, recording, or mixing quality): Table Field | Event | Visual Representation | SFX | End Condition |\nRequired Row | Mechanism Opening | Stone door slowly rises + light through door gap + dust falling | Stone door friction sound | Opening complete |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "At the real opening, use the white-box door body to implement slow rising, light through the door gap, and falling dust, and play a stone-door friction placeholder sound; final door assets or video materials are not required."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0030"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/review.json",
+    "scope_notes": [
+      "static_only: this round only read the source code, generation entry, requirements, rubric, contract, UI, asset slots, and configuration; no engine, build, tests, recording, network, repair, other models, or subtasks were run, and no actual play, completion, or restored evaluation was performed.",
+      "Paths are resolved relative to the repository root; all evidence.path and searches.paths are relative to this root. Only selected_project's gamefactory_G020_tidal_glyphs_20261020_175636/pipeline/G020_tidal_glyphs_whitebox was checked, without switching to a later repair project.",
+      "The frozen task has 8 G assertions and 55 unique subchecks; conclusions are organized per the frozen conditions item by item, with no new rubric requirements. Pure mechanics, counting basis, explanatory titles, and explicit exemptions do not manufacture Gamefeel defects on their own, and related mechanic dependencies are retained.",
+      "The actual checked call chain includes DefaultEngine.ini→TidalGameMode→TidalPawn/TidalWorld/TideHUD, and input→UTideState→Message/state→HUD/world update. The relevant .cpp, .h, .cs, generation scripts, and serialized JSON were checked; caches, generated build intermediates, historical logs, screenshots, scores, and historical evaluation results were not treated as implementation evidence.",
+      "The frozen manifest's binary_engine_assets is empty; the project uses /Engine/Maps/Entry and a C++ procedural scene. No .uasset or .umap of this game was found whose game behavior would require guessing, so the listed missing conclusions are not built on unparsed game binary asset assumptions.",
+      "contract, scene_manifest, asset_slots, and placeholder_registry are used only to check declarations and references and cannot alone prove implementation. A3GamePlayable's generic media registration and playback capability also do not mean this game already has sound effects; the game actually has no connected audio call chain.",
+      "Source code exists for the white-box cutscene overlay and skip entry; the white-box was not judged a failure merely because final video, final animation, final timbre, or final art is not integrated. The gaps in F05, F06, F08 target the white-box presentation, actual placeholder sounds, and event binding explicitly required by the frozen requirements.",
+      "IMPLEMENTED_STATIC only proves the implementation and consumption paths exist; readability, audio quality, latency, audio-visual sync precision, actual key response, and feel all still need later verification through real keyboard-mouse operation per verification_steps.",
+      "When the same underlying problem is cited by different frozen sub-items, such as the ambient sound language, ambient loops and loop lifecycle, and the F05/F07/F10 expression of gap icons, the fix can share one implementation; these records do not require adding effects or sounds repeatedly."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G020_tidal_glyphs.vfx.0030.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0030",
+    "parent_gamefeel_id": "G020_tidal_glyphs.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 14,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Add light transmission and falling dust when the stone door opens, reusing the original door body motion and passable state",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 27,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 115,
+          "line_start": 111,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+          "quote": "if(Tag==TEXT(\"gate_0\")) Primitive->SetCollisionEnabled(State->Run.TideOpen?ECollisionEnabled::NoCollision:ECollisionEnabled::QueryAndPhysics);"
+        },
+        {
+          "line_end": 40,
+          "line_start": 40,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideMechanic/Private/TideState.cpp",
+          "quote": "M->TriggerCG(K,TEXT(\"whitebox_unbound_interface\"))"
+        }
+      ],
+      "mechanic_dependencies": [
+        "F05: mechanism opening feedback",
+        "G05: real opening event"
+      ],
+      "priority": "P1",
+      "reason": "The complete world Tick only toggles collision for the open state; there is no execution chain for the door body rising, light through the door gap, dust falling, or stone-door friction sound. The tide lock additionally emits an unbound cutscene interface, which cannot replace the in-game opening presentation. The conclusion is based on a complete related-path check of the world generation and update code, UI, generation scripts, and configuration, not merely a keyword miss.",
+      "repair_goal": "At the real opening, use the white-box door body to implement slow rising, light through the door gap, and falling dust, and play a stone-door friction placeholder sound; final door assets or video materials are not required.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+          ],
+          "query": "rg -n 'OnEvent|AddLambda|AddUObject|AddDynamic|Audio|Sound|PlaySound|SpawnSound|USound|Quartz|FadeOut|FadeIn|Niagara|Particle|CameraShake|Sequence|Pulse|Flash|SetVisibility|SetHidden|SetRelativeLocation|SetVectorParameter|FocusTarget|FocusLabel|SetActorLocation|SetControlRotation|Run\\.Position|Run\\.Facing|LoadObject|LoadSynchronous|TriggerCG' Source tools Config asset_slots.json placeholder_registry.json ui_contract.json mechanic_contract.json scene_manifest.json"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0030",
+      "verification_steps": [
+        "After normally proving A, press E at the tide lock, and after skipping the white-box cutscene you can still observe the clear result of the door opening; press E at a moon gate whose conditions are met, and observe it rising slowly, light through the gap, dust falling, and hear the friction sound."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verifies the following events/environmental roles and information semantics; does not require final timbre, recording, or mixing quality): Table Field | Event | Visual Representation | SFX | End Condition |\nRequired Row | Mechanism Opening | Stone door slowly rises + light through door gap + dust falling | Stone door friction sound | Opening complete |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Add light transmission and falling dust when the stone door opens, reusing the original door body motion and passable state",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real stone door opening; end: dust particles converge when the opening completes.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G020_tidal_glyphs.vfx.0030.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real stone door opening",
+    "stop_condition": "Dust particles converge when the opening completes",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G020_tidal_glyphs",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/TidalGlyphs.uproject",
+      "run_name": "gamefactory_G020_tidal_glyphs_20261020_175636",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+    },
+    "original_source_content_sha256": "262095275e3cc1ae8da6724f4635f67f8e573883487097b53a04af4f09838b4a",
+    "source_content_sha256": "57c74c1a796b2ac299d2add63f29ef1af8e09569c8a3a7af3cac3fe20517afb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/input.json",
+    "review_source_manifest_sha256": "5ec2923cd3e7ab6232584d621e3a47185b3d3525560b56b795f874bdfa280f66",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/citation_normalizations.json",
+    "transport_assembly": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/transport_assembly.json",
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G020_tidal_glyphs/rubric_whitebox/rubric.json",
+      "sha256": "194499a9210162a3deb3613357059b25537699f590ce21d3261478baf32d11d2",
+      "contract_id": "G020_tidal_glyphs.whitebox.endpoints-v2-candidate.8f79f4a2b953a1ac48f20fbfd85a41bcb9c0e943e7641e99b498a15fdfda9194"
+    },
+    "gamefeel_id": "G020_tidal_glyphs.WB.G.06",
+    "gamefeel_name": "Front-end interface; VFX informativeness and occlusion constraints",
+    "requirement_ids": [
+      "F07"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "NEEDS_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "NEEDS_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "ui_readability",
+        "evidence": [
+          {
+            "line_end": 60,
+            "line_start": 56,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+            "quote": "Cylinder(FString::Printf(TEXT(\"Glyph_%c\"),'A'+Glyph), Location, FVector(34,34,5), TidalWhitebox::Brass, Tag);"
+          },
+          {
+            "line_end": 115,
+            "line_start": 111,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+            "quote": "if(Tag==TEXT(\"gate_1\")) Primitive->SetCollisionEnabled(State->Run.MoonOpen?ECollisionEnabled::NoCollision:ECollisionEnabled::QueryAndPhysics);"
+          },
+          {
+            "line_end": 15,
+            "line_start": 15,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideUI/Private/TideHUD.cpp",
+            "quote": "R.Status[I]==2?FLinearColor(1,.82,.4):FLinearColor(.7,.8,.8)"
+          }
+        ],
+        "mechanic_dependencies": [
+          "F07: unknown grey, tentative tidal-gold half-bright, confirmed gold bright",
+          "G02: three-state data"
+        ],
+        "priority": "P1",
+        "reason": "World runes uniformly use a fixed Brass in Rune, and the subsequent world update never updates the material or brightness per Status; the HUD also only distinguishes confirmed and unconfirmed with two text colors, without implementing this sub-item's three-state light colors. All actual drawing, material updates, generation entries, and configuration were checked, and there are no unparsed game binary assets that could carry this behavior.",
+        "repair_goal": "Runes show grey, tidal-gold half-bright, and gold bright according to unknown, tentative, and confirmed states, retaining text to aid identification",
+        "searches": [
+          {
+            "paths": [
+              "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+            ],
+            "query": "rg -n -l 'Rune|Status|Aligned|Niche|TideOpen|MoonOpen|SetVectorParameter|SetRelativeLocation|OnEvent|DrawHUD|Button|Message|Phase|Sequence' Source tools Config"
+          }
+        ],
+        "status": "NEEDS_IMPLEMENTATION",
+        "subcheck_id": "G.s0041",
+        "verification_steps": [
+          "Enter the game and observe an unknown rune, press Tab to assign meaning and then observe the tentative rune, and finally return to the corroboration point and press E to confirm; check stage by stage whether grey, tidal-gold half-bright, and gold bright can express the different states, and verify readability on device."
+        ],
+        "requirement": "- F07 VFX Informativeness and Occlusion Constraints: Rune three-state light colors (Unknown Gray/Tentative Tide Gold Semi-Bright/Confirmed Gold Bright) convey translation information",
+        "requirement_ids": [
+          "F07"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect the three states to the rune's grey, tidal-gold half-bright, and gold bright presentation, keeping the existing text state to aid identification; no final VFX assets are required."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0041"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/review.json",
+    "scope_notes": [
+      "static_only: this round only read the source code, generation entry, requirements, rubric, contract, UI, asset slots, and configuration; no engine, build, tests, recording, network, repair, other models, or subtasks were run, and no actual play, completion, or restored evaluation was performed.",
+      "Paths are resolved relative to the repository root; all evidence.path and searches.paths are relative to this root. Only selected_project's gamefactory_G020_tidal_glyphs_20261020_175636/pipeline/G020_tidal_glyphs_whitebox was checked, without switching to a later repair project.",
+      "The frozen task has 8 G assertions and 55 unique subchecks; conclusions are organized per the frozen conditions item by item, with no new rubric requirements. Pure mechanics, counting basis, explanatory titles, and explicit exemptions do not manufacture Gamefeel defects on their own, and related mechanic dependencies are retained.",
+      "The actual checked call chain includes DefaultEngine.ini→TidalGameMode→TidalPawn/TidalWorld/TideHUD, and input→UTideState→Message/state→HUD/world update. The relevant .cpp, .h, .cs, generation scripts, and serialized JSON were checked; caches, generated build intermediates, historical logs, screenshots, scores, and historical evaluation results were not treated as implementation evidence.",
+      "The frozen manifest's binary_engine_assets is empty; the project uses /Engine/Maps/Entry and a C++ procedural scene. No .uasset or .umap of this game was found whose game behavior would require guessing, so the listed missing conclusions are not built on unparsed game binary asset assumptions.",
+      "contract, scene_manifest, asset_slots, and placeholder_registry are used only to check declarations and references and cannot alone prove implementation. A3GamePlayable's generic media registration and playback capability also do not mean this game already has sound effects; the game actually has no connected audio call chain.",
+      "Source code exists for the white-box cutscene overlay and skip entry; the white-box was not judged a failure merely because final video, final animation, final timbre, or final art is not integrated. The gaps in F05, F06, F08 target the white-box presentation, actual placeholder sounds, and event binding explicitly required by the frozen requirements.",
+      "IMPLEMENTED_STATIC only proves the implementation and consumption paths exist; readability, audio quality, latency, audio-visual sync precision, actual key response, and feel all still need later verification through real keyboard-mouse operation per verification_steps.",
+      "When the same underlying problem is cited by different frozen sub-items, such as the ambient sound language, ambient loops and loop lifecycle, and the F05/F07/F10 expression of gap icons, the fix can share one implementation; these records do not require adding effects or sounds repeatedly."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G020_tidal_glyphs.vfx.0041.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0041",
+    "parent_gamefeel_id": "G020_tidal_glyphs.WB.G.06",
+    "parent_context": {
+      "subcheck_count": 4,
+      "subcheck_status_counts": {
+        "PARTIAL_IMPLEMENTATION": 2,
+        "NEEDS_IMPLEMENTATION": 2
+      },
+      "requirement_ids": [
+        "F10",
+        "F07"
+      ]
+    },
+    "source_review_status": "NEEDS_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Runes show grey, tidal-gold half-bright, and gold bright according to unknown, tentative, and confirmed states, retaining text to aid identification",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "glow"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 30,
+    "source_subcheck_review": {
+      "category": "ui_readability",
+      "evidence": [
+        {
+          "line_end": 60,
+          "line_start": 56,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+          "quote": "Cylinder(FString::Printf(TEXT(\"Glyph_%c\"),'A'+Glyph), Location, FVector(34,34,5), TidalWhitebox::Brass, Tag);"
+        },
+        {
+          "line_end": 115,
+          "line_start": 111,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+          "quote": "if(Tag==TEXT(\"gate_1\")) Primitive->SetCollisionEnabled(State->Run.MoonOpen?ECollisionEnabled::NoCollision:ECollisionEnabled::QueryAndPhysics);"
+        },
+        {
+          "line_end": 15,
+          "line_start": 15,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideUI/Private/TideHUD.cpp",
+          "quote": "R.Status[I]==2?FLinearColor(1,.82,.4):FLinearColor(.7,.8,.8)"
+        }
+      ],
+      "mechanic_dependencies": [
+        "F07: unknown grey, tentative tidal-gold half-bright, confirmed gold bright",
+        "G02: three-state data"
+      ],
+      "priority": "P1",
+      "reason": "World runes uniformly use a fixed Brass in Rune, and the subsequent world update never updates the material or brightness per Status; the HUD also only distinguishes confirmed and unconfirmed with two text colors, without implementing this sub-item's three-state light colors. All actual drawing, material updates, generation entries, and configuration were checked, and there are no unparsed game binary assets that could carry this behavior.",
+      "repair_goal": "Connect the three states to the rune's grey, tidal-gold half-bright, and gold bright presentation, keeping the existing text state to aid identification; no final VFX assets are required.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+          ],
+          "query": "rg -n -l 'Rune|Status|Aligned|Niche|TideOpen|MoonOpen|SetVectorParameter|SetRelativeLocation|OnEvent|DrawHUD|Button|Message|Phase|Sequence' Source tools Config"
+        }
+      ],
+      "status": "NEEDS_IMPLEMENTATION",
+      "subcheck_id": "G.s0041",
+      "verification_steps": [
+        "Enter the game and observe an unknown rune, press Tab to assign meaning and then observe the tentative rune, and finally return to the corroboration point and press E to confirm; check stage by stage whether grey, tidal-gold half-bright, and gold bright can express the different states, and verify readability on device."
+      ],
+      "requirement": "- F07 VFX Informativeness and Occlusion Constraints: Rune three-state light colors (Unknown Gray/Tentative Tide Gold Semi-Bright/Confirmed Gold Bright) convey translation information",
+      "requirement_ids": [
+        "F07"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Runes show grey, tidal-gold half-bright, and gold bright according to unknown, tentative, and confirmed states, retaining text to aid identification",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real rune state change; end: retains the corresponding state brightness; rollback restores UNKNOWN.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G020_tidal_glyphs.vfx.0041.camera_vfx_v1",
+    "effect_type": "glow",
+    "trigger": "Real rune state change",
+    "stop_condition": "Retains the corresponding state brightness; rollback restores UNKNOWN",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G020_tidal_glyphs",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "UE5",
+    "selected_project": {
+      "engine": "UE5",
+      "project_root": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/TidalGlyphs.uproject",
+      "run_name": "gamefactory_G020_tidal_glyphs_20261020_175636",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+    },
+    "original_source_content_sha256": "262095275e3cc1ae8da6724f4635f67f8e573883487097b53a04af4f09838b4a",
+    "source_content_sha256": "57c74c1a796b2ac299d2add63f29ef1af8e09569c8a3a7af3cac3fe20517afb5",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/input.json",
+    "review_source_manifest_sha256": "5ec2923cd3e7ab6232584d621e3a47185b3d3525560b56b795f874bdfa280f66",
+    "selection_revision": null,
+    "citation_normalizations": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/citation_normalizations.json",
+    "transport_assembly": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/transport_assembly.json",
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G020_tidal_glyphs/rubric_whitebox/rubric.json",
+      "sha256": "194499a9210162a3deb3613357059b25537699f590ce21d3261478baf32d11d2",
+      "contract_id": "G020_tidal_glyphs.whitebox.endpoints-v2-candidate.8f79f4a2b953a1ac48f20fbfd85a41bcb9c0e943e7641e99b498a15fdfda9194"
+    },
+    "gamefeel_id": "G020_tidal_glyphs.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements).",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "event_feedback",
+        "evidence": [
+          {
+            "line_end": 32,
+            "line_start": 32,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideMechanic/Private/TideState.cpp",
+            "quote": "Run.Aligned[I]=V;Emit(TEXT(\"seal_socket_aligned\"),TEXT(\"Seal socket illuminated.\"));"
+          },
+          {
+            "line_end": 20,
+            "line_start": 20,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideUI/Private/TideHUD.cpp",
+            "quote": "R.Aligned[I]==I?TEXT(\"ALIGNED\"):TEXT(\"EMPTY\")"
+          },
+          {
+            "line_end": 90,
+            "line_start": 89,
+            "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+            "quote": "for(int32 I=0;I<6;I++) Rune(O+FVector(230+FMath::Cos(I*PI/3)*210,FMath::Sin(I*PI/3)*210,145),I,TEXT(\"\"));"
+          }
+        ],
+        "mechanic_dependencies": [
+          "F05: six-slot alignment feedback",
+          "G05: legal alignment and seal completion"
+        ],
+        "priority": "P1",
+        "reason": "Updating each slot's ALIGNED/EMPTY label and the alignment prompt are implemented; the scene's six slots lighting up one by one, the central light column, and the six-note ascending harmony are still missing. The scene's six slots only generate fixed-color geometry, and the update chain does not read Aligned.",
+        "repair_goal": "Light the scene's six slots in sequence per the real alignment, and raise the central light column once all are complete",
+        "searches": [
+          {
+            "paths": [
+              "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+            ],
+            "query": "rg -n -l 'Rune|Status|Aligned|Niche|TideOpen|MoonOpen|SetVectorParameter|SetRelativeLocation|OnEvent|DrawHUD|Button|Message|Phase|Sequence' Source tools Config"
+          }
+        ],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0033",
+        "verification_steps": [
+          "Normally obtain the key core and confirm the six symbols, switch the chamber interpretation board to seal-alignment mode, and drag in real interpretations one by one; observe each corresponding slot lighting up, hear the ascending scale, and finally see the central light column appear."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verifies the following events/environmental roles and information semantics; does not require final timbre, recording, or mixing quality): Table Field | Event | Visual Representation | SFX | End Condition |\nRequired Row | Six-Slot Alignment | Six-slot runes light up sequentially + central light pillar rises | Six-note ascending resonance | Unsealing complete |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect each legal alignment to the corresponding scene slot lighting up and its note, and raise the central light column when the six slots complete."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0033"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G020_tidal_glyphs/review.json",
+    "scope_notes": [
+      "static_only: this round only read the source code, generation entry, requirements, rubric, contract, UI, asset slots, and configuration; no engine, build, tests, recording, network, repair, other models, or subtasks were run, and no actual play, completion, or restored evaluation was performed.",
+      "Paths are resolved relative to the repository root; all evidence.path and searches.paths are relative to this root. Only selected_project's gamefactory_G020_tidal_glyphs_20261020_175636/pipeline/G020_tidal_glyphs_whitebox was checked, without switching to a later repair project.",
+      "The frozen task has 8 G assertions and 55 unique subchecks; conclusions are organized per the frozen conditions item by item, with no new rubric requirements. Pure mechanics, counting basis, explanatory titles, and explicit exemptions do not manufacture Gamefeel defects on their own, and related mechanic dependencies are retained.",
+      "The actual checked call chain includes DefaultEngine.ini→TidalGameMode→TidalPawn/TidalWorld/TideHUD, and input→UTideState→Message/state→HUD/world update. The relevant .cpp, .h, .cs, generation scripts, and serialized JSON were checked; caches, generated build intermediates, historical logs, screenshots, scores, and historical evaluation results were not treated as implementation evidence.",
+      "The frozen manifest's binary_engine_assets is empty; the project uses /Engine/Maps/Entry and a C++ procedural scene. No .uasset or .umap of this game was found whose game behavior would require guessing, so the listed missing conclusions are not built on unparsed game binary asset assumptions.",
+      "contract, scene_manifest, asset_slots, and placeholder_registry are used only to check declarations and references and cannot alone prove implementation. A3GamePlayable's generic media registration and playback capability also do not mean this game already has sound effects; the game actually has no connected audio call chain.",
+      "Source code exists for the white-box cutscene overlay and skip entry; the white-box was not judged a failure merely because final video, final animation, final timbre, or final art is not integrated. The gaps in F05, F06, F08 target the white-box presentation, actual placeholder sounds, and event binding explicitly required by the frozen requirements.",
+      "IMPLEMENTED_STATIC only proves the implementation and consumption paths exist; readability, audio quality, latency, audio-visual sync precision, actual key response, and feel all still need later verification through real keyboard-mouse operation per verification_steps.",
+      "When the same underlying problem is cited by different frozen sub-items, such as the ambient sound language, ambient loops and loop lifecycle, and the F05/F07/F10 expression of gap icons, the fix can share one implementation; these records do not require adding effects or sounds repeatedly."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G020_tidal_glyphs.vfx.0033.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0033",
+    "parent_gamefeel_id": "G020_tidal_glyphs.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 14,
+      "subcheck_status_counts": {
+        "NOT_GAMEFEEL": 1,
+        "PARTIAL_IMPLEMENTATION": 12,
+        "NEEDS_IMPLEMENTATION": 1
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Light the scene's six slots in sequence per the real alignment, and raise the central light column once all are complete",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "beam"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 27,
+    "source_subcheck_review": {
+      "category": "event_feedback",
+      "evidence": [
+        {
+          "line_end": 32,
+          "line_start": 32,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideMechanic/Private/TideState.cpp",
+          "quote": "Run.Aligned[I]=V;Emit(TEXT(\"seal_socket_aligned\"),TEXT(\"Seal socket illuminated.\"));"
+        },
+        {
+          "line_end": 20,
+          "line_start": 20,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TideUI/Private/TideHUD.cpp",
+          "quote": "R.Aligned[I]==I?TEXT(\"ALIGNED\"):TEXT(\"EMPTY\")"
+        },
+        {
+          "line_end": 90,
+          "line_start": 89,
+          "path": "test_data/eval_data/refinement/games/G020_tidal_glyphs/project/Source/TidalGlyphs/Private/TidalWorld.cpp",
+          "quote": "for(int32 I=0;I<6;I++) Rune(O+FVector(230+FMath::Cos(I*PI/3)*210,FMath::Sin(I*PI/3)*210,145),I,TEXT(\"\"));"
+        }
+      ],
+      "mechanic_dependencies": [
+        "F05: six-slot alignment feedback",
+        "G05: legal alignment and seal completion"
+      ],
+      "priority": "P1",
+      "reason": "Updating each slot's ALIGNED/EMPTY label and the alignment prompt are implemented; the scene's six slots lighting up one by one, the central light column, and the six-note ascending harmony are still missing. The scene's six slots only generate fixed-color geometry, and the update chain does not read Aligned.",
+      "repair_goal": "Connect each legal alignment to the corresponding scene slot lighting up and its note, and raise the central light column when the six slots complete.",
+      "searches": [
+        {
+          "paths": [
+            "test_data/eval_data/refinement/games/G020_tidal_glyphs/project"
+          ],
+          "query": "rg -n -l 'Rune|Status|Aligned|Niche|TideOpen|MoonOpen|SetVectorParameter|SetRelativeLocation|OnEvent|DrawHUD|Button|Message|Phase|Sequence' Source tools Config"
+        }
+      ],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0033",
+      "verification_steps": [
+        "Normally obtain the key core and confirm the six symbols, switch the chamber interpretation board to seal-alignment mode, and drag in real interpretations one by one; observe each corresponding slot lighting up, hear the ascending scale, and finally see the central light column appear."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verifies the following events/environmental roles and information semantics; does not require final timbre, recording, or mixing quality): Table Field | Event | Visual Representation | SFX | End Condition |\nRequired Row | Six-Slot Alignment | Six-slot runes light up sequentially + central light pillar rises | Six-note ascending resonance | Unsealing complete |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Light the scene's six slots in sequence per the real alignment, and raise the central light column once all are complete",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real per-slot aligned change; end: converges per the established completion and phase-change states.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G020_tidal_glyphs.vfx.0033.camera_vfx_v1",
+    "effect_type": "beam",
+    "trigger": "Real per-slot aligned change",
+    "stop_condition": "Converges per the established completion and phase-change states",
+    "particle_system_required": false
+  }
+]

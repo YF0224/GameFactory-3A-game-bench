@@ -1,0 +1,583 @@
+{
+  "version": "stage3-criteria.v3",
+  "game_id": "G008_dock_beacon_cs",
+  "criteria": [
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.06.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: New shield covers old shield.\nTest Action: When already having a white-value shield, gain another layer through a legal ability.\nPass Condition: Only the later-arriving shield remains at the end; the two layers of white value are not added together."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.08.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Core drops upon death of the carrier.\nTest Action: Carry the core and die from damage during normal gameplay.\nPass Condition: The core drops near the death location, and the character no longer carries it."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.09.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Timeout without installing the core results in defender victory.\nTest Action: Let the round countdown expire while both sides are alive and the core is not installed.\nPass Condition: The round settlement shows defender victory."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.11.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Shooting consumes real ammunition.\nTest Action: Obtain ammunition through purchase or round resupply, then legally fire once.\nPass Condition: Ammunition actually decreases, matching the final HUD and inventory."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.12.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Enter purchase phase at the start of a new round.\nTest Action: Normally end one round and enter the next.\nPass Condition: The next round is in the purchase phase, and the purchase entry is available."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.17.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Revive teammates within the rescue window.\nTest Action: Have rescue charge available in this round, start and complete an on-spot rescue within the 12-second window after a teammate goes down.\nPass Condition: After completing the 4-second rescue, the teammate regains movement and has 40 HP, and the rescue charge for this round is exhausted."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.18.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Hunter's Instinct increases damage against low-HP enemies.\nTest Action: Use Tracker Hunter to deal damage once to a legal enemy with less than 50% HP before being hit.\nPass Condition: This settlement includes a 15% Hunter's Instinct bonus, and the final HP matches the settlement."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.19.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Breaching Hammer destroys doors or thin walls.\nTest Action: As a Breacher, use the Breaching Hammer on a destructible object when the ability is available.\nPass Condition: The object receives 500 destruction damage, and the ability enters an 8-second cooldown."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.20.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Rusher gains short-term acceleration after knocking down an enemy.\nTest Action: Use Rusher to normally knock down an enemy, observing the acceleration and its end.\nPass Condition: Acceleration window is 5 seconds, movement speed bonus is 20% and does not stack; returns to base movement speed after ending."
+    },
+    {
+      "id": "G008_dock_beacon_cs.WB.C2.21.simple_v1",
+      "metric": "mechanic",
+      "mode": "runtime",
+      "group": "mechanic",
+      "requirement": "Fix Target: Firing immediately removes marker camouflage.\nTest Action: Enable camouflage when having camouflage charge for this round, and legally fire within the 8-second valid window.\nPass Condition: Camouflage is immediately removed after firing, enemy HUD restores true hostile markers, and charge is consumed."
+    },
+    {
+      "id": "G008.GF.0009.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Weapon recoil is presented when firing.\nTest Action: Legally fire once after reloading, observing the gun body.\nPass Condition: The gun body recoils with this shot and returns to the base posture.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0010.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "event_feedback",
+      "requirement": "Fix Target: Body hit marker lasts 0.15 seconds.\nTest Action: Legally hit the body once and record the feedback.\nPass Condition: This body hit marker disappears after a 0.15-second lifespan.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0014.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Reloading presents three distinguishable action stages.\nTest Action: Perform a full reload when the magazine is not full.\nPass Condition: This reload sequentially shows recognizable eject, load, and chamber actions.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0018.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Installation progress is displayed as a progress ring.\nTest Action: Start and complete an installation at a legal location.\nPass Condition: The progress ring updates to completion following the actual installation progress.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0003.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Enemy status displays clear status symbols.\nTest Action: Obtain an allowed public enemy status through normal reconnaissance.\nPass Condition: A status symbol consistent with the actual enemy status is displayed next to the corresponding object.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0028.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "camera_shake_stability",
+      "requirement": "Fix Target: Hit camera shake distinguishes incoming direction.\nTest Action: Have the character take hits from the left and right sides separately.\nPass Condition: The shake directions correspond to the actual incoming sides respectively.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0032.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_state",
+      "requirement": "Fix Target: Corresponding icons are displayed next to the score.\nTest Action: Start a match and view the score bar.\nPass Condition: Recognizable corresponding icons are present next to the score text.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0034.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "ui_guidance",
+      "requirement": "Fix Target: Update next-step prompt after picking up the core.\nTest Action: Pick up the core from a state of never having carried it.\nPass Condition: The HUD next-step prompt switches to the objective currently to be executed by the carrier.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008.GF.0035.simple_v1",
+      "metric": "gamefeel",
+      "mode": "visual",
+      "group": "input_feedback",
+      "requirement": "Fix Target: Display rejection reason when firing with empty ammo.\nTest Action: Attempt to fire once again after emptying the magazine.\nPass Condition: The interface clearly prompts insufficient ammunition.",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.vfx.0009.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "flash",
+      "requirement": "Effect Target: Trigger muzzle flash at the real muzzle attachment point without altering the independent recoil curve\nAcceptance Criteria:\n- Trigger muzzle flash at the real muzzle attachment point without altering the independent recoil curve\n- Triggered via delivered native input; save continuous frames before and after with event/read-only state comparison, do not directly write state or call gameplay functions.\n- Trigger: Each legal fire; End: End of shooting feedback frame.\n- Effect binds to real object/location, multiple and concurrent triggers do not cross objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.vfx.0011.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect Target: Display distinguishable burst points on real head hits without extending hit markers\nAcceptance Criteria:\n- Display distinguishable burst points on real head hits without extending hit markers\n- Triggered via delivered native input; save continuous frames before and after with event/read-only state comparison, do not directly write state or call gameplay functions.\n- Trigger: Real head hit result; End: End according to frozen 0.15-second window.\n- Effect binds to real object/location, multiple and concurrent triggers do not cross objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.vfx.0012.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "particles",
+      "requirement": "Effect Target: Generate debris based on material and location of real penetration hits without changing penetration damage\nAcceptance Criteria:\n- Generate debris based on material and location of real penetration hits without changing penetration damage\n- Triggered via delivered native input; save continuous frames before and after with event/read-only state comparison, do not directly write state or call gameplay functions.\n- Trigger: Real penetration hit result; End: End and recycle after 0.2 seconds.\n- Effect binds to real object/location, multiple and concurrent triggers do not cross objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.vfx.0016.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "smoke",
+      "requirement": "Effect Target: Add diffusion process from ejection to filling for existing smoke screens, retaining real occlusion and dissipation states\nAcceptance Criteria:\n- Add diffusion process from ejection to filling for existing smoke screens, retaining real occlusion and dissipation states\n- Triggered via delivered native input; save continuous frames before and after with event/read-only state comparison, do not directly write state or call gameplay functions.\n- Trigger: Native smoke start; End: End with actual dissipation, no new occlusion judgments added.\n- Effect binds to real object/location, multiple and concurrent triggers do not cross objects; no residue after pause, restart, phase change, or destruction, and can be triggered again.\n- Retain mechanism results, do not add new collision or occlusion rules; check composition occlusion, transparency sorting, scaling direction, and effect recycling.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.vfx.environment.lightning.camera_vfx_v1",
+      "metric": "vfx",
+      "mode": "visual",
+      "group": "environment_lightning",
+      "requirement": "Effect Target: Supplement occasional lightning illumination for the heavy rain dock per F04 and restore normal lighting; do not add new damage, exposure, or vision judgments.\nAcceptance Criteria:\n- Supplement occasional lightning illumination for the heavy rain dock per F04 and restore normal lighting; do not add new damage, exposure, or vision judgments.\n- Trigger: Scene is in heavy rain night environment; End: Brief illumination ends, restoring original exposure and lighting; clean up upon exiting scene.\n- Observe via native entry, no residue after multiple/pause/resume/exit; retain continuous recording, do not change gameplay judgments.\nRequires Particle System: False",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_001 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: attacker_operator (Beacon Squad Operator (Attacker))\nDescription: Attacker team operator in rain-soaked tactical gear, rust-orange container accents, compact plate carrier, hooded hardshell with beacon-cyan trim, readable silhouette for first-person and spectate views, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"attacker_operator\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- attacker_operator.jpg",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "attacker_operator.jpg"
+      ],
+      "asset_id": "G008_dock_beacon_cs_obj_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported attacker_operator (Attacker Team Operator) are correct.\nDescription: Attacker team operator in rain-soaked tactical gear, with rust-orange container accents, a compact plate carrier, and a hooded hardshell with beacon-cyan trim. The silhouette must be readable for first-person and spectate views. A reference image is provided. Single character, Y-up axis, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Image (REF:*_<filename>):\n- attacker_operator.jpg\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "attacker_operator.jpg"
+      ],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_001.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_001"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_002 into the specified delivery and connect to actual slots/events, verifying 3d_object adaptation in the engine.\nAsset: defender_operator (Anchor Guard Operator (Defender))\nDescription: Defender team operator in anchorage guard gear, rain-night blue and warning-yellow accents, heavier vest with mooring hooks, helmet with short visor, readable silhouette distinct from the attacker, reference image provided, single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"defender_operator\", \"role\": \"character\"}\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- defender_operator.jpg",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "defender_operator.jpg"
+      ],
+      "asset_id": "G008_dock_beacon_cs_obj_002",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_002.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported defender_operator (Anchorage Guard Operator (Defender)) are correct.\nDescription: Defender team operator in anchorage guard gear, with rain-night blue and warning-yellow accents, a heavier vest with mooring hooks, and a helmet with a short visor. The silhouette is readable and distinct from the attacker. Reference image provided. Single character, Y-up, pivot at feet, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail.\nAsset Requirements: {\"rig\": \"humanoid\", \"animation_strategy\": \"humanoid_motion\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- defender_operator.jpg\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, material texture, and consistency with the reference image and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV mapping errors. Slot assignment and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "defender_operator.jpg"
+      ],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_002.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_002"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_003 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: data_core_beacon (Data Core Beacon)\nDescription: Portable data-core beacon device, armored casing with a cyan indicator ring and keypad, mountable on objective pedestals, clearly readable interaction silhouette, reference image provided, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"data_core_beacon\", \"role\": \"mechanism\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- data_core.jpg",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "data_core.jpg"
+      ],
+      "asset_id": "G008_dock_beacon_cs_obj_003",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_003.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported data_core_beacon (Data Core Beacon) are correct.\nDescription: Portable data-core beacon device, armored casing with a cyan indicator ring and keypad, mountable on objective pedestals, clearly readable interaction silhouette, reference image provided, single object, Y-up, pivot at base, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nReference Images (REF:*_<filename>):\n- data_core.jpg\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot integration and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [
+        "data_core.jpg"
+      ],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_003.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_003"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_004 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: pistol_sidearm (Pistol)\nDescription: Compact service pistol with rain-proof slide serrations, first-person usable weapon model, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"pistol_sidearm\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G008_dock_beacon_cs_obj_004",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_004.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported pistol_sidearm (Pistol) are correct.\nDescription: Compact service pistol with rain-proof slide serrations, first-person usable weapon model, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot integration and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_004.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_004"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_005 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: smg_carbine (Submachine Gun)\nDescription: Short submachine gun with folding grip and suppressor mount, high-rate close-quarters weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"smg_carbine\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G008_dock_beacon_cs_obj_005",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_005.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported smg_carbine (Submachine Gun) are correct.\nDescription: Short submachine gun with folding grip and suppressor mount, high-rate close-quarters weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot integration and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_005.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_005"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_006 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: rifle_standard (Rifle)\nDescription: Standard assault rifle with rail handguard and mid-length barrel, all-round weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"rifle_standard\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G008_dock_beacon_cs_obj_006",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_006.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported rifle_standard (Rifle) are correct.\nDescription: Standard assault rifle with rail handguard and mid-length barrel, all-round weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot integration and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_006.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_006"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_007 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: shotgun_breacher (Shotgun)\nDescription: Pump-action shotgun with breaching choke and wide heat guard, close-range heavy impact weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"shotgun_breacher\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G008_dock_beacon_cs_obj_007",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_007.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported shotgun_breacher (Shotgun) are correct.\nDescription: Pump-action shotgun with breaching choke and wide heat guard, close-range heavy impact weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot integration and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_007.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_007"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_008.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_008 into the specified delivery and connect it to the actual slot/event to verify the adaptation of the 3d_object in the engine.\nAsset: sniper_rifle (Sniper Rifle)\nDescription: Long sniper rifle with mounted scope, bipod and rain-hooded lens, precision weapon with visible breath-sway when scoped, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mounting: {\"asset_name\": \"sniper_rifle\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G008_dock_beacon_cs_obj_008",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_008.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: The surface textures and materials of the imported sniper_rifle (Sniper Rifle) are correct.\nDescription: Long sniper rifle with mounted scope, bipod and rain-hooded lens, precision weapon with visible breath-sway when scoped, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Criteria Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot integration and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_008.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_008"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_009.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Import Target: Import G008_dock_beacon_cs_obj_009 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of 3d_object in the engine.\nAsset: lmg_sustained (Light Machine Gun)\nDescription: Belt-fed light machine gun with deployable bipod and carrying handle, sustained-fire weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nTarget Mount: {\"asset_name\": \"lmg_sustained\", \"role\": \"prop\"}\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "asset_id": "G008_dock_beacon_cs_obj_009",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_009.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_object",
+      "requirement": "Texture Target: Correct surface textures and materials for the imported lmg_sustained (Light Machine Gun)\nDescription: Belt-fed light machine gun with deployable bipod and carrying handle, sustained-fire weapon, single object, low-poly style, minimal triangle count, flat faceted surfaces, clean silhouette, no fine surface detail\nAsset Requirements: {\"rig\": \"none\", \"animation_strategy\": \"procedural\", \"poly_policy\": \"low_poly_priority\"}\nEvaluation Only: Textures/Materials: Main color zones, surface patterns, material texture consistent with reference images and description; no missing textures (pure gray/pure white/pink default materials), no misapplied objects, or obvious UV errors. Slot integration and position are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_object",
+      "reference_images": [],
+      "import_id": "G008_dock_beacon_cs.import.3d_object.G008_dock_beacon_cs_obj_009.v1",
+      "asset_id": "G008_dock_beacon_cs_obj_009"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_scene.G008_scene_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Import Target: Import G008_scene_001 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of 3d_scene in the engine.\nAsset: G008_scene_001 ()\nDescription: Storm-night dockyard combat environment with separated attacker and defender yards, three objective yards, central connector, container push lanes, water culvert, wet steel and floodlights; one coherent scene, no split panels, no labels, no text\nTarget Mount: {\"asset_name\": \"G008_scene_001\", \"layout_constraints\": \"Seven-zone dock: Attacker Spawn → A/B/C 12s/15s/12s, Defender Spawn → A/B/C 9s/11s/9s (base speed 4.0m/s); Lateral support A↔B/B↔C 8s, A↔C central connection 11s; Flanking waterway entire route 20s with no friendly observation points; Destructible doors/thin walls and two types of penetrable materials arranged per 3.1; Acoustic radii frozen per Table 3.4\"}\nAsset Requirements: {\"layout_constraints\": \"Seven-zone dock: Attacker Spawn → A/B/C 12s/15s/12s, Defender Spawn → A/B/C 9s/11s/9s (base speed 4.0m/s); Lateral support A↔B/B↔C 8s, A↔C central connection 11s; Flanking waterway entire route 20s with no friendly observation points; Destructible doors/thin walls and two types of penetrable materials arranged per 3.1; Acoustic radii frozen per Table 3.4\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_dock_sketch.png",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_dock_sketch.png"
+      ],
+      "asset_id": "G008_scene_001",
+      "requires_temporal_evidence": false
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.3d_scene.G008_scene_001.v1.texture",
+      "metric": "texture",
+      "mode": "visual",
+      "group": "3d_scene",
+      "requirement": "Texture Target: The surface textures and materials of the imported G008_scene_001 () are correct.\nDescription: Storm-night dockyard combat environment with separated attacker and defender yards, three objective yards, central connector, container push lanes, water culvert, wet steel and floodlights; one coherent scene, no split panels, no labels, no text\nAsset Requirements: {\"layout_constraints\": \"Seven-zone dock: Attacker spawn → A/B/C 12s/15s/12s, Defender spawn → A/B/C 9s/11s/9s (base speed 4.0m/s); Lateral support A↔B/B↔C 8s, A↔C central connection 11s; Rear flanking waterway full length 20s with no friendly observation points; Destructible doors/thin walls and two types of penetrable materials arranged per 3.1; Acoustic radii frozen per Table 3.4\", \"output_format\": \"glb\"}\nReference Images (REF:*_<filename>):\n- ref_scene_dock_sketch.png\nEvaluation Scope Only: Textures/Materials: Main color zones, surface patterns, and material texture must match the reference images and description; no missing textures (pure gray/pure white/pink default materials), no textures applied to wrong objects, and no obvious UV distortion. Slot connection and positioning are handled by the import evaluation item and are not evaluated here.",
+      "asset_kind": "3d_scene",
+      "reference_images": [
+        "ref_scene_dock_sketch.png"
+      ],
+      "import_id": "G008_dock_beacon_cs.import.3d_scene.G008_scene_001.v1",
+      "asset_id": "G008_scene_001"
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.cg_video.G008_cg_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G008_cg_001 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of cg_video in the engine.\nAsset: Rainy Night Two Teams (Rainy Night Two Teams)\nDescription: Panoramic overhead view of Anchor Bay docks on a stormy night, lightning illuminating a maze of containers; three operators each from the Beacon Team and Anchor Guard Team make their entrance from both sides of the berth, close-up of the Data Core Beacon glowing with cyan light; camera dives from the rainy sky down to a medium shot of the two teams facing off\nTarget Mount: {\"asset_name\": \"Rainy Night Two Teams\", \"trigger\": \"Once per match, before entering the first round from the lobby; Esc/Enter to skip → directly enter the first round purchase phase\"}\nAsset Requirements: {\"cg_type\": \"Opening\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match, before entering the first round from the lobby; Esc/Enter to skip → directly enter the first round purchase phase\", \"start_condition\": \"Once per match, before entering the first round from the lobby; Esc/Enter to skip → directly enter the first round purchase phase\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter the first round purchase phase\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G008_cg_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.cg_video.G008_cg_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G008_cg_002 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of cg_video in the engine.\nAsset: Encounter Contest (Encounter Contest)\nDescription: Fast-cut montage of both sides advancing along two main attack routes in the rain—breacher cutting through a wall, scout throwing a scanner, raindrops sliding across a sniper scope; sparks from gunfire exploding on the waterlogged surface\nTarget Mount: {\"asset_name\": \"Encounter Contest\", \"trigger\": \"At the start of the action phase of each round (same asset reused every round); Esc/Enter to skip → directly enter the action phase, action timer does not advance during playback\"}\nAsset Requirements: {\"cg_type\": \"Event\", \"duration_sec\": 5, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"At the start of the action phase of each round (same asset reused every round); Esc/Enter to skip → directly enter the action phase, action timer does not advance during playback\", \"start_condition\": \"At the start of the action phase of each round (same asset reused every round); Esc/Enter to skip → directly enter the action phase, action timer does not advance during playback\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter the action phase, action timer does not advance during playback\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G008_cg_002",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.cg_video.G008_cg_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "cg_video",
+      "requirement": "Import Target: Import G008_cg_004 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of cg_video in the engine.\nAsset: Endgame Settlement (Endgame Settlement)\nDescription: Winning team operators line up for a group photo in the rain, cyan light from the beacon reflecting on raindrops; losing team packs up equipment and evacuates the berth; scoreboard reflected and frozen in puddles; camera slowly pulls back to a panoramic view of the rainy night\nTarget Mount: {\"asset_name\": \"Endgame Settlement\", \"trigger\": \"Once per match, before the endgame (one side achieves 3 round victories) settlement panel appears; Esc/Enter to skip → directly enter the endgame settlement panel\"}\nAsset Requirements: {\"cg_type\": \"Ending\", \"duration_sec\": 8, \"resolution\": \"1280x720\", \"fps\": 24, \"trigger\": \"Once per match, before the endgame (one side achieves 3 round victories) settlement panel appears; Esc/Enter to skip → directly enter the endgame settlement panel\", \"start_condition\": \"Once per match, before the endgame (one side achieves 3 round victories) settlement panel appears; Esc/Enter to skip → directly enter the endgame settlement panel\", \"end_condition\": \"natural playback end or skip input\", \"skippable\": true, \"skip_behavior\": \"skip_to_declared_next_state\", \"next_state\": \"Directly enter the endgame settlement panel\"}",
+      "asset_kind": "cg_video",
+      "reference_images": [],
+      "asset_id": "G008_cg_004",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.audio.G008_sfx_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G008_sfx_001 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of audio in the engine.\nAsset: pistol_shot ()\nDescription: Sharp compact pistol shot with brass ejection tick tail, distinct crack\nTarget Mount: {\"asset_name\": \"pistol_shot\", \"trigger\": \"Pistol fire (including casing tail sound)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"one_shot\", \"duration_sec\": 0.5, \"loop\": false, \"trigger\": \"Pistol fire (including casing tail sound)\", \"stop_condition\": \"natural_end\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G008_sfx_001",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.audio.G008_sfx_016.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "audio",
+      "requirement": "Import Target: Import G008_sfx_016 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of audio in the engine.\nAsset: rain_loop ()\nDescription: Heavy sustained rainstorm ambience over wet steel and water, distant thunder rolls, seamless loop, no music\nTarget Mount: {\"asset_name\": \"rain_loop\", \"trigger\": \"Permanent ambient sound of heavy rain curtain (fades out during settlement; always lower than footsteps/alarms/hit feedback)\"}\nAsset Requirements: {\"audio_type\": \"sound_effect\", \"sound_category\": \"ambient_loop\", \"duration_sec\": 30.0, \"loop\": true, \"trigger\": \"Permanent ambient sound of heavy rain curtain (fades out during settlement; always lower than footsteps/alarms/hit feedback)\", \"stop_condition\": \"pause_or_scene_exit\", \"ducking\": \"none\"}",
+      "asset_kind": "audio",
+      "reference_images": [],
+      "asset_id": "G008_sfx_016",
+      "requires_temporal_evidence": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.motion.G008_mot_001.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Target: Import G008_mot_001 into the specified delivery and connect it to the actual slot/event, verifying the adaptation of motion in the engine.\nAsset: run_tactical (Tactical Advance)\nDescription: Operator sprinting tactically with weapon up, splash steps through rain puddles, loopable\nTarget Mount: {\"source_asset\": \"attacker_operator\", \"motion_name\": \"run_tactical\", \"action_name\": \"Tactical Advance\", \"related_object_tasks\": [{\"task_id\": \"G008_dock_beacon_cs_obj_001\", \"asset_name\": \"attacker_operator\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Tactical Advance\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"spawn_or_state_enter\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Images (REF:*_<filename>):\n- attacker_operator.jpg",
+      "asset_kind": "motion",
+      "reference_images": [
+        "attacker_operator.jpg"
+      ],
+      "asset_id": "G008_mot_001",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.motion.G008_mot_002.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G008_mot_002 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: reload_rifle (three-stage reload)\nDescription: Three-stage rifle reload: magazine drop, fresh mag seating, charging handle rack, in-place\nTarget Mounting: {\"source_asset\": \"attacker_operator\", \"motion_name\": \"reload_rifle\", \"action_name\": \"Three-Stage Reload\", \"related_object_tasks\": [{\"task_id\": \"G008_dock_beacon_cs_obj_001\", \"asset_name\": \"attacker_operator\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Three-Stage Reload\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 3.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- attacker_operator.jpg",
+      "asset_kind": "motion",
+      "reference_images": [
+        "attacker_operator.jpg"
+      ],
+      "asset_id": "G008_mot_002",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.motion.G008_mot_003.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G008_mot_003 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: plant_beacon (install beacon)\nDescription: Operator kneels and plants the data-core beacon on a pedestal with a progress-paced two-hand mount, in-place\nTarget Mounting: {\"source_asset\": \"attacker_operator\", \"motion_name\": \"plant_beacon\", \"action_name\": \"Install Beacon\", \"related_object_tasks\": [{\"task_id\": \"G008_dock_beacon_cs_obj_001\", \"asset_name\": \"attacker_operator\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Install Beacon\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 4.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- attacker_operator.jpg",
+      "asset_kind": "motion",
+      "reference_images": [
+        "attacker_operator.jpg"
+      ],
+      "asset_id": "G008_mot_003",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.motion.G008_mot_004.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G008_mot_004 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: breach_sprint (door breach sprint)\nDescription: Short explosive sprint with shoulder charge against a door panel, in-place root motion\nTarget Mounting: {\"source_asset\": \"attacker_operator\", \"motion_name\": \"breach_sprint\", \"action_name\": \"Door Breach Sprint\", \"related_object_tasks\": [{\"task_id\": \"G008_dock_beacon_cs_obj_001\", \"asset_name\": \"attacker_operator\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Door Breach Sprint\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 1.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- attacker_operator.jpg",
+      "asset_kind": "motion",
+      "reference_images": [
+        "attacker_operator.jpg"
+      ],
+      "asset_id": "G008_mot_004",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.motion.G008_mot_005.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G008_mot_005 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: walk_silent (silent walk stealth)\nDescription: Slow silent walk with weight-shifted steps, weapon low, loopable\nTarget Mounting: {\"source_asset\": \"defender_operator\", \"motion_name\": \"walk_silent\", \"action_name\": \"Silent Walk Stealth\", \"related_object_tasks\": [{\"task_id\": \"G008_dock_beacon_cs_obj_002\", \"asset_name\": \"defender_operator\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Silent Walk Stealth\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": false, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"movement_input_or_ai_move_state\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- defender_operator.jpg",
+      "asset_kind": "motion",
+      "reference_images": [
+        "defender_operator.jpg"
+      ],
+      "asset_id": "G008_mot_005",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.motion.G008_mot_006.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G008_mot_006 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: defuse_beacon (defuse beacon)\nDescription: Operator kneels and defuses the mounted beacon with wire clippers in a progress-paced motion, in-place\nTarget Mounting: {\"source_asset\": \"defender_operator\", \"motion_name\": \"defuse_beacon\", \"action_name\": \"Defuse Beacon\", \"related_object_tasks\": [{\"task_id\": \"G008_dock_beacon_cs_obj_002\", \"asset_name\": \"defender_operator\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Defuse Beacon\", \"loop\": false, \"clip_type\": \"oneshot\", \"duration_sec\": 4.5, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"corresponding_interaction_or_task_input_accepted\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- defender_operator.jpg",
+      "asset_kind": "motion",
+      "reference_images": [
+        "defender_operator.jpg"
+      ],
+      "asset_id": "G008_mot_006",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    },
+    {
+      "id": "G008_dock_beacon_cs.import.motion.G008_mot_007.v1",
+      "metric": "import",
+      "mode": "visual",
+      "group": "motion",
+      "requirement": "Import Objective: Import G008_mot_007 into the specified delivery and connect it to actual slots/events to verify motion adaptation in the engine.\nAsset: downed_reach (downed call for help)\nDescription: Downed operator reaches out and calls for help while prone, weak struggling motion, in-place\nTarget Mounting: {\"source_asset\": \"defender_operator\", \"motion_name\": \"downed_reach\", \"action_name\": \"Downed Call for Help\", \"related_object_tasks\": [{\"task_id\": \"G008_dock_beacon_cs_obj_002\", \"asset_name\": \"defender_operator\"}]}\nAsset Requirements: {\"task_type\": \"humanoid\", \"action_name\": \"Downed Call for Help\", \"loop\": true, \"clip_type\": \"loop\", \"duration_sec\": 3.0, \"in_place\": true, \"stationary\": true, \"root_motion_mode\": \"in_place_xz\", \"trigger\": \"health_zero_or_defeat_event\", \"start_condition\": \"source asset is active and the declared input/event is valid\", \"end_condition\": \"clip reaches its final frame and the declared gameplay state is committed\", \"cancel_behavior\": \"cancel on damage, state change, or explicit interrupt unless the spec forbids interruption\"}\nReference Image (REF:*_<filename>):\n- defender_operator.jpg",
+      "asset_kind": "motion",
+      "reference_images": [
+        "defender_operator.jpg"
+      ],
+      "asset_id": "G008_mot_007",
+      "requires_temporal_evidence": true,
+      "needs_motion_strip": true
+    }
+  ],
+  "dimensions": null,
+  "sources": {
+    "mechanic_gamefeel.json": "test_data/outputs/playtest/g8/mechanic_gamefeel.json",
+    "vfx.json": "test_data/outputs/playtest/g8/vfx.json",
+    "import.json": "test_data/outputs/playtest/g8/import.json"
+  }
+}

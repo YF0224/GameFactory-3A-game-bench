@@ -1,0 +1,276 @@
+# "Return Mission of the Extreme Cold Observatory" | Extreme Cold Return Survival Mechanics Input Specification
+
+```yaml
+case_id: G048
+base_case_id: G048
+title: Return Mission of the Extreme Cold Observatory
+category: Survival / Sandbox
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1048
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Title: "Return Mission of the Extreme Cold Observatory"; Version: mechanics-v3 (2026-10-11 completeness revision: added stamina, thermal gear, route selection, checkpoint recovery and frostbite rules, world setting, presentation feedback, video and positive scope list); Runtime engine: **Unity 2022.3 (URP render pipeline)** (spec, rubric, and asset task JSONL engine fields kept consistent); Input method: keyboard and mouse.
+- Originality Boundary: all names, characters, snowfields, shelters, copy, and art in this work must be original, and must not use the names, characters, or designs of any commercial work.
+- Rule Priority: global values and rules in this document ＞ mechanics chapters ＞ return route instances ＞ free additions by the generator; unspecified values may serve as clearly labeled configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Single-character extreme cold return survival. Capabilities included in this test case: 2400 m three-segment return route, body temperature/wetness/stamina/fuel/data management, thermal gear selection, main road vs. river ice shortcut route selection, shelter checkpoints and frostbite recovery, flag navigation, departure/snowstorm/return three-stage videos.
+- S02 Core Loop in One Sentence: Monitor body temperature and stamina → Supply/shelter decision → Push against wind or wait out of wind → Mark path → Return settlement.
+- S03 Flow: Preparation Departure Segment (0–400 m) → Snowstorm Crossing Segment (400–1800 m, including route forks) → Return Extreme Segment (1800–2400 m) → Arrive at return point for settlement.
+- S04 Minimum Complete Flow: Preparation Interface, Body Temperature/Stamina/Fuel HUD, Fire Starting, Camping, Marking, Settlement, and Restart must all exist and have real entry points.
+- S05 Failure Recovery Entry: after death/data damage recover from the nearest shelter checkpoint or the observatory (G09); one-key restart (reproduced by seed); Esc to pause.
+- S06 Brief Overview of This Run's Coupling Edges: weather system→body temperature system (segments change the heat loss rate); body temperature system→action system (thresholds change move speed and running); stamina system→action system (exhaustion disables running).
+
+## 2. Complete Core Loop and Phases [S06–S10]
+
+Complete loop: Launch and Staging → Blizzard Crossing → Return Journey Limit → Arrival Settlement → Restart/Return. The six elements for each stage are as follows (referencing corresponding rules in this spec §3–§7 and §9):
+
+- S06 Launch and Staging
+  - input: system startup and loading complete (trigger: system); player presses Enter/clicks "Depart"
+  - precondition: build can start and the snowfield has finished generating by seed=1048
+  - state_change: enter the "Staging Segment" state (inside the observatory, 0–400 m); first entry triggers the C01 opening video per §10
+  - feedback: staging interface (6 data items to trade off, fuel 4, spare windbreaker 1) presented per §9 F10
+  - next_actions: After preparation is complete, enter the "Blizzard Crossing Segment"
+  - outcome: The carried list determines load for the entire run (in-match)
+- S07 Blizzard Crossing
+  - input: WASD move, Shift sprint, F start fire, E enter/exit shelter, M place flag marker, Esc pause (trigger: player)
+  - precondition: Cross the 400 m segment boundary
+  - state_change: Visibility 15 m, move speed ×0.8 (headwind ×0.6); route fork appears at 800–1400 m (G08)
+  - feedback: Wind lines, footprints, white-mist breath, and hypothermia warning presented per §9 F05
+  - next_actions: Cross the blizzard to reach the 1800 m segment boundary
+  - outcome: Body temperature/stamina/fuel/wet state settle continuously
+- S08 Return Journey Limit
+  - input: Same as S07 (Trigger: Player)
+  - precondition: Cross the 1800 m segment boundary
+  - state_change: Highest hypothermia-rate segment (G02 segment table); data damage threshold linked triggers more frequently
+  - feedback: Extreme blizzard presentation and device alarms
+  - next_actions: Reach the 2400 m return point
+  - outcome: Settle per V01
+- S09 Arrival Settlement
+  - input: Enter = Restart / Esc = Return to Title (Trigger: Player)
+  - precondition: Reach the return point
+  - state_change: Enter the "Settlement" state; simulation freezes; play C03 first
+  - feedback: Settlement panel shows completeness, time used, and lowest body temperature
+  - next_actions: Restart or Return
+  - outcome: No cross-match writes
+- S10 Death and Checkpoint Recovery
+  - input: Trigger death/data destruction (trigger: system); confirm recovery (trigger: player)
+  - precondition: V02 achieved
+  - state_change: Recover from the most recently entered shelter (G09: body temperature 50, data and flag markers retained, fuel halved); death during the preparation segment returns to the observatory with everything retained
+  - feedback: Recovery panel notes the recovery point and the lost items
+  - next_actions: Continue the return journey or one-key restart
+  - outcome: Checkpoint semantics (in-match)
+
+## 3. Numeric Definitions and Global Rules [G01–G09]
+
+- G01 Unified Scale: Body Temperature/Stamina/Data Integrity in points, Distance in meters, Time in game simulation seconds (paused/frozen).
+- G02 Body Temperature and Humidity (values frozen in this package): Body temperature starts at 100; hypothermia rate — preparation segment 1/s, blizzard segment 2/s, return-limit segment 3/s, inside shelter 0.2/s; after becoming wet (falling into water/breaking ice) hypothermia ×2 for 300 seconds; fire starting +3/s (capped at 100), each unit of fuel burns for 30 seconds; body temperature <30 → move speed ×0.7; <10 → move speed ×0.5 and sprint disabled; reaching zero means death.
+- G03 Fuel, Load, and Insulation Gear (values frozen in this package, v3 extension): Initial fuel 4 units; load limit 6 items (data items ＋ fuel items ＋ 1 windbreaker), exceeding the limit prevents carrying; the 6 data items can be freely kept or left behind during the observatory preparation segment; **Spare Windbreaker** (pickable during the preparation segment, occupies 1 load slot): once equipped, hypothermia in exposed segments ×0.75 (first apply wet ×2, then windbreaker ×0.75).
+- G04 Data Completeness (values frozen in this package): Completeness starts at 100; while body temperature ≤10, −5 every 10 seconds; reaching zero means data destruction and a loss; arriving with ≥50 counts as "returning safely with data".
+- G05 Blizzard and Path Markers (values frozen in this package): Blizzard segment visibility 15 m, move speed ×0.8 (headwind ×0.6); 3 shelters along the route (entering by camping immediately buffers the blizzard and registers as a checkpoint); the M key places flag markers, and the HUD shows the direction and distance to the nearest flag marker.
+- G06 Judgment and Independent Oracle (frozen values for this package): Hypothermia oracle—standing still for 10 seconds in an exposed section must decrease body temperature by −10, the same action in a blizzard section must decrease it by −20, starting a fire for 10 seconds must increase it by +30 (capped at 100), and 10 seconds after falling into water and getting wet must decrease it by −40; any deviation results in FAIL. fixed_seed=1048 freezes blizzard periods and shelter locations; Esc pauses and freezes body temperature and weather; loss of window focus automatically pauses.
+- G07 Stamina (values frozen in this package): Stamina starts at 100; sprinting consumes 20/s, walking recovers 10/s, standing recovers 15/s; stamina <20 disables sprinting; when depleted, automatically switches to walking and sprinting is unavailable for 5 seconds; stamina and body temperature settle independently.
+- G08 Route Choice (values frozen in this package): At 800–1400 m in the blizzard segment, choose one of two — the main road (straight path along the snow ridge, exposed to the blizzard, hypothermia per the segment table) and the river-ice shortcut (shortens by 120 m, 3 ice-breaking points on the ice surface frozen by seed; stepping onto one means becoming wet and triggering G02 ×2); both routes reach the return point; at the fork the HUD shows direction indicators for both routes (icon ＋ text).
+- G09 Checkpoints and Frostbite (values frozen in this package): The 3 shelters are checkpoints (recorded on first entry); after death/data destruction, recover from the **most recently entered shelter** — body temperature reset to 50, collected data and flag markers retained, carried fuel halved (rounded down); death within the preparation segment returns to the observatory (all state retained); frostbite — body temperature <10 for 60 consecutive seconds enters the frostbite state (move speed ×0.4, whichever is lower with the low-temperature penalty), lifted after fire warms body temperature to >30; one-key restart fully clears everything (seed reproduced).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: W/A/S/D ＝ move; Shift ＝ sprint; F ＝ start fire (consumes 1 fuel); E ＝ enter/leave shelter; M ＝ place flag marker; B ＝ equip/unequip windbreaker; Esc ＝ pause; on the settlement screen Enter ＝ restart.
+- I02 Input Semantic Boundaries: Starting a fire is invalid when fuel is 0; picking up is rejected when over the load limit; sprinting is disabled when body temperature <10 or stamina <20; B is invalid when not holding a windbreaker; input is invalid during pause/settlement.
+- I03 No gamepad requirement; body temperature, stamina, fuel, data completeness, flag marker direction, and wet/frostbite state must be persistently displayed.
+- I04 Input Priority: Pause and settlement states block all gameplay input; multiple inputs in the same frame settle in the order move → start fire → camp → mark.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI must display: body temperature (tiered coloring ＋ number), stamina, fuel, data completeness, flag marker direction, route indicators, wet/frostbite icons; see the rubric for the HUD comparison.
+- I07 Input Latency Targets: movement key to screen feedback ≤ 80 milliseconds; fire-starting/camping/marking interaction feedback ≤ 100 milliseconds.
+
+## 5. Return Route and Content List [L01–L04]
+
+- L01 Generated Objects: observer character 1 (humanoid), shelters 3 (also checkpoints), flag markers, fuel and data items, spare windbreaker, snowfield terrain (including the main road, the river-ice shortcut, and ice-breaking points); decorations are presentation layer.
+- L02 Level: a single 2400 m return route in three segments (preparation 0–400/blizzard 400–1800/limit 1800–2400); blizzard periods, shelter positions, the route fork, and ice-breaking points are frozen by seed=1048.
+- L03 Target/Interactive/Scene/UI Objects: the interface elements referenced in §3–§9 of this spec (preparation screen/HUD/settlement/recovery/pause/video playback layer) and the interactive objects exist per category and can be entered at runtime; counts and attributes follow L01/L02 and the G series.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Body Temperature and Humidity (main mechanic)
+  - input: Weather exposure / falling into water (system)
+  - precondition: In the play state; falling into water requires stepping into an ice-breaking point or a water area
+  - state_change: Body temperature drops at the segment rate (G02); wet ×2; windbreaker ×0.75; low temperature triggers operation penalties; reaching zero means death
+  - observable: Body temperature curve and threshold events (30/10/0), wet/windbreaker state events
+  - invalid_case: Exposure hypothermia is not triggered inside a shelter
+  - recovery: Fire starting/camping/checkpoint recovery (G09)
+- M02 Fuel and Temporary Shelter
+  - input: Start fire / enter shelter
+  - precondition: Fuel ≥1 (fire starting); within the shelter interaction range (camping)
+  - state_change: Fuel burning warms +3/s; hypothermia inside a shelter drops to 0.2/s; the shelter registers as a checkpoint
+  - observable: Warming events and fuel flow
+  - invalid_case: Fire starting is rejected with zero fuel
+  - recovery: The checkpoint retains the remaining fuel
+- M03 Blizzard and Path Markers
+  - input: Segment switch (system) / M marker command
+  - precondition: Segment boundary crossed; marking requires a standable snow surface
+  - state_change: Blizzard reduces visibility and move speed; flag markers provide navigation (direction ＋ distance)
+  - observable: Move speed differential and marker usage events
+  - invalid_case: Markers at duplicate positions merge and are not counted twice
+  - recovery: Flag markers persist and can be traced back
+- M04 Safe Return with Carried Items
+  - input: Arrive at the return point (system)
+  - precondition: Within the 2400 m return point check
+  - state_change: Settled by survival and data completeness (≥50 counts as a win)
+  - observable: Settlement events (completeness field, time used, lowest body temperature)
+  - invalid_case: Arriving with completeness <50 still counts as a loss (insufficient data)
+  - recovery: Checkpoint recovery or restart after a loss
+- M05 Stamina and Equipment
+  - input: Sprint (Shift) / equip windbreaker (B)
+  - precondition: Sprinting requires body temperature ≥10 and stamina ≥20; equipping requires holding a windbreaker
+  - state_change: Stamina consumes/recovers per G07; the windbreaker changes the hypothermia coefficient and occupies load
+  - observable: Stamina curve and equipment state events
+  - invalid_case: Shift does not produce sprinting in the no-sprint state
+  - recovery: Standing/walking recovers stamina
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Weather System → to_system=Body Temperature System; changed_state=After entering the blizzard segment the hypothermia rate 1→2/s (limit segment 3/s), wet further ×2, windbreaker further ×0.75, and the slope of the body temperature curve changes immediately; verification=10-second hypothermia differential on both sides of the segment boundary under the same operations (state_before/after).
+- E02 from_system=Body Temperature System → to_system=Action System; changed_state=Body temperature thresholds 30/10 change the move speed multiplier and disable sprinting (frostbite ×0.4); low temperature directly changes advancement capability and the data damage rate; verification=move speed differential comparison across body temperature tiers on the same route segment.
+- E03 from_system=Stamina System → to_system=Action System; changed_state=Stamina <20 disables sprinting, exhaustion forces walking for 5 seconds, and sprint availability is determined by stamina state; verification=sprint availability comparison before and after stamina depletion.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Reach the return point and have data integrity ≥50 → Victory settlement (displays integrity, time taken, and lowest body temperature).
+- V02 Failure Condition: Body temperature drops to zero resulting in death or data integrity drops to zero → Triggers recovery process (G09 checkpoint) or restart; reaching the destination but with integrity <50 is also judged as a loss (insufficient data, can retry from checkpoint).
+- V03 Recovery Semantics: Checkpoint recovery (nearest shelter: body temperature 50, fuel halved, data and flags retained) → One-click restart performs a full reset (seed reproduces blizzard periods, shelter locations, routes, and ice-breaking points).
+- V04 persistent_state: In-match (body temperature/stamina/fuel/flag markers/checkpoints retained in-match; restart fully clears).
+- V05 persistent_state lifecycle: Current action-level state settles immediately; current run-level state is retained in-match and cleared on restart; there is no cross-run retained state.
+- V06 Soft-lock and Unreachable Handling: No permanent soft lock is set — checkpoint recovery and restart are two exit paths; both routes are achievable; when something is determined unreachable, settle per failure semantics rather than waiting indefinitely.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Near-future polar scientific expedition era; "Bailan Observatory" wintering observers encounter a strong cold wave after inspecting field instruments and must return to the main station with observation data before the window closes.
+- W02 Scene Location: Bailan Ice Sheet—2400 m return line outside the observatory (preparation area / snowstorm ridges and river ice / extreme return segment), with three emergency shelters along the way.
+- W03 Player Identity and Current Task: The player is the observer "Shuang"; Current task: Choose which data and supplies to carry, brave the wind across the ice sheet, and bring observation data (completeness ≥50) back to the return point.
+- W04 Failure Cost and Ending Expression: Freezing to death or the data freezing to destruction ＝ the entire overwintering observation is voided (loss text); on success, C03 presents the main station lights coming on in the blizzard and the data being archived.
+- W05 Narrative Sources: 6 data items = observation record disks from field instruments (choice implies "which batch of data to save"); Fuel = standard fuel blocks from the station; Spare windbreaker = spare equipment in the inspection pack; Flag markers = scientific expedition path marker posts; Shelters = emergency pods along the route. All original.
+- W06 Visual Style and Color Materials: Stylized realistic extreme cold landscape; Main colors = Ice sheet cyan-white (#DCE8EC series) + Snowstorm gray-blue (#6E8290 series) + Observatory warm yellow (#E3B23C series); Materials mainly snow surface, ice crust, windproof fabric, with frost forming on screen edges in low temperatures.
+- W07 Environmental Atmosphere and Sound Language: Solitary silent ice sheet in wind and snow—ambient wind sound (gradually intensifying by level) and footsteps on snow; Sound effect language consists of "wind howl + snow footsteps + equipment alarms + windbreaker fabric sounds", all sound effects delivered according to §9 F06 frozen list.
+- W08 Story Expression Method: Departure video (C01) establishes the cold wave and the mission → blizzard transition video (C02) reinforces the threat on first entering the blizzard segment → return video (C03) brings it to a close; the story is packaging only and does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: Third-person follow from behind at an angle (distance 4 meters, height 2.2 meters), smooth interpolation 0.1 seconds, mouse horizontal camera rotation; camera boundary ＝ edge of the playable area; camera presses down slightly 5° in headwind; camera recenters after starting a fire/entering a shelter.
+- F02 Key Action Camera Changes: When body temperature <30 the camera shakes slightly at low frequency (amplitude increases as body temperature drops); the moment of stepping onto an ice-breaking point the camera sinks and jitters for 0.2 seconds; on death the camera slowly falls toward the snow surface; no slow motion.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: Snowfield wind lines and snow particles sweeping sideways, white breath vapor (matching breathing rhythm), snow footprints and drag marks (traces persist 60 seconds then fade), ice surface reflections and faint glimmers in cracks; does not occlude the HUD or flag markers.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Advancing in Headwind | Wind lines intensify ＋ character leans forward ＋ snowflakes hit the face | Wind howl intensifies (headwind loop) | Turn or enter shelter |
+| Place Flag Marker | Flag marker inserted into snow ＋ HUD direction indicator updates | Stake insertion sound | Complete |
+| Start Fire | Campfire ignites ＋ warm glow spreads ＋ both hands reach toward it | Ignition sound ＋ firewood crackle (loop during burning) | Fuel depleted or leave |
+| Enter Shelter | Wind sound drops sharply ＋ warm light inside the cabin ＋ hatch closes | Hatch closing sound ＋ wind sound fades | Leave |
+| Wet (Ice Break) | Ice surface shatters ＋ water splash ＋ character staggers ＋ water streaks on screen | Ice cracking sound ＋ water sound | Wet period ends (300 seconds) |
+| Low Temperature Warning (<30) | Frost forms at screen edges ＋ temperature bar turns yellow ＋ "Hypothermia Warning" icon | Low-frequency device alarm | Body temperature back >30 |
+| Critical Hypothermia Warning (<10) | Frost spreads ＋ temperature bar turns red ＋ "Critical" icon ＋ character shivering intensifies | Urgent alarm sound | Body temperature back >10 |
+| Frostbite Triggered | "Frostbite" icon ＋ move speed visibly drops ＋ dragging gait | Long alarm tone | Lifted |
+| Data Damaged | Data completeness number flashes red ＋ "Data Freezing" icon | Data damage hiss | Body temperature recovers >10 |
+| Checkpoint Recovery | Fade to black → shelter warm light gradually appears → recovery panel | Wind sound fades in | Recovery complete |
+| Equip Windbreaker | Outfit-change animation ＋ hypothermia coefficient icon updates | Fabric rustling sound | Complete |
+| Reach Return Point | Main station lights come on ＋ snow stops and clouds part | Main station bell | Fade out into settlement |
+
+- F06 Key Sound Effects List: Wind howl (tiered), snow footsteps (snow/ice tiered), stake insertion, ignition, firewood, hatch, ice cracking, water, device alarms (low-frequency/urgent/long), fabric rustling, data hiss, main station bell; ambient sounds: wind sound persistent loop (tiered, gradually stronger), low hum inside shelters; loop start/end: wind sound by segment start/end, firewood by burning period start/end, all muted on pause; no voice-over required.
+- F07 VFX Informativeness and Occlusion Constraints: Tiered body temperature frost and flag marker direction indicators carry survival information; faint glimmers in ice-breaking point cracks carry danger information; snow particles and white mist ≤ 70 per frame and must not occlude flag markers, shelter lights, or the HUD.
+- F08 Audio-Visual Sync: Ice cracking sound synced to the ice-breaking frame; alarm sounds synced to threshold event frames; firewood sound start/end synced to the ignition event frame.
+- F09 Screen Shake: Ice break and fall into water 0.2 seconds at medium amplitude; death moment 0.1 seconds at low amplitude; the settings screen provides "Camera Shake On/Off" (turning it off does not affect judging).
+- F10 Front-End Interfaces: Preparation screen (data selection/fuel/windbreaker/depart) → HUD (body temperature, stamina, fuel, data completeness, flag marker direction, wet/frostbite icons, route indicators) → settlement (completeness/time used/lowest body temperature/restart/return) → recovery panel (recovery point/lost items/continue/restart) → pause panel (continue/restart/settings); key states include icon ＋ text ＋ number (body temperature tiers, wet, frostbite), not distinguished by color alone; window losing focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Departure (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Before first entering the preparation segment from the preparation screen, 1 time per match
+  - Content and Character/Scene: Outside the Bailan Observatory window, cold clouds press in; the observer "Shuang" packs the observation record disk into the inspection pack, looks back at the aurora photo on the wall, pushes the door open, and walks into the blizzard
+  - Asset Correspondence: Observatory, observer, and inspection pack share the same design source as the in-game models
+  - Skippable: Esc/Enter to skip → enter the preparation segment directly; played through naturally → same
+  - State Consistency: No timers advance during playback; entering state ＝ body temperature 100, completeness 100
+- C02 Snowstorm Section Transition (Transition, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted when first crossing the 400 m segment boundary into the blizzard crossing segment, 1 time per match
+  - Content and Character Scene: Wind wall advances from afar swallowing the snow ridge, observer leans into the wind, warm light of the first distant shelter flickers in the snowstorm
+  - Asset Correspondence: Snowfield, shelter, and observer consistent with in-game
+  - Skippable: Esc to skip → enter the blizzard segment directly; played through naturally → same
+  - State Consistency: After playback completes/skipping, the blizzard segment timer starts from 0 (hypothermia calculated retroactively is not applied)
+- C03 Successful Return (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: After reaching the return point and achieving V01, before the settlement panel, 1 time per match
+  - Content and Character/Scene: The blizzard gradually stops, the main station lights come on in sequence, the observer hands the record disk to the administrator, and the aurora unfolds in the night sky
+  - Asset Correspondence: Main station, observer, and record disk consistent with in-game
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: 2400 m three-segment return journey, body temperature/wet/windbreaker hypothermia chain, stamina sprint management, fuel and load trade-offs, data completeness protection, main road and river-ice shortcut choice, shelter checkpoints and frostbite recovery, flag marker navigation.
+- N02 Flows and Interfaces Included in This Test Case: preparation screen, three-segment progression, settlement and loss, checkpoint recovery, pause (including auto-pause on focus loss), one-key restart.
+- N03 Presentation Capabilities Included in This Test Case: departure/blizzard/return videos (C01–C03), all event feedback and sound effects from §9 F04–F09, extreme cold icefield atmosphere.
+- N04 Input Scope: keyboard ＋ mouse (WASD/Shift/F/E/M/B/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: §9 F06 frozen sound effect list ＋ wind/ambient sounds inside shelters; no voice-over or background music track requirements.
+- N06 Presentation Layer Freedom: Snowfield decorations, color detail, and particle parameters not frozen in §9 are generation freedom, handled by L04, and are not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; planned reference images (observer "Shuang", spare windbreaker, flag marker, shelter emergency cabin, snowfield scene, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including complete generation prompts) and are managed as pending prerequisite dependencies, so the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R2, runtime_complexity: B2, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "In-match multi-system coupling: weather→body temperature, body temperature→action, stamina→action, three reproducible A→B edges (C2); real-time movement with continuous body temperature/stamina simulation (B2); body temperature/fuel/flag markers/checkpoints retained in-match (P1); checkpoint recovery ＋ restart, two-level recovery (R2); full state visibility (H0); the added route choice, frostbite, and equipment are still in-match rules and do not constitute cross-phase persistent consequences"
+  downgrade_boundary: "Removing the segment hypothermia differential and low-temperature penalties (constant hypothermia throughout, no action impact) and removing checkpoint recovery downgrades it to S"
+  upgrade_boundary: "If the return result or resources are retained across runs and change the starting point of subsequent runs, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 3 (text-to-3D 2, image-to-3D 1); the object task assets are: polar_observer, route_flag, emergency_shelter. Only one object is allowed per item; composite objects must be split into separate tasks.
+- motion: 4; covered actions: idle, walk, run, shiver.
+- video/audio/mechanic/UI: 3/11/1/1 tasks respectively; If any item is 0, it must be explicitly N/A as stated in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

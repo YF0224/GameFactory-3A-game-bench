@@ -1,0 +1,908 @@
+[
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G015_garden_revival",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "Unity/Tuanjie",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G015_garden_revival/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G015_garden_revival/project/ProjectSettings/ProjectVersion.txt",
+      "run_name": "gamefactory_G015_garden_revival_20261017_112538",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G015_garden_revival/project"
+    },
+    "original_source_content_sha256": "5ae368f6743a9bdf43c1349e5937a36cafe8d2b6c2b1c33b5fd1cdd6cd38c9d8",
+    "source_content_sha256": "f3c9682b913c8cf24f96571d434ed87fd8d6d6a32463b3304e40d0e80b182b2f",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/input.json",
+    "review_source_manifest_sha256": "508328a7a4b7939fdf75eaed91d6bb1bef6f115f7caabae33fa5da3dc0b955af",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G015_garden_revival/rubric_whitebox/rubric.json",
+      "sha256": "1668301d94935822c894698083f5dcd7179b35e640959b615561eecad2cef1c9",
+      "contract_id": "G015_garden_revival.whitebox.endpoints-v2-candidate.6c462fce7a34d1d9bfcfba81fd3b3177fb38b7dde4ae88bf90e16d52e2357f4f"
+    },
+    "gamefeel_id": "G015_garden_revival.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 97,
+            "line_start": 97,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "Pulse(old+Vector3.up,new Color(.35f,.9f,1));"
+          },
+          {
+            "line_end": 114,
+            "line_start": 114,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "new Vector3(.7f,.7f,.25f)"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G02",
+          "M01",
+          "F05",
+          "F06"
+        ],
+        "priority": "P1",
+        "reason": "The blue local feedback at the dash start point is implemented; the afterimage trail expressed along the displacement, dust, and the actual wind-shear sound are still missing. A single start-point sphere with a fixed destruction time does not implement the required dash process and end expression.",
+        "repair_goal": "Generate an afterimage trail and dust across the 4-meter dash displacement without changing the dash distance",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0030",
+        "verification_steps": [
+          "After obtaining the dash normally, press Shift on safe flat ground and at a rift edge, observe whether the afterimage and dust appear along the actual displacement and converge when the dash ends, and listen for the wind-shear sound."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Dash (dash_trail) | Afterimage trail + dust | Dash wind shear sound | Ends after 4m displacement |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Add afterimage and dust placeholder feedback corresponding to the 4-meter displacement process, plus a wind-shear placeholder sound, for the actual Shift dash, without changing the dash formula."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0030"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/review.json",
+    "scope_notes": [
+      "static_only: all conclusions come from read-only source review; the engine, build, tests, recording, network access, or other models were not run, and no files were modified, no subtasks launched, and the evaluator, queues, or scores were not touched.",
+      "The workspace root is resolved per the repository root (the directory containing README.md); all evidence.path and searches.paths are relative to that root. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "Only the review_task.json frozen selection initial_game_gen/gpt_sol6p1/G015_garden_revival/gamefactory_G015_garden_revival_20261017_112538/pipeline/G015_garden_revival_whitebox was reviewed; it was not replaced with a later repair project.",
+      "Against the original general_requirement.txt, the original rubric's eight G assertions and binding.subchecks, all 60 lines were output item by item, with no new rubric conditions.",
+      "The review covers the delivered five C# files, the single serialized scene, the drawing shader, the build and startup entry, related generation/engine selection scripts, contract, UI, asset slots, and audio configuration; self-checks inside playtest scripts or historical results inside generation scripts were not treated as proof of runtime passing, and historical screenshots or recordings were not read as source.",
+      "The scene contains only bootstrap objects; actual game objects are created through GardenGame's startup generation chain; the frozen manifest's binary_engine_assets is empty, so no missing items were inferred from unparsed engine binary assets.",
+      "IMPLEMENTED_STATIC only means a source call chain exists and does not mean build, reachability, readability, audio quality, latency, sync precision, actual key behavior, or play feel pass; verification_steps are all suggested native-operation acceptance steps not yet executed.",
+      "When the same requirement appears in multiple frozen sub-items, each record is kept, but the repair goal explicitly reuses the same implementation; pure formulas, state boundaries, counts, and win/loss mechanics keep mechanic_dependencies and use NOT_GAMEFEEL, without manufacturing duplicate experience defects.",
+      "The audio-missing conclusion is based on the complete runtime/scene check and an explicit future AudioSource binding placeholder, plus the startup script's -disableaudio and the AudioManager disable configuration; it is not a failure merely for lacking final audio assets. Existing event names, asset slots, and the public adapter were not treated as already-triggered sound feedback."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G015_garden_revival.vfx.0030.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0030",
+    "parent_gamefeel_id": "G015_garden_revival.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 13,
+      "subcheck_status_counts": {
+        "NEEDS_IMPLEMENTATION": 3,
+        "PARTIAL_IMPLEMENTATION": 10
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Generate an afterimage trail and dust across the 4-meter dash displacement without changing the dash distance",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "trail_particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 19,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 97,
+          "line_start": 97,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "Pulse(old+Vector3.up,new Color(.35f,.9f,1));"
+        },
+        {
+          "line_end": 114,
+          "line_start": 114,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "new Vector3(.7f,.7f,.25f)"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G02",
+        "M01",
+        "F05",
+        "F06"
+      ],
+      "priority": "P1",
+      "reason": "The blue local feedback at the dash start point is implemented; the afterimage trail expressed along the displacement, dust, and the actual wind-shear sound are still missing. A single start-point sphere with a fixed destruction time does not implement the required dash process and end expression.",
+      "repair_goal": "Add afterimage and dust placeholder feedback corresponding to the 4-meter displacement process, plus a wind-shear placeholder sound, for the actual Shift dash, without changing the dash formula.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0030",
+      "verification_steps": [
+        "After obtaining the dash normally, press Shift on safe flat ground and at a rift edge, observe whether the afterimage and dust appear along the actual displacement and converge when the dash ends, and listen for the wind-shear sound."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Dash (dash_trail) | Afterimage trail + dust | Dash wind shear sound | Ends after 4m displacement |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Generate an afterimage trail and dust across the 4-meter dash displacement without changing the dash distance",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real Shift dash; end: converges per the original requirement after the displacement ends.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G015_garden_revival.vfx.0030.camera_vfx_v1",
+    "effect_type": "trail_particles",
+    "trigger": "Real Shift dash",
+    "stop_condition": "Converges per the original requirement after the displacement ends",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G015_garden_revival",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "Unity/Tuanjie",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G015_garden_revival/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G015_garden_revival/project/ProjectSettings/ProjectVersion.txt",
+      "run_name": "gamefactory_G015_garden_revival_20261017_112538",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G015_garden_revival/project"
+    },
+    "original_source_content_sha256": "5ae368f6743a9bdf43c1349e5937a36cafe8d2b6c2b1c33b5fd1cdd6cd38c9d8",
+    "source_content_sha256": "f3c9682b913c8cf24f96571d434ed87fd8d6d6a32463b3304e40d0e80b182b2f",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/input.json",
+    "review_source_manifest_sha256": "508328a7a4b7939fdf75eaed91d6bb1bef6f115f7caabae33fa5da3dc0b955af",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G015_garden_revival/rubric_whitebox/rubric.json",
+      "sha256": "1668301d94935822c894698083f5dcd7179b35e640959b615561eecad2cef1c9",
+      "contract_id": "G015_garden_revival.whitebox.endpoints-v2-candidate.6c462fce7a34d1d9bfcfba81fd3b3177fb38b7dde4ae88bf90e16d52e2357f4f"
+    },
+    "gamefeel_id": "G015_garden_revival.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 95,
+            "line_start": 95,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "Emit(\"double_jump_burst\",\"relative_height_m=2.5\");Pulse(Position,new Color(.3f,.7f,1));"
+          },
+          {
+            "line_end": 114,
+            "line_start": 114,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "Destroy(go,.35f);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G02",
+          "M01",
+          "F05",
+          "F06"
+        ],
+        "priority": "P1",
+        "reason": "The blue local feedback triggered by the second jump is implemented; the second arc light, airborne micro-dust, and the actual spring sound are still missing, and the presentation is also not bound to landing end but is destroyed after a fixed 0.35 seconds.",
+        "repair_goal": "Generate an arc light and airborne micro-dust on the second jump, replacing the feedback of only a start-point sphere",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0031",
+        "verification_steps": [
+          "After gaining the double jump press Space to jump, press Space again at the apex, observe that the second-jump feedback is distinguishable from the first jump, hear the spring sound, and see the corresponding airborne presentation end after landing."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Double Jump | Second arc glow + airborne dust particles | Double jump spring sound | Upon landing |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Give the second jump its own arc light and micro-dust placeholder presentation and an actual placeholder sound, and end on landing per the requirement."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0031"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/review.json",
+    "scope_notes": [
+      "static_only: all conclusions come from read-only source review; the engine, build, tests, recording, network access, or other models were not run, and no files were modified, no subtasks launched, and the evaluator, queues, or scores were not touched.",
+      "The workspace root is resolved per the repository root (the directory containing README.md); all evidence.path and searches.paths are relative to that root. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "Only the review_task.json frozen selection initial_game_gen/gpt_sol6p1/G015_garden_revival/gamefactory_G015_garden_revival_20261017_112538/pipeline/G015_garden_revival_whitebox was reviewed; it was not replaced with a later repair project.",
+      "Against the original general_requirement.txt, the original rubric's eight G assertions and binding.subchecks, all 60 lines were output item by item, with no new rubric conditions.",
+      "The review covers the delivered five C# files, the single serialized scene, the drawing shader, the build and startup entry, related generation/engine selection scripts, contract, UI, asset slots, and audio configuration; self-checks inside playtest scripts or historical results inside generation scripts were not treated as proof of runtime passing, and historical screenshots or recordings were not read as source.",
+      "The scene contains only bootstrap objects; actual game objects are created through GardenGame's startup generation chain; the frozen manifest's binary_engine_assets is empty, so no missing items were inferred from unparsed engine binary assets.",
+      "IMPLEMENTED_STATIC only means a source call chain exists and does not mean build, reachability, readability, audio quality, latency, sync precision, actual key behavior, or play feel pass; verification_steps are all suggested native-operation acceptance steps not yet executed.",
+      "When the same requirement appears in multiple frozen sub-items, each record is kept, but the repair goal explicitly reuses the same implementation; pure formulas, state boundaries, counts, and win/loss mechanics keep mechanic_dependencies and use NOT_GAMEFEEL, without manufacturing duplicate experience defects.",
+      "The audio-missing conclusion is based on the complete runtime/scene check and an explicit future AudioSource binding placeholder, plus the startup script's -disableaudio and the AudioManager disable configuration; it is not a failure merely for lacking final audio assets. Existing event names, asset slots, and the public adapter were not treated as already-triggered sound feedback."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G015_garden_revival.vfx.0031.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0031",
+    "parent_gamefeel_id": "G015_garden_revival.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 13,
+      "subcheck_status_counts": {
+        "NEEDS_IMPLEMENTATION": 3,
+        "PARTIAL_IMPLEMENTATION": 10
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Generate an arc light and airborne micro-dust on the second jump, replacing the feedback of only a start-point sphere",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "trail_particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 19,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 95,
+          "line_start": 95,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "Emit(\"double_jump_burst\",\"relative_height_m=2.5\");Pulse(Position,new Color(.3f,.7f,1));"
+        },
+        {
+          "line_end": 114,
+          "line_start": 114,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "Destroy(go,.35f);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G02",
+        "M01",
+        "F05",
+        "F06"
+      ],
+      "priority": "P1",
+      "reason": "The blue local feedback triggered by the second jump is implemented; the second arc light, airborne micro-dust, and the actual spring sound are still missing, and the presentation is also not bound to landing end but is destroyed after a fixed 0.35 seconds.",
+      "repair_goal": "Give the second jump its own arc light and micro-dust placeholder presentation and an actual placeholder sound, and end on landing per the requirement.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0031",
+      "verification_steps": [
+        "After gaining the double jump press Space to jump, press Space again at the apex, observe that the second-jump feedback is distinguishable from the first jump, hear the spring sound, and see the corresponding airborne presentation end after landing."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Double Jump | Second arc glow + airborne dust particles | Double jump spring sound | Upon landing |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Generate an arc light and airborne micro-dust on the second jump, replacing the feedback of only a start-point sphere",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real second jump; end: ends on landing.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G015_garden_revival.vfx.0031.camera_vfx_v1",
+    "effect_type": "trail_particles",
+    "trigger": "Real second jump",
+    "stop_condition": "Ends on landing",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G015_garden_revival",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "Unity/Tuanjie",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G015_garden_revival/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G015_garden_revival/project/ProjectSettings/ProjectVersion.txt",
+      "run_name": "gamefactory_G015_garden_revival_20261017_112538",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G015_garden_revival/project"
+    },
+    "original_source_content_sha256": "5ae368f6743a9bdf43c1349e5937a36cafe8d2b6c2b1c33b5fd1cdd6cd38c9d8",
+    "source_content_sha256": "f3c9682b913c8cf24f96571d434ed87fd8d6d6a32463b3304e40d0e80b182b2f",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/input.json",
+    "review_source_manifest_sha256": "508328a7a4b7939fdf75eaed91d6bb1bef6f115f7caabae33fa5da3dc0b955af",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G015_garden_revival/rubric_whitebox/rubric.json",
+      "sha256": "1668301d94935822c894698083f5dcd7179b35e640959b615561eecad2cef1c9",
+      "contract_id": "G015_garden_revival.whitebox.endpoints-v2-candidate.6c462fce7a34d1d9bfcfba81fd3b3177fb38b7dde4ae88bf90e16d52e2357f4f"
+    },
+    "gamefeel_id": "G015_garden_revival.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 94,
+            "line_start": 94,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "Pulse(Position+Vector3.up, new Color(1,.65f,.24f));"
+          },
+          {
+            "line_end": 70,
+            "line_start": 70,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "velocity.y=Mathf.Max(velocity.y,-1.25f);"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G03",
+          "M01",
+          "F05",
+          "F06"
+        ],
+        "priority": "P1",
+        "reason": "The orange local feedback triggered by the wall jump and the wall-stick slow-descent judgment are implemented; the sparks at the grab contact point, slow-descent dust, the actual wall-jump grab sound, and the presentation lifecycle ending on leaving the wall are still missing. The slow-descent value itself does not count as visual feedback.",
+        "repair_goal": "Add grab sparks and slow-descent dust at the wall contact point, reusing the original wall-jump judgment",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0032",
+        "verification_steps": [
+          "After obtaining wall grab normally, jump toward a light wall and keep wall-sticking in slow descent, then press Space to kick off, observe the sparks and dust at the contact position, listen for the sound, and confirm it ends when leaving the wall."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Wall Grab Kick (wall_grab_spark) | Wall grab sparks + slow-falling dust | Wall kick grab sound | Upon leaving wall |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Bind grab, slow descent, and wall-kick each to a placeholder presentation and sound at the wall contact, and end the corresponding feedback when leaving the wall."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0032"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/review.json",
+    "scope_notes": [
+      "static_only: all conclusions come from read-only source review; the engine, build, tests, recording, network access, or other models were not run, and no files were modified, no subtasks launched, and the evaluator, queues, or scores were not touched.",
+      "The workspace root is resolved per the repository root (the directory containing README.md); all evidence.path and searches.paths are relative to that root. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "Only the review_task.json frozen selection initial_game_gen/gpt_sol6p1/G015_garden_revival/gamefactory_G015_garden_revival_20261017_112538/pipeline/G015_garden_revival_whitebox was reviewed; it was not replaced with a later repair project.",
+      "Against the original general_requirement.txt, the original rubric's eight G assertions and binding.subchecks, all 60 lines were output item by item, with no new rubric conditions.",
+      "The review covers the delivered five C# files, the single serialized scene, the drawing shader, the build and startup entry, related generation/engine selection scripts, contract, UI, asset slots, and audio configuration; self-checks inside playtest scripts or historical results inside generation scripts were not treated as proof of runtime passing, and historical screenshots or recordings were not read as source.",
+      "The scene contains only bootstrap objects; actual game objects are created through GardenGame's startup generation chain; the frozen manifest's binary_engine_assets is empty, so no missing items were inferred from unparsed engine binary assets.",
+      "IMPLEMENTED_STATIC only means a source call chain exists and does not mean build, reachability, readability, audio quality, latency, sync precision, actual key behavior, or play feel pass; verification_steps are all suggested native-operation acceptance steps not yet executed.",
+      "When the same requirement appears in multiple frozen sub-items, each record is kept, but the repair goal explicitly reuses the same implementation; pure formulas, state boundaries, counts, and win/loss mechanics keep mechanic_dependencies and use NOT_GAMEFEEL, without manufacturing duplicate experience defects.",
+      "The audio-missing conclusion is based on the complete runtime/scene check and an explicit future AudioSource binding placeholder, plus the startup script's -disableaudio and the AudioManager disable configuration; it is not a failure merely for lacking final audio assets. Existing event names, asset slots, and the public adapter were not treated as already-triggered sound feedback."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G015_garden_revival.vfx.0032.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0032",
+    "parent_gamefeel_id": "G015_garden_revival.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 13,
+      "subcheck_status_counts": {
+        "NEEDS_IMPLEMENTATION": 3,
+        "PARTIAL_IMPLEMENTATION": 10
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "Add grab sparks and slow-descent dust at the wall contact point, reusing the original wall-jump judgment",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 19,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 94,
+          "line_start": 94,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "Pulse(Position+Vector3.up, new Color(1,.65f,.24f));"
+        },
+        {
+          "line_end": 70,
+          "line_start": 70,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "velocity.y=Mathf.Max(velocity.y,-1.25f);"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G03",
+        "M01",
+        "F05",
+        "F06"
+      ],
+      "priority": "P1",
+      "reason": "The orange local feedback triggered by the wall jump and the wall-stick slow-descent judgment are implemented; the sparks at the grab contact point, slow-descent dust, the actual wall-jump grab sound, and the presentation lifecycle ending on leaving the wall are still missing. The slow-descent value itself does not count as visual feedback.",
+      "repair_goal": "Bind grab, slow descent, and wall-kick each to a placeholder presentation and sound at the wall contact, and end the corresponding feedback when leaving the wall.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0032",
+      "verification_steps": [
+        "After obtaining wall grab normally, jump toward a light wall and keep wall-sticking in slow descent, then press Space to kick off, observe the sparks and dust at the contact position, listen for the sound, and confirm it ends when leaving the wall."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Wall Grab Kick (wall_grab_spark) | Wall grab sparks + slow-falling dust | Wall kick grab sound | Upon leaving wall |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "Add grab sparks and slow-descent dust at the wall contact point, reusing the original wall-jump judgment",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real grab, slow descent, wall-kick; end: ends when leaving the wall.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G015_garden_revival.vfx.0032.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real grab, slow descent, wall-kick",
+    "stop_condition": "Ends when leaving the wall",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G015_garden_revival",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "Unity/Tuanjie",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G015_garden_revival/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G015_garden_revival/project/ProjectSettings/ProjectVersion.txt",
+      "run_name": "gamefactory_G015_garden_revival_20261017_112538",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G015_garden_revival/project"
+    },
+    "original_source_content_sha256": "5ae368f6743a9bdf43c1349e5937a36cafe8d2b6c2b1c33b5fd1cdd6cd38c9d8",
+    "source_content_sha256": "f3c9682b913c8cf24f96571d434ed87fd8d6d6a32463b3304e40d0e80b182b2f",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/input.json",
+    "review_source_manifest_sha256": "508328a7a4b7939fdf75eaed91d6bb1bef6f115f7caabae33fa5da3dc0b955af",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G015_garden_revival/rubric_whitebox/rubric.json",
+      "sha256": "1668301d94935822c894698083f5dcd7179b35e640959b615561eecad2cef1c9",
+      "contract_id": "G015_garden_revival.whitebox.endpoints-v2-candidate.6c462fce7a34d1d9bfcfba81fd3b3177fb38b7dde4ae88bf90e16d52e2357f4f"
+    },
+    "gamefeel_id": "G015_garden_revival.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 104,
+            "line_start": 104,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "Emit(\"crystal_collected\",i.id);Pulse(i.p,Color.cyan);"
+          },
+          {
+            "line_end": 24,
+            "line_start": 24,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/UI/GardenUI.cs",
+            "quote": "\"CRYSTALS  \"+game.Crystals.Count+\" / 12"
+          }
+        ],
+        "mechanic_dependencies": [
+          "G04",
+          "F05",
+          "F06"
+        ],
+        "priority": "P1",
+        "reason": "Crystal disappearance, local cyan feedback, and HUD count updates are implemented; the crystal dust converging into the counter, the HUD tick, and the actual collection chime are still missing. The generic Pulse's 0.35 seconds also does not adopt the table's 0.2-second dissipation.",
+        "repair_goal": "On collection, make crystal dust converge toward the counter position and dissipate in 0.2 seconds, without handling the HUD count tick",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0033",
+        "verification_steps": [
+          "Touch a crystal with A/D or by jumping, observe whether the crystal dust points toward the actual counter position, whether the count ticks, hear the chime, and check the dissipation process."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Collect Photosynthetic Crystal | Crystal dust flows into count + HUD pulse | Collection chime | Dissipates in 0.2s |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "Connect the collection event to crystal-dust convergence, the count tick, and an actual placeholder chime, ending per the 0.2-second dissipation requirement."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0033"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/review.json",
+    "scope_notes": [
+      "static_only: all conclusions come from read-only source review; the engine, build, tests, recording, network access, or other models were not run, and no files were modified, no subtasks launched, and the evaluator, queues, or scores were not touched.",
+      "The workspace root is resolved per the repository root (the directory containing README.md); all evidence.path and searches.paths are relative to that root. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "Only the review_task.json frozen selection initial_game_gen/gpt_sol6p1/G015_garden_revival/gamefactory_G015_garden_revival_20261017_112538/pipeline/G015_garden_revival_whitebox was reviewed; it was not replaced with a later repair project.",
+      "Against the original general_requirement.txt, the original rubric's eight G assertions and binding.subchecks, all 60 lines were output item by item, with no new rubric conditions.",
+      "The review covers the delivered five C# files, the single serialized scene, the drawing shader, the build and startup entry, related generation/engine selection scripts, contract, UI, asset slots, and audio configuration; self-checks inside playtest scripts or historical results inside generation scripts were not treated as proof of runtime passing, and historical screenshots or recordings were not read as source.",
+      "The scene contains only bootstrap objects; actual game objects are created through GardenGame's startup generation chain; the frozen manifest's binary_engine_assets is empty, so no missing items were inferred from unparsed engine binary assets.",
+      "IMPLEMENTED_STATIC only means a source call chain exists and does not mean build, reachability, readability, audio quality, latency, sync precision, actual key behavior, or play feel pass; verification_steps are all suggested native-operation acceptance steps not yet executed.",
+      "When the same requirement appears in multiple frozen sub-items, each record is kept, but the repair goal explicitly reuses the same implementation; pure formulas, state boundaries, counts, and win/loss mechanics keep mechanic_dependencies and use NOT_GAMEFEEL, without manufacturing duplicate experience defects.",
+      "The audio-missing conclusion is based on the complete runtime/scene check and an explicit future AudioSource binding placeholder, plus the startup script's -disableaudio and the AudioManager disable configuration; it is not a failure merely for lacking final audio assets. Existing event names, asset slots, and the public adapter were not treated as already-triggered sound feedback."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G015_garden_revival.vfx.0033.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0033",
+    "parent_gamefeel_id": "G015_garden_revival.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 13,
+      "subcheck_status_counts": {
+        "NEEDS_IMPLEMENTATION": 3,
+        "PARTIAL_IMPLEMENTATION": 10
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "On collection, make crystal dust converge toward the counter position and dissipate in 0.2 seconds, without handling the HUD count tick",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "particles"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 19,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 104,
+          "line_start": 104,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "Emit(\"crystal_collected\",i.id);Pulse(i.p,Color.cyan);"
+        },
+        {
+          "line_end": 24,
+          "line_start": 24,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/UI/GardenUI.cs",
+          "quote": "\"CRYSTALS  \"+game.Crystals.Count+\" / 12"
+        }
+      ],
+      "mechanic_dependencies": [
+        "G04",
+        "F05",
+        "F06"
+      ],
+      "priority": "P1",
+      "reason": "Crystal disappearance, local cyan feedback, and HUD count updates are implemented; the crystal dust converging into the counter, the HUD tick, and the actual collection chime are still missing. The generic Pulse's 0.35 seconds also does not adopt the table's 0.2-second dissipation.",
+      "repair_goal": "Connect the collection event to crystal-dust convergence, the count tick, and an actual placeholder chime, ending per the 0.2-second dissipation requirement.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0033",
+      "verification_steps": [
+        "Touch a crystal with A/D or by jumping, observe whether the crystal dust points toward the actual counter position, whether the count ticks, hear the chime, and check the dissipation process."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Collect Photosynthetic Crystal | Crystal dust flows into count + HUD pulse | Collection chime | Dissipates in 0.2s |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "On collection, make crystal dust converge toward the counter position and dissipate in 0.2 seconds, without handling the HUD count tick",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real photosynthesis crystal credited; end: 0.2-second dissipation.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G015_garden_revival.vfx.0033.camera_vfx_v1",
+    "effect_type": "particles",
+    "trigger": "Real photosynthesis crystal credited",
+    "stop_condition": "0.2-second dissipation",
+    "particle_system_required": false
+  },
+  {
+    "schema_version": "repair.refine.scoped_selection.v1",
+    "game_id": "G015_garden_revival",
+    "tier": "L-REGULAR",
+    "source_model": "gpt_sol6p1",
+    "engine": "Unity/Tuanjie",
+    "selected_project": {
+      "engine": "Unity/Tuanjie",
+      "project_root": "test_data/eval_data/refinement/games/G015_garden_revival/project",
+      "launch_entry": "test_data/eval_data/refinement/games/G015_garden_revival/project/ProjectSettings/ProjectVersion.txt",
+      "run_name": "gamefactory_G015_garden_revival_20261017_112538",
+      "pipeline_task_root": "test_data/eval_data/refinement/games/G015_garden_revival/project"
+    },
+    "original_source_content_sha256": "5ae368f6743a9bdf43c1349e5937a36cafe8d2b6c2b1c33b5fd1cdd6cd38c9d8",
+    "source_content_sha256": "f3c9682b913c8cf24f96571d434ed87fd8d6d6a32463b3304e40d0e80b182b2f",
+    "source_hash_policy": "sha256 of sorted-key JSON current source_files manifest; original preparation hash retained separately",
+    "review_source_manifest": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/input.json",
+    "review_source_manifest_sha256": "508328a7a4b7939fdf75eaed91d6bb1bef6f115f7caabae33fa5da3dc0b955af",
+    "selection_revision": null,
+    "citation_normalizations": null,
+    "transport_assembly": null,
+    "targeted_corrections": null,
+    "rubric": {
+      "path": "test_data/test_samples/G015_garden_revival/rubric_whitebox/rubric.json",
+      "sha256": "1668301d94935822c894698083f5dcd7179b35e640959b615561eecad2cef1c9",
+      "contract_id": "G015_garden_revival.whitebox.endpoints-v2-candidate.6c462fce7a34d1d9bfcfba81fd3b3177fb38b7dde4ae88bf90e16d52e2357f4f"
+    },
+    "gamefeel_id": "G015_garden_revival.WB.G.03",
+    "gamefeel_name": "Event Feedback Table (Event → Visual Presentation → SFX → End Condition, all frozen requirements)",
+    "requirement_ids": [
+      "F05"
+    ],
+    "review_status": "REVIEWED_STATIC",
+    "subcheck_status_counts": {
+      "PARTIAL_IMPLEMENTATION": 1
+    },
+    "gamefeel_status": "PARTIAL_IMPLEMENTATION",
+    "needs_repair": true,
+    "subcheck_reviews": [
+      {
+        "category": "animation_camera_audio",
+        "evidence": [
+          {
+            "line_end": 103,
+            "line_start": 103,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "Emit(\"garden_revival_wave\");Pulse(i.p,Color.green);Present(\"C04\",\"LIFE RETURNS TO THE ROOTS\",2);"
+          },
+          {
+            "line_end": 138,
+            "line_start": 138,
+            "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+            "quote": "void Plant(float x,float y,Material leaf,Material core)"
+          }
+        ],
+        "mechanic_dependencies": [
+          "V01",
+          "F05",
+          "F06"
+        ],
+        "priority": "P1",
+        "reason": "The end-point local green Pulse, the revival text cutscene, and the subsequent settlement entry are implemented; the revival wave spreading through the garden, the plants turning green state change, and the actual revival-wave sound are still missing. Static Plant generation and a local sphere cannot express whole-garden spread.",
+        "repair_goal": "The end-point revival wave propagates through the garden and turns the plants green, not just showing a local Pulse",
+        "searches": [],
+        "status": "PARTIAL_IMPLEMENTATION",
+        "subcheck_id": "G.s0038",
+        "verification_steps": [
+          "After normally obtaining the three abilities, reach the core and press E, observe whether the wavefront spreads from the core to the garden, whether the plants turn green with it, and whether the sound appears, then enter settlement."
+        ],
+        "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Reach Endpoint Revival (garden_revival_wave) | Revival wave spreads across campus, plants turn green again | Revival wave sound | Enter settlement |",
+        "requirement_ids": [
+          "F05"
+        ],
+        "runtime_verdict": "UNVERIFIED",
+        "original_repair_goal": "After success at the end point, add the garden revival wave, plants turning green, and placeholder sound, and end the corresponding presentation when entering settlement."
+      }
+    ],
+    "subcheck_count": 1,
+    "change_scope": [
+      "G.s0038"
+    ],
+    "static_only": true,
+    "runtime_verdict": "UNVERIFIED",
+    "score": null,
+    "model_requested": "gpt-6.1-sol",
+    "review_response": "test_data/outputs/repair_game_gen/gamefeel_review_20261026_172511/games/G015_garden_revival/review.json",
+    "scope_notes": [
+      "static_only: all conclusions come from read-only source review; the engine, build, tests, recording, network access, or other models were not run, and no files were modified, no subtasks launched, and the evaluator, queues, or scores were not touched.",
+      "The workspace root is resolved per the repository root (the directory containing README.md); all evidence.path and searches.paths are relative to that root. Historical review paths in this note describe the original review layout and are provenance only. For the current downloaded game location, use selected_project in this task directory's initgame.json; its paths are relative to the repository root.",
+      "Only the review_task.json frozen selection initial_game_gen/gpt_sol6p1/G015_garden_revival/gamefactory_G015_garden_revival_20261017_112538/pipeline/G015_garden_revival_whitebox was reviewed; it was not replaced with a later repair project.",
+      "Against the original general_requirement.txt, the original rubric's eight G assertions and binding.subchecks, all 60 lines were output item by item, with no new rubric conditions.",
+      "The review covers the delivered five C# files, the single serialized scene, the drawing shader, the build and startup entry, related generation/engine selection scripts, contract, UI, asset slots, and audio configuration; self-checks inside playtest scripts or historical results inside generation scripts were not treated as proof of runtime passing, and historical screenshots or recordings were not read as source.",
+      "The scene contains only bootstrap objects; actual game objects are created through GardenGame's startup generation chain; the frozen manifest's binary_engine_assets is empty, so no missing items were inferred from unparsed engine binary assets.",
+      "IMPLEMENTED_STATIC only means a source call chain exists and does not mean build, reachability, readability, audio quality, latency, sync precision, actual key behavior, or play feel pass; verification_steps are all suggested native-operation acceptance steps not yet executed.",
+      "When the same requirement appears in multiple frozen sub-items, each record is kept, but the repair goal explicitly reuses the same implementation; pure formulas, state boundaries, counts, and win/loss mechanics keep mechanic_dependencies and use NOT_GAMEFEEL, without manufacturing duplicate experience defects.",
+      "The audio-missing conclusion is based on the complete runtime/scene check and an explicit future AudioSource binding placeholder, plus the startup script's -disableaudio and the AudioManager disable configuration; it is not a failure merely for lacking final audio assets. Existing event names, asset slots, and the public adapter were not treated as already-triggered sound feedback."
+    ],
+    "baseline_attempt": null,
+    "baseline_note": "This round is static source review only and is not linked to any first-stage valid runtime verdict; static conclusions are not runtime PASS/FAIL.",
+    "selection_id": "G015_garden_revival.vfx.0038.camera_vfx_v1",
+    "selection_kind": "vfx",
+    "selection_unit": "scoped_subcheck_component",
+    "gamefeel_subcheck_id": "G.s0038",
+    "parent_gamefeel_id": "G015_garden_revival.WB.G.03",
+    "parent_context": {
+      "subcheck_count": 13,
+      "subcheck_status_counts": {
+        "NEEDS_IMPLEMENTATION": 3,
+        "PARTIAL_IMPLEMENTATION": 10
+      },
+      "requirement_ids": [
+        "F05"
+      ]
+    },
+    "source_review_status": "PARTIAL_IMPLEMENTATION",
+    "status_basis": "Inherited source subcheck status; repair_goal narrows its actionable component.",
+    "repair_goal": "The end-point revival wave propagates through the garden and turns the plants green, not just showing a local Pulse",
+    "repair_boundary": "Implement only this repair_goal's visual effects and attachment points/lifecycle; do not change damage, collision, vision, access control, resources, win/loss, saves, or input execution, and do not add camera/UI/audio tasks. Register a dependency when mechanic events are missing rather than substituting fake events. White-box placeholder effects are allowed; no native particle component is presumed mandatory.",
+    "coverage_tags": [
+      "wave"
+    ],
+    "source_collect": "test_data/outputs/repair_game_gen/repair_gamefeel_collect.jsonl",
+    "source_collect_sha256": "98af7c7fa09b818c6b60d81c08aee928d7ac6e1bb57eefc8043d352a35e6396f",
+    "source_line": 19,
+    "source_subcheck_review": {
+      "category": "animation_camera_audio",
+      "evidence": [
+        {
+          "line_end": 103,
+          "line_start": 103,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "Emit(\"garden_revival_wave\");Pulse(i.p,Color.green);Present(\"C04\",\"LIFE RETURNS TO THE ROOTS\",2);"
+        },
+        {
+          "line_end": 138,
+          "line_start": 138,
+          "path": "test_data/eval_data/refinement/games/G015_garden_revival/project/Assets/Mechanic/GardenGame.cs",
+          "quote": "void Plant(float x,float y,Material leaf,Material core)"
+        }
+      ],
+      "mechanic_dependencies": [
+        "V01",
+        "F05",
+        "F06"
+      ],
+      "priority": "P1",
+      "reason": "The end-point local green Pulse, the revival text cutscene, and the subsequent settlement entry are implemented; the revival wave spreading through the garden, the plants turning green state change, and the actual revival-wave sound are still missing. Static Plant generation and a local sphere cannot express whole-garden spread.",
+      "repair_goal": "After success at the end point, add the garden revival wave, plants turning green, and placeholder sound, and end the corresponding presentation when entering settlement.",
+      "searches": [],
+      "status": "PARTIAL_IMPLEMENTATION",
+      "subcheck_id": "G.s0038",
+      "verification_steps": [
+        "After normally obtaining the three abilities, reach the core and press E, observe whether the wavefront spreads from the core to the garden, whether the plants turn green with it, and whether the sound appears, then enter settlement."
+      ],
+      "requirement": "Placeholder Sound Acceptance (must have actual game audio; verify the following events/environmental roles and information semantics; final timbre, recording, or mixing quality is not required): Table Field | Event | Visual Presentation | Sound Effect | End Condition |\nRequired Row | Reach Endpoint Revival (garden_revival_wave) | Revival wave spreads across campus, plants turn green again | Revival wave sound | Enter settlement |",
+      "requirement_ids": [
+        "F05"
+      ],
+      "runtime_verdict": "UNVERIFIED"
+    },
+    "review_derivation": "Manual scoped selection from existing Sol static review; no new model review or runtime test.",
+    "scope_basis": "existing_frozen_requirement",
+    "acceptance_criteria": [
+      "The end-point revival wave propagates through the garden and turns the plants green, not just showing a local Pulse",
+      "Trigger through the delivered native input; compare consecutive frames and event/read-only state before and after saving, without directly writing state or calling gameplay functions.",
+      "Trigger: real end-point revival event; end: ends on entering settlement.",
+      "Effects bind to the real object/position, and repeated and concurrent triggers do not cross objects; after pause, restart, phase change, or destruction there is no residue and they can trigger again.",
+      "Retain the mechanic result and do not add collision or occlusion rules; check composition occlusion, transparency sorting, scale direction, and effect recycling."
+    ],
+    "runtime_evidence_required": [
+      "native_input_trace",
+      "event_or_readonly_state",
+      "continuous_video"
+    ],
+    "vfx_id": "G015_garden_revival.vfx.0038.camera_vfx_v1",
+    "effect_type": "wave",
+    "trigger": "Real end-point revival event",
+    "stop_condition": "Ends on entering settlement",
+    "particle_system_required": false
+  }
+]

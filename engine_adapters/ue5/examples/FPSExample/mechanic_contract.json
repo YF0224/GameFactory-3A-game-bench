@@ -1,0 +1,31 @@
+{
+  "schema_version": "gamefactory3a.mechanic_contract.v1",
+  "contract_version": 1,
+  "gameplay_module": "FPSExample",
+  "state": [
+    {"name": "phase", "type": "EAAAFPSGamePhase"},
+    {"name": "player_health", "type": "float"},
+    {"name": "player_max_health", "type": "float"},
+    {"name": "magazine_ammo", "type": "int32"},
+    {"name": "reserve_ammo", "type": "int32"},
+    {"name": "targets_remaining", "type": "int32"},
+    {"name": "is_reloading", "type": "bool"},
+    {"name": "objective_text", "type": "string"}
+  ],
+  "events": [
+    {"name": "encounter_started"},
+    {"name": "health_changed"},
+    {"name": "ammo_changed"},
+    {"name": "target_defeated"},
+    {"name": "player_defeated"},
+    {"name": "encounter_restarted"}
+  ],
+  "commands": [
+    {"name": "fire"},
+    {"name": "reload"},
+    {"name": "restart_encounter"}
+  ],
+  "public_api_paths": [
+    "Source/FPSExample/Public/FPSMechanicContract.h"
+  ]
+}

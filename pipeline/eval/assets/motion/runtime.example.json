@@ -1,0 +1,50 @@
+{
+  "agent": {
+    "argv": ["python3", "/path/to/agent_runner.py", "--prompt", "{prompt_file}", "--request", "{request_file}", "--response", "{response_file}"],
+    "timeout_sec": 600
+  },
+  "backends": {
+    "smpl_motion": {
+      "task_types": ["humanoid"],
+      "representation": "smpl",
+      "description": "Standard SMPL skeleton; model repository, checkpoint and device are managed by the external adapter.",
+      "argv": ["python3", "/path/to/motion_backend.py", "--request", "{request_file}", "--response", "{response_file}", "--output", "{workspace}"],
+      "timeout_sec": 1800
+    }
+  },
+  "retarget": {
+    "argv": ["python3", "-m", "pipeline.eval.assets.motion.retarget", "--request", "{request_file}", "--response", "{response_file}", "--output", "{workspace}"],
+    "cwd": "../../../..",
+    "timeout_sec": 600
+  },
+  "skeletons": {
+    "default": {
+      "skeleton_path": "reference_skeleton.json",
+      "representation": "neutral_humanoid_22_v1",
+      "description": "Frozen neutral humanoid proxy; approximate adult proportions, not actual character morphology. No mesh, fingers, face or skinning."
+    }
+  },
+  "judge": {
+    "argv": ["python3", "-m", "pipeline.eval.assets.motion.visual_judge", "--provider", "qwen", "--prompt", "{prompt_file}", "--request", "{request_file}", "--response", "{response_file}"],
+    "cwd": "../../../..",
+    "timeout_sec": 600
+  },
+  "contracts": {
+    "paths": "Relative config paths and component cwd resolve from this config directory. argv is executed without a shell. Components must write a JSON object to response_file.",
+    "agent": "Output the seven-field motion plan defined in gen_pipe/planner_prompt.txt. No repo or checkpoint fields are accepted.",
+    "motion_and_retarget_response": {
+      "motion_path": "motion.bvh",
+      "preview_paths": ["preview.mp4"],
+      "fps": 20,
+      "frame_count": 80,
+      "representation": "Must equal the selected backend representation, or the frozen target skeleton representation for retargeting."
+    },
+    "artifacts": "Motion and preview files must exist, be nonempty, and remain inside workspace. Backend metadata timing is checked; this is not a full animation format or playback validator.",
+    "skeletons": "Registry keys are game_id/task_id, game_id/character, or an explicitly configured default, in that priority order. The built-in NPZ adapter uses explicit world-aligned rest-basis matrices, metres and Y-up coordinates, matching joint names and direct parent chains. The supplied neutral 22-joint proxy is fixed before evaluation and is not a character-specific morphology benchmark. BVH/FBX or other rigs need a compatible external adapter.",
+    "judge": "Return only available_axes, with status, score, reasons and evidence IDs. Instructions come from motion_judge.prompt in the frozen per-game asset rubric, with the action prompt from motion[task_id].prompt. Do not use raw generation prompts as scoring requirements. Facial expression and non-body appearance/audio are excluded. The external judge must inspect video/images.",
+    "evaluation_cli": "Use Python 3.10+. eval_pipe/pipeline.py evaluates humanoid tasks only. Repeat --manifest for combined or model manifests; relative output_dir/meta_path resolve from --project-root (default repository root). --model accepts backend_id or model directory name. --eval-root stores isolated results under run_id/model/game_id/motion/task_id; the default for manifests is test_data/evaluations/motion.",
+    "evaluation_preflight": "--preflight checks paths, source motion hash, declared timing, previews, judge and optional retarget configuration without external calls or file writes. A relocated project root is inferred only when the artifact directory suffix matches; explicit --path-map OLD_ROOT NEW_ROOT is also supported. Original generation metadata is never rewritten. Checks do not establish actual NPZ contents, video decoding or motion quality.",
+    "evaluation_resume": "Valid scored results are reused by default after checking input/config/prompt/direct adapter script fingerprints and all evidence hashes. --force explicitly re-evaluates and preserves previous metrics in history. Version external dependencies and model settings in the config or use --force when they change. Incremental summaries retain all humanoid tasks for each selected model, with PENDING/STALE states rather than fabricated scores.",
+    "evaluation_status": "--require-retarget requires a fixed target skeleton and valid retarget previews for all three axes. Otherwise source previews can score the first two axes, with aesthetic_plausibility unscored. Missing/error/unscored requested axes cause nonzero exit; inspect per-axis scored_count and task_count. The judge and NPZ retarget configuration above are runnable from an environment with evaluation dependencies and configured Qwen access. The generation agent/backends remain placeholders."
+  }
+}

@@ -1,0 +1,380 @@
+# "Sunlit-Mist Field Investigation" | Field Investigation and Turn-Based Sparring Mechanic Input Spec
+
+```yaml
+case_id: G053
+base_case_id: G053
+title: Sunlit-Mist Field Investigation
+category: RPG / Narrative / Social
+tier: M
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1053
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Name: "Sunlit-Mist Field Investigation"; Version: field-investigation-v3 (2026-10-11 completeness revision: the frozen runtime engine is Unity 2022.3 URP; on 2026-10-13 the engine allocation was frozen and migrated to Godot 4.x; added investigation notes and deduction system R16, world setting W, presentation feedback F, cutscene videos C, and positive-scope checklist N; all R01–R15 rule numbers and frozen values are retained as-is); Applicable Engine: **Godot 4.x (Windows desktop build)** (must follow the P01 public configuration; spec, rubric, and asset task JSONL engine fields stay consistent, and the engine is uniquely frozen); Input Method: keyboard and mouse.
+- Compilation Statement: This file is intended as input to a game development large model and is a complete design document usable directly; the main text is self-sufficient and does not substitute external files for the body; it was faithfully compiled from the team package `game_creature_example/creature_field_investigation.txt` into game_spec.md for G053, with all rule numbers (R01–R15, X01–X10, P01, T01–T36) and frozen values retained as-is; the 19 parent-item leaves of the team package `rubric.txt` are separately re-verified as the material baseline for the G053 rubric.
+- Originality Boundary: Implement a runnable original 3D field investigation, companion collection, and lightweight turn-based sparring game according to the mechanics below, without copying the name, characters, worldview, plot, dialogue, insignia, prop designs, character costumes, or creature designs of any existing commercial work. "Field Creatures", "Bond Emblems", "Companion Codex" and similar are functional names for this test case and are not tied to any existing work. Appearance is constrained by four original concept images: images/A01_field_researcher.png, images/C01_ember_tail_fox.png, images/C03_ripple_otter.png, images/C06_thunder_crystal_beast.png; C02, C04, and C05 are original in the same style and do not reuse designs from other works. Renaming does not constitute a legal guarantee against all intellectual property risks.
+- The complete acceptance scope is all rules in this document. When implementing in stages, each item must be marked as implemented, partially implemented, or not implemented, and material pages, static model viewers, or pre-recorded animations must not be counted as completed gameplay.
+- Rule Priority: "Unified Conventions and Conflict Handling" in this document ＞ system rules ＞ creature traits ＞ data tables ＞ examples. Implementers may adjust pure presentation details; mechanic values, objective conditions, input semantics, and state timing must not be silently rewritten.
+
+## 1. Game Positioning and Complete Flow [R01]
+
+- R01.1 Type is single-player 3D small-area exploration + ecological investigation + partner collection + lightweight turn-based sparring. Not open world, multiplayer online, gacha game, or full cultivation RPG.
+- R01.2 Core loop: Enter investigation station from title page → Select mission configuration → Explore three areas → Observe or scan wild creatures → Choose approach, stealth, sparring, or retreat → Use skills, items, or bond badges → Update codex, party, and missions → Complete investigation report.
+- R01.3 Investigation is divided into four stages: ① scan three different creatures; ② successfully collect at least one; ③ win at least one normal sparring match; ④ scan C06 and complete the elite investigation by defeating or collecting it. After all four stages are satisfied, enter the settlement screen.
+- R01.4 Stages can be completed interleaved, but settlement triggers only once. Settlement displays time used, scan types, collection count, victory count, badges used, and knockdown count, no online ranking required.
+- R01.5 When an allied companion's HP drops to 0, it is set to 1 HP and automatically withdrawn to the survey station; an active retreat returns to exploration. Failure must not produce an unrecoverable dead save.
+- R01.6 Minimum complete flow includes title, mission configuration, exploration, scanning, sparring, collection, codex, party/storage, backpack, pause, investigation settlement, and restart.
+- R01.7 Default target duration per session is 8–15 minutes. Must not replace normal paths with auto-complete, debug buttons, direct save modification, or invisible triggers.
+
+## 2. Opening Configuration, Time, and Randomness [R02]
+
+- R02.1 The title page provides "Start Investigation", "Continue Investigation", and "View Controls". When there is no save, the continue button is hidden or disabled. Enter/Space are equivalent to the currently available primary button.
+- R02.2 New-session configuration displays random seed, difficulty, and camera assist. The random seed is a 32-bit integer; the same version, same configuration, and same input sequence must reproduce the spawn point, patrol targets, AI choices, and probability results.
+- R02.3 Difficulty is divided into Relaxed/Standard/Challenge: field level modifiers are −1/0/＋1 respectively, with the final level at minimum 1; collection probability modifiers are ＋0.08/0/−0.08 respectively, still clamped to 0.08–0.96 after modification. Standard is the default.
+- R02.4 Simulated time advances only when exploration or sparring is not paused. Pause freezes movement, patrol, alertness decay, scanning, state turns, AI, animation blender, and task timers; UI transitions must not advance game state.
+- R02.5 All probabilities use independent random streams derived from the same session seed: hits, crits, AI choices, and collections each use independent sequences, and playing an extra particle effect must not change rule results.
+- R02.6 Fixed or variable step sizes are allowed, but for the same simulation duration under 30/60/120 frame updates, movement distance, timers, and cumulative state error must not exceed 1% or one simulation step, whichever is larger.
+
+## 3. Input, Camera, and Basic Exploration [R03]
+
+- R03.1 WASD moves on the horizontal plane; Shift runs; left Ctrl enters stealth; F starts scanning; E or left mouse button interacts with the current target; 1–4 selects skills; Q uses the current item; Tab opens the codex; P opens the party; I opens the backpack; Esc closes panels by layer, withdraws from sparring, or opens the pause menu.
+- R03.2 Default walk speed 4.5 units/second, run multiplier 1.7, stealth multiplier 0.55. Cannot run while in stealth; diagonal movement is normalized and cannot be faster than single-axis movement.
+- R03.3 The player is constrained within the playable bounds and collides horizontally with tree trunks, buildings, and rock walls; bridges and shallow water are passable, while deep water and the map's outer edge are not. Collision must not wedge the player into a permanently unrecoverable state.
+- R03.4 The camera follows from a third-person oblique rear angle, allowing the mouse or right stick to rotate horizontally around the character. When camera assist is on, the camera slowly recenters 1.5 seconds after the character moves; the pointer is not seized during pause or while a panel is open.
+- R03.5 Target candidates are sorted by "screen-center angle→distance→stable ID"; the first is selected when distance does not exceed 6 and the line of sight is not occluded by a solid. F can scan within 6 units; E or mouse sparring is enabled only within 3 units. After the target leaves 6 units, is removed, or becomes occluded, it is deselected within 0.2 seconds.
+- R03.6 Minimap north is fixed, showing player, investigation stations, discovered landmarks, and currently visible creatures. Unscanned or currently invisible objects must not continuously leak precise locations.
+- R03.7 After entering sparring, exploration input and other creatures' patrol are frozen; they are restored when sparring ends. Mouse clicks on UI must not pass through to the scene, and keypresses must not trigger gameplay accidentally while text/settings controls are focused.
+
+## 4. Map, Areas, and Landmarks [R04]
+
+- R04.1 The map consists of the Central Investigation Station and three connected areas, with a total playable diameter of no less than 50 world units. All quest objects must be reachable without clipping or jumping.
+- R04.2 Flower Slope Area Z01: Open grassland, flower clusters, and sparse trees, mainly spawning C01 and C02; used to teach movement, scanning, and the first normal sparring match.
+- R04.3 Creek Bay Area Z02: Shallow water, wooden bridges, reeds, and stone banks, mainly spawning C03 and C04; shallow water only changes footstep presentation and does not modify combat attributes.
+- R04.4 Thunder-Crystal Mound Z03: Highlands, blue-gray rocks, and amber crystals, mainly spawning C05 and C06; the area entrance opens after completing any two valid scans.
+- R04.5 There must be at least two connected routes between areas; a single narrow passage collision issue must not make quests permanently unreachable. Signpost colors and terrain contours must support directional judgment.
+- R04.6 Survey Station S01 provides full-party recovery, party/storage management, re-reading tutorials, and returning to the title. Recovery cooldown 20 seconds; the cooldown only prevents repeated animation and consumes no items.
+- R04.7 Observation Platform S02 is located at the junction of the three domains. The first interaction reveals the three area names and discovered landmarks, rewarding 2 normal Bond Emblems; rewarded only once per session.
+- R04.8 Weather cycles every 180 seconds among Clear, Breeze, and Light Rain, changing only lighting, fog, vegetation, and particle effects, without secretly altering hit rate, damage, movement, alertness, or collection probability.
+
+## 5. Scanning, Stealth, and Alertness [R05]
+
+- R05.1 F starts a 2-second scan of the current target within 6 units and in line of sight. The player cannot move while scanning; releasing F, occlusion by a panel, the target leaving range, or entering sparring all cancel it, and a cancel does not count as complete.
+- R05.2 The first completed scan of a species registers the codex and counts toward "number of different creatures scanned"; repeat scans may update level, current HP, and state but do not increment mission counts or rewards again.
+- R05.3 Each field entity has two exploration states: calm and alert. The player enters alert when within the 120° sector in front of it at distance ≤6, or when running within distance ≤8; it returns to calm after none of these conditions is met for 4 consecutive seconds.
+- R05.4 Backstab conditions must all be met simultaneously: the player is in stealth; the target is calm; interaction distance ≤3; the player is within the 90° sector behind the target, that is, the angle between the target's forward direction and the "target-to-player" direction is ≥135°. The judgment is frozen at the instant sparring begins.
+- R05.5 Stealth is not invisibility. A player approaching in stealth from the front still triggers alertness; alert targets can still be sparred with and collected, but suffer the alertness penalty from R11.
+- R05.6 Creatures alternate between idling for 2–5 seconds and short-range patrolling with a radius of 2–5, do not leave their assigned area, do not enter deep water or cross obstacles. Patrol targets are determined by the session seed.
+- R05.7 Scan progress, alert markers, and backstab readiness must have clear feedback; "Backstab Ready" must not be displayed when conditions are unmet.
+
+## 6. Protagonist and Original Appearance Binding [R06]
+
+- R06.1 Protagonist A01 is bound to images/A01_field_researcher.png: short dark hair, teal field jacket, sand-colored cargo pants, brown hiking boots, canvas shoulder bag, and brass compass.
+- R06.2 No school uniform, staff, giant bow, spherical collection prop, commercial logo, or identifiable existing character traits may be added.
+- R06.3 A01 requires four locomotion states: idle, walk, run, and crouch. Animations are bound to movement states with natural transitions; jumping gameplay is not required. If jump is delivered additionally, it enters non-scoring diagnostics only.
+- R06.4 C01 is bound to images/C01_ember_tail_fox.png: layered leaf-flame large tail, warm orange/creamy white body, dark brown feet, and controlled tail-tip glow.
+- R06.5 C03 is bound to images/C03_ripple_otter.png: paddle-shaped tail with ripple grooves, fin-shaped cheek fur, river blue/light cyan body, and a small number of water droplet effects.
+- R06.6 C06 is bound to images/C06_thunder_crystal_beast.png: low-center-of-gravity quadruped build, blue-gray crystal-rock armor, amber crystals, and controlled electric arcs.
+- R06.7 C02, C04, and C05 must be original and share the same style as the three above, while being distinguishable in silhouette, color, and key parts at the default camera distance.
+
+## 7. Base Data of the Six Creatures [R07]
+
+- R07.1 Fields: rate ＝ base collection rate; ATK ＝ attack; DEF ＝ defense; SPD ＝ speed; HP ＝ max health. Rules use floating-point intermediate values, and final damage is rounded per R10.
+- R07.2 C01 Fluff Flame Fox | Fire | Common | rate .52 | HP64 | ATK16 | DEF9 | SPD14 | Z01.
+- R07.3 C02 Sprout Ear Spirit | Grass | Common | rate .58 | HP70 | ATK14 | DEF12 | SPD11 | Z01.
+- R07.4 C03 Bubble Otter | Water | Common | rate .55 | HP68 | ATK15 | DEF11 | SPD12 | Z02.
+- R07.5 C04 Cloud Puff Chirp | Normal | Common | rate .65 | HP58 | ATK13 | DEF9 | SPD17 | Z02.
+- R07.6 C05 Star Horn Deer | Electric | Rare | rate .30 | HP66 | ATK18 | DEF11 | SPD18 | Z03.
+- R07.7 C06 Thunder Crystal Beast | Electric | Elite | rate .18 | HP136 | ATK24 | DEF16 | SPD13 | Z03.
+- R07.8 One of each is spawned per new session. After a win or successful collection that entity leaves for the session; scanning, retreating, or a failed collection does not remove it. Re-investigating spawns new entities, while continuing the investigation preserves the removed set.
+- R07.9 Field level base is 3–5 with difficulty modifiers applied. C06 is fixed at 1 level higher than the highest normal creature level in the same session, but not exceeding 6.
+
+## 8. Party, Storage, Items, and Growth [R08]
+
+- R08.1 A new session's party contains Lv.4 C01 and Lv.3 C03, both already registered in the codex. Party cap 3, storage cap 12; when both are full, collection is forbidden and no emblem is consumed.
+- R08.2 P opens the party screen. In exploration a non-fainted companion can be selected for the active slot; at the survey station party and storage can be exchanged; party members cannot be swapped during sparring.
+- R08.3 Initial Inventory: 18 Common Friend Bond Badges, 5 Advanced Friend Bond Badges, 6 Vitality Potions, 3 Purifiers.
+- R08.4 Vigor Potion restores 30 HP to the current companion, not exceeding maxHP. Use is forbidden at full HP and consumes nothing; using it during sparring costs that side's action.
+- R08.5 Purifier removes sleep or paralysis. Use is forbidden when there is no status and consumes nothing; using it during sparring costs that side's action. Item priority ＝ ＋2.
+- R08.6 Derived values at level L: maxHP ＝ base HP ＋ (L−3)×8; ATK ＝ base ATK ＋ (L−3)×2; DEF ＝ base DEF ＋ (L−3); SPD ＝ base SPD ＋ (L−3).
+- R08.7 On victory participating companions gain 18 XP and bond ＋6; new companions start at bond 10. Bond cap 100, with no hidden combat multiplier attached.
+- R08.8 Level-up threshold ＝ current level×16 XP, with consecutive level-ups possible. Each level: maxHP ＋8, current HP ＋20 but not exceeding maxHP, ATK ＋2, DEF ＋1, SPD ＋1; level cap 10, with XP clamped to 0 at max level.
+- R08.9 Fainted companions recover to full HP at the survey station; sparring end does not automatically restore full HP. Statuses are cleared at sparring end, while HP, level, XP, and bond are retained.
+
+## 9. Types, Statuses, and Creature Traits [R09]
+
+- R09.1 Fire→Grass, Grass→Water, Water→Fire, Electric→Water are 1.65; Grass→Fire, Water→Grass, Fire→Water, Electric→Grass, and non-normal same-type are .65; the rest are 1.
+- R09.2 The same object has at most one major status; a successful new status application replaces the old one.
+- R09.3 Sleep lasts until the target's next action opportunity: it clears after that action is skipped. When direct damage is taken while asleep, it clears after damage settlement; repeated application only refreshes to one action.
+- R09.4 Paralysis lasts three action opportunities with base SPD×.5; the count decrements by 1 after each completed or skipped action. Repeated application refreshes to 3 and does not stack.
+- R09.5 C01 "Ember Warmth": The first time a recovery skill is used in each battle, restore an additional 8 HP.
+- R09.6 C02 "Leaf Shield": The first time you take super-effective damage in each battle, the final damage of that instance is multiplied by .8.
+- R09.7 C03 "Pure Flow": When using a healing skill for the first time in each battle, clears own Paralysis first, then restores HP.
+- R09.8 C04 "Light Feather": When not under a status and acting before the opponent, Slot 1 power +4.
+- R09.9 C05 "Charge Up": Successfully using an Electric damage skill grants 1 charge layer, cap 2; after slot 4 hits, all are consumed, with final damage×1.15 per layer.
+- R09.10 C06 "Crystal Armor": Damage taken×.58 when it has no major status; the multiplier is 1 when it has a status; it is restored immediately after the status clears.
+
+## 10. Skills, Turns, and Damage [R10]
+
+- R10.1 Four-slot structure: slot 1 normal/cost0/power13/priority＋1/accuracy1; slot 2 same-type/cost2/power23/priority0/accuracy.98; slot 3 same-type/cost3/power0/priority0/accuracy1; slot 4 same-type/cost6/power46/priority−1/accuracy.94.
+- R10.2 C01 skills: Soft Bump/Ember Fluff Shot/Warm Flame Guardheart/Meteor Flame; C02: Soft Bump/Leaf Letter/Spore Cradle/Blossom Storm; C03: Soft Bump/Ripple Ball/Clear Spring Healing/Tidal Chorus.
+- R10.3 C04 skills: Soft Bump/Cloud Feather Strike/Lullaby Tune/Clear Sky Spin Dance; C05: Soft Bump/Star Arc Bolt/Static Fluff/Starfall Thunder; C06: Soft Bump/Crystal Thunder Rush/Static Fluff/Thunder Echo.
+- R10.4 Slot 3: C01/C03 restore 24 HP; C02/C04 apply sleep; C05/C06 apply paralysis. Recovery and status skills do not enter the damage formula.
+- R10.5 Both sides have independent energy, each starting at 6 with cap 8. Cost is deducted when the action is actually executed; skips due to sleep do not deduct. After each round's action opportunities for both sides end, both restore 3 each.
+- R10.6 Each round the player first selects a skill, item, emblem, or retreat, then the AI selects. Ordering is by effective_speed ＝ SPD×status speed multiplier ＋ priority×50; on ties the player acts first.
+- R10.7 If the first actor reduces opponent HP to zero, successfully collects, or retreats, subsequent actions are canceled without cost deduction.
+- R10.8 Damage = max(3, round((power + Attacker ATK × .8 − Defender DEF × .45) × Type Multiplier × Crit Multiplier × Trait Multiplier × Shield Multiplier)).
+- R10.9 Critical hit chance 10%, multiplier 1.4. Hit and critical are sampled independently; a miss does not roll for critical; recovery and status skills do not crit.
+- R10.10 AI: Prioritizes recovery when HP≤35% and a recovery skill is available; prioritizes affordable slots 2/4 when it can deal super-effective damage; otherwise picks between slots 1/2 by seed. The AI does not use items or emblems.
+- R10.11 Reducing the opponent's HP to zero is victory; reducing your own HP to zero triggers withdrawal per R01.5. Retreat priority ＝ ＋3, always succeeds, and consumes no energy.
+
+## 11. Collection, Emblems, and Codex [R11]
+
+- R11.1 Badge action priority = 0. Disabled when quantity is 0, capacity is full, or target is uncollectible; does not consume items or draw random numbers.
+- R11.2 Collection probability = clamp(rate + (1 − current HP/maxHP) × .38 + backstab .32 + status .18 + advanced .22 − alertness .13 + difficulty modifier, .08, .96).
+- R11.3 Backstab is .32 per R05.4 and is mutually exclusive with alertness; it is not recalculated after sparring begins. Status means effective sleep or paralysis.
+- R11.4 Success: Spawn a companion of the same species and level with HP ＝ maxHP and bond 10; register in the codex; add to party/storage; mission count ＋1; the entity leaves; end sparring and save.
+- R11.5 Failure: The emblem is already consumed and the target is retained; if the target has not yet acted this round, it continues to act. Failure does not increment codex, companion, victory, or stage counts.
+- R11.6 Each codex entry has three states: undiscovered/scanned/collected. After scanning, name, type, rarity, habitat, and base data are shown; after collecting, skills and traits are appended.
+- R11.7 First scan, first collection, and first defeat are deduplicated separately; the same fact must not be rewarded twice.
+
+## 12. Missions, Unlocks, and Settlement [R12]
+
+- R12.1 HUD displays four-stage progress and the next suggestion; does not force linear execution of unlocked content.
+- R12.2 Z03 unlocks after completing scans of two different creatures; an area prompt, map entrance, and mission update are displayed, but the player is not teleported.
+- R12.3 C06 is unreachable before Z03 unlocks; after unlocking it must be approachable, scannable, and sparrable via the normal route.
+- R12.4 Elite investigation can be completed by defeating or collecting C06, but C06 must be scanned first. Sparring entry is disabled when unscanned and prompts to complete scanning first; defeating or collecting cannot bypass the scanning phase.
+- R12.5 After completing four stages, display settlement results, offering options to Continue Exploration, Restart Investigation, or Return to Title. Restart Investigation requires secondary confirmation and starts a new session.
+- R12.6 All three difficulties have the same objectives; must not reduce scope by removing C06, automatically gifting partners, or skipping stages.
+
+## 13. UI, Feedback, and Accessibility [R13]
+
+- R13.1 Exploration HUD: Area name, stage objectives, current partner HP, items, badges, minimap, target card, scan progress, stealth/alert/backstab and operation hints.
+- R13.2 Sparring HUD: Both sides' names, levels, types, HP, status, energy, skills and costs, items, badges, retreat, and event log.
+- R13.3 Displayed values correspond to actual states. Cost, capacity, occlusion, scan cancellation, status, hits, damage, counters, collection, upgrades, and phase completion all have accurate feedback.
+- R13.4 The UI does not occlude key operations at 1280×720 and 1920×1080; supports text at 100%/125%, reduced camera motion, and high-contrast status icons; color is not the sole encoding.
+- R13.5 The keyboard can complete all required flows; buttons have visible focus; Esc closes the topmost panel. Interface prompts must match the actual bindings.
+- R13.6 idle/walk/run/crouch bind to correct states. Weather, scanning, status, hit, and collection performance can only trigger after corresponding rule events.
+
+## 14. Save, Restore, and Stability [R14]
+
+- R14.1 Save version, seed, difficulty, player position, weather, team, storage, dex, backpack, growth, quests, unlocks, removed entities, landmark rewards, and settings.
+- R14.2 Auto-save after scan completion, sparring end, item use, party change, area unlock, settlement, and return to title; a write failure prompts but does not freeze the current session.
+- R14.3 Continue Investigation restores the same session; it must not revive removed entities, duplicate rewards, copy companions, or reroll the seed.
+- R14.4 Missing fields use compatible defaults; on version incompatibility or corrupted JSON, preserve diagnostics and safely create a new session, without infinite refresh or a white screen.
+- R14.5 Restart Investigation only resets the current save of this game, requires secondary confirmation, and state remains unchanged if canceled.
+- R14.6 Scene, panel, sparring, pause, restart, and title switching must not accumulate listeners, HUDs, timers, animation mixers, or hidden combat instances.
+- R14.7 After running continuously for 10 minutes and completing at least 5 sparring sessions, 3 scans, 3 pauses, and 2 restarts, the game should remain operable with no crashes, freezes, or continuous object growth.
+
+## 15. Assets, Performance, and Delivery Boundaries [R15]
+
+- R15.1 Required assets: A01 plus idle/walk/run/crouch; six creature appearances; three-domain scene materials; mission/UI icons. jump does not enter the required denominator by default; from v3, the §22 F06 frozen sound effect list and the F05 event feedback table enter the required denominator (senior's 2026-10-09 supplementary requirement: M and above add presentation and video).
+- R15.2 Load failures may display original fallback objects and provide diagnostics, but this does not indicate that required asset coverage is complete. Existence counts toward Completeness, loading counts toward Playability, and visual/audio quality counts toward Quality.
+- R15.3 The default scale is 1 player, 6 field entities, and 1 active sparring match. No thousand-entity or fixed 60FPS threshold is added; actual crashes, freezes, and inoperability still need reporting.
+- R15.4 Does not require online connectivity, accounts, payments, leaderboards, full voice acting, open world, breeding, equipment, multiplayer battles, or long-term progression exceeding 10 levels.
+- R15.5 Trademarks, character names, insignia, iconic costumes/props, or derivative models of unknown origin must not appear; evaluation only reports risks and does not make legal determinations.
+
+## 16. Unified Conventions and Conflict Handling [X01–X10]
+
+- X01 Turn order exclusively uses R10.6, not fixed player-first.
+- X02 Sleep and Paralysis exclusively use R09.2–R09.4, with no separate duration or skip probability set.
+- X03 Backstab and alertness use R05.3–R05.4 exclusively; without implemented spatial judgment, .32 cannot be granted unconditionally.
+- X04 Scanning is not equivalent to collecting, defeating, or obtaining companions; mission counts must not substitute for each other.
+- X05 Status skills with power＝0 do not trigger the minimum 3 points; recovery skills do not damage the enemy.
+- X06 Energy is restored at the end of a complete round; it is not restored when a successful collection, retreat, or fainting ends it early.
+- X07 Weather only affects performance, not entering damage, speed, alertness, or collection formulas.
+- X08 Refresh restores the same session; only a confirmed Re-investigate clears in-session state.
+- X09 Fallback models only guarantee a runnable path and cannot substitute for bound asset acceptance.
+- X10 Probability tests use fixed seeds or injected random values; correctness cannot be determined by a single success or failure.
+
+## 17. Implementation Configuration [P01]
+
+- P01.1 Implementers must disclose the target engine, launch command, save key, default seed, random algorithm, simulation step, and platform scope.
+- P01.2 Adjustable but must be frozen before build: weather transitions, camera sensitivity, fog distance, patrol animation speed, and non-rule particle counts.
+- P01.3 Not adjustable: the damage, type, status, backstab, alertness, collection, growth, objective, item, and difficulty values given in this document.
+- P01.4 The formal contract, freeze_id, and contract_entry are provided by the evaluation environment; when unbound, only diagnostics and lower bounds can be reported.
+
+## 18. Minimum Test Catalog [T01–T36]
+
+- T01 Cold start→configure new session→enter survey station→gain control; repeated triggering does not re-initialize.
+- T02 Same seed and same inputs reproduce spawn, patrol, AI, and rule randomness; each random stream does not interfere with the others.
+- T03 Movement and timing error ≤1% at 30/60/120 frames; diagonal movement does not accelerate.
+- T04 Three-domain reachability and collision semantics; Z03 unlocks after two different scans.
+- T05 Targets sorted by angle, distance, and ID; out-of-range, occlusion, and removal cancel promptly.
+- T06 Registration only after a full 2-second scan; movement, leaving range, panels, and sparring all cancel.
+- T07 Alertness sector/distance/decay boundaries; all four backstab conditions are mandatory.
+- T08 Verify the binding images for A01 and C01/C03/C06; the six creatures are distinguishable.
+- T09 Verify C01–C06 data, level, area, spawning, and departure.
+- T10 Party/storage capacity boundaries; no emblem is deducted when both are full.
+- T11 Potion full-HP boundary, purifier status boundary, and sparring action consumption.
+- T12 Lv.4 C01＝HP72/ATK18/DEF10/SPD15; consecutive level-ups, level 10, and XP clamping.
+- T13 At least one example per type matrix entry; normal same-type is 1.
+- T14 Sleep skip/clear on hit; paralysis three actions, slowdown, and refresh.
+- T15 Verify C01–C06 traits one by one and per-match initialization.
+- T16 Four skills' cost/power/priority/accuracy; status and recovery do not deal minimum damage.
+- T17 No-crit Lv.4 C01 Ember Fluff Shot vs Lv.3 C02: round((23＋18×.8−12×.45)×1.65)＝53.
+- T18 Independent randomness for hit and critical; a miss does not roll for critical.
+- T19 Energy starts at 6, cap 8, deducted on execution, not deducted on sleep, ＋3 at complete round end.
+- T20 Priority, paralysis speed, player-first on equal speed, and cancelling the later action at match end.
+- T21 AI recovery, super-effective, and normal selection branches.
+- T22 Collection oracle: Full-HP C01 backstab normal ＝.84, backstab advanced ＝.96; full-HP C06 backstab advanced ＝.72; then test difficulty modifiers.
+- T23 Collection failure deduction and later action; success creation, routing, departure, and save.
+- T24 Codex three states and first scan/collection/defeat deduplication.
+- T25 Complete the four stages sequentially and interleaved; C06 scan prerequisite and a single settlement.
+- T26 Settlement continue, restart confirm/cancel, and return to title.
+- T27 Survey station recovery cooldown and observation platform one-time reward.
+- T28 The three difficulties change only level and collection rate, and do not remove content or objectives.
+- T29 The 180-second weather cycle changes presentation only.
+- T30 Two resolutions plus text at 125%, high contrast, and reduced camera motion.
+- T31 Compare feedback item by item against actual HP, energy, status, inventory, and missions.
+- T32 Load A01's four actions and the six creatures, establishing a file→log→runtime entity evidence chain.
+- T33 Restore after modifying all persistent fields; safe fallback for corrupted/old-version saves.
+- T34 Loop per R14.7 for 10 consecutive minutes, recording errors, objects, listeners, and memory.
+- T35 Scan text, checklists, and visual sources, record IP risks; do not presume authorization from renaming.
+- T36 Map all requirements to a unique metric_id or a non-scoring diagnostic, without cross-dimension duplication.
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Alertness System (R05.3) → to_system=Collection Probability System (R11.2); changed_state=After the target shifts from calm to alert, that same target's collection probability immediately −0.13 (all other items unchanged); verification method=Differential collection probability state_before/after between calm/alert states in the same situation (fixed seed with injected random values).
+- E02 from_system=Scanning System (R05.1/R05.2) → to_system=Mission Unlock System (R12.2/R12.4); changed_state=Completing the first scan of two different creatures → Z03 unlocks → C06 becomes reachable and the sparring entrance is enabled with the "scan C06 first" prerequisite constraint; verification method=Compare the scan count state_before/after against area openness and sparring entrance state.
+- E03 from_system=Clue Discovery System (R16.2) → to_system=Hypothesis Verification System (R16.3/R16.4); changed_state=Collecting the 2 verification clues for a hypothesis shifts that hypothesis from "selectable" to "confirmable" (the confirm entry is disabled when not fully collected); verification method=Compare the clue registration count state_before/after against the hypothesis confirmation entry state.
+
+## 19. Delivery Checklist
+
+- Deliverables include: requirements document (this game_spec.md), accompanying evaluation rubric, four bound concept images (images/), runnable build or address, source code, dependency/launch instructions, configuration declaration, save strategy, and test evidence.
+- Missing run evidence blocks scoring for the corresponding runtime metrics, and static files must not be passed off as substitutes.
+
+## 20. Scope and Positive Capability Checklist [N01–N07]
+
+- N01 Gameplay Capabilities Included in This Test Case: Three-domain exploration, scanning/stealth/alertness/backstab, lightweight turn-based sparring, collection and party growth, five kinds of investigation note clues with three-choice hypothesis deduction, four-stage missions, and three difficulties.
+- N02 Flows and Interfaces Included in This Test Case: Title/configuration/continue, survey station and observation platform, codex/party/backpack/notes panels, sparring, four-stage settlement, save and restore (full R14).
+- N03 Presentation Capabilities Included in This Test Case: Opening/key discovery/report settlement videos (§23 C01–C03), all event feedback and sound effects in §22 F04–F09, weather and three-domain atmosphere (weather still does not enter rule formulas, X07 retained).
+- N04 Input Scope: Keyboard ＋ mouse (full key set in R03.1); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: The frozen sound effect list in §22 F06 ＋ three-domain ambience (entering the required denominator after the R15.1 revision); no voice-over or background music track required.
+- N06 Growth Boundaries: Level cap 10, no breeding/equipment/gacha/multiplayer battles (original boundary retained, stated positively).
+- N07 Presentation Layer Freedom: Particle parameters, weather transition look, and decoration details not frozen by §22 are generation freedom (P01.2 retained) and must not be evaluated as missing.
+
+## 21. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Setting: The fictional "Sunlit-Mist Mountain Plateau" ecological era; since the beginning of spring the field creatures have behaved abnormally — flocks gathering early, otters changing course, increased territorial conflict — and the "Creature Society" has commissioned the resident survey station to determine the cause.
+- W02 Scene Location: Three areas of the Qinglan Mountain Plateau—Flower Slope Area Z01 (open meadow), Stream Bay Area Z02 (shallow water, wooden bridge, reeds), Thunder Crystal Hill Z03 (blue-gray rock hills and amber crystals), with Investigation Station S01 located at the junction of the three zones.
+- W03 Player Identity and Current Task: The player is survey station apprentice investigator A01 (appearance bound per images/A01_field_researcher.png); current task: complete the four-stage investigation (scan/collect/spar/elite investigation) and, through the clues and hypotheses in the investigation notes, provide the "cause of the anomaly conclusion".
+- W04 Failure Cost and Ending Expression: This test case has no death ending (companions fainting are handled per R01.5); abandoning the investigation ＝ reporting "Conclusion Pending"; on completion, C03 presents the report handover and the plains returning to normal.
+- W05 Narrative Sources: Five kinds of clues (footprints/odor/scratch marks/habitat traces/behavioral markers) ＝ field evidence of abnormal creature behavior; three hypotheses (migration-season disturbance/water source change/territorial competition) ＝ the Society's three cause hypotheses awaiting verification; observation platform S02 ＝ an existing observation facility established by the Society. All original.
+- W06 Visual Style and Color/Material: Realistic stylized wilderness constrained by four bound schematic diagrams; main colors of the three zones—Flower Slope warm green (#7FA05A series), Stream Bay aqua (#5C8FA3 series), Thunder Crystal Hill blue-gray + amber (#6B7A8C/#D99A2B series); materials mainly meadow, wet rock, and crystals.
+- W07 Environmental Atmosphere and Sound Language: Plains of morning mist and birdsong — the sound language is "scan hum ＋ clue cue ＋ sparring impact ＋ collection chime" ＋ three-domain ambient birdsong and streams (delivered per the §22 F06 frozen list).
+- W08 Storytelling Method: The opening video (C01) establishes the commission → the key discovery video (C02) reveals the core of the anomaly at the Z03 unlock/elite discovery → the report settlement video (C03) closes it out; the story is packaging only and does not change any R01–R15 values.
+
+## 22. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and Camera: Follows R03.4 (third-person oblique rear follow, mouse horizontal rotation, assisted recentering, pause/panels do not seize the pointer); additional: the camera pushes in slightly by 3% when a clue point is discovered (0.4 seconds); when sparring begins the camera freezes exploration input per R03.7.
+- F02 Key Action Camera Changes: Small shake for 0.1 seconds on a sparring hit; the camera tilts up slightly by 2° at the instant of a successful collection; no slow motion.
+- F03 Input and Latency Targets: Movement/interaction keypress to on-screen feedback ≤ 80 ms; scanning/clue interaction feedback ≤ 100 ms.
+- F04 Persistent Environmental Effects: Flower Slope drifting pollen, Creek Bay shimmering water light, Thunder-Crystal Mound crystal glow with occasional small electric arcs; these do not occlude the target card or minimap.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Scan In Progress | Scan beam ＋ target outline ＋ 2-second progress ring | Scan hum (looping while active) | Complete/cancel |
+| First Scan Registered | Codex card pops up ＋ "First Scan" badge | Registration chime | Done |
+| Target Alerted | "!" icon above the target ＋ alert posture | Short warning tone | Returns to calm |
+| Backstab Ready | Weak-side sector outline on the target ＋ "Backstab Ready" label | Low alert tone | Condition broken |
+| Clue Discovered | Gold-green light point at the clue ＋ entry flies into the notes page | Clue chime | Registration done |
+| Hypothesis Confirmed | Conclusion seal stamped on the notes page ＋ particles | Confirmation bell | Done |
+| Sparring Hit | Hit flash white ＋ floating damage text ＋ effectiveness color marker | Impact sound (tiered by super-effective/not effective) | 0.3s |
+| Collection Success | Light band absorbed into emblem ＋ companion enlistment animation | Collection chime | Done |
+| Collection Failure | Emblem dims ＋ "Failed" label | Low falling tone | 0.5s |
+| Area Unlock Z03 | Thunder-Crystal Mound lights up on the map ＋ mission update banner | Rising alert tone | Banner ends |
+| Stage Complete | Stage badge lights up | Stage confirmation tone | Stays lit |
+| Four-Stage Settlement | Report page unfolds (prerequisite to §23 C03) | Report page-turn sound | Enter settlement |
+
+- F06 Key Sound Effects List: Scan hum, registration chime, warning tone, low alert tone, clue chime, confirmation bell, impact sound (three tiers: super-effective/normal/not effective), collection chime, low falling tone, rising alert tone, stage confirmation, page-turn sound; ambience: Flower Slope birdsong, Creek Bay flowing water, Thunder-Crystal Mound wind through rock crevices (looping per current area); loop start/end: ambience starts with area load, freezes with sparring, and fades out over 0.5s with settlement; no voice-over required.
+- F07 VFX Informational Role and Occlusion Constraints: The alert "!", backstab label, and effectiveness color marker carry gameplay information (the effectiveness color marker is also accompanied by "Super Effective/Not Effective" text, not color alone); pollen and crystal particles ≤ 40 per frame and must not occlude the target card, minimap, or clue points.
+- F08 Audio-Visual Sync: Impact sound syncs with the hit settlement frame; clue chime syncs with the registration frame; confirmation bell syncs with the stamping frame.
+- F09 Screen Shake: Small amplitude for 0.1 seconds on sparring hits; the settings UI provides "Camera Shake On/Off" linked with R13.4 "Reduce Camera Motion" (turning it off does not affect judgment).
+- F10 Front-End Interface: Follows all UI requirements in R13.1–R13.6; additional: the codex panel adds an "Investigation Notes" tab (five-kind clue list, three hypothesis states, verification progress); the settlement report adds a "Investigation Conclusion" field and four-stage badges; all states carry icon ＋ text (R13.4 retained).
+
+## 23. Cutscene Videos [C01–C03]
+
+- C01 Opening Survey (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Before first entering the investigation station/exploration from the title, once per match
+  - Content and Character Scene: The Qinglan mountain plain in morning mist; Investigator A01 shoulders a pack and walks out of the investigation station; the outlines of the Three Domains unfold in the mist; the Society's letter title emerges
+  - Asset Correspondence: The investigation station, A01, and the Three Domains come from the same source as the in-game models (A01/creatures match the in-game assets per the binding reference diagrams)
+  - Skippable: Esc/Enter to skip → enter exploration directly; plays to the end naturally → the same
+  - State Consistency: No simulation timing advances during playback; entry state＝all four phases incomplete
+- C02 Key Discovery (Event, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted on the next frame after the Z03 unlock event (completing the first scans of two different creatures), once per match
+  - Content and Character Scene: The Thunder Crystal Hill mountain path lights up; the Investigator climbs to the hilltop and sees the amber crystal outline of Thunder Crystal Beast C06 emerge in the mist
+  - Asset Correspondence: Z03, C06 (matches in-game per the images/C06_thunder_crystal_beast.png binding image), A01
+  - Skippable: Esc to skip → return to exploration and continue; plays to the end naturally → the same
+  - State Consistency: Triggered only after the real unlock event; on return, the unlock state and position are unchanged
+- C03 Final Report (Ending, 10 seconds×, 1280×720@24fps)
+  - Trigger Timing: Before settlement after all four phases are complete, once per match
+  - Content and Character Scene: Inside the investigation station a seal is stamped on the report cover; the investigation conclusion wording appears according to the confirmed hypothesis ("Conclusion Pending" is shown if unconfirmed); creatures move freely on the plain outside the window
+  - Asset Correspondence: The investigation station, report, and A01 match in-game
+  - Skippable: Esc/Enter skips → goes directly into the settlement panel; playing through naturally → same
+  - State Consistency: The conclusion wording matches the actually confirmed hypothesis (R16.6)
+
+## 24. Investigation Notes and Reasoning [R16.1–R16.7]
+
+- R16.1 Investigation Tools and Observation Methods: The E key registers interaction with "clue points" within 6 units (coexists with the R03.5 target selection ordering; clue points are static points and do not participate in creature ordering); clue point positions are frozen by fixed_seed=1053; the scan key F and clue interaction do not preempt each other (clue points are not creature targets).
+- R16.2 Five Clue Types (at least 1 per type per domain): Footprints (ground impressions), Scent Sources (scent marker clouds), Claw Marks (trunk and rock wall scars), Dwelling Traces (nests and nesting material), Behavior Markers (foraging/fighting residue); registered into the "Investigation Notes" tab of the codex panel, with entries containing type, location region, and referenced target.
+- R16.3 Reasoning Relationship Between Clues and Hypotheses (seed frozen): Choose one of three hypotheses — A "Migration Period Disturbance" (verification clues＝Flower Slope migratory bird feather marks＋Stream Bay colony call records), B "Water Source Change" (verification clues＝Stream Bay waterline retreat traces＋otter nest migration traces), C "Territory Contest" (verification clues＝Thunder Crystal Hill claw mark standoff＋territory marker scent); each verification clue points uniquely to its hypothesis.
+- R16.4 Hypothesis State Machine: Unselected → Selected (can be changed at any time, no penalty) → Confirmed (confirmed after collecting that hypothesis's 2 verification clues) → the remaining hypotheses are automatically marked "Excluded"; before confirmation the UI explicitly states "Cannot be changed after confirmation"; a confirmed hypothesis cannot be reverted.
+- R16.5 Recovery After a Wrong Judgment: a selected but unconfirmed hypothesis can be changed unlimited times; the confirm action requires secondary confirmation on the notes page; mistaken confirmation has no rollback (secondary confirmation as the line of defense).
+- R16.6 Conclusion Consistency: The "Investigation Conclusion" in the settlement report must match the confirmed hypothesis; if no hypothesis is confirmed it is marked "Conclusion Pending" (no loss judgment, no effect on the four phases); the hypothesis layer does not change any R01–R15 values, probabilities, or judgments (R16.7).
+- R16.7 Relationship with Existing Systems: Clue points do not affect scanning/alertness/backstab/collection probability (same basis as X07); note registration and codex counts are mutually independent (extension of the X04 basis); the hypothesis layer is an in-match narrative reasoning layer and does not constitute cross-phase persistent consequences.
+
+## 25. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P2, recovery: R2, runtime_complexity: B2, hidden_state: H1}
+  dominant_dimensions: [coupling]
+  rationale: "In-match multi-system coupling: three reproducible A→B edges — alertness→collection probability, scanning→region unlock and quest prerequisites, clues→hypothesis confirmation (C2); dual-state operation of real-time 3D exploration plus turn-based practice (B2); full save/load with persistent team/codex (P2); multi-level recovery via extraction/investigation station recovery/save rollback (R2); undiscovered creature positions and minimap visibility control form an information boundary (H1); investigation notes and the hypothesis layer are in-match narrative reasoning and do not constitute cross-phase persistent consequences, so it is not raised to L"
+  downgrade_boundary: "After removing the alertness→collection, scanning→unlock, and clue→confirmation couplings (fixed collection rate, fully open map, hypothesis layer deleted) it downgrades to S"
+  upgrade_boundary: "If investigation progress and the codex persist across matches and unlocking new regions/new species determines the starting point of subsequent matches, it upgrades to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 7 (text-to-3D 3, image-to-3D 4); the object task assets are: field_researcher, ember_tail_fox, ripple_otter_c03, thunder_crystal_beast, sprout_ear_spirit, cloud_puff_chick, star_antler_deer. Each item allows only one object; composite objects must be split into independent tasks.
+- motion: 4; covered actions: idle, walk, run, crouch.
+- video/audio/mechanic/UI: 3/10/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

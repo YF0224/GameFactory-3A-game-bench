@@ -1,0 +1,280 @@
+# "Block Survival on Storm Island" | Block Collection and Construction Mechanism Input Specification
+
+```yaml
+case_id: G046
+base_case_id: G046
+title: Block Survival on Storm Island
+category: Survival / Sandbox
+tier: M
+engine: unity3d
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1046
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work Title: "Block Survival on Storm Island"; Version: mechanics-v3 (2026-10-11 completeness revision: added day/night cycle, storm warning, safe zone respawn, world setting, presentation feedback, video and positive scope list; difficulty S→M reviewed and upgraded, reasons in §13); Runtime Engine: **Unity 2022.3 (URP Render Pipeline)** (spec, rubric, and asset task JSONL engine fields remain consistent); Input Method: Keyboard and Mouse.
+- Originality Boundary: Voxel collection and construction are public domain mechanisms; all names, islands, creatures, copy, and art in this work must be original, without using any block textures, names, or shapes from commercial works.
+- Rule Priority: Global values and rules in this document > Mechanism chapters > Island instances > Generator free supplements; unspecified values can serve as explicitly marked configuration defaults.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: Bounded voxel collection, building, and survival. Capabilities included in this test case: Collection and crafting of six types of blocks, building shelter with roof, day-night cycle and storm warning, bonfire rescue judgment, safe point respawn, in-game checkpoint saving, opening/storm/settlement videos.
+- S02 Core loop in one sentence: Collect → Craft tools → Build shelter → Meet rescue conditions.
+- S03 Flow: Airdrop to beach → Hand-collect logs/stones → Craft planks and stone axe → Build shelter with roof → Light signal bonfire inside shelter for 10 seconds → Rescue success settlement.
+- S04 Minimum complete flow: Block collection, crafting recipe interface, building placement, rescue judgment, settlement, and restart must all exist with real entry points.
+- S05 Failure Recovery Entry: HP reaches zero → Respawn at the nearest safe point (beach landing point or nearest shelter entrance, whichever is closer) and lose 50% of carried items (placed blocks retained); Timeout → Failure settlement and restart; F5 in-game save (checkpoint style, see V04); Esc to pause.
+- S06 Overview of This Run's Coupling Edges: Crafting system → Collection system (stone axe halves collection time); Construction system → Survival system (shelter roof reduces storm damage to 0).
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full Loop: Launch and Title → Airdrop to Beach → Collection and Crafting → Build Shelter → Bonfire Rescue → Settlement → Restart/Return. The six elements for each stage are as follows (referencing corresponding rules in this spec §3–§7 and §9):
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: Buildable and voxel terrain generated completely with seed=1046
+  - state_change: Enter "Title" state; trigger opening video per §10 C01 on first entry
+  - feedback: Title screen presented according to §9 F10 (Mission Brief: Light the signal bonfire within 600 seconds)
+  - next_actions: Enter "Airdrop to Beach"
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Airdrop to Beach
+  - input: WASD to move, Space to jump, Left Click to collect, Right Click to place, 1–9 hotbar, C to craft, F5 to save, Esc to pause (Trigger: Player)
+  - precondition: Terrain loaded; Player located at beach landing point
+  - state_change: Enter operable survival state; Safe point record = beach landing point
+  - feedback: Day/night and storm status presented according to §9 F05/F04
+  - next_actions: Collect resources to enter "Crafting"
+  - outcome: World modifications saved immediately (in-run)
+- S08 Collection and Crafting
+  - input: Left Click to collect / C to open crafting (Trigger: Player)
+  - precondition: Target block within reachable range; Crafting materials meet recipe requirements
+  - state_change: Blocks added to inventory; Consume materials according to recipe to produce finished goods (Conservation G03)
+  - feedback: Collection progress ring, pickup icon flying in, crafting completion popup
+  - next_actions: Gather enough materials to enter "Build Shelter"
+  - outcome: Tool/inventory state retained in-run
+- S09 Build Shelter
+  - input: Right Click to place selected block (Trigger: Player)
+  - precondition: Placement target within world bounds and not overlapping with player/blocks; Inventory has corresponding blocks
+  - state_change: Block written to world; Shelter determination (G04 geometry) updated immediately; Completed shelter automatically registered as safe point
+  - feedback: Placement snap highlight, shelter formation prompt ("Shelter Formed")
+  - next_actions: Light signal bonfire inside shelter to enter "Rescue"
+  - outcome: World modifications and safe point retained in-run
+- S10 Bonfire Rescue
+  - input: Right Click to place and light signal bonfire (inside shelter) (Trigger: Player)
+  - precondition: Player and bonfire both within shelter determination range; Bonfire materials meet recipe requirements
+  - state_change: Start 10-second continuous determination after lighting (counting interrupted if leaving range)
+  - feedback: Bonfire flame, smoke column, rescue progress bar
+  - next_actions: 10 seconds achieved → "Settlement" (play C03 first)
+  - outcome: Determined by V01
+- S11 Settlement and Failure Judgment
+  - input: Enter = Restart / Esc = Return to Title (Trigger: Player); 600 seconds timeout (Trigger: System)
+  - precondition: V01 achieved (Settlement) or V02 achieved (Failure)
+  - state_change: Enter "Settlement/Failure" state; Simulation frozen
+  - feedback: Settlement panel displays time used, remaining HP, death count; Failure panel notes "Timeout without rescue"
+  - next_actions: Restart (full clear) or Return to Title
+  - outcome: No cross-match writes
+
+## 3. Value Standards and Global Rules [G01–G07]
+
+- G01 Unified Scale: World is a 32×32×16 voxel space; Items counted by group (hotbar 9 slots, max **99** per group); HP and time are integers.
+- G02 Survival Values (Frozen values for this package, v3 revised by day/night tiers): HP 100; Storm sweeps every 30 seconds — Day phase outdoors −4 HP each time, Night phase outdoors **−6 HP** each time, Inside shelter with roof 0; Eating berries +10 HP (berry bushes can be harvested repeatedly, refreshing every 60 seconds); Single run time limit **600 seconds** (timeout results in failure).
+- G03 Gathering and Crafting (frozen values for this package): Bare-handed gathering 2 seconds/block, Stone Axe 1 second/block; Recipes—Planks ×4 ← Log ×1; Stone Axe ×1 ← Planks ×2 + Flint ×1; Signal Bonfire ×1 ← Planks ×4 + Stones ×4. Resource conservation oracle: Crafting 1 Stone Axe must consume 2 Planks + 1 Flint and cannot be consumed repeatedly; Example: Gather 3 Logs + 1 Flint → Can craft 12 Planks, 1 Stone Axe, remaining 0 Logs.
+- G04 Rescue Determination (frozen values for this package): Shelter = Any solid blocks forming a roof within a 5×5 horizontal range centered on the Signal Bonfire, with the player positioned below the roof; Igniting the bonfire inside the shelter for **10 seconds** → Victory determination; Determination updates instantly after every block change.
+- G05 Pause and Random: Esc pauses and freezes storm, gathering, day/night, and countdown; window loss of focus auto-pauses; fixed_seed=1046 freezes island terrain and resource distribution (same seed dual-run layout diff=0); this work has no probability checks.
+- G06 Day-Night Cycle and Storm Warning (frozen values for this package): Day-night alternation within 600 seconds—Day phase 150 seconds, Night phase 150 seconds (0–150 Day, 150–300 Night, 300–450 Day, 450–600 Night); Maximum natural visibility during Night phase is 12 meters (lighting range inside bonfire/shelter is unlimited), movement speed ×0.9; **10 seconds** before each Night phase begins, HUD displays "Storm Approaching" warning (icon + text), environmental wind sound gradually intensifies; The moment the storm hits is accompanied by slight screen shake for 0.1 seconds.
+- G07 Safe Point Respawn (frozen values for this package): Safe point set = Beach landing spot + entrance of each built shelter; After HP reaches zero, respawn at the **nearest** safe point (distance calculated as straight line) after 3 seconds, retaining world modifications and placed blocks, losing 50% of items in the hotbar (quantity per stack halved and rounded down, verifiable via inventory events); F5 saves in-game checkpoint, loading save returns to full state at save time.
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and Mouse: WASD = Move; Space = Jump; Left Click = Gather/Attack; Right Click = Place selected block; 1–9 = Hotbar selection; C = Crafting interface; F5 = In-game save; F9 = Load save; Esc = Pause; Enter on settlement screen = Restart.
+- I02 Input Semantic Boundaries: Crafting/placement invalid when materials are insufficient; Placement invalid outside world boundaries; Right-click on empty hotbar slot invalid; Input invalid during pause/settlement.
+- I03 No controller requirement.
+- I04 Input Priority: Pause and settlement states block all gameplay inputs; Gameplay keys do not register when crafting interface is open; Multi-inputs in the same frame are resolved in order of Gather → Place.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 UI States That Must Be Displayed: HP, Day/Night icon and time remaining, Storm warning, Hotbar and item counts, Crafting interface, Countdown; See rubric for HUD reference.
+- I07 Input Latency Target: Key press to visual feedback for Move/Gather/Place ≤ 80 milliseconds; Interface operations ≤ 100 milliseconds.
+
+## 5. Island and Content List [L01–L04]
+
+- L01 Generated Objects: Six types of blocks (Log/Stone/Plank/Leaf/Flint/Berry Bush), 1 tool (Stone Axe), 3 recipes, 1 Signal Bonfire, 1 respawn beach landing spot, shelter entrance safe points (dynamic); No creatures or non-frozen decorations.
+- L02 Island: 32×32×16 bounded voxel world (Beach, Forest, Rocky Area), terrain and resource distribution frozen by seed=1046; Placement/gathering disabled at boundary edges.
+- L03 Target Objects/Interactables/Scene/UI Objects: Interface elements referenced in this spec §3–§9 (Title/HUD/Crafting/Settlement/Failure/Pause/Video Overlay) and interactables exist by category and are accessible at runtime; Quantities and attributes follow L01/L02 and G-series rules.
+- L04 Frozen Requirements vs. Implementation Defaults vs. Generation Freedom: Values and quantities explicitly written in this spec are frozen requirements; decorative styles and color schemes not frozen in §9 are generation freedom and must not be evaluated as missing; implementation defaults must be explicitly marked and comply with core mechanisms.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Gathering and Placement (Core Mechanic)
+  - input: Left click to gather / Right click to place
+  - precondition: Target block within reachable range (placement cell does not overlap player collision body, within world boundaries)
+  - state_change: Block moves from world to inventory (time cost based on tool efficiency: bare-handed 2s / Stone Axe 1s); Placement consumes inventory and writes to world; Shelter determination recalculates instantly after placement
+  - observable: Block add/remove events (including type and coordinates) and inventory transaction log
+  - invalid_case: Placement outside boundaries, overlapping placement, placement with empty inventory → Rejected with no side effects
+  - recovery: Restore via F9 load save or death respawn
+- M02 Crafting Recipes
+  - input: Click recipe in C interface
+  - precondition: Materials meet recipe requirements and inventory can accommodate finished product
+  - state_change: Consume materials and produce finished product according to G03 recipes (resource conservation, no repeated consumption)
+  - observable: Crafting event (material/finished product quantity comparison)
+  - invalid_case: Reject if materials insufficient, no partial consumption
+  - recovery: Replenish materials and retry
+- M03 Day-Night Cycle and Shelter Protection
+  - input: Day-night timer (system) / Building placement (player)
+  - precondition: In gameplay state
+  - state_change: Switch day/night according to G06 (visibility/movement speed/damage tiers); Storm determines if player is exposed or in shelter each tick → Damage according to G02 day/night tiers (Day −4/Night −6/Shelter 0); Shelter determination updates instantly according to G04 geometric rules
+  - observable: `storm_tick` event (including phase, damage field, player position status), day/night switch event
+  - invalid_case: If shelter is destroyed and roof no longer meets requirements → Reclassified as exposed
+  - recovery: Rebuild roof to restore protection
+- M04 Rescue and Safe Point Respawn
+  - input: Ignite bonfire (inside shelter) / HP reaches zero (system)
+  - precondition: Bonfire ignition requires materials and location meeting G04; Respawn requires HP reaching zero
+  - state_change: Sustain for 10 seconds → Victory settlement; Death → Respawn at nearest safe point after 3 seconds, lose 50% of hotbar items
+  - observable: `beacon_lit`/`win` events, `death`/`respawn` events (including lost item list and safe point ID)
+  - invalid_case: If bonfire is interrupted (leave range/roof destroyed), counter resets
+  - recovery: Gameplay continues after respawn
+- M05 Checkpoint Save
+  - input: F5 Save / F9 Load
+  - precondition: In gameplay state
+  - state_change: Save stores full state of world voxels, inventory, HP, day/night, and safe points; Load restores state
+  - observable: Snapshot diff=0 before and after save/load
+  - invalid_case: F9 invalid if no save exists
+  - recovery: Loading immediately restores state
+
+System coupling edges (gameplay-required, reproducible):
+
+- E01 from_system=Crafting System → to_system=Gathering System; changed_state=After crafting Stone Axe, gathering time for same block type changes from 2s→1s (efficiency state transfer); Verification method=Time log for gathering same block once bare-handed and once with axe (state_before/after).
+- E02 from_system=Building System → to_system=Survival System; changed_state=After building 5×5 roofed shelter, storm damage changes from −4/−6 (day/night) →0 (protection state transfer, prerequisite for rescue determination); Verification method=Comparison of storm_tick damage in exposed vs. under-roof states.
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Ignite signal bonfire inside shelter for 10 seconds → distress success settlement (displays time used, remaining HP, death count).
+- V02 Failure Condition: 600 seconds timeout results in defeat; HP reaching zero is not final game over (enters safe point respawn process), unlimited deaths allowed.
+- V03 Recovery Semantics: Death respawns at nearest safe point (G07), retains world modifications and placed blocks, loses 50% of carried items; F5/F9 for in-game checkpoint save/load; one-click restart after failure settlement.
+- V04 persistent_state: None (Full clear on restart; World modifications, safe points, and saves are in-game checkpoint semantics, see §1 and seed card differences).
+- V05 persistent_state Lifecycle: Current action-level state resolves instantly; Current game-level state (world/inventory/day-night) persists within game, clears on restart; No cross-game persistent state.
+- V06 Soft-lock and Unreachable Handling: No permanent soft-locks—Resources are renewable, death respawn does not delete progress, key objectives are normally achievable; If determined unreachable, settle according to V02 failure semantics.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: Modern coastal shipping era; Cargo ship "Gray Gull" wrecked during storm season, survivors drift to uninhabited small island "Gray Gull Island", must send distress signal within the storm season window.
+- W02 Scene Location: Gray Gull Island—Southern Beach (landing point), Central Woodland (logs/berries), Northern Rocky Area (stones/flint); the entire island is affected by periodic storm bands.
+- W03 Player Identity and Current Task: Player is a surviving crew member of the Gray Gull; Current task: Gather, craft, build a roofed shelter, and ignite a signal bonfire inside the shelter for 10 seconds to attract rescue ships.
+- W04 Failure Cost and Ending Expression: Timeout = Storm season window closes, no hope of rescue (failure text); HP zero = Brief unconsciousness then wake up at safe point (not final ending); Success shows rescue ship breaking through waves in C03.
+- W05 Narrative Source: Six types of blocks = Natural resources available on the island; Stone Axe = Handmade substitute after losing cabin toolbox; Signal Bonfire = Last resort for crew survival; Shelter = Necessary fortification against storm bands. All original.
+- W06 Visual Style and Color/Material: Stylized cartoon voxels; primary colors = sea mist blue-green (#5E8C7A series) + storm gray (#6B7280 series) + bonfire warm orange (#E8935A series); materials mainly feature matte wood grain, rough rock, and leaves, with significant day-night lighting differences.
+- W07 Environmental Atmosphere and Sound Language: Storm-band island—Seabirds and waves during Day phase, wind intensifying during Night phase; Sound effect language is "Block cracking + Placement thud + Storm howling + Bonfire crackling", all sound effects delivered according to §9 F06 frozen list.
+- W08 Story Expression Method: Opening video (C01) explains shipwreck and landing → Storm video (C02) reinforces threat before first night storm → Settlement video (C03) concludes; Story is only packaging, does not change mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Perspective and Camera: First-person; Mouse yaw ±180°, pitch ±85°; No automatic camera reset; Camera boundary = Voxel world outer wall; After death and load save, camera returns to safe point/save point with frozen orientation.
+- F02 Key Operation Camera Changes: Slight shake for 0.1 seconds when storm hits; Camera slightly sinks and turns cold-colored when entering Night phase; Brief exposure increase when illuminated by lightning; No slow motion.
+- F03 Input and latency: See I07.
+- F04 Persistent Environmental Effects: Sea surface reflection and cloud shadow flow during Day phase; Wind line particles and distant lightning during Night phase (low frequency, visual only); Bonfire light and smoke column persistent; Warm light inside shelter.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Gathering hit | Block cracks deepen progressively ＋ debris particles (by block material) | Block cracking sound (material tiers) | Shatters as soon as gathering completes |
+| Pick Up | Item icon flies into hotbar + count jumps | Pickup ding sound | Stops upon arrival |
+| Place Block | Placement snap highlight + small dust ring on landing | Placement thud | Complete |
+| Craft Complete | Finished product icon pops up + material icons fade out | Woodworking knock sound | Stops upon popup confirmation |
+| Day/Night Switch | Lighting gradient over 3 seconds (warm ↔ cold blue) + day/night icon flip | Environmental sound cross-fade | Gradient complete |
+| Storm Warning | HUD "Storm Approaching" icon + text + wind sound intensifies for 10 seconds | Wind sound intensifies (warning loop) | Night phase starts |
+| Storm Hits | Wind lines at screen edge + rain curtain + slight shake 0.1s + mud splash | Storm howling (hit phase) | Determination complete |
+| Exposed Hit | Screen red flash + HP bar jump | Hit thud | 0.3s |
+| Shelter Formed | "Shelter Formed" icon + roof outline lights up | Confirmation sound | Lit until destroyed |
+| Death Respawn | Screen fades to black → Safe point lights up and fades in | Low heartbeat → Awakening inhale sound | Respawn complete |
+| Bonfire Ignited | Fire spreads + smoke rises + rescue progress bar | Bonfire crackling (loop during burning) | Extinguished or Victory |
+| Rescue Success | Rescue ship searchlight sweeps sea horizon + signal flare launches | Steam whistle sound | Fade out to settlement |
+
+- F06 Key Sound Effect List: Cracking sounds by tier, Placement, Pickup, Woodworking knock, Hit, Confirmation, Heartbeat, Awakening, Steam whistle; Ambient sounds: Day phase seabirds + waves, Night phase wind (phase loop switch), Storm howling (hit phase), Bonfire crackling (burning phase), Low wind muffled sound inside shelter (shelter loop); Loop sound start/end: Ambient sounds switch by phase, mute all during pause, fade out with settlement; No voiceover required.
+- F07 VFX Information and Occlusion Constraints: Day/night lighting and shelter warm light convey location/safety information; Storm warning icon conveys phase information; Rain curtain and wind line particles ≤ 60 per frame and do not occlude hotbar or crafting interface.
+- F08 Audio-Visual Sync: Cracking sound syncs with crack animation; Storm howling syncs with hit determination frame; Bonfire crackling syncs start/end with ignition event frame.
+- F09 Screen Shake: Storm hit 0.1 seconds slight; Hit 0.15 seconds slight; Settings interface provides "Camera Shake On/Off" (disabling does not affect determination).
+- F10 Front-end Interface: Title (Mission Brief/Start/Settings/Exit) → HUD (HP, Day/Night icon and time remaining, Storm warning, Hotbar, Countdown) → Crafting Interface (Recipe list + Material highlight) → Settlement (Time used/Remaining HP/Death count/Restart/Return) → Failure (Reason/Restart) → Pause Panel (Continue/Load/Restart/Settings); Key states attached with icons + text (Day/Night, Warning, Shelter status), not relying solely on color distinction; Window loss of focus auto-pauses.
+
+## 10. Cutscene Videos [C01–C03]
+
+- C01 Landing Drift (Opening, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, before first entry to beach landing from title
+  - Content and Character Scene: Stormy night sea surface, lifebuoy drifts to Gray Gull Island beach, surviving crew climbs ashore and looks back at distant sunken cargo ship "Gray Gull"
+  - Asset Correspondence: Beach, lifebuoy, player character design sourced from in-game models
+  - Skippable: Esc/Enter to skip → Directly enter gameplay; Natural completion → Enter gameplay
+  - State Consistency: Countdown does not advance during playback; Entry state = Beach landing spot, HP 100
+- C02 First Storm (Event, 8 seconds, 1280×720@24fps)
+  - Trigger Timing: Briefly inserted upon first entry to Night phase (150-second mark), once per game
+  - Content and Character Scene: Sky darkens suddenly, wind lines sweep across sea surface, lightning illuminates silhouette of unfinished shelter, survivor clutches planks
+  - Asset Correspondence: Island, shelter blocks consistent with in-game
+  - Skippable: Esc to skip → Directly enter Night phase; Natural completion → Enter Night phase
+  - State Consistency: Countdown frozen during playback, Night phase starts from 0 seconds after completion/skip
+- C03 Rescue Success (Ending, 10 seconds, 1280×720@24fps)
+  - Trigger Timing: Once per game, after rescue determination achieved, before settlement panel
+  - Content and Character Scene: Signal flare launches, rescue ship breaks waves approaching, searchlight falls on shelter and bonfire, survivor waves
+  - Asset Correspondence: Shelter, bonfire, rescue ship consistent with in-game
+  - Skippable: Esc/Enter Skip → Directly enter settlement panel; Natural completion → Enter settlement panel
+  - State consistency: Triggered only when V01 is truly achieved
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities Included in This Test Case: Gathering and placing six types of blocks, crafting three recipes, Stone Axe efficiency boost, 5×5 roofed shelter determination, day-night cycle and storm tiered damage, 10-second warning, safe point respawn, bonfire rescue, in-game checkpoint save/load.
+- N02 Processes and Interfaces Included in This Test Case: Title, Gameplay, Crafting Interface, Settlement and Failure, Pause (including auto-pause on focus loss), Save/Load.
+- N03 Presentation Capabilities Included in This Test Case: Opening/Storm/Settlement videos (C01–C03), all event feedback and sound effects from §9 F04–F09, day/night lighting and storm atmosphere.
+- N04 Input Range: Keyboard + Mouse (WASD/Space/Left-Right Click/1–9/C/F5/F9/Esc/Enter); No touch, controller, or multiplayer requirements.
+- N05 Audio Range: §9 F06 frozen sound effect list + Day/Night/Storm/Bonfire ambient sounds; No voiceover or background music track requirements.
+- N06 Presentation Layer Freedom: Island decorations, color details, and particle parameters not frozen in §9 are generation freedoms, handled by L04, not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; planned reference images (survivor arm, six types of blocks, stone axe, signal bonfire, island bird's-eye view, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (including full generation prompts), managed as pending prerequisites, formal task JSONL does not point to non-existent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: M
+  complexity_profile: {coupling: C2, persistence: P1, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [coupling]
+  rationale: "Upgrade Reason (S→M, reviewed 2026-10-11): This package's frozen mechanics contain two real reproducible A→B state transfer edges—①Crafting System→Gathering System (Stone Axe reduces gathering time 2s→1s, E01); ②Building System→Survival System (5×5 roofed shelter changes storm damage −4/−6→0, E02, prerequisite for rescue determination); Resources→Tools→Protection form a necessary in-game causal chain for gameplay (C2), not meeting S's 'single system completes goal' boundary. World modifications and day/night persist in-game (P1); Death/Load multi-path recovery (R1→R2 boundary); Storm timing and block events concurrent (B1). Day/night cycle, warning, and safe point respawn do not add cross-stage persistent consequences, not constituting L"
+  downgrade_boundary: "Delete E01 (tool does not affect efficiency) and E02 (shelter does not change damage, bonfire can be ignited directly) to downgrade to S"
+  upgrade_boundary: "If world and inventory persist across games and affect subsequent game resources and starting rules, upgrade to L-Regular"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 2 (text-to-3D 1, image-to-3D 1); Object task assets are: stone_axe, signal_bonfire. Only one object allowed per item; Combined objects must be split into independent tasks.
+- motion: 1; Covered action: bonfire_ignite.
+- video/audio/mechanic/UI: 3/10/1/1 tasks respectively; if any item is 0, it must be explicitly N/A as defined in this case, not silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

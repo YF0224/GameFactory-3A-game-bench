@@ -1,0 +1,264 @@
+# 'Mini Golf in the Floating Garden' | Putting Physics Mechanic Input Specification
+
+```yaml
+case_id: G056
+base_case_id: G056
+title: Mini Golf in the Floating Garden
+category: Sports / Rhythm / Physics
+tier: S
+engine: godot
+report_track: Standard
+paired_conditions: [R, N]
+required_real_clients: 1
+fixed_seed: 1056
+spec_version: v3
+status: DRAFT_LOCAL
+mechanism_source: null
+task_spec_version: null
+task_spec_hash: null
+frozen_by: null
+frozen_at: null
+dependency_hashes: null
+```
+
+## 0. Title, Version, and Usage Instructions
+
+- Work title: 'Mini Golf in the Floating Garden'; version: mechanics-v3 (2026-10-11 completeness revision: adds aiming line/power bar/trajectory afterimage, camera rules, world setting, performance feedback, videos, and positive scope list); runtime engine: **Godot 4.x (Windows desktop build)** (the engine field is consistent across spec, rubric, and asset task JSONL); input method: keyboard and mouse.
+- Originality boundary: mini golf is a public-domain genre; all names, courses, copy, and art in this work must be original, and no course design, character, or styling from any commercial work may be used.
+- Rule priority: global values and rules in this file > mechanic chapters > hole instances > free supplementation by the generator; unspecified values may serve as configuration defaults that are clearly labeled.
+- This document is for game generation models; the existence of the document does not equate to completed gameplay, and static pages or demo videos alone cannot prove playability.
+
+## 1. Positioning and Complete Flow [S01–S06]
+
+- S01 Type: 3D top-down mini-golf (single-player stroke play). Capabilities included in this test case: Three-hole frozen course, charged shot physics, slope bounce and friction, aiming line and trajectory afterimage feedback, out-of-bounds reset and penalties, dual camera modes, opening/closing videos.
+- S02 Core Loop in One Sentence: Aim direction and power → Shot → Physics rolling → Hole-in or additional strokes → Settle stroke count.
+- S03 Flow: title → hole 1 → hole 2 → hole 3 → final settlement (stroke count compared against par); automatic tee-off on each hole.
+- S04 Minimum Complete Flow: Title, three-hole course, HUD per hole (current strokes), final settlement, and restart must all exist with real entry points.
+- S05 Failure recovery entry: out of bounds automatically resets to the previous stroke position + 1 stroke penalty; one-click restart on the final settlement screen; Esc to pause.
+- S06 Difference from the seed card: the seed card's stroke count is for the “rules-based full golf flow”; this package is frozen as a three-hole slice (par 12), and the P0 in-match basis is unchanged.
+
+## 2. Complete Core Loop and Phases [S06–S11]
+
+Full loop: launch and title → hole 1 → hole 2 → hole 3 → final settlement → restart/return. The six elements of each stage are as follows (referencing the corresponding rules in §3–§7 and §9 of this spec):
+
+- S06 Startup and Title
+  - input: System startup loading complete (trigger: system); Player presses Enter/clicks "Start"
+  - precondition: the build can launch and the course has finished generating with seed=1056
+  - state_change: Enter "Title" state; trigger opening video per §10 C01 on first entry
+  - feedback: Title interface presented according to §9 F10
+  - next_actions: enter “hole 1”
+  - outcome: No cross-session state writing (see §7 V04)
+- S07 Hole 1 (straight flat ground, par 3)
+  - input: mouse aiming, hold left button to charge, release to strike, R to replay, C to switch camera, Esc to pause (triggering party: player)
+  - precondition: hole 1 has loaded and the ball is at rest at the tee point
+  - state_change: the strike generates initial velocity by the G02 formula → physics settlement
+  - feedback: aiming line/power bar/trajectory afterimage presented per §9 F05
+  - next_actions: ball in hole → “hole 2”; 8-stroke cap → forced completion into the next hole
+  - outcome: this hole's stroke count accumulates within the match
+- S08 Hole 2 (gentle uphill + single baffle deflection, par 4)
+  - input: Same as S07 (Trigger: Player)
+  - precondition: hole 1 complete (ball in hole or cap reached)
+  - state_change: load hole 2; slope and baffle frozen per L02
+  - feedback: the aiming line on the slope becomes fainter to indicate deceleration
+  - next_actions: ball in hole → “hole 3”
+  - outcome: stroke count accumulates
+- S09 Hole 3 (stepped slope + double baffles, par 5)
+  - input: Same as S07 (Trigger: Player)
+  - precondition: hole 2 complete
+  - state_change: load hole 3; stepped slope and double baffles take effect
+  - feedback: rebound sparks and ball-in-hole feedback
+  - next_actions: ball in hole or cap reached → “final settlement” (plays C02 first)
+  - outcome: Settle per V01
+- S10 Final Settlement
+  - input: Enter = Restart / Esc = Return to Title (Trigger: Player)
+  - precondition: all three holes completed
+  - state_change: enter the “final settlement” state
+  - feedback: the final settlement panel shows the total stroke count, the comparison against par 12, and the number of penalty strokes
+  - next_actions: Restart or Return
+  - outcome: No cross-match writes
+- S11 Pause
+  - input: Esc (trigger: player)
+  - precondition: in any hole
+  - state_change: the pause overlay opens; the ball, physics, and charging freeze
+  - feedback: pause panel (resume/replay this hole/return to title/settings)
+  - next_actions: Esc or "Continue" → Resume
+  - outcome: no state drift after resuming (G04)
+
+## 3. Numerical Standards and Global Rules [G01–G05]
+
+- G01 Unified scale: distance in meters; power is a 0–100% charge bar (the value is always displayed); stroke count is an integer.
+- G02 Physics and formula (frozen values for this package): strike initial velocity v＝charge ratio × 12 meters/second; flat-ground rolling friction deceleration 1.5 meters/second²; slope-direction acceleration component 3.0 meters/second²; collision restitution coefficient 0.6. Independent oracle numeric example: on flat ground, a straight strike at 50% full charge gives v＝6 meters/second, and pure rolling distance＝v²/(2×1.5)＝**12 meters**; 100% charge gives 48 meters.
+- G03 Stroke count and penalties (frozen values for this package): three-hole par 3/4/5 (total par 12); each out-of-bounds reset incurs a 1-stroke penalty; each hole has a cap of 8 strokes, and on reaching the cap it is automatically recorded as 8 strokes plus accumulated penalties and proceeds to the next hole (no hard failure).
+- G04 Pause and randomness: Esc pauses and freezes the ball and physics; window focus loss pauses automatically; fixed_seed=1056 freezes the terrain layout of the three holes; the physics in this work are deterministic formulas with no probability checks.
+- G05 Aiming and trajectory feedback (frozen values for this package): during strike preparation a dashed aiming line is displayed — length＝predicted pure rolling distance at the current charge × 60%, with no rebound/slope path shown, and dashed-line opacity on slope segments reduced by 40% to indicate deceleration; the 0–100% value on the power bar is synchronized with the current charge; while the ball is rolling a trajectory afterimage is shown (0.5-second fade, keeping only the most recent one).
+
+## 4. Controls and Input [I01–I07]
+
+- I01 Keyboard and mouse: mouse movement＝aiming direction; hold left button to charge, release to strike; C＝toggle overhead overview/strike view; R＝replay this hole (1-stroke penalty); Esc＝pause; Enter on the settlement screen＝restart.
+- I02 Input semantic boundaries: strikes are invalid while the ball is rolling; releasing below 5% charge counts as canceling (no stroke consumed); input is invalid during pause/settlement; rejected input produces no stroke count change.
+- I03 No controller requirement.
+- I04 Input priority: pause and settlement states block all gameplay input; strikes are invalid in overhead overview mode (must switch back to strike view); multiple inputs in the same frame resolve in the order aiming→charging→striking.
+- I05 Focus and Blur Rules: Clicking the canvas captures input focus; panel layers block click-through; window blur automatically pauses.
+- I06 States the UI must display: current hole number, strokes used and cap for this hole, power bar value, penalty stroke count, camera mode prompt; see the rubric for the HUD comparison.
+- I07 Input latency targets: charge/strike key to on-screen feedback ≤ 50 milliseconds (critical for feel); camera switch ≤ 150 milliseconds.
+
+## 5. Level and Content List [L01–L04]
+
+- L01 Generated objects: golf ball 1, three holes (cup, flagstick, tee point), several slopes and baffles, aiming line and power bar UI, trajectory afterimage; garden decorations are presentation layer.
+- L02 Holes (terrain frozen with seed=1056): hole 1 straight flat ground 12 meters (par 3); hole 2 gentle uphill + single baffle deflection (par 4); hole 3 stepped slope + double baffles (par 5).
+- L03 Target objects/interactive objects/scenes/UI objects: the interface elements referenced in §3–§9 of this spec (title/HUD/settlement/pause/video playback layer) and the interactive objects exist by category and are enterable at runtime; quantities and properties follow L01/L02 and the G series.
+- L04 Frozen requirements vs implementation defaults vs generation freedom: the values and quantities explicitly written in this spec are frozen requirements; the garden decorations and color schemes not frozen in §9 are generation freedom and must not be assessed as missing; implementation defaults must be clearly labeled and conform to the core mechanics.
+
+## 6. Mechanism System [M01–M05]
+
+- M01 Power direction and physics (main mechanic)
+  - input: aim + charge strike
+  - precondition: the ball is at rest and in strike-preparation state (not overhead overview)
+  - state_change: an initial velocity vector is generated by the G02 formula → the ball rolls/rebounds
+  - observable: Per-frame ball position sampling and initial velocity, distance events (see G02 oracle); `stroke` event (including initial velocity and angle)
+  - invalid_case: Hitting while rolling or hitting in overview mode → rejected and no stroke consumed
+  - recovery: Shot readiness is restored as soon as the ball is stationary
+- M02 Slope Bounce and Friction
+  - input: Terrain contact (system)
+  - precondition: Ball collides with slope/baffle
+  - state_change: Slope changes velocity components (3.0 m/s² along the slope); collisions bounce with restitution coefficient 0.6
+  - observable: Contact/bounce events and velocity component deltas
+  - invalid_case: With no collision, settlement is pure friction only
+  - recovery：—
+- M03 Out-of-Bounds Reset
+  - input: Ball falls out of the course boundary (system)
+  - precondition: Ball crosses the L02 boundary
+  - state_change: Return to the previous shot position + 1 penalty stroke; consecutive out-of-bounds does not stack any extra state beyond the penalty cap; camera returns to the previous shot position
+  - observable: `out_of_bounds` event (including penalty stroke field)
+  - invalid_case: Rolling along the edge does not trigger
+  - recovery: Shot readiness is restored on reset
+- M04 Stroke Count Determination
+  - input: Ball enters hole (system) / reaches cap (system)
+  - precondition: Ball overlaps the cup check volume and speed is below the threshold
+  - state_change: Current hole completed → next hole; reaching the 8-stroke cap forces completion; three holes completed → final settlement
+  - observable: `hole_complete` event and stroke ledger (including penalty strokes)
+  - invalid_case: Passing over the cup at high speed does not count as holed (speed threshold)
+  - recovery：—
+- M05 Aiming and Trajectory Feedback
+  - input: Aim movement / power change (player)
+  - precondition: Shot-ready state
+  - state_change: Aim dashed-line length and slope transparency update per G05; power bar value stays in sync; a trajectory afterimage is generated after the shot (0.5 s fade-out, replacing the old afterimage)
+  - observable: Dashed-line length sampling reconciled against 60% of estimated distance; afterimage appear/fade events
+  - invalid_case: The dashed line is not shown in overview mode (restored as soon as you switch back)
+  - recovery：—
+
+## 7. Success, Failure, and Recovery [V01–V05]
+
+- V01 Success Condition: Complete three holes → Final summary (display total strokes, compare to par 12, and penalty strokes).
+- V02 Failure Condition: No hard failure state; each hole has an 8-stroke limit forcing advancement (recorded as limit completion).
+- V03 Recovery Semantics: Out-of-bounds auto-reset + 1 stroke penalty; R to replay hole (1 stroke penalty, return to tee); one-click restart after settlement.
+- V04 persistent_state: None (full clear on restart; accumulated stroke count is retained only within the current match).
+- V05 persistent_state lifecycle: current action-level state settles immediately; current match-level state (stroke count/hole progress) is retained within the match and cleared on restart; no state is retained across matches.
+- V06 Softlock and Unreachable Handling: no permanent softlock — the 8-stroke cap guarantees progression; out-of-bounds reset is the fallback; any hole can be completed.
+
+## 8. World Setting and Creative Baseline [W01–W08]
+
+- W01 World and Era Background: The fictional "Floating Island Garden" in the Sea of Clouds era—gardeners operate a three-hole trial course on flower islands floating above the sea of clouds, with the putting tournament celebrating the spring equinox teeing off tonight.
+- W02 Scene Location: Three flower holes in the Floating Island Garden—Straight Flower Path (Hole 1), Uphill Trellis (Hole 2), Stepped Stone Platform (Hole 3), with the sea of clouds flowing at the course edges.
+- W03 Player Identity and Current Objective: the player is the trainee gardener “Mei”; current objective: complete all three holes at the putting gala with a score no worse than par, earning formal gardener qualification.
+- W04 Failure Cost and Ending Expression: this work has no failure state; exceeding par only affects how the result is expressed; on completion, C02 presents the gala award ceremony and lanterns rising.
+- W05 Narrative Source: the three holes = the three subjects of the gardener qualification exam (straight-line fundamentals / slope ball control / complex terrain); flagstick and cup = trial flower vessels; sea-of-clouds boundary = floating island boundary (out of bounds means falling into the clouds). All original.
+- W06 Visual Style and Color/Material: Bright stylized 3D garden; main colors = meadow green (#7CB26B series) + petal pink (#E8A0B8 series) + cloud-sea white-blue (#C9DCE8 series); materials primarily lawn, wooden barriers, stone platforms; lighting is warm spring sunlight.
+- W07 Environmental Atmosphere and Sound Language: a spring garden in the breeze above the sea of clouds — constant wind-swept grass ripples and distant birdsong; the sound language is “crisp putt + rolling rustle + dull impact + clear holing”, and all sound effects are delivered per the §9 F06 frozen list.
+- W08 Story Expression Method: the opening video (C01) establishes the floating island and the gala → three-hole progression carries the trial rhythm → the settlement video (C02) closes with the awards; the story is packaging only and does not change any mechanic values.
+
+## 9. Presentation, Camera, and Feedback [F01–F10]
+
+- F01 Viewpoint and Camera (frozen requirement): default shot view = third person behind the tee/rest position (45° pitch, 5 m distance), aim direction rotates with the mouse; while the ball rolls the camera smoothly follows the ball (0.2 s interpolation, speed capped at 12 m/s to avoid whipping); 1 s after the ball stops the camera returns to the shot-ready position; the C key toggles “top-down overview” (60° top-down of the whole hole, not involved in shot input); camera bounds = course outer frame expanded by 10%; on out-of-bounds reset/hole change the camera snaps directly into place (no drift).
+- F02 Key-Action Camera Changes: at the moment of holing the camera pushes in slightly toward the cup by 5% (0.5 s); at the moment of out-of-bounds the camera briefly pulls up by 10% (0.4 s); no slow motion.
+- F03 Input and latency: See I07 (Shot feel is core to S-tier, ≤50 milliseconds).
+- F04 Persistent Environmental Effects: petals drift down in the wind (low frequency), the sea of clouds flows slowly, the flag on the flagstick sways; none of these occlude the aiming line or the cup.
+- F05 Event Feedback Table (Event → Presentation → End Condition, all are frozen requirements):
+
+| Event | Visual Effect | Sound Effect | End Condition |
+|---|---|---|---|
+| Power Charge Start | Power bar expands + value ticks up | Charging hum (loops while held, pitch rises with power) | Release or cancel |
+| Putt | Ball launched + small grass dust ring + trajectory afterimage starts | Crisp putt sound | Afterimage fades over 0.5s |
+| Ball Rolling | Trajectory afterimage follows + grass ripple impressions | Rolling rustle (loops while rolling) | Ball stops |
+| Baffle Collision | Small spark particles + ball squash rebound | Dull impact sound | Rebound complete |
+| Uphill Deceleration | Aim-line transparency hint (before the shot) / ball speed gradually decreases | Rustle fades | End of slope section |
+| Out of Bounds | Ball falls into the clouds + camera pulls up + “Out of Bounds +1 Stroke” prompt | Falling wind sound | Reset complete |
+| Holed | Ball spirals into the cup + flagstick lights up + petals burst | Clear holing chime | Proceed to the next hole |
+| Stroke Cap Reached | “This hole counts as 8 strokes” banner | Low cue tone | Advance to the next hole |
+| Three Holes Complete | Lantern-rising particles | Rising settlement tone | Enter final settlement |
+
+- F06 Key Sound Effect List: charging hum, crisp putt, rolling rustle, dull impact, falling wind, clear holing chime, low cue tone, rising tone; ambience: wind-swept grass ripples + sea-of-clouds hum + distant birdsong (constant loop); loop start/end: rolling rustle on roll start/stop, charging hum on hold start/release, ambience starts on course load and fades out over 0.5s on settlement; no voice-over required.
+- F07 VFX Informativeness and Occlusion Constraints: the aim dashed line and power bar carry shot information; the trajectory afterimage carries landing-review information; petal and grass-ripple particles are ≤ 35 per frame and do not occlude the aiming line, cup, or HUD.
+- F08 Audio-Visual Sync: the crisp putt sound syncs with the shot frame; the dull impact sound syncs with the contact frame; the holing chime syncs with the holing event frame.
+- F09 Screen Shake: small amplitude for 0.1 s on holing; micro amplitude for 0.05 s on collision; the settings screen offers “Camera Shake On/Off” (turning it off does not affect judging).
+- F10 Front-End UI: title (Start/Settings/Quit) → HUD (hole number, strokes/cap, power bar value, penalty strokes, camera mode hint) → final settlement (total strokes/comparison to par 12/penalty strokes/restart/back) → pause panel (Resume/Retry This Hole/Back to Title/Settings); key states come with icon + text (camera mode, out-of-bounds prompt) and do not rely on color alone; the game auto-pauses when the window loses focus.
+
+## 10. Cutscene Videos [C01–C02]
+
+- C01 Opening Garden (Opening, 10 s, 1280×720@24fps)
+  - Trigger Timing: before first entering Hole 1 from the title, once per match
+  - Content and Character/Scene: a panoramic view of the floating-island garden above the sea of clouds, lanterns lighting up one after another, the trainee gardener “Mei” walking with her putter toward the tee of Hole 1 on the three-hole trial course
+  - Asset Correspondence: floating-island garden, flagstick, and golf ball share the same design source as the in-game models
+  - Skippable: Esc/Enter to skip → goes straight into Hole 1; natural playback end → same
+  - State Consistency: no timer advances during playback; entry state = 0/3 holes
+- C02 Putting Gala Settlement (Ending, 10 s, 1280×720@24fps)
+  - Trigger Timing: after all three holes are completed and before the final settlement panel, once per match
+  - Content and Character/Scene: the light strips of the three flower holes light up in sequence, the lanterns rise and converge into a spring-equinox pattern, and “Mei” raises her putter to salute the audience
+  - Asset Correspondence: course, lanterns, and character match those in-game
+  - Skippable: Esc/Enter to skip → goes straight to the final settlement panel; natural playback end → same
+  - State Consistency: triggers only after genuinely completing all three holes
+
+## 11. Scope and Positive Capability List [N01–N06]
+
+- N01 Gameplay Capabilities in This Test Case: three-hole frozen course, charged-putt physics, slope bounce and friction, aim line/power bar/trajectory afterimage feedback, out-of-bounds reset and penalty strokes, 8-stroke cap progression, dual camera modes (shot/top-down overview).
+- N02 Flows and UI in This Test Case: title, three-hole progression, final settlement, pause (including auto-pause on focus loss), retry and restart.
+- N03 Presentation Capabilities in This Test Case: opening/settlement videos (C01/C02), all event feedback and sound effects from §9 F04–F09, and the sea-of-clouds garden atmosphere.
+- N04 Input Scope: keyboard + mouse (mouse aiming/left button charging/C/R/Esc/Enter); no touch, gamepad, or multiplayer requirements.
+- N05 Audio Scope: the §9 F06 frozen sound effect list + garden ambience; no voice-over or background music track requirements.
+- N06 Presentation-Layer Freedom: floral decorations, color detail, and particle parameters not frozen in §9 are generation freedom, covered by L04 and not evaluated as missing.
+
+## 12. Reference Image Binding [A01]
+
+- This test case currently has no bound reference images; the planned reference images (trainee gardener “Mei”, golf ball and flagstick, three-hole course layout, etc.) are registered in `asset_tasks/puzzle_survival_rpg_sports/ref_images_manifest.jsonl` (with complete generation prompts) and managed as pending prerequisite dependencies, so the formal task JSONL does not point to nonexistent files.
+
+## 13. Complexity Profile
+
+```yaml
+difficulty:
+  tier: S
+  complexity_profile: {coupling: C1, persistence: P0, recovery: R1, runtime_complexity: B1, hidden_state: H0}
+  dominant_dimensions: [recovery]
+  rationale: "Single main loop (aim→charge→putt→physics→hole/extra stroke); slopes and bounces are internal rules of the physics system with no cross-system causal chain; multi-ball physics and camera interpolation run concurrently (B1); no failure state, with out-of-bounds reset and retry as recovery paths; the added aiming feedback and camera modes do not change the difficulty tier"
+  downgrade_boundary: "Removing slopes and baffles (pure flat straight ground) still yields S (simpler)"
+  upgrade_boundary: "If stroke results persist across holes/matches and unlock new course rules, upgrade to M/L"
+  stress_axes: []
+```
+
+## Generation Task Clarity Supplement (2026-10-12)
+
+> This supplement only constrains game generation input, does not reference rubric. All generators must adhere to this file's rules and the following JSONL tasks; unlisted decorative details may be freely improvised, but listed assets or lifecycles must not be omitted.
+
+### Minimum Contract for Story and Flow
+- **Player Identity and Current Conflict**: Use characters/world/conflict from §1, §8 as the sole narrative entry; start must let player know "who I am, what problem to solve now".
+- **Phased Goals**: Must have actionable phased goals, at least one state change/upgrade, and close the loop in §7 victory, defeat, and restart entries; cannot generate only a resultless scene demo.
+- **Result Continuity**: Victory/Defeat must have clear result text or presentation, and return to restart, pause, or title entry; video, audio, and VFX must not advance incomplete gameplay states.
+
+### Generation Task List (JSONL Frozen Scope)
+- scene: 1; must generate a coherent playable space, no bottom-half text, collage panels, object lineups, or UI.
+- object: 3 (text-to-3D 2, image-to-3D 1); object task assets are: gardener_mei, golf_ball, hole_flag. Only one object is allowed per item; composites must be split into separate tasks.
+- motion: 2; covered actions: idle, putt_swing.
+- video/audio/mechanic/UI: 2/9/1/1 tasks respectively; if any item is 0, it can only be an explicit N/A for this case and must not be silently omitted.
+
+### Video / Motion / Audio Lifecycle
+- For each Video item, `trigger`, `start_condition`, `duration_sec`, `skippable`, `skip_behavior`, `end_condition`, and the next game state to enter must be clearly specified; timers must not be secretly consumed or combat/quest values altered during playback.
+- For each Motion item, `source_asset`, `trigger`, `start_condition`, `duration_sec`, `loop`, `end_condition`, and `cancel_behavior` must be clearly specified; motions must be bound to corresponding input/mechanic events and cannot simply be labeled as "walk animation".
+- For each Audio item, trigger event, duration, `loop`, `stop_condition`, priority, and ducking must be clearly specified; key hit/feedback sounds must be synchronized with event frames, and handling during pause/resolution must follow §9.
+
+### Mechanic / UI / Game Feel
+- Mechanic JSON pairs with §1–§7: every input must have precondition, state_change, feedback, and next_state; failure/disabled branches must be explained.
+- UI JSON pairs with §9/F10: HUD, menus, resolution, pause, and error/disabled states must have state binding; key states cannot be expressed by color alone.
+- Game Feel Freeze: camera follow/composition, FOV, collision/occlusion, camera adjustments, and camera shake must be described in §9; vibration feedback must specify trigger, intensity, and duration, provide a disable setting, and not affect hit detection.
+
+### VFX Timing Contract
+Each visual effect must clearly specify `trigger event`, wind-up/anticipation, active window, duration, end condition, interrupt/cancel conditions, and synchronization relationships with camera shake, sound effects, and UI; hit effects, failure effects, and victory effects cannot simply be described as "has particles".
+

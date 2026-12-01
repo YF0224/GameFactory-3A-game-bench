@@ -1,0 +1,56 @@
+{
+  "schema_version": "gamefactory3a.mechanic_contract.v1",
+  "contract_version": 1,
+  "gameplay_module": "FPSExample",
+  "mechanic_id": "fps",
+  "state": {
+    "player_health": "FPSGameRuntimeAdapter.PlayerHealth and PlayerMaxHealth",
+    "player_ammo": "FPSGameRuntimeAdapter.PlayerAmmo and MagazineSize",
+    "enemy_count": "FPSGameRuntimeAdapter.EnemyCount",
+    "enemies_killed": "FPSGameRuntimeAdapter.EnemiesKilled",
+    "game_state": "FPSGameRuntimeAdapter.GameStatus, TimeRemaining, and IsReloading"
+  },
+  "events": {
+    "on_player_damaged": "FPSGameRuntimeAdapter.OnPlayerDamaged(float)",
+    "on_enemy_spawned": "FPSGameRuntimeAdapter.OnEnemySpawned",
+    "on_enemy_killed": "FPSGameRuntimeAdapter.OnEnemyKilled",
+    "on_weapon_fired": "FPSGameRuntimeAdapter.OnWeaponFired",
+    "on_weapon_reload": "FPSGameRuntimeAdapter.OnWeaponReload",
+    "on_game_win": "FPSGameRuntimeAdapter.OnGameWin",
+    "on_game_lose": "FPSGameRuntimeAdapter.OnGameLose"
+  },
+  "commands": {
+    "shoot": "FPSGameRuntimeAdapter.Shoot()",
+    "reload": "FPSGameRuntimeAdapter.Reload()",
+    "jump": "FPSGameRuntimeAdapter.Jump()",
+    "interact": "FPSGameRuntimeAdapter.Interact()",
+    "move": "FPSGameRuntimeAdapter.Move(float,float,float)",
+    "look": "FPSGameRuntimeAdapter.Look(float,float)",
+    "spawn_enemy": "FPSGameRuntimeAdapter.SpawnEnemy()",
+    "reset_game": "FPSGameRuntimeAdapter.ResetGame()"
+  },
+  "public_api_paths": [
+    "Scripts/FPSGameRuntimeAdapter.cs"
+  ],
+  "behavioral_invariants": [
+    "Firing reduces a live enemy by 25 health",
+    "Enemy health at zero sets IsDead and triggers death animation state",
+    "Player health at zero sets Lost",
+    "Registering the third enemy kill sets Won",
+    "Reload blocks firing for two seconds",
+    "Dead enemies reject further damage",
+    "Fire cooldown limits the rifle to four shots per second",
+    "Humanoid characters bind idle, walk, shoot, reload, and death animations",
+    "Space jumps only while the CharacterController is grounded",
+    "E raycasts from the first-person camera and toggles a nearby prepared-scene door",
+    "Environment rocks retain collision instead of being treated as non-structural decoration",
+    "Enemies spawn on distinct prepared Floor colliders at the player's floor height",
+    "Enemy CharacterControllers apply gravity while pursuing the player",
+    "Enter resets a completed match while R remains the reload command"
+  ],
+  "dependencies": {
+    "assemblies": [
+      "A3GameRuntime"
+    ]
+  }
+}
