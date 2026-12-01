@@ -30,6 +30,8 @@ MODEL_DIRS = {
     'opus': 'claude_ops5p5',
     'glm': 'glm_5p3',
     'kimi': 'kimi_k3',
+    # Anonymous delivery labels; these do not identify generation providers.
+    **{f'model{letter}': f'model{letter}' for letter in 'ABCDE'},
 }
 
 DELIVERY_FILE = 'delivery.json'

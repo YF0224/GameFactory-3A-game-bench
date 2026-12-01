@@ -141,6 +141,7 @@ The client also accepts DASHSCOPE_API_KEY and DASHSCOPE_BASE_URL as fallbacks. S
 
 ~~~text
 test_data/
+  example/<engine>/<GameID>/example_v1/   # downloaded runnable Stage 1 examples
   eval_data/
     init_game/<GameID>/                   # requirements, tasks, reference images
     asset/<GameID>/assets/<kind>/<TaskID>/ # downloaded or supplied assets
@@ -155,6 +156,44 @@ test_data/
 ~~~
 
 Requirements, refinement tasks, and rubrics ship with the repository. Large game/asset payloads are downloaded separately from the YY222/bench Hugging Face dataset. Generation reads general_requirement.txt from eval_data/init_game/.
+
+### Download and evaluate a Stage 1 example
+
+Start with an existing project to try evaluation without generating a game first.
+Configure the selected engine and evaluation tools as described above, then run:
+
+~~~bash
+python scripts/eval/download/download_bench_data.py --stage 1 --engine three_js --dry-run
+python scripts/eval/download/download_bench_data.py --stage 1 --engine three_js
+python scripts/eval/evaluate.py --stage 1 \
+  --run-dir test_data/example/three_js/G011_cloud_mail_runner/example_v1 --list
+python scripts/eval/evaluate.py --stage 1 \
+  --run-dir test_data/example/three_js/G011_cloud_mail_runner/example_v1 \
+  --judge gpt-6.1-sol --planner gpt-6.1-sol
+~~~
+
+| Download `--engine` | Game | Project version |
+| --- | --- | --- |
+| `three_js` | `G011_cloud_mail_runner` | Three.js 0.185.0, Vite 5.4 |
+| `godot` | `G056_garden_minigolf` | Godot 4.4.1 |
+| `unity3d` | `G004_desert_observatory` | Unity 2022.3.62f3 |
+| `ue5` | `G035_rift_expedition` | Unreal Engine 5.4.4 (C++ project) |
+
+Substitute the engine and GameID in both commands to try another example. Omit
+`--engine` to download all four, or use `--games G004,G056`. Archives and extracted
+files are verified against the dataset manifest; existing edited examples are
+never overwritten. Projects download to `test_data/example/` and are ignored by
+Git. Requirements and rubrics are read from this repository.
+
+The projects were used in historical evaluations; they are not guaranteed perfect
+games or fixed-score fixtures. The latest UE evaluation was manually stopped, and
+the Three.js project was evaluated with the earlier gameplay pipeline. A fresh full
+evaluation of these downloadable bundles has not been performed. The UE source
+was additionally compiled and initialized headlessly with Unreal Engine 5.4.4.
+Three.js dependencies are installed by the recorder; Unity resolves its packages,
+Godot rebuilds imports, and UE builds from source. Evaluation makes paid model calls.
+Anonymous `modelA`–`modelE` delivery labels are supported and do not identify providers;
+results retain the anonymous label under `test_data/outputs/eval_result/whitebox/`.
 
 ### Download Stage 2 assets
 

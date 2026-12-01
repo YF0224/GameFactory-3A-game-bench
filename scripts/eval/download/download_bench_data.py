@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download benchmark assets or frozen source games into eval_data.
+"""Download runnable examples, assets, or frozen refinement source games.
 
 Use --dry-run to read the remote manifest and print the plan without downloading
 archives or writing local files. Stage 3 also downloads assets listed by the shipped refinement import tasks.
@@ -23,6 +23,8 @@ REMOTE_ROOT = 'outputs/initial_game_gen/gpt_sol6p1/refine_original13_20261104'
 DEFAULT_OUTPUT = REPO_ROOT / 'test_data/eval_data/refinement/games'
 DEFAULT_ASSETS = REPO_ROOT / 'test_data/eval_data/asset'
 DEFAULT_TASKS = REPO_ROOT / 'test_data/eval_data/refinement/task'
+EXAMPLES_ROOT = 'examples/stage1'
+DEFAULT_EXAMPLES = REPO_ROOT / 'test_data/example'
 ASSET_SCOPES = {'obj': '3d_object', 'scene': '3d_scene', 'cg': 'cg_video',
                 'audio': 'audio', 'motion': 'motion'}
 
@@ -63,8 +65,8 @@ def validate_game(game):
     return game
 
 
-def select_games(manifest, selection=None):
-    if manifest.get('schema') != 'bench.sol-original13-download.v1':
+def select_games(manifest, selection=None, *, schema='bench.sol-original13-download.v1'):
+    if manifest.get('schema') != schema:
         raise ValueError('Unsupported source manifest schema')
     games = [validate_game(game) for game in manifest['games']]
     if len({g['game_id'] for g in games}) != len(games):
@@ -90,12 +92,12 @@ def verify_project(project, game):
         raise ValueError(f"Existing project differs from frozen source: {project}")
 
 
-def extract_project(archive, game, output_root):
+def extract_project(archive, game, output_root, *, destination=None):
     """Verify and rebase only the manifest's project files; publish atomically."""
     validate_game(game)
     if Path(archive).stat().st_size != game['archive_bytes'] or sha256(archive) != game['archive_sha256']:
         raise ValueError('Archive size or SHA256 mismatch')
-    destination = Path(output_root) / game['game_id'] / 'project'
+    destination = Path(destination) if destination is not None else Path(output_root) / game['game_id'] / 'project'
     if destination.is_symlink() or destination.parent.is_symlink():
         raise ValueError('Project destination must not be a symbolic link')
     if destination.exists():
@@ -147,10 +149,10 @@ def resolve_revision(repo, revision):
         return json.load(response)['sha']
 
 
-def remote_manifest(repo, revision):
+def remote_manifest(repo, revision, *, root=REMOTE_ROOT):
     """Pin a moving revision once, before reading metadata or downloading files."""
     commit = resolve_revision(repo, revision)
-    url = f'https://huggingface.co/datasets/{repo}/resolve/{commit}/{REMOTE_ROOT}/manifest.json'
+    url = f'https://huggingface.co/datasets/{repo}/resolve/{commit}/{root}/manifest.json'
     with urlopen(Request(url), timeout=60) as response:
         manifest = json.load(response)
     return commit, manifest
@@ -274,9 +276,34 @@ def refinement_asset_plan(repo, commit, prefix, games, tasks_root):
     return selected
 
 
+def download_examples(args):
+    commit, manifest = remote_manifest(args.repo, args.revision, root=EXAMPLES_ROOT)
+    games = select_games(manifest, args.games, schema='bench.stage1-examples.v1')
+    if args.engine:
+        games = [game for game in games if game['engine'] == args.engine]
+    if not games:
+        raise ValueError('No Stage 1 examples matched the selection')
+    output = (args.output_root or DEFAULT_EXAMPLES).expanduser().resolve()
+    print(f'Dataset: {args.repo}@{commit}')
+    for game in games:
+        if game['engine'] not in {'godot', 'three_js', 'unity3d', 'ue5'}:
+            raise ValueError('Invalid example engine')
+        destination = output / game['engine'] / game['game_id'] / 'example_v1'
+        print(f"{game['game_id']}: {game['archive_bytes']} bytes -> {destination}")
+        if args.dry_run:
+            continue
+        from huggingface_hub import hf_hub_download
+        archive = hf_hub_download(repo_id=args.repo, repo_type='dataset', revision=commit,
+                                  filename=f"{EXAMPLES_ROOT}/{game['archive']}", cache_dir=args.cache_dir)
+        extract_project(archive, game, output, destination=destination)
+        print('Verified:', destination)
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--stage', choices=('2', '3'), default='3', help='2=asset inputs; 3=frozen source games plus required assets')
+    parser.add_argument('--stage', choices=('1', '2', '3'), default='3', help='1=whitebox examples; 2=asset inputs; 3=frozen source games plus required assets')
+    parser.add_argument('--engine', choices=('godot', 'three_js', 'unity3d', 'ue5'), help='Stage 1 example engine')
     parser.add_argument('--games', help='Comma-separated short or full game IDs; default: all available')
     parser.add_argument('--scope', choices=tuple(ASSET_SCOPES), help='Stage 2 asset type filter')
     parser.add_argument('--asset-prefix', default='outputs', help='Remote parent of game asset directories')
@@ -289,10 +316,16 @@ def main(argv=None):
     parser.add_argument('--repo', default=HF_REPO)
     parser.add_argument('--revision', default='main', help='Dataset commit, branch or tag')
     parser.add_argument('--output-root', type=Path,
-                        help='Override the local asset root (stage 2) or games root (stage 3)')
+                        help='Override the examples root (stage 1), asset root (stage 2), or games root (stage 3)')
     parser.add_argument('--cache-dir', type=Path, help='Optional Hugging Face download cache')
     parser.add_argument('--dry-run', action='store_true', help='Read metadata only; no archives or local writes')
     args = parser.parse_args(argv)
+    if args.stage == '1':
+        if args.scope or args.games_only:
+            parser.error('--scope and --games-only do not apply to Stage 1')
+        return download_examples(args)
+    if args.engine:
+        parser.error('--engine applies only to --stage 1')
     if args.stage == '2':
         return download_assets(args)
     if args.scope:

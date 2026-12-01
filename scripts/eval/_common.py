@@ -54,9 +54,12 @@ def select_cases(games: str | None, engines: str | None) -> list[str]:
     return cases
 
 
-def parse_models(models: str | None) -> list[str]:
+def parse_models(models: str | None, *, allow_anonymous: bool = False) -> list[str]:
     names = [m.strip() for m in models.split(',')] if models else list(MODELS)
-    unknown = [m for m in names if m not in MODELS]
+    known = set(MODELS)
+    if allow_anonymous:
+        known.update(f'model{letter}' for letter in 'ABCDE')
+    unknown = [m for m in names if m not in known]
     if unknown:
-        raise SystemExit(f'unknown models {unknown}; known: {list(MODELS)}')
+        raise SystemExit(f'unknown models {unknown}; known: {sorted(known)}')
     return names

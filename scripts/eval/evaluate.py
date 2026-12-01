@@ -381,11 +381,18 @@ def _main(argv=None) -> int:
         todo = []
         for r in runs:
             model_candidate = names.get(r.parents[1].name, r.parents[1].name)
+            if (r / 'delivery.json').is_file():
+                try:
+                    declared_model = read_json(r / 'delivery.json').get('model')
+                except (OSError, ValueError, AttributeError):
+                    declared_model = None  # Let delivery validation report the problem.
+                if isinstance(declared_model, str) and declared_model in common.MODEL_DIRS:
+                    model_candidate = declared_model
             if model_candidate not in common.MODEL_DIRS:
                 model_candidate = 'sol'
             todo.append((model_candidate, r.parent.name, r))
     else:
-        todo = list(deliveries(stage, parse_models(args.models), select_cases(args.games, args.engines), args.run_id))
+        todo = list(deliveries(stage, parse_models(args.models, allow_anonymous=True), select_cases(args.games, args.engines), args.run_id))
     # One eval tree per (suite version, judge model): verdicts and frozen standards never mix judges.
     root = common.EVAL_ROOTS[stage] / f'{suites.get(suite).eval_version}__judge-{args.judge}'
     models = {'planner': args.planner, 'judge': args.judge}
