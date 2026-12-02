@@ -5,6 +5,13 @@
   <a href="https://huggingface.co/datasets/YY222/bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Benchmark-3AGameFactory--GameBench-ffd21e?style=flat-square" alt="3AGameFactory-GameBench on Hugging Face" /></a>
 </p>
 
+<table>
+  <tr>
+    <td width="100%"><video src="https://github.com/user-attachments/assets/047fc639-d2dc-493d-b307-c9b636bfaa1b" width="100%" controls muted playsinline></video></td>
+  </tr>
+</table>
+
+
 Built on **[GameFactory-3A](https://github.com/OpenDCAI/GameFactory-3A)**, our
 agentic game development framework for game generation, asset creation, and
 engine integration. Visit the framework repository for its tools and agent skills.
