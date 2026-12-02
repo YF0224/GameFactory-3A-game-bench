@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.01413"><img src="https://img.shields.io/badge/arXiv-2612.01413-b31b1b?style=flat-square&logo=arxiv" alt="arXiv 2612.01413" /></a>
   <a href="https://huggingface.co/datasets/YY222/bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Benchmark-3AGameFactory--GameBench-ffd21e?style=flat-square" alt="3AGameFactory-GameBench on Hugging Face" /></a>
+  <a href="https://github.com/OpenDCAI/GameFactory-3A"><img src="https://img.shields.io/badge/Framework-GameFactory--3A-181717?style=flat-square&logo=github" alt="GameFactory-3A Framework" /></a>
 </p>
 
 <table>
