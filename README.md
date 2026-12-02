@@ -446,6 +446,20 @@ python scripts/eval/evaluate.py --stage 1 --models sol --games G001,G003 --judge
 
 Use --stage 3 for refinement deliveries, or pass multiple explicit paths to --run-dir. Stage 2 selects assets with --games, --scope, and optionally --providers. Check each entry point's --help before a large run. Model quotas, engine compatibility, and native payload availability determine which jobs can complete.
 
+## Citation
+
+```bibtex
+@misc{yang20263agamefactorygamebenchbenchmarkevaluatingllms,
+  title         = {3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities},
+  author        = {Yang, Yifan and Zeng, Bohan and Zhu, Kaixin and Xiao, Tianqi and Yan, Yuanyi and Liu, Jinhang and Yu, Dongge and Liu, Zhou and Shen, Chengyu and Su, Zeli and Chang, Mingkun and Hua, Daili and Wu, Zihao and Dai, Yifan and Wang, Yuran and Tong, Chengzhuo and Liang, Hao and Ma, Xiaochen and An, Ruichuan and Zhang, Sheng and Wong, Zhen Hao and Chen, Mingrui and Shi, Yang and Gao, Hongcheng and Chang, Heng and Zhang, Jinhao and Bai, Tianyi and Zeng, Zeno and Zhao, Penghao and Peng, Yuanbo and Zhang, Key and Zhao, Qihui and Zhang, Wentao},
+  year          = {2026},
+  eprint        = {2612.01413},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.01413}
+}
+```
+
 ## License
 
 Repository code uses the [Apache License 2.0](LICENSE). Models, downloaded games,
