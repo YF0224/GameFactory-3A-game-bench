@@ -73,6 +73,12 @@ Install the external tools needed by your selected stages:
 | Chromaprint command fpcalc | Stage 3 imported-audio identity checks |
 | Chromium and JavaScript Playwright | Browser recording and asset rendering |
 
+The Codex CLI version used for Stage 1/3 plan, record, and judge workflows is
+`codex-cli 0.166.0` (check with `codex --version`). This is the CLI version;
+the model is selected separately with `--planner` and `--judge`, as shown below.
+To select a specific Codex binary for evaluation, set `A3GAME_CODEX_EXECUTABLE`
+to its executable path.
+
 ~~~bash
 npm --prefix pipeline/eval/assets/renderer install
 mkdir -p .tools/playwright-root
