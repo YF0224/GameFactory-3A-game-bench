@@ -303,7 +303,6 @@ def call_model(calls_dir: Path, *, name: str, prompt: str, schema: dict, cwd: Pa
                 executable = os.environ['A3GAME_CODEX_EXECUTABLE']     # pinned CLI (e.g. a known-good version)
             cmd = [executable, '--ask-for-approval', 'never', 'exec', '--model', model,
                    '-c', 'model_reasoning_effort=' + json.dumps(effort),
-                   '-c', 'model_max_tokens=32768',
                    '--sandbox', 'read-only', '--ephemeral', '--ignore-rules',
                    '--skip-git-repo-check',
                    '-C', str(cwd), '--json', '--color', 'never',
